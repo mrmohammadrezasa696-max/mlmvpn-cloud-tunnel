@@ -570,7 +570,7 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
         <div class="hint">این یادداشت برای کدام دسته‌هاست؟</div>
         <div class="notecat" id="noteCats"></div>
       </div>
-      <button class="btn ghost" data-act="diaryOpen" style="width:100%;margin-top:14px"><span id="diaryBtnIcon"></span> دفترچه‌ی من</button>
+      <button class="btn ghost sm" data-act="diaryOpen" style="margin-top:12px"><span id="diaryBtnIcon"></span> حفظ‌شده در دفترچه‌ی من (همه‌ی نوشته‌ها) ←</button>
       <div class="actionrow">
         <button class="btn green" data-act="closeDay" id="closeDayBtn" style="flex:1">روز رو ببند ✓</button>
         <button class="btn yellow" data-act="restDay" id="restDayBtn" style="flex:1">روز آزاد</button>
@@ -578,10 +578,6 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
       </div>
     </div>
 
-    <div class="card">
-      <div class="sec-h"><span class="sec-t" style="margin:0;font-size:15px" id="weekStripTitle"></span></div>
-      <div id="weekStrip" style="margin-top:10px"></div>
-    </div>
   </div>
 </section>
 
@@ -1143,16 +1139,15 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
       <div class="hint" style="margin:8px 0 10px">اگه پلنرت روی این دستگاه درست نشون نمی‌ده: داده‌ی این دستگاه پاک می‌شه و از سرور دوباره گرفته می‌شه. چیزی از حسابت پاک نمی‌شه.</div>
       <button class="btn sm" id="resetDeviceBtn" type="button" style="background:#c0392b;color:#fff">↻ گرفتن دوباره از سرور</button>
     </div>
+    <div class="card" id="faqCard" style="margin-top:14px;text-align:right">
+      <div class="sec-t" style="font-size:15px">🌱 پرتکرارترین سوالات درباره پلن شخصی‌سازی‌شده یاسی پلن</div>
+      <div id="faqList" style="margin-top:6px"></div>
+    </div>
     <div class="hint num" style="text-align:center">نسخه ۱٫۰</div>
       </div>
 </section>
 </section>
 
-<div class="card" id="faqCard" style="margin-top:18px;text-align:right">
-  <div class="sec-t" style="font-size:15px">🌱 پرتکرارترین سوالات درباره پلن شخصی‌سازی‌شده یاسی پلن</div>
-  <div id="faqList" style="margin-top:6px"></div>
-</div>
-<div class="foot">داده‌ها روی مرورگر خودت ذخیره می‌شن · همه‌ی بخش‌ها دقیقاً مثل نسخه‌ی نمایشی یاسی‌پلن</div>
 </div>
 
 <button id="pomoFab" title="پومودورو">◷</button>
@@ -1311,8 +1306,8 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
     <div class="fld"><label>نویسنده / سازنده (اختیاری)</label><input id="lmCreator"></div>
     <div class="fld"><label>وضعیت</label><select id="lmStatus"><option>می‌خوام ببینم/بخونم</option><option>در حال انجام</option><option>تمام شد</option></select></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-      <div class="fld"><label>کل صفحه‌ها (اختیاری)</label><input id="lmTotal" type="number" min="0" placeholder="مثلاً ۳۲۰"></div>
-      <div class="fld"><label>الان صفحه‌ی چندم (اختیاری)</label><input id="lmCur" type="number" min="0" placeholder="مثلاً ۱۱۰"></div>
+      <div class="fld"><label id="lmTotalLbl">کل صفحه‌ها (اختیاری)</label><input id="lmTotal" type="number" min="0" placeholder="مثلاً ۳۲۰"></div>
+      <div class="fld"><label id="lmCurLbl">الان صفحه‌ی چندم (اختیاری)</label><input id="lmCur" type="number" min="0" placeholder="مثلاً ۱۱۰"></div>
     </div>
     <div class="fld"><label>امتیاز (اختیاری)</label>
       <div style="display:flex;align-items:center;gap:4px" id="lmStars"></div>
@@ -1323,6 +1318,27 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
       <button class="btn ghost" type="button" data-act="closeModal" data-m="libModal">انصراف</button>
     </div>
   </form>
+</div>
+
+<!-- ═══ مودال بستن روز ═══ -->
+<div class="overlay" id="closeDayModal">
+  <div class="modalcard" style="width:min(480px,100%)">
+    <div class="mtitle"><span id="cdTitle">بستن روز</span><button class="del" type="button" data-act="closeModal" data-m="closeDayModal">✕</button></div>
+    <div class="hint" style="margin-bottom:6px">دوست داری باهاشون چیکار کنی؟</div>
+    <div id="cdList"></div>
+    <div id="cdPickRow" style="display:none;margin-top:12px;border:1px dashed var(--line);border-radius:14px;padding:10px">
+      <div class="hint" style="margin-bottom:6px">انتقال به کدام روز؟</div>
+      <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+        <select id="cdDay"></select><select id="cdMonth"></select><select id="cdYear"></select>
+        <button class="btn sm" type="button" data-act="cdConfirmPick">انتقال</button>
+      </div>
+    </div>
+    <button class="btn green" id="cdMainBtn" data-act="cdTransfer" style="width:100%;margin-top:14px">↪ انتقال به فردا</button>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button class="btn ghost" data-act="cdPick" style="flex:1">📅 به روز دیگه</button>
+      <button class="btn ghost" data-act="cdJust" style="flex:1">🌙 فقط ببند</button>
+    </div>
+  </div>
 </div>
 
 <!-- ═══ مودال فاز جدید ═══ -->
@@ -1571,6 +1587,7 @@ function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show'
 function seeded(s){let h=2166136261;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),16777619);}return((h>>>0)%10000)/10000;}
 function jalaliMonthRange(ref){const j=jparts(parseISO(ref));let first=ref;while(jparts(parseISO(first)).d!==1)first=addDays(first,-1);let days=[first];let d=first;while(jparts(parseISO(addDays(d,1))).m===j.m){d=addDays(d,1);days.push(d);}return{first,last:d,days,year:j.y,month:j.m};}
 function jalaliMonthOffset(ref,off){const j=jparts(parseISO(ref));let first=ref;while(jparts(parseISO(first)).d!==1)first=addDays(first,-1);let f=first;const step=off>0?1:-1;for(let i=0;i<Math.abs(off);i++){let d=f;do{d=addDays(d,step);}while(jparts(parseISO(d)).d!==1);f=d;}return jalaliMonthRange(f);}
+function jalaliToISO(jy,jm,jdd){const cur=jparts(parseISO(TODAY));const delta=(jy-cur.y)*12+(jm-cur.m);const mr=jalaliMonthOffset(TODAY,delta);if(!mr||jdd<1||jdd>mr.days.length)return null;return addDays(mr.first,jdd-1);}
 
 /* ── دسته‌ها و درس‌ها ── */
 const COURSES=['آناتومی','فیزیولوژی','بیوشیمی','میکروب‌شناسی','اندیشه اسلامی','مهارت پرستاری','اطلاع‌رسانی پزشکی','فیزیک پزشکی'];
@@ -1685,6 +1702,19 @@ const KEY='yasi-planner-v3';
 let S;
 try{const raw=localStorage.getItem(KEY);const base=JSON.parse(JSON.stringify(SEED));S=raw?Object.assign(base,JSON.parse(raw)):base;}catch(e){S=JSON.parse(JSON.stringify(SEED));}
 const save=()=>{localStorage.setItem(KEY,JSON.stringify(S));renderAll();};
+/* پاک‌سازی داده‌های قدیمی + سید لاگ دیروز (برای جزئیات تاریخچه) */
+let SEED_LOG_XP=0;
+try{
+  const DEF0=JSON.parse(JSON.stringify(SEED));
+  ['tasks','reminders','goals','habits','library','roadmap','ttRows','journal'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=DEF0[k]||[];});
+  ['log','notes','habitsLog','restDays','timetable','subsExtra','deletedSubs','weekJournal','monthJournal','goalWeeks'].forEach(k=>{if(!S[k]||typeof S[k]!=='object'||Array.isArray(S[k]))S[k]=DEF0[k]||{};});
+  S.settings=Object.assign({},DEF0.settings,(S.settings&&typeof S.settings==='object')?S.settings:{});
+  if(!S.finance||typeof S.finance!=='object')S.finance=DEF0.finance;
+  if(!localStorage.getItem(KEY)){
+    const y1=addDays(TODAY,-1);
+    if(!S.log[y1]){S.log[y1]={awards:{'task:d1':30,'task:wk0-0':20},minutesByCat:{},taskSpent:{},taskCredit:{'wk0-0':0}};SEED_LOG_XP=50;}
+  }
+}catch(e){}
 
 function effCats(){
   const cats=BASE_CATS.map(c=>({...c,subs:[...c.subs,...(S.subsExtra[c.id]||[])].filter(s=>!(((S.deletedSubs||{})[c.id])||[]).includes(s))}));
@@ -1701,8 +1731,8 @@ const HIST_BASE={};
   const TARGET={study:7820,lang:2650,work:3675,sport:2945,read:1285,family:1575,fun:1070};
   const hand={
     0:{study:125},
-    1:{study:265,lang:45,sport:65},
-    2:{study:210,lang:50,work:65,sport:65,read:30},
+    1:{study:265,lang:50,sport:65},
+    2:{study:210,lang:45,work:65,sport:65,read:30},
     3:{work:160,read:30,family:45,fun:25},
     4:{study:75,lang:90,work:70,sport:30,read:25,family:40,fun:25},
     5:{study:75,lang:90,work:70,sport:35,read:25,family:40,fun:25},
@@ -1711,9 +1741,9 @@ const HIST_BASE={};
     8:{study:115,work:60,sport:35,lang:25,read:20},
     9:{study:110,work:55,sport:40,lang:25,read:20},
   };
-  const sleeps={0:7.75,1:7.5,2:8,3:7.25,4:7,5:7.5,6:6.75,7:7,8:7.5,9:7};
+  const sleeps={0:7.75,1:7.75,2:8,3:7.25,4:7,5:7.5,6:6.75,7:7,8:7.5,9:7};
   const xps={0:24,1:78,2:84,3:70,4:62,5:66,6:58,7:52,8:50,9:48};
-  for(let off=0;off<=9;off++){const d=addDays(TODAY,-off);HIST_BASE[d]={min:Object.assign({},hand[off]),sleep:sleeps[off],stars:off===0?4:3,xp:xps[off],note:off===3?NOTES_POOL[0]:''};}
+  for(let off=0;off<=9;off++){const d=addDays(TODAY,-off);HIST_BASE[d]={min:Object.assign({},hand[off]),sleep:sleeps[off],stars:(off===0||off===1)?4:3,xp:xps[off],note:off===1?NOTES_POOL[0]:''};}
   for(let off=10;off<=364;off++){
     const d=addDays(TODAY,-off);
     const r=seeded('day'+d);
@@ -1744,7 +1774,7 @@ const HIST_BASE={};
     }
   });
   let xs=0;for(let off=0;off<=364;off++)xs+=HIST_BASE[addDays(TODAY,-off)].xp||0;
-  if(xs>0){const f=5110/xs;for(let off=0;off<=364;off++){const e=HIST_BASE[addDays(TODAY,-off)];e.xp=Math.round(e.xp*f);}let xs2=0;for(let off=0;off<=364;off++)xs2+=HIST_BASE[addDays(TODAY,-off)].xp||0;HIST_BASE[TODAY].xp+=5110-xs2;}
+  if(xs>0){const f=5110/xs;for(let off=0;off<=364;off++){const e=HIST_BASE[addDays(TODAY,-off)];e.xp=Math.round(e.xp*f);}let xs2=0;for(let off=0;off<=364;off++)xs2+=HIST_BASE[addDays(TODAY,-off)].xp||0;HIST_BASE[TODAY].xp+=5110-xs2;}if(SEED_LOG_XP){const y1d=addDays(TODAY,-1);if(HIST_BASE[y1d])HIST_BASE[y1d].xp=Math.max(0,(HIST_BASE[y1d].xp||0)-SEED_LOG_XP);}
 })();
 function histEntry(d){
   const base=HIST_BASE[d]?JSON.parse(JSON.stringify(HIST_BASE[d])):{min:{},sleep:0,stars:0,xp:0,note:''};
@@ -1863,10 +1893,11 @@ let UI={libType:'همه',histFilter:'همه روزها',histOpen:[],finOff:0,fin
 /* ═══ رندر ═══ */
 function renderAll(){
   applyTheme();
-  renderTabs();renderHeader();
-  renderDash();renderToday();renderFlash();renderWeek();renderMonth();renderGoals();
-  renderHabits();renderRoad();renderStats();renderJournal();renderHistory();
-  renderFinance();renderLibrary();renderTable();renderSettings();renderPomo();renderOrder();
+  const safe=f=>{try{f();}catch(e){console.error(e);}};
+  safe(renderTabs);safe(renderHeader);
+  safe(renderDash);safe(renderToday);safe(renderFlash);safe(renderWeek);safe(renderMonth);safe(renderGoals);
+  safe(renderHabits);safe(renderRoad);safe(renderStats);safe(renderJournal);safe(renderHistory);
+  safe(renderFinance);safe(renderLibrary);safe(renderTable);safe(renderSettings);safe(renderPomo);safe(renderOrder);
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+CUR));
 }
 function renderTabs(){
@@ -1921,9 +1952,9 @@ function renderDash(){
     ?`▲ ${faDur(diff)} بیشتر از هفته‌ی قبل (${faDur(prevMin)})`
     :`↓ ${faDur(-diff)} کمتر از هفته‌ی قبل (${faDur(prevMin)})`;
   $('#remCountHint').textContent=rems.length?fa(rems.length)+' مورد باز':'';
-  $('#dashRemind').innerHTML=rems.length?rems.slice(0,6).map(r=>`<div class="item">
+  $('#dashRemind').innerHTML=rems.length?rems.slice(0,6).map(r=>`<div class="item" data-act="gotoToday" style="cursor:pointer">
     <div class="chk" data-act="rem" data-id="${r.id}">✔</div>
-    <div data-act="gotoToday" style="cursor:pointer;flex:1"><div class="t">${r.t}</div></div>
+    <div style="flex:1"><div class="t">${r.t}</div></div>
     ${r.date?`<span class="chip num">${jd(r.date)}</span>`:''}
   </div>`).join(''):'<div class="empty">یادآوری نداری — آرومی</div>';
   const L=lvl();const sc=S.streakCat||'study';
@@ -2056,7 +2087,7 @@ function renderToday(){
   const doneCnt=td.filter(t=>taskDoneOn(t,SEL)).length;
   $('#todayModeBtn').textContent=S.todayMode==='full'?'حالت فشرده':'حالت کامل';
   $('#restDayBtn').classList.toggle('reston',!!(S.restDays&&S.restDays[SEL]));
-  $('#dayPill').innerHTML=`<span class="ic sm">${IC.cal}</span> <span class="num">${jd(SEL)} / ${gregFa(SEL)}</span>${SEL===TODAY?' <span class="chip urgent">امروز</span>':''}`;
+  $('#dayPill').innerHTML=`<span class="ic sm">${IC.cal}</span> <span class="num">${jd(SEL)}</span>${SEL===TODAY?' <span class="chip urgent">امروز</span>':''}`;
   $('#todayList').innerHTML=td.length?td.map(taskCardHtml).join(''):'<div class="empty">برای این روز کاری نیست — استراحت هم بخشی از پلنه</div>';
   const rems=S.reminders.filter(r=>!r.done);
   const old=rems.filter(r=>r.date&&r.date<SEL);
@@ -2092,9 +2123,11 @@ function renderToday(){
     return `<button class="habitchip ${on?'on':''}" data-act="habitToday" data-id="${h.id}" data-d="${SEL}">${on?'✓ ':''}${h.n}</button>`;
   }).join('');
   const n=S.notes[SEL]||{r:0,sl:'',tx:'',tags:[],cats:[]};
-  [...$('#stars').children].forEach((s,i)=>s.classList.toggle('on',i<n.r));
-  if(document.activeElement!==$('#sleepH'))$('#sleepH').value=n.sl||'';
-  if(document.activeElement!==$('#dayNote'))$('#dayNote').value=n.tx||'';
+  const he=histEntry(SEL);
+  const effStars=n.r||he.stars||0;
+  [...$('#stars').children].forEach((s,i)=>s.classList.toggle('on',i<effStars));
+  if(document.activeElement!==$('#sleepH'))$('#sleepH').value=n.sl||(he.sleep?fa(Math.floor(he.sleep))+':'+fa(String(Math.round((he.sleep%1)*60)).padStart(2,'0')):'');
+  if(document.activeElement!==$('#dayNote'))$('#dayNote').value=n.tx||(he.note||'');
   const presets=['#تمرکز','#دانشگاه','#ورزش','#خانواده','#قافیه'];
   $('#tagPresets').innerHTML=presets.map(t=>`<span class="chip ${(n.tags||[]).includes(t)?'sel':''}" data-act="presetTag" data-t="${t}">${t}</span>`).join('');
   const allCats=[];
@@ -2111,16 +2144,6 @@ function renderToday(){
   $('#noteSelChips').innerHTML=selChips.join(' ');
   $('#tagsPanel').style.display=UI.showTags?'block':'none';
   $('#catsPanel').style.display=UI.showCats?'block':'none';
-  const ws=weekStart(SEL);
-  $('#weekStripTitle').textContent=jd(ws)+' تا '+jd(addDays(ws,6));
-  $('#weekStrip').innerHTML=Array.from({length:7},(_,i)=>{
-    const d=addDays(ws,i);
-    const list=tasksForDate(d);
-    return `<div style="border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px;${d===TODAY?'border-color:var(--accent)':''}">
-      <div style="font-weight:900;font-size:13px">${jwd(d)} <span class="num">${fa(jparts(parseISO(d)).d)} ${JMONTHS[jparts(parseISO(d)).m-1]}</span> ${d===TODAY?'<span class="chip urgent">امروز</span>':''}</div>
-      ${list.length?list.map(t=>`<div class="sub2" style="margin-top:3px"><span class="dotc" style="background:${repDot(t.rep)}"></span> ${t.t} <span style="color:var(--muted)">· ${t.rep==='موقت'?'موقت':t.rep.toLowerCase()}</span></div>`).join(''):'<div class="sub2">—</div>'}
-    </div>`;
-  }).join('');
 }
 /* ── مودال ساعت دسته (عکس ۳) ── */
 function openCatModal(cid){
@@ -2158,6 +2181,62 @@ function renderCatModal(){
       }).join('')}
     </div>
     <div class="hint" style="margin-top:8px;text-align:center">${fa(act)} روز فعال در ${JMONTHS[mr.month-1]} تقویم — روی هر روز بزن تا ساعتش بیاد</div>`;
+}
+
+/* ── بستن روز: انتقال کارهای باقی‌مانده ── */
+function openCloseDay(){
+  const d=SEL;
+  const rems=(S.reminders||[]).filter(r=>!r.done&&(!r.date||r.date<=d));
+  const todays=tasksForDate(d).filter(t=>!taskDoneOn(t,d));
+  const oneOff=todays.filter(t=>t.rep==='موقت');
+  const recur=todays.filter(t=>t.rep!=='موقت');
+  const tmrIds=new Set(tasksForDate(addDays(d,1)).map(t=>t.id));
+  UI.cdItems=[
+    ...rems.map(r=>({kind:'rem',id:r.id,label:r.t,chip:'یادم باشه',checked:true})),
+    ...oneOff.map(t=>({kind:'task',id:t.id,label:t.t,chip:t.sub||catOf(t.cat).n,checked:true})),
+    ...recur.map(t=>({kind:'task',id:t.id,label:t.t,chip:tmrIds.has(t.id)?'فردا هم هست':'تکراری',checked:false,rec:true})),
+  ];
+  $('#cdTitle').textContent='🌙 '+fa(UI.cdItems.length)+' تا کار از امروز باقی مونده';
+  const pr=$('#cdPickRow');if(pr)pr.style.display='none';
+  renderCloseDay();
+  $('#closeDayModal').classList.add('open');
+}
+function renderCloseDay(){
+  const cdRow=i=>`<div style="display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:13px;padding:9px 11px;margin-top:8px;cursor:pointer" data-act="cdToggle" data-id="${i.id}" data-kind="${i.kind}">
+    <span style="width:20px;height:20px;border-radius:6px;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:12px;${i.checked?'background:var(--accent);color:var(--accent-ink,#fff)':'border:1.5px solid var(--muted);color:transparent'}">✔</span>
+    <span style="flex:1;font-weight:700">${i.label}</span>
+    <span class="chip">${i.chip}</span>
+    <button class="iconbtn" data-act="cdDoneItem" data-id="${i.id}" data-kind="${i.kind}" title="انجام شد" style="color:#2e9e62">✔</button>
+  </div>`;
+  const g1=(UI.cdItems||[]).filter(i=>!i.rec),g2=(UI.cdItems||[]).filter(i=>i.rec);
+  $('#cdList').innerHTML=(g1.map(cdRow).join('')+(g2.length?`<div class="hint" style="margin:12px 0 2px">کارهای تکراری (خودشان دوباره می‌آیند)</div>`+g2.map(cdRow).join(''):''))||'<div class="empty">کار ناتمامی نداری — آفرین!</div>';
+  const n=(UI.cdItems||[]).filter(i=>i.checked).length;
+  const mb=$('#cdMainBtn');if(mb)mb.textContent='↪ انتقال به فردا ('+fa(n)+')';
+}
+function cdMove(targetDate){
+  (UI.cdItems||[]).filter(i=>i.checked).forEach(i=>{
+    if(i.kind==='rem'){const r=(S.reminders||[]).find(x=>x.id===i.id);if(r)r.date=targetDate;}
+    else{const t=S.tasks.find(x=>x.id===i.id);if(!t)return;
+      if(t.rep==='موقت')t.date=targetDate;
+      else{const cp=Object.assign({},t,{id:'t'+Date.now()+Math.random().toString(36).slice(2,6),rep:'موقت',date:targetDate,done:false,doneDate:null});S.tasks.push(cp);}}
+  });
+}
+function cdFinish(){
+  closeModalById('closeDayModal');
+  if(upsertDayJournal()){award(SEL,'closeDay',15);toast('روز بسته شد و توی دفترچه ثبت شد ✓');}
+  save();
+}
+function cdShowPick(){
+  const row=$('#cdPickRow');if(!row)return;
+  const jp=jparts(parseISO(addDays(SEL,1)));
+  const dy=$('#cdDay'),mn=$('#cdMonth'),yr=$('#cdYear');
+  if(dy&&!dy.options.length){
+    for(let i=1;i<=31;i++){const o=document.createElement('option');o.value=i;o.textContent=fa(i);dy.appendChild(o);}
+    JMONTHS.forEach((m,i)=>{const o=document.createElement('option');o.value=i+1;o.textContent=m;mn.appendChild(o);});
+    for(let y=jp.y-1;y<=jp.y+3;y++){const o=document.createElement('option');o.value=y;o.textContent=fa(y);yr.appendChild(o);}
+  }
+  if(dy){dy.value=jp.d;mn.value=jp.m;yr.value=jp.y;}
+  row.style.display='block';
 }
 
 /* ── مودال کار جدید / ویرایش (عکس ۷) ── */
@@ -2683,6 +2762,45 @@ function renderJournal(){
   const jdEl=$('#jDate');if(jdEl&&!jdEl.value)jdEl.value=TODAY;
 }
 
+function histDetailHtml(d){
+  const e=histEntry(d);
+  const nt=diaryEntries().find(x=>x.date===d)||null;
+  const stars=nt?(nt.stars||0):(e.stars||0);
+  const sleep=nt&&nt.sleep?nt.sleep:(e.sleep?fa(Math.floor(e.sleep))+':'+fa(String(Math.round((e.sleep%1)*60)).padStart(2,'0')):'—');
+  const note=nt?(nt.tx||''):(e.note||'');
+  const cats=effCats().filter(c=>!S.chartCats||S.chartCats.includes(c.id));
+  const tiles=cats.map(c=>{const m=e.min[c.id]||0;return `<div class="tile" style="text-align:center;padding:10px 4px"><div class="hint" style="font-size:11px">${c.n}</div><div class="num" style="font-weight:900;font-size:16px;color:${m?'#2e9e62':'var(--muted)'}">${m?faDur(m):'۰'}</div></div>`;}).join('');
+  const log=S.log[d]||{};
+  const known=new Set(S.tasks.map(t=>t.id));
+  const ghostIds=new Set();
+  Object.keys(log.awards||{}).forEach(k=>{if(k.startsWith('task:')&&!known.has(k.slice(5)))ghostIds.add(k.slice(5));});
+  Object.keys(log.taskCredit||{}).forEach(id=>{if(!known.has(id))ghostIds.add(id);});
+  const routines=tasksForDate(d).filter(t=>t.rep!=='موقت');
+  const wi=wIdxOf(d);
+  ttEnsure();
+  const ttItems=[];(S.ttRows||[]).forEach((rr,si)=>{const v=S.timetable[wi+':'+si];if(v)ttItems.push({v,time:rr.time});});
+  const rrow=(t,done,chip)=>`<div style="display:flex;align-items:center;gap:9px;padding:7px 2px;border-bottom:1px dashed var(--line)">
+    <span style="width:20px;height:20px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:11px;${done?'background:#2e9e62;color:#fff':'border:1.5px solid var(--muted);color:var(--muted)'}">${done?'✔':'○'}</span>
+    <span style="flex:1;${done?'':'color:var(--muted)'}">${t}</span>${chip?`<span class="chip">${chip}</span>`:''}</div>`;
+  return `<div style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px">
+    <div style="display:flex;align-items:center;gap:8px">
+      <b>${jwd(d)} <span class="num">${jd(d)}</span></b>
+      <button class="btn ghost sm" data-act="histDayGo" data-d="${d}" style="margin-inline-start:auto">مشاهده در امروز ←</button>
+    </div>
+    <div class="tiles" style="grid-template-columns:repeat(3,1fr);margin-top:10px">${tiles}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+      <div class="tile" style="text-align:center;padding:10px 4px"><div class="hint" style="font-size:11px">خواب</div><div class="num" style="font-weight:900;font-size:17px">${sleep}</div></div>
+      <div class="tile" style="text-align:center;padding:10px 4px"><div class="hint" style="font-size:11px">XP</div><div class="num" style="font-weight:900;font-size:17px;color:#e8a13c">${fa(e.xp||0)}</div></div>
+    </div>
+    <div style="margin-top:10px" class="num">ارزیابی: ${Array.from({length:5},(_,i)=>`<span style="color:${i<stars?'#f0b429':'#ddd3c0'}">★</span>`).join('')}</div>
+    <div class="sec-t" style="font-size:13px;margin-top:14px">تسک‌های روتین</div>
+    ${routines.length?routines.map(t=>rrow(t.t,taskDoneOn(t,d),t.sub||catOf(t.cat).n)).join(''):'<div class="hint">روتینی برای این روز نیست</div>'}
+    ${[...ghostIds].map(g=>rrow('(تسک حذف شده: '+g+')',true,'')).join('')}
+    ${ttItems.length?`<div class="sec-t" style="font-size:13px;margin-top:14px">کارهای برنامه هفتگی</div>`+ttItems.map(x=>rrow(x.v,true,x.time)).join(''):''}
+    <div class="sec-t" style="font-size:13px;margin-top:14px">یادداشت</div>
+    <div style="font-size:13px;margin-top:4px;line-height:1.9">${note||'—'}</div>
+  </div>`;
+}
 function renderHistory(){
   let html='';
   for(let off=0;off<45;off++){
@@ -3093,8 +3211,7 @@ function renderMonth(){
   $('#monthGoalIcon').innerHTML=ic('target');
   $('#monthJournalIcon').innerHTML=ic('book');
   const mr=jalaliMonthOffset(TODAY,UI.monthOff||0);
-  const gf=gregParts(mr.first),gl=gregParts(mr.last);
-  $('#monthTitle').textContent=JMONTHS[mr.month-1]+' '+fa(mr.year)+'  /  '+gf.month+' – '+gl.month+' '+fa(gl.year);
+  $('#monthTitle').textContent=JMONTHS[mr.month-1]+' '+fa(mr.year);
   const cur=jparts(parseISO(TODAY));
   const ys=$('#monthYearSel'),ms=$('#monthSel');
   if(ys){
@@ -3124,7 +3241,6 @@ function renderMonth(){
     const show=lines.slice(0,5);
     html+=`<div class="cd ${d===TODAY?'td':''} ${inMonth?'':'filler'}" data-act="calDayGo" data-d="${d}" style="cursor:pointer">
       <div class="n num">${fa(jparts(parseISO(d)).d)}</div>
-      <span class="gregnum num">${fa(gregParts(d).day)}</span>
       ${show.map(l=>`<span class="tt2 ${l.done?'done':''}">${l.done?'✓ ':''}${l.t}</span>`).join('')}
       ${lines.length>5?`<span class="tt2" style="color:var(--accent);font-weight:800">+${fa(lines.length-5)} مورد دیگر</span>`:''}
     </div>`;
@@ -3717,7 +3833,7 @@ function renderLibrary(){
         <span class="chip cat">${l.type}</span>
         <select data-act-ch="libStatus2" data-id="${l.id}" style="padding:3px 8px;font-size:12px">${['می‌خوام ببینم/بخونم','در حال انجام','تمام شد'].map(s=>`<option ${st===s?'selected':''}>${s}</option>`).join('')}</select>
         ${l.rating?`<span>${Array.from({length:5},(_,i)=>`<span style="color:${i<l.rating?'#f0b429':'#ddd3c0'}">★</span>`).join('')}</span>`:''}
-        ${l.total?`<span class="chip num">صفحه‌ی ${fa(l.cur||0)} از ${fa(l.total)}</span>`:''}
+        ${l.total?`<span class="chip num">${(l.type||'').includes('پادکست')?'قسمت':(l.type||'').includes('فیلم')?'دقیقه‌ی':'صفحه‌ی'} ${fa(l.cur||0)} از ${fa(l.total)}</span>`:''}
         ${eps.length?`<span class="chip num">${fa(epDone)}/${fa(eps.length)} قسمت</span>`:''}
       </div>
       ${l.total?`<div class="pbar" style="margin-top:8px"><i style="width:${prog}%"></i></div>`:''}
@@ -3743,6 +3859,7 @@ function openLibModal(id){
   LMEDIT.rate=l?(l.rating||0):0;
   $('#lmNote').value=l?(l.note||''):'';
   renderLmStars();
+  libFieldLabels();
   $('#libModal').classList.add('open');
   setTimeout(()=>$('#lmTitle').focus(),60);
 }
@@ -3771,6 +3888,15 @@ document.addEventListener('change',e=>{
   const l=S.library.find(x=>x.id===sel.dataset.id);
   if(l){l.status=sel.value;save();}
 });
+
+function libFieldLabels(){
+  const tEl=$('#lmType');if(!tEl)return;const t=tEl.value||'';
+  const lt=$('#lmTotalLbl'),lc=$('#lmCurLbl'),it=$('#lmTotal'),ic=$('#lmCur');if(!lt)return;
+  if(t.includes('پادکست')){lt.textContent='تعداد قسمت‌ها (اختیاری)';it.placeholder='مثلاً ۲۴';lc.textContent='قسمت فعلی (اختیاری)';ic.placeholder='مثلاً ۳';}
+  else if(t.includes('فیلم')){lt.textContent='مدت فیلم (دقیقه) (اختیاری)';it.placeholder='مثلاً ۱۱۰';lc.textContent='دقیقه‌ی فعلی (اختیاری)';ic.placeholder='مثلاً ۴۵';}
+  else{lt.textContent='کل صفحه‌ها (اختیاری)';it.placeholder='مثلاً ۳۲۰';lc.textContent='الان صفحه‌ی چندم (اختیاری)';ic.placeholder='مثلاً ۱۱۰';}
+}
+document.addEventListener('change',e=>{if(e.target.id==='lmType')libFieldLabels();});
 
 /* ── نقشه راه ── */
 function renderRoad(){
@@ -3862,7 +3988,7 @@ function renderTable(){
   ttEnsure();
   let html='<div class="tt2grid"><div class="hd">ساعت</div>'+JDAYS.map(n=>`<div class="hd">${n}</div>`).join('');
   S.ttRows.forEach((r,si)=>{
-    html+=`<div class="tm2 num" data-act="wkTableTime" data-i="${si}" title="تغییر ساعت">${r.time}</div>`;
+    html+=`<div class="tm2 num" data-act="wkTableTime" data-i="${si}" title="تغییر ساعت">${r.time} <button class="del" data-act="ttDelRow" data-i="${si}" title="حذف ردیف" style="margin-inline-start:3px;padding:1px 5px">✕</button></div>`;
     for(let d=0;d<7;d++){
       const v=S.timetable[d+':'+si]||'';
       html+=`<div class="slot2 ${v?'filled':''}" ${v?`style="background:${ttColor(v)}"`:''} data-act="wkTableCell" data-d="${d}" data-s="${si}">${v||'—'}</div>`;
@@ -3919,7 +4045,7 @@ function renderHistory(){
         const sleep=nt&&nt.sleep?nt.sleep:(e.sleep?String(e.sleep):'');
         const note=nt?(nt.tx||''):(e.note||'');
         const jp=jparts(parseISO(d));
-        return `<div class="histrow" data-act="histDayGo" data-d="${d}">
+        return `<div class="histrow" data-act="histDayToggle" data-d="${d}">
           <div class="sec-h">
             <span style="font-weight:900">${jwd(d)} <span class="num">${fa(jp.d)} ${JMONTHS[jp.m-1]} ${fa(jp.y)}</span></span>
             <span class="hint num" style="margin:0">${stars?Array.from({length:5},(_,i)=>`<span style="color:${i<stars?'#f0b429':'#ddd3c0'}">★</span>`).join(''):''}${sleep?' · ☾ '+fa(sleep):''}${e.totalMin?' · ◷ '+faDur(e.totalMin):''}${e.xp?' · XP '+fa(e.xp):''}</span>
@@ -3927,6 +4053,7 @@ function renderHistory(){
           ${rest?'<span class="chip soon" style="margin-top:6px">Free Day</span>':''}
           ${note?`<div style="font-size:13px;margin-top:6px">${note}</div>`:''}
           ${nt&&((nt.tags&&nt.tags.length)||(nt.cats&&nt.cats.length))?`<div class="notecat">${(nt.cats||[]).map(c=>`<span class="chip">${c}</span>`).join('')}${(nt.tags||[]).map(t=>`<span class="chip cat">${t}</span>`).join('')}</div>`:''}
+          ${UI.histDayOpen===d?histDetailHtml(d):''}
         </div>`;
       }).join(''):'<div class="empty">روزی در این فیلتر نیست</div>';
     }
@@ -4600,14 +4727,13 @@ document.addEventListener('click',e=>{
     if(act==='diaryFilter'){UI.diaryFilter=el.dataset.f;renderDiary();return;}
     if(act==='diaryCat'){UI.diaryCat=el.dataset.c;renderDiary();return;}
     if(act==='diaryEntry'){const c=el.closest('.jentry');if(c)c.classList.toggle('open');return;}
-    if(act==='closeDay'){
-      if(upsertDayJournal()){
-        award(SEL,'closeDay',15);
-        toast('روز بسته شد و توی دفترچه ثبت شد ✓');
-        save();
-      }
-      return;
-    }
+    if(act==='closeDay'){openCloseDay();return;}
+    if(act==='cdToggle'){const it=(UI.cdItems||[]).find(x=>x.id===el.dataset.id&&x.kind===el.dataset.kind);if(it){it.checked=!it.checked;renderCloseDay();}return;}
+    if(act==='cdDoneItem'){const kind=el.dataset.kind,id=el.dataset.id;if(kind==='rem'){const r=(S.reminders||[]).find(x=>x.id===id);if(r)r.done=true;}else{const t=S.tasks.find(x=>x.id===id);if(t&&!taskDoneOn(t,SEL))toggleTask(t,SEL);}UI.cdItems=(UI.cdItems||[]).filter(x=>!(x.id===id&&x.kind===kind));save();renderCloseDay();return;}
+    if(act==='cdTransfer'){cdMove(addDays(SEL,1));cdFinish();return;}
+    if(act==='cdPick'){cdShowPick();return;}
+    if(act==='cdConfirmPick'){const iso=jalaliToISO(+$('#cdYear').value,+$('#cdMonth').value,+$('#cdDay').value);if(!iso){toast('تاریخ رو درست انتخاب کن');return;}cdMove(iso);cdFinish();return;}
+    if(act==='cdJust'){cdFinish();return;}
     if(act==='restDay'){
       if(!S.restDays)S.restDays={};
       S.restDays[SEL]=!S.restDays[SEL];
@@ -4949,6 +5075,14 @@ document.addEventListener('click',e=>{
       if(v!==null&&v.trim()){S.ttRows[i].time=v.trim();save();}
       return;
     }
+    if(act==='ttDelRow'){
+      ttEnsure();const i=+el.dataset.i;
+      if(S.ttRows.length<=1){toast('حداقل یک ردیف باید بمونه');return;}
+      if(!confirm('ردیف «'+S.ttRows[i].time+'» حذف بشه؟'))return;
+      S.ttRows.splice(i,1);
+      const nt2={};Object.keys(S.timetable).forEach(k=>{const pp=k.split(':');const dd=+pp[0],ss=+pp[1];if(ss===i)return;nt2[dd+':'+(ss>i?ss-1:ss)]=S.timetable[k];});
+      S.timetable=nt2;save();return;
+    }
     if(act==='wkTableCell'){
       ttEnsure();
       const k=el.dataset.d+':'+el.dataset.s;
@@ -4966,6 +5100,7 @@ document.addEventListener('click',e=>{
       renderHistory();return;
     }
     if(act==='histDayGo'){SEL=el.dataset.d;CUR='today';renderAll();window.scrollTo({top:0,behavior:'smooth'});return;}
+    if(act==='histDayToggle'){UI.histDayOpen=(UI.histDayOpen===el.dataset.d)?null:el.dataset.d;renderHistory();return;}
     if(act==='finMonthPrev'){UI.finOff=(UI.finOff||0)-1;renderFinance();return;}
     if(act==='finMonthNext'){UI.finOff=(UI.finOff||0)+1;renderFinance();return;}
     if(act==='finTrendPrev'){UI.finTrendOff=(UI.finTrendOff||0)-1;renderFinance();return;}
@@ -5073,10 +5208,10 @@ document.addEventListener('click',e=>{
       S.settings.habitModel=el.dataset.v;
       save();return;
     }
-    if(act==='setCatNew'){openCatModal({kind:'new'});return;}
+    if(act==='setCatNew'){openCatModalEdit({kind:'new'});return;}
     if(act==='setCatChart'){const id=el.dataset.id;if(!S.chartCats)S.chartCats=effCats().map(x=>x.id);const ci=S.chartCats.indexOf(id);if(ci>=0)S.chartCats.splice(ci,1);else S.chartCats.push(id);save();return;}
-    if(act==='setCatEdit'||act==='setCatIcon'){openCatModal({kind:'cat',id:el.dataset.id});return;}
-    if(act==='setSubEdit'){openCatModal({kind:'sub',cat:el.dataset.c,sub:el.dataset.s});return;}
+    if(act==='setCatEdit'||act==='setCatIcon'){openCatModalEdit({kind:'cat',id:el.dataset.id});return;}
+    if(act==='setSubEdit'){openCatModalEdit({kind:'sub',cat:el.dataset.c,sub:el.dataset.s});return;}
     if(act==='setCatDel'){
       const id=el.dataset.id;
       const c=effCats().find(x=>x.id===id);
@@ -5444,7 +5579,7 @@ function renderCmIcons(){
   $('#cmIcons').innerHTML=CAT_ICONS.map(o=>`<button type="button" class="${CMEDIT.icon===o.g?'sel':''}" data-act="cmIconPick" data-ic="${o.g}" title="${o.n}">${o.g}</button>`).join('');
   const nm=$('#cmIconName');if(nm)nm.value=(CAT_ICONS.find(o=>o.g===CMEDIT.icon)||{}).n||'';
 }
-function openCatModal(ctx){
+function openCatModalEdit(ctx){
   CMEDIT={kind:ctx.kind,id:ctx.id||null,cat:ctx.cat||null,sub:ctx.sub||null,color:'#3ba770',icon:'🎓'};
   let title='دسته‌بندی جدید',name='',slug='',parentSel='';
   if(ctx.kind==='cat'){
