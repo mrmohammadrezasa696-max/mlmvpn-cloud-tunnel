@@ -1563,9 +1563,9 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 </div>
 
 
-<script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('section[id^="v-"]').forEach(function(v){var on=v.id==='v-today';try{v.style.setProperty('display',on?'block':'none','important');}catch(e){v.style.display=on?'block':'none';}v.hidden=!on;});});</script>
+<script>document.addEventListener('DOMContentLoaded',function(){if(window.__vr)return;var c='dash';try{if(typeof CUR!=='undefined')c=CUR;}catch(e){}document.querySelectorAll('section[id^="v-"]').forEach(function(v){var on=v.id==='v-'+c;try{v.style.setProperty('display',on?'block':'none','important');}catch(e){v.style.display=on?'block':'none';}v.hidden=!on;});});</script>
 <script>
-const $=s=>document.querySelector(s);
+const $=s=>{const el=document.querySelector(s);if(el)return el;try{const secs=toggleViews._s||[];for(let i=0;i<secs.length;i++){const f=secs[i].querySelector(s);if(f)return f;}}catch(e){}return null;};
 const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const faNum=n=>Number(n||0).toLocaleString('fa-IR');
 const iso=d=>{const p=new Date(d);return p.getFullYear()+'-'+String(p.getMonth()+1).padStart(2,'0')+'-'+String(p.getDate()).padStart(2,'0');};
@@ -1893,7 +1893,10 @@ let UI={libType:'همه',histFilter:'همه روزها',histOpen:[],finOff:0,fin
 
 /* ═══ رندر ═══ */
 function toggleViews(){
-  document.querySelectorAll('section[id^="v-"]').forEach(v=>{const on=v.id==='v-'+CUR;try{v.classList.toggle('on',on);}catch(e){}try{v.style.setProperty('display',on?'block':'none','important');}catch(e){v.style.display=on?'block':'none';}v.hidden=!on;});
+  window.__vr=1;
+  const secs=toggleViews._s||(toggleViews._s=[...document.querySelectorAll('section[id^="v-"]')]);
+  const wrap=document.querySelector('.wrap');
+  secs.forEach(v=>{const on=v.id==='v-'+CUR;try{v.classList.toggle('on',on);}catch(e){}try{v.style.setProperty('display',on?'block':'none','important');}catch(e){v.style.display=on?'block':'none';}v.hidden=!on;if(wrap){if(on){if(v.parentNode!==wrap)wrap.appendChild(v);}else if(v.parentNode){v.parentNode.removeChild(v);}}});
 }
 function renderAll(){
   toggleViews();
