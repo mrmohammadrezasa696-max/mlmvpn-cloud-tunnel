@@ -251,6 +251,56 @@ body[data-theme="ocean"]{--bg:#0d1828;--card:#1a2b45;--ink:#e8f0fa;--muted:#8fa6
 .xpill .lv{color:var(--accent-ink,#fff)}
 #pomoFab{color:var(--accent-ink,#fff)}
 
+.weekcols{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:12px}
+@media(max-width:900px){.weekcols{grid-template-columns:repeat(2,1fr)}}
+.wcol{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px;min-height:150px}
+.wcol.today{border-color:var(--accent)}
+.wcolh{text-align:center;font-weight:900;font-size:13px;margin-bottom:8px}
+.wcolh span{display:block;font-size:10.5px;color:var(--muted);font-weight:700}
+.wkchip{border:1px solid var(--line);border-right:4px solid var(--accent);background:var(--card);border-radius:10px;padding:7px 9px;margin-bottom:7px;cursor:pointer;font-size:12px;font-weight:700}
+.wkchip.pri-hi{border-right-color:#e0526e}.wkchip.pri-md{border-right-color:#e8a13c}.wkchip.pri-lo{border-right-color:#6ea8dd}
+.wkchip .cl{display:block;font-size:10px;font-weight:800;margin-top:2px}
+.wkchip.done{opacity:.55;text-decoration:line-through}
+.dayacc{border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden}
+.dayacch{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;background:var(--soft);font-weight:800;font-size:13.5px}
+.dayaccb{padding:10px 14px}
+.sumrow{display:flex;align-items:center;gap:12px;padding:7px 2px;font-size:13px}
+.sumlbl{font-weight:800;min-width:104px}
+.sumbar{flex:1;height:6px}
+.mfilters{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:12px 0;align-items:center}
+.fpill{border:1px solid var(--line);background:var(--soft);color:var(--muted);border-radius:999px;padding:5px 13px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.fpill.on{background:var(--accent);color:var(--accent-ink,#fff);border-color:var(--accent)}
+.cal .cd .gregnum{position:absolute;top:5px;left:7px;font-size:10px;color:var(--muted)}
+.cal .cd.filler{opacity:.42}
+.cal .cd .tt2{display:block;font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.cal .cd .tt2.done{color:#b79ced;text-decoration:line-through}
+.monthctrl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.monthctrl select{padding:6px 9px}
+.periodhero{background:linear-gradient(135deg,#3a2b4d,#6b3a5e);border-radius:16px;padding:16px;display:flex;align-items:center;gap:14px;color:#f3e8f5}
+.periodhero .dropwrap{width:44px;height:44px;border-radius:50%;background:#c94f78;display:grid;place-items:center;color:#fff;flex:none}
+.goalmeta{font-size:11.5px;margin:6px 0 4px;color:var(--accent);font-weight:700}
+.subrow{display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;margin-top:8px;background:var(--soft);font-size:13.5px}
+.subrow.nested{margin-inline-start:22px}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:9px;width:28px;height:28px;display:inline-grid;place-items:center;cursor:pointer;font-size:13px;flex:none}
+.iconbtn:hover{color:var(--ink)}
+.iconbtn .ic{width:15px;height:15px}
+.quickrow2{display:flex;gap:8px;margin-top:10px}
+.quickrow2 input{flex:1}
+.ringstat{display:flex;align-items:center;gap:12px}
+.miniring{width:46px;height:46px;flex:none;position:relative}
+.miniring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.miniring .rv{position:absolute;inset:0;display:grid;place-items:center;font-size:10px;font-weight:900}
+table.ht{width:100%;border-collapse:collapse;font-size:12px}
+table.ht th,table.ht td{padding:4px 3px;text-align:center}
+table.ht th{color:var(--muted);font-size:10.5px}
+table.ht td:first-child{text-align:right;font-weight:800;white-space:nowrap}
+table.ht .cell{width:20px;height:20px;border-radius:6px}
+.habitico{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--accent);color:var(--accent-ink,#fff);font-size:11px;font-weight:900;margin-inline-end:6px}
+.icongrid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.icongrid button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 0;font-size:16px;cursor:pointer}
+.icongrid button.sel{background:var(--accent);color:var(--accent-ink,#fff)}
+.seg2{display:flex;gap:6px;flex-wrap:wrap}
+
 </style>
 </head>
 <body data-theme="ocean">
@@ -471,112 +521,181 @@ body[data-theme="ocean"]{--bg:#0d1828;--card:#1a2b45;--ink:#e8f0fa;--muted:#8fa6
 </section>
 
 <!-- ═══ هفته ═══ -->
+<!-- ═══ هفته ═══ -->
 <section class="view" id="v-week">
   <div class="stack">
     <div class="card">
-      <div class="sec-t" style="font-size:16px">برنامه هفتگی</div>
-      <div class="hint" style="margin-bottom:8px">کارهایی که این هفته باید انجام بشن. می‌تونی روزشون رو عوض کنی یا آزاد بذاری.</div>
+      <div class="daybar" style="margin-top:0">
+        <button class="btn ghost sm" data-act="weekPrev" title="هفته قبل">›</button>
+        <div class="daypill" id="weekRangePill"></div>
+        <button class="btn ghost sm" data-act="weekNext" title="هفته بعد">‹</button>
+        <button class="btn ghost sm" data-act="weekThis">این هفته</button>
+      </div>
+      <div class="quickrow" style="margin:10px 0 0">
+        <input type="date" id="weekJumpDate">
+        <span class="hint" style="align-self:center">پرش به تاریخ...</span>
+      </div>
+      <div style="display:flex;justify-content:flex-start;gap:6px;margin-top:12px">
+        <button class="btn ghost sm" data-act="weekViewList" id="weekViewListBtn">فهرست</button>
+        <button class="btn sm" data-act="weekViewTable" id="weekViewTableBtn">جدول</button>
+      </div>
+      <div id="weekGridWrap"></div>
+    </div>
+
+    <div class="card">
+      <div class="sec-h">
+        <span class="sec-t" style="margin:0;font-size:16px"><span id="weekListIcon"></span> برنامه هفتگی</span>
+        <span class="chips" style="margin:0">
+          <button class="btn yellow sm" data-act="transferWeek">انتقال ناتموم‌ها به هفته‌ی بعد <span id="transferCount"></span></button>
+          <button class="btn sm" data-act="openWeeklyNew">＋ کار جدید</button>
+        </span>
+      </div>
+      <div class="hint" style="margin:8px 0">کارهایی که این هفته باید انجام بشن. می‌تونی به روز خاصی اختصاص بدی یا آزاد بذاری.</div>
       <div id="weekTaskList"></div>
     </div>
-    <div class="g2">
-      <div class="card">
-        <div class="sec-t" style="font-size:15px">اهداف ماهانه — کدوم رو این هفته انجام می‌دی؟</div>
-        <div id="monthGoalsWeek"></div>
-      </div>
-      <div class="card">
-        <div class="sec-t" style="font-size:15px">خلاصه‌ی این هفته</div>
-        <div id="weekSummaryCard"></div>
-      </div>
-    </div>
+
     <div class="card">
-      <div class="sec-t" style="font-size:15px">ژورنال پایان هفته</div>
-      <div class="hint" style="margin-bottom:8px">این هفته چطور بود؟ چند خط برای خودت بنویس — دستاوردها، درس‌ها، حس‌وحالت.</div>
-      <textarea class="ta" id="weekJournalText"></textarea>
+      <div class="sec-t" style="font-size:15px"><span id="weekGoalIcon"></span> اهداف ماهانه — کدوم رو این هفته انجام می‌دی؟</div>
+      <div id="monthGoalsWeek"></div>
+      <div class="hint">این هدف‌ها از تب اهداف میان؛ هر کدوم رو انتخاب کنی این هفته روش کار می‌کنی.</div>
+    </div>
+
+    <div class="card">
+      <div class="sec-t" style="font-size:15px"><span id="weekSumIcon"></span> خلاصه‌ی این هفته</div>
+      <div id="weekSummaryCard"></div>
+    </div>
+
+    <div class="card">
+      <div class="sec-h">
+        <span class="sec-t" style="margin:0;font-size:15px"><span id="weekJournalIcon"></span> ژورنال پایان هفته</span>
+        <button class="btn ghost sm" data-act="diaryOpen"><span id="weekDiaryIcon"></span> دفترچه‌ی من</button>
+      </div>
+      <div class="hint" style="margin:8px 0">این هفته چطور بود؟ چند خط برای خودت بنویس — دستاوردها، درس‌ها، حس‌وحالت.</div>
+      <div class="notecat" style="margin-bottom:10px">
+        <span class="chip" data-act="journalPrompt" data-target="week" data-prompt="بهترین دستاورد این هفته:">＋ بهترین دستاورد این هفته</span>
+        <span class="chip" data-act="journalPrompt" data-target="week" data-prompt="چیزی که یاد گرفتم:">＋ چیزی که یاد گرفتم</span>
+        <span class="chip" data-act="journalPrompt" data-target="week" data-prompt="هفته‌ی بعد بهترش می‌کنم:">＋ هفته‌ی بعد بهترش می‌کنم</span>
+      </div>
+      <textarea class="ta" id="weekJournalText" placeholder="این هفته..."></textarea>
     </div>
   </div>
 </section>
 
+</section>
+
+<!-- ═══ ماه ═══ -->
 <!-- ═══ ماه ═══ -->
 <section class="view" id="v-month">
   <div class="stack">
     <div class="card">
-      <div class="sec-t" style="font-size:16px" id="calTitle2"></div>
+      <div class="monthctrl">
+        <button class="btn ghost sm" data-act="monthPrev" title="ماه قبل">›</button>
+        <span id="monthTitle" style="font-weight:900"></span>
+        <button class="btn ghost sm" data-act="monthNext" title="ماه بعد">‹</button>
+        <span style="margin-inline-start:auto;display:flex;gap:8px;align-items:center">
+          <select id="monthSel"></select>
+          <select id="monthYearSel"></select>
+        </span>
+      </div>
+      <div class="mfilters">
+        <span id="monthTypeFilters"></span>
+        <span id="monthDoneFilters"></span>
+      </div>
       <div class="cal" id="calendar2"></div>
     </div>
-    <div class="g2">
-      <div class="card"><div class="sec-t" style="font-size:15px">خلاصه‌ی این ماه</div><div id="monthSummaryCard"></div></div>
-      <div class="card">
-        <div class="sec-t" style="font-size:15px">اهداف این ماه</div>
-        <div id="monthGoalsList"></div>
-        <div class="hint" style="margin-top:10px">
-          <span class="dotc" style="background:#3ba770"></span> روتین ·
-          <span class="dotc" style="background:#a97c50"></span> کار روزانه ·
-          <span class="dotc" style="background:#7a6ff0"></span> برنامه هفتگی ·
-          <span class="dotc" style="background:#e0526e"></span> کار موقت
-        </div>
-      </div>
-    </div>
-    <div class="card" id="periodCard"></div>
+
     <div class="card">
-      <div class="sec-t" style="font-size:15px">جمع‌بندی ماه</div>
+      <div class="sec-t" style="font-size:15px"><span id="monthSumIcon"></span> خلاصه‌ی این ماه</div>
+      <div id="monthSummaryCard"></div>
+    </div>
+
+    <div class="card">
+      <div class="sec-t" style="font-size:15px"><span id="monthGoalIcon"></span> اهداف این ماه</div>
+      <div id="monthGoalsList"></div>
+    </div>
+    <div class="hint" style="text-align:center">
+      <span class="dotc" style="background:#3ba770"></span> روتین ·
+      <span class="dotc" style="background:#7a6ff0"></span> برنامه هفتگی ·
+      <span class="dotc" style="background:#e0526e"></span> کار موقت ·
+      <span class="dotc" style="background:#a97c50"></span> کار روزانه
+    </div>
+
+    <div class="card" id="periodCard"></div>
+
+    <div class="card">
+      <div class="sec-t" style="font-size:15px"><span id="monthJournalIcon"></span> جمع‌بندی ماه</div>
       <div class="hint" style="margin-bottom:8px">این ماه چطور گذشت؟ دستاوردها، اتفاق‌های مهم، و درس‌هایی که گرفتی رو بنویس.</div>
-      <textarea class="ta" id="monthJournalText"></textarea>
+      <div class="notecat" style="margin-bottom:10px">
+        <span class="chip" data-act="journalPrompt" data-target="month" data-prompt="بهترین اتفاق این ماه:">＋ بهترین اتفاق این ماه</span>
+        <span class="chip" data-act="journalPrompt" data-target="month" data-prompt="مهم‌ترین دستاوردم:">＋ مهم‌ترین دستاوردم</span>
+        <span class="chip" data-act="journalPrompt" data-target="month" data-prompt="ماه بعد می‌خوام:">＋ ماه بعد می‌خوام</span>
+      </div>
+      <textarea class="ta" id="monthJournalText" placeholder="این ماه..."></textarea>
     </div>
   </div>
+</section>
+
 </section>
 
 <!-- ═══ اهداف ═══ -->
+<!-- ═══ اهداف ═══ -->
 <section class="view" id="v-goals">
   <div class="stack">
-    <div>
-      <div class="sec-t">بلندمدت</div>
-      <div class="stack" id="goalsLong"></div>
-    </div>
-    <div>
-      <div class="sec-t">کوتاه‌مدت</div>
-      <div class="stack" id="goalsShort"></div>
-    </div>
     <div class="card">
-      <div class="sec-t" style="font-size:15px">هدف جدید</div>
-      <form class="f" id="goalForm" style="border:none;padding:0;margin-top:6px">
-        <input id="gTitle" placeholder="عنوان هدف" style="flex:1;min-width:160px">
-        <select id="gType"><option value="بلندمدت">بلندمدت</option><option value="کوتاه‌مدت">کوتاه‌مدت</option><option value="ماهانه">ماهانه</option></select>
-        <select id="gCat"></select>
-        <input id="gStart" type="date" title="شروع (اختیاری)">
-        <input id="gDeadline" type="date" title="ددلاین (اختیاری)">
-        <button class="btn sm" type="submit">افزودن</button>
-      </form>
-      <div class="hint" style="margin-top:8px">برای هر هدف زیرمجموعه (مرحله) اضافه کن — روی هر مرحله بزن تا انجام‌شده بشه.</div>
+      <div class="sec-h">
+        <span class="sec-t" style="margin:0;font-size:16px"><span id="goalsHeadIcon"></span> اهداف</span>
+        <span class="chips" style="margin:0">
+          <button class="iconbtn" data-act="goalSort" data-by="progress" title="مرتب‌سازی بر اساس پیشرفت">٪</button>
+          <button class="iconbtn" data-act="goalSort" data-by="deadline" title="مرتب‌سازی بر اساس ددلاین">⇅</button>
+          <select id="goalStatusSel" style="padding:6px 9px">
+            <option>فعال</option><option>همه</option><option>تموم شده</option><option>آرشیو شده</option>
+          </select>
+          <button class="btn sm" data-act="goalNew">＋ هدف جدید</button>
+        </span>
+      </div>
+      <div class="hint" style="margin-top:8px">هدف‌های بلندمدت و کوتاه‌مدت. می‌تونی برای هر هدف زیرمجموعه (مرحله) اضافه کنی.</div>
+      <div class="jfilters" id="goalTypeFilters"></div>
+      <div id="goalsWrap" class="stack" style="margin-top:6px"></div>
     </div>
   </div>
 </section>
 
+</section>
+
+<!-- ═══ عادت‌ها ═══ -->
 <!-- ═══ عادت‌ها ═══ -->
 <section class="view" id="v-habits">
   <div class="stack">
-    <div class="g4" id="habitStats"></div>
     <div class="card">
-      <div class="sec-h"><span class="sec-t" style="margin:0;font-size:15px" id="habitTableTitle">عادت‌ها</span><span class="hint">روی خونه‌ها بزن تا تیک بزنی (روزهای قبل هم مجازه)</span></div>
-      <div class="scrollx" style="margin-top:10px"><div id="habitTableWrap"></div></div>
+      <div class="sec-h">
+        <span class="sec-t" style="margin:0;font-size:16px"><span id="habitsHeadIcon"></span> عادت‌ها</span>
+        <span class="chips" style="margin:0">
+          <button class="iconbtn" data-act="habitGear" title="تنظیمات عادت‌ها">⚙</button>
+          <button class="btn sm" data-act="habitNewOpen">＋ عادت جدید</button>
+        </span>
+      </div>
+      <div class="hint" style="margin-top:6px">عادت‌های روزانه با استریک. می‌تونی روزهای گذشته رو هم تیک بزنی.</div>
+      <div class="jfilters" id="habitFilters"></div>
+      <div style="display:flex;align-items:center;gap:10px;justify-content:center;margin:4px 0 12px">
+        <button class="btn ghost sm" data-act="habitMonthPrev">›</button>
+        <b id="habitMonthLabel" class="num"></b>
+        <button class="btn ghost sm" data-act="habitMonthNext">‹</button>
+      </div>
+      <div class="g4" id="habitStats"></div>
+      <div class="hint" id="habitLegend" style="text-align:center;margin-top:10px"></div>
+      <div class="scrollx" style="margin-top:12px"><div id="habitTableWrap"></div></div>
+    </div>
+    <div class="card">
+      <div class="sec-t" style="font-size:15px">روند روزانه</div>
+      <div id="trendChart"></div>
     </div>
     <div class="g2">
-      <div class="card">
-        <div class="sec-t" style="font-size:15px">روند روزانه</div>
-        <div id="trendChart"></div>
-      </div>
-      <div class="card">
-        <div class="sec-t" style="font-size:15px">بهترین عادت‌های ماه</div>
-        <div id="bestHabits"></div>
-        <div class="sec-t" style="font-size:15px;margin-top:16px">استریک‌های فعال</div>
-        <div id="streakCards"></div>
-      </div>
+      <div class="card"><div class="sec-t" style="font-size:15px"><span id="bestHabitIcon"></span> بهترین عادت‌های ماه</div><div id="bestHabits"></div></div>
+      <div class="card"><div class="sec-t" style="font-size:15px"><span id="streakHabitIcon"></span> استریک‌های فعال</div><div id="streakCards"></div></div>
     </div>
-    <form class="f card" id="habitForm" style="margin-top:0">
-      <input id="habitName" placeholder="عادت جدید (مثلاً: ده دقیقه نرمش صبح)" style="flex:1;min-width:180px">
-      <input id="habitIcon" placeholder="آیکون" style="width:80px">
-      <button class="btn sm" type="submit">افزودن عادت</button>
-    </form>
   </div>
+</section>
+
 </section>
 
 <!-- ═══ مسیر ═══ -->
@@ -786,6 +905,135 @@ body[data-theme="ocean"]{--bg:#0d1828;--card:#1a2b45;--ink:#e8f0fa;--muted:#8fa6
     <button class="btn ghost sm" id="pomoReset" style="flex:1">از نو</button>
   </div>
 </div>
+<!-- ═══ مودال کار هفتگی جدید ═══ -->
+<div class="overlay" id="weeklyModal">
+  <form class="modalcard" id="weeklyModalForm">
+    <div class="mtitle"><span id="wmHead">کار هفتگی جدید</span><button class="del" type="button" data-act="closeModal" data-m="weeklyModal">✕</button></div>
+    <div class="fld"><label>عنوان</label><input id="wmTitle" placeholder="مثال: Unit 2-3 Statistics KhanAcademy"></div>
+    <div class="fld"><label>توضیحات</label><textarea id="wmDesc" rows="3"></textarea></div>
+    <div class="fld"><label>دسته‌بندی</label><select id="wmCatSub"></select></div>
+    <div class="fld"><label>اولویت</label><select id="wmPri"><option>بدون اولویت</option><option>کم</option><option>متوسط</option><option>مهم</option></select></div>
+    <div class="fld"><label>اختصاص به روز خاصی (اختیاری)</label>
+      <select id="wmDay">
+        <option value="">— آزاد (هر روز این هفته)</option>
+        <option value="0">شنبه</option><option value="1">یکشنبه</option><option value="2">دوشنبه</option>
+        <option value="3">سه‌شنبه</option><option value="4">چهارشنبه</option><option value="5">پنج‌شنبه</option><option value="6">جمعه</option>
+      </select>
+    </div>
+    <div class="fld"><label>متصل به هدف (اختیاری)</label><select id="wmGoal"></select></div>
+    <div class="fld"><label>لینک</label><input id="wmLink" placeholder="https://..."></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn" type="submit">ذخیره ✓</button>
+      <button class="btn ghost" type="button" data-act="closeModal" data-m="weeklyModal">انصراف</button>
+    </div>
+  </form>
+</div>
+
+<!-- ═══ مودال هدف جدید / ویرایش ═══ -->
+<div class="overlay" id="goalModal">
+  <form class="modalcard" id="goalModalForm">
+    <div class="mtitle"><span id="gmHead">هدف جدید</span><button class="del" type="button" data-act="closeModal" data-m="goalModal">✕</button></div>
+    <div class="fld"><label>عنوان</label><input id="gmTitle"></div>
+    <div class="fld"><label>توضیحات</label><textarea id="gmDesc" rows="3"></textarea></div>
+    <div class="fld"><label>نوع</label><select id="gmType"><option>بلندمدت</option><option>کوتاه‌مدت</option><option>ماهانه</option></select></div>
+    <div class="fld"><label>دسته‌بندی</label><select id="gmCat"></select></div>
+    <div class="fld"><label>لینک (اختیاری)</label><input id="gmLink"></div>
+    <div class="fld"><label>مقدار هدف (اختیاری)</label><input id="gmTarget" placeholder="مثلاً: ۷۰ کیلو یا سطح C1"></div>
+    <div class="fld"><label>تاریخ شروع (اختیاری)</label><input id="gmStart" type="date"></div>
+    <div class="fld"><label>تاریخ پایان (اختیاری)</label><input id="gmDeadline" type="date"></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn" type="submit">ذخیره ✓</button>
+      <button class="btn ghost" type="button" data-act="closeModal" data-m="goalModal">انصراف</button>
+    </div>
+  </form>
+</div>
+
+<!-- ═══ مودال مرحله جدید ═══ -->
+<div class="overlay" id="stepModal">
+  <form class="modalcard" id="stepModalForm">
+    <div class="mtitle"><span>مرحله جدید</span><button class="del" type="button" data-act="closeModal" data-m="stepModal">✕</button></div>
+    <div class="fld"><label>عنوان</label><input id="smTitle"></div>
+    <div class="fld"><label>توضیحات</label><textarea id="smDesc" rows="3"></textarea></div>
+    <div class="fld"><label>ددلاین (اختیاری)</label><input id="smDeadline" type="date"></div>
+    <div class="fld"><label>لینک (اختیاری)</label><input id="smLink"></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn" type="submit">ذخیره ✓</button>
+      <button class="btn ghost" type="button" data-act="closeModal" data-m="stepModal">انصراف</button>
+    </div>
+  </form>
+</div>
+
+<!-- ═══ مودال هدف ماهانه‌ی عادت ═══ -->
+<div class="overlay" id="habitTargetModal">
+  <form class="modalcard" id="habitTargetForm" style="width:min(420px,100%)">
+    <div class="mtitle"><span>هدف ماهانه</span><button class="del" type="button" data-act="closeModal" data-m="habitTargetModal">✕</button></div>
+    <div class="hint" id="htName" style="margin-bottom:10px"></div>
+    <div class="fld"><label>چند روز در ماه؟</label><input id="htDays" type="number" min="1" max="31" placeholder="خالی = خودکار"></div>
+    <div class="hint">خودکار یعنی مطابق برنامه‌ی عادت</div>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button class="btn" type="submit">ذخیره ✓</button>
+      <button class="btn ghost" type="button" data-act="closeModal" data-m="habitTargetModal">انصراف</button>
+    </div>
+  </form>
+</div>
+
+<!-- ═══ مودال عادت جدید ═══ -->
+<div class="overlay" id="habitModal">
+  <form class="modalcard" id="habitModalForm">
+    <div class="mtitle"><span>عادت جدید</span><button class="del" type="button" data-act="closeModal" data-m="habitModal">✕</button></div>
+    <div class="fld"><label>نام</label><input id="hmName"></div>
+    <div class="fld"><label>توضیح</label><input id="hmDesc"></div>
+    <div class="fld">
+      <label>ساعت یادآور (اختیاری)</label>
+      <button class="btn ghost sm" type="button" data-act="hmTimeToggle">◷ انتخاب ساعت</button>
+      <span id="hmTimeWrap" style="display:none;margin-inline-start:8px"><input id="hmTime" type="time"></span>
+      <div class="hint" style="margin-top:4px">همین ساعت روی گوشی خبرت می‌کنه</div>
+    </div>
+    <div class="fld"><label>آیکون</label><div class="icongrid" id="hmIcons"></div></div>
+    <div class="fld"><label>دسته</label>
+      <select id="hmGroup"><option>بدون گروه</option><option>روزانه</option><option>هفتگی</option><option>ماهانه</option></select>
+    </div>
+    <div class="fld"><label>نوبت‌های روز</label>
+      <div class="seg2" id="hmPerDaySeg">
+        <button type="button" class="fpill sel" data-act="hmPerDay" data-v="یک بار در روز">یک بار در روز</button>
+        <button type="button" class="fpill" data-act="hmPerDay" data-v="چند نوبت">چند نوبت</button>
+      </div>
+    </div>
+    <div class="fld"><label>تکرار</label>
+      <select id="hmFreq"><option>روزانه</option><option>هفتگی</option><option>ماهانه</option></select>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn" type="submit">ذخیره ✓</button>
+      <button class="btn ghost" type="button" data-act="closeModal" data-m="habitModal">انصراف</button>
+    </div>
+  </form>
+</div>
+
+<!-- ═══ مودال ثبت دوره ═══ -->
+<div class="overlay" id="periodModal">
+  <form class="modalcard" id="periodModalForm" style="width:min(420px,100%)">
+    <div class="mtitle"><span>ثبت دوره</span><button class="del" type="button" data-act="closeModal" data-m="periodModal">✕</button></div>
+    <div class="fld"><label>شروع آخرین دوره</label><input id="pdDate" type="date"></div>
+    <div class="fld"><label>طول چرخه (روز)</label><input id="pdCycle" type="number" min="20" max="45"></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn" type="submit">ذخیره ✓</button>
+      <button class="btn ghost" type="button" data-act="closeModal" data-m="periodModal">انصراف</button>
+    </div>
+  </form>
+</div>
+
+<!-- ═══ مودال تأیید عمومی ═══ -->
+<div class="overlay" id="confirmModal" style="align-items:center">
+  <div class="modalcard" style="width:min(420px,100%)">
+    <div id="confirmText" style="font-weight:800;font-size:15px;margin-bottom:18px"></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn" data-act="confirmYes">آره ✓</button>
+      <button class="btn ghost" data-act="closeModal" data-m="confirmModal">انصراف</button>
+    </div>
+  </div>
+</div>
+
+
 <!-- ═══ مودال ساعت دسته ═══ -->
 <div class="overlay" id="catModal">
   <div class="modalcard">
@@ -980,7 +1228,7 @@ const SEED={
     trend:[0,7800000,7800000,7800000,7400000],
   },
   period:{last:addDays(TODAY,-6),cycle:28,remind:true},
-  log:{},notes:{},habitsLog:{},restDays:{},todayMode:'full',habitCustom:[],weekJournal:{},monthJournal:{},
+  log:{},notes:{},habitsLog:{},restDays:{},todayMode:'full',habitCustom:[],weekJournal:{},monthJournal:{},goalWeeks:{},
   catsExtra:[],subsExtra:{},deletedSubs:{},streakCat:'study',
   settings:{deadlineRemind:true,hour:9,min:0,xpMode:'item'},
   backupAt:null,
@@ -1129,7 +1377,7 @@ const TABS=[
   {id:'history',n:'تاریخچه'},{id:'finance',n:'مالی'},{id:'library',n:'کتابخانه'},{id:'table',n:'برنامه هفتگی'},{id:'settings',n:'تنظیمات'},
 ];
 let CUR='dash';
-let UI={heatMode:'hours',calOpen:new Set(),weekDayDetail:null,expanded:new Set(),showTags:false,showCats:false,diaryFilter:'همه',diaryCat:'همه‌ی دسته‌ها',diarySearch:'',catOff:0,catModal:null};
+let UI={weekOff:0,weekView:'table',weekListOpen:null,monthOff:0,monthTypes:null,monthDone:'all',habitMonthOff:0,habitFilter:'همه',goalType:'همه',goalStatus:'فعال',goalSort:'deadline',goalSortDir:1,openGoals:[],openSubs:[],openInit:false,habitModalIcon:'★',habitModalPerDay:'یک بار در روز',heatMode:'hours',calOpen:new Set(),weekDayDetail:null,expanded:new Set(),showTags:false,showCats:false,diaryFilter:'همه',diaryCat:'همه‌ی دسته‌ها',diarySearch:'',catOff:0,catModal:null};
 
 /* ═══ رندر ═══ */
 function renderAll(){
@@ -2122,6 +2370,805 @@ function pomoFinish(){
 }
 
 /* ═══ رویدادها ═══ */
+/* ── هفته (جدول/فهرست + انتقال ناتموم‌ها) ── */
+let CONFIRM_FN=null;
+function openConfirm(msg,fn){
+  CONFIRM_FN=fn;
+  $('#confirmText').textContent=msg;
+  $('#confirmModal').classList.add('open');
+}
+function weeklyDays(t){if(t.days&&t.days.length)return t.days;if(t.day!=null&&t.day>=0)return[t.day];return[];}
+function weekMatches(t,ws){if(t.rep!=='هفتگی')return false;if(!t.week)return true;return t.week===ws;}
+function weeklyDone(t,ws){
+  const ds=weeklyDays(t);
+  if(!ds.length)return taskDoneOn(t,ws);
+  return ds.some(di=>taskDoneOn(t,addDays(ws,di)));
+}
+function wkChipHtml(t,d){
+  const on=taskDoneOn(t,d);
+  const lbl=t.rep==='روزانه'?'روزانه':(t.sub||catOf(t.cat).n);
+  const col=t.rep==='روزانه'?'#3ba770':t.rep==='هفتگی'?'#7a6ff0':'#e0526e';
+  const priCls=t.pri==='مهم'?'pri-hi':t.pri==='متوسط'?'pri-md':'pri-lo';
+  return `<div class="wkchip ${priCls} ${on?'done':''}" data-act="wkEdit" data-id="${t.id}">${t.t}<span class="cl" style="color:${col}">${lbl}</span></div>`;
+}
+function renderWeek(){
+  $('#weekListIcon').innerHTML=ic('cal');
+  $('#weekGoalIcon').innerHTML=ic('target');
+  $('#weekSumIcon').innerHTML=ic('chart');
+  $('#weekJournalIcon').innerHTML=ic('book');
+  $('#weekDiaryIcon').innerHTML=ic('book');
+  const ws=addDays(weekStart(TODAY),(UI.weekOff||0)*7);
+  const we=addDays(ws,6);
+  $('#weekRangePill').innerHTML=`<span class="ic sm">${IC.cal}</span> <span class="num">${jd(ws)} تا ${jd(we)}</span>${UI.weekOff===0?' <span class="chip urgent">این هفته</span>':''}`;
+  $('#weekViewTableBtn').className=UI.weekView==='table'?'btn sm':'btn ghost sm';
+  $('#weekViewListBtn').className=UI.weekView==='list'?'btn sm':'btn ghost sm';
+  const wrap=$('#weekGridWrap');
+  if(UI.weekView==='list'){
+    if(!UI.weekListOpen||!UI.weekListOpen.length)UI.weekListOpen=[TODAY];
+    let html='';
+    for(let i=0;i<7;i++){
+      const d=addDays(ws,i);
+      const daily=S.tasks.filter(t=>t.rep==='روزانه');
+      const dailyDone=daily.filter(t=>taskDoneOn(t,d)).length;
+      const wk=S.tasks.filter(t=>weekMatches(t,ws)&&weeklyDays(t).includes(i));
+      const temp=S.tasks.filter(t=>t.rep==='موقت'&&t.date===d);
+      const rems=S.reminders.filter(r=>r.date===d&&!r.done);
+      const open=UI.weekListOpen.includes(d);
+      html+=`<div class="dayacc">
+        <div class="dayacch" data-act="weekDayToggle" data-d="${d}">
+          <span>${jwd(d)} <span class="num">${fa(jparts(parseISO(d)).d)} ${JMONTHS[jparts(parseISO(d)).m-1]}</span></span>
+          <span class="hint num" style="margin-inline-start:auto">روتین‌ها ${fa(dailyDone)} از ${fa(daily.length)}${temp.length||rems.length?' · موقت '+(temp.length+rems.length):''} ${open?'▴':'▾'}</span>
+        </div>`;
+      if(open){
+        html+='<div class="dayaccb">';
+        html+='<div class="hint" style="font-weight:800;margin-bottom:4px">روتین‌ها</div>';
+        html+=daily.map(t=>`<div class="item" style="padding:6px 8px"><span class="dotc" style="background:${t.pri==='مهم'?'#e0526e':t.pri==='متوسط'?'#e8a13c':'#6ea8dd'}"></span><span class="${taskDoneOn(t,d)?'done':''}">${t.t}</span><span class="chips"><span class="chip">روزانه</span></span></div>`).join('');
+        const dayTasks=[...wk.map(t=>({t,kind:'هفتگی'})),...temp.map(t=>({t,kind:'موقت'}))];
+        if(dayTasks.length){
+          html+='<div class="hint" style="font-weight:800;margin:10px 0 4px">کارهای این روز</div>';
+          html+=dayTasks.map(x=>`<div class="item" style="padding:6px 8px;cursor:pointer" data-act="wkEdit" data-id="${x.t.id}"><span class="dotc" style="background:${x.kind==='هفتگی'?'#7a6ff0':'#e0526e'}"></span><span class="${taskDoneOn(x.t,d)?'done':''}">${x.t.t}</span><span class="chips"><span class="chip">${x.kind}</span></span></div>`).join('');
+        }
+        if(rems.length){
+          html+='<div class="hint" style="font-weight:800;margin:10px 0 4px">یادم باشه</div>';
+          html+=rems.map(r=>`<div class="item" style="padding:6px 8px;cursor:pointer" data-act="weekGoDay" data-d="${d}"><span class="dotc" style="background:#e8a13c"></span><span>${r.t}</span><span class="chips"><span class="chip soon">موقت</span></span></div>`).join('');
+        }
+        html+=`<div style="text-align:left;margin-top:8px"><button class="btn ghost sm" data-act="weekGoDay" data-d="${d}">برو به این روز ›</button></div>`;
+        html+='</div>';
+      }
+      html+='</div>';
+    }
+    wrap.innerHTML=html;
+  }else{
+    let html='<div class="weekcols">';
+    for(let i=0;i<7;i++){
+      const d=addDays(ws,i);
+      const daily=S.tasks.filter(t=>t.rep==='روزانه');
+      const wk=S.tasks.filter(t=>weekMatches(t,ws)&&weeklyDays(t).includes(i));
+      const temp=S.tasks.filter(t=>t.rep==='موقت'&&t.date===d);
+      html+=`<div class="wcol ${d===TODAY?'today':''}"><div class="wcolh">${jwd(d)}<span class="num">${fa(jparts(parseISO(d)).d)} ${JMONTHS[jparts(parseISO(d)).m-1]}</span></div>`;
+      html+=daily.map(t=>wkChipHtml(t,d)).join('');
+      html+=wk.map(t=>wkChipHtml(t,d)).join('');
+      html+=temp.map(t=>wkChipHtml(t,d)).join('');
+      html+='</div>';
+    }
+    html+='</div>';
+    wrap.innerHTML=html;
+  }
+  const wkAll=S.tasks.filter(t=>weekMatches(t,ws));
+  const undone=wkAll.filter(t=>!weeklyDone(t,ws));
+  $('#transferCount').textContent=undone.length?'('+fa(undone.length)+')':'';
+  $('#weekTaskList').innerHTML=wkAll.length?wkAll.map(t=>{
+    const ds=weeklyDays(t);
+    const dFor=ds.length?addDays(ws,ds[0]):ws;
+    const on=weeklyDone(t,ws);
+    const dayOpts=`<option value="-1" ${!ds.length?'selected':''}>آزاد</option>`+JDAYS.map((n,idx)=>`<option value="${idx}" ${ds.length===1&&ds[0]===idx?'selected':''}>${n}</option>`).join('');
+    return `<div class="item">
+      <div class="chk ${on?'on':''}" data-act="taskDay" data-id="${t.id}" data-d="${dFor}">✔</div>
+      <div style="flex:1;cursor:pointer" data-act="wkEdit" data-id="${t.id}"><div class="t ${on?'done':''}">${t.t}</div><div class="sub2 num">${fa(t.min||0)} دقیقه${t.goalId?' · متصل به هدف':''}</div></div>
+      <div class="chips"><span class="chip cat">${t.sub||catOf(t.cat).n}</span>
+      <select data-act-ch="assignDay" data-id="${t.id}" style="padding:3px 7px;font-size:12px">${dayOpts}</select></div>
+    </div>`;
+  }).join(''):'<div class="empty">برای این هفته کار هفتگی‌ای ثبت نشده — با «کار جدید» اضافه کن</div>';
+  if(!S.goalWeeks)S.goalWeeks={};
+  const monthly=S.goals.filter(g=>g.type==='ماهانه'&&!g.archived);
+  $('#monthGoalsWeek').innerHTML=monthly.length?monthly.map(g=>{
+    const on=!!(S.goalWeeks[g.id]&&S.goalWeeks[g.id][ws]);
+    return `<div class="item"><div style="flex:1"><div class="t">${g.t}</div><div class="sub2 num">${fa(g.count||0)} از ${fa(g.target||1)} ${g.unit||''}</div></div>
+    <button class="${on?'btn sm':'btn ghost sm'}" data-act="goalWeekToggle" data-id="${g.id}">${on?'این هفته ✓':'+ این هفته'}</button></div>`;
+  }).join(''):'<div class="empty">هدف ماهانه‌ای نداری</div>';
+  const daily=S.tasks.filter(t=>t.rep==='روزانه');
+  let dDone=0,dTot=0;
+  for(let i=0;i<7;i++){const d=addDays(ws,i);daily.forEach(t=>{dTot++;if(taskDoneOn(t,d))dDone++;});}
+  const wDone=wkAll.filter(t=>weeklyDone(t,ws)).length;
+  const remDone=S.reminders.filter(r=>r.done).length;
+  const sumBar=(label,done,tot,color)=>`<div class="sumrow"><span class="sumlbl">${label}</span><span class="pbar sumbar"><i style="width:${tot?done/tot*100:0}%;background:${color}"></i></span><span class="hint num">${fa(done)} / ${fa(tot)}</span></div>`;
+  let sumHtml=sumBar('کارهای روزانه',dDone,dTot,'#3ba770')+sumBar('کارهای هفتگی',wDone,wkAll.length,'#6ea8dd')+sumBar('یادم باشه',remDone,S.reminders.length,'#4db6ac');
+  effCats().forEach(c=>{
+    const m=catMinutes(c.id,ws,we);
+    sumHtml+=`<div class="rowline"><span>ساعت ${c.n}</span><b class="num">${faDur(m)}</b></div>`;
+  });
+  sumHtml+=`<div class="rowline"><span>کل ساعت‌ها</span><b class="num">${faDur(rangeMinutes(ws,we))}</b></div>`;
+  sumHtml+=`<div class="rowline"><span>روزهای فعال</span><b class="num">${fa(activeDays(ws,TODAY,d=>histEntry(d).totalMin>0))} / ۷</b></div>`;
+  $('#weekSummaryCard').innerHTML=sumHtml;
+  const su=S.weekJournal[ws]||'';
+  if(document.activeElement!==$('#weekJournalText'))$('#weekJournalText').value=su;
+}
+
+/* ── مودال کار هفتگی ── */
+let WKEDIT={id:null,week:null};
+function openWeeklyModal(id){
+  WKEDIT.id=id||null;
+  WKEDIT.week=addDays(weekStart(TODAY),(UI.weekOff||0)*7);
+  const t=id?S.tasks.find(x=>x.id===id):null;
+  $('#wmHead').textContent=t?'ویرایش کار هفتگی':'کار هفتگی جدید';
+  $('#wmTitle').value=t?t.t:'';
+  $('#wmDesc').value=t?(t.desc||''):'';
+  $('#wmCatSub').innerHTML=effCats().map(c=>{
+    if(!c.subs.length)return `<option value="${c.id}|" ${t&&t.cat===c.id&&!t.sub?'selected':''}>${c.n}</option>`;
+    return `<optgroup label="${c.n}">`+c.subs.map(s=>`<option value="${c.id}|${s}" ${t&&t.cat===c.id&&t.sub===s?'selected':''}>${s}</option>`).join('')+'</optgroup>';
+  }).join('');
+  if(!t)$('#wmCatSub').value='study|'+(subList('study')[0]||'');
+  $('#wmPri').value=t?(t.pri||'بدون اولویت'):'بدون اولویت';
+  const ds=t?weeklyDays(t):[];
+  $('#wmDay').value=ds.length===1?String(ds[0]):'';
+  $('#wmGoal').innerHTML='<option value="">— بدون اتصال —</option>'+S.goals.filter(g=>!g.archived).map(g=>`<option value="${g.id}" ${t&&t.goalId===g.id?'selected':''}>${g.t}</option>`).join('');
+  $('#wmLink').value=t?(t.link||''):'';
+  $('#weeklyModal').classList.add('open');
+  setTimeout(()=>$('#wmTitle').focus(),60);
+}
+$('#weeklyModalForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const title=$('#wmTitle').value.trim();
+  if(!title){toast('عنوان کار رو بنویس');return;}
+  const [cat,sub]=($('#wmCatSub').value||'study|').split('|');
+  const priRaw=$('#wmPri').value;
+  const pri=priRaw==='بدون اولویت'?'':priRaw;
+  const dayVal=$('#wmDay').value;
+  const data={
+    t:title,desc:$('#wmDesc').value.trim(),cat,sub:sub||'',pri,
+    rep:'هفتگی',week:WKEDIT.week,link:$('#wmLink').value.trim(),
+    goalId:$('#wmGoal').value||null,min:60,
+  };
+  if(dayVal===''){data.day=null;data.days=[];}
+  else{data.day=+dayVal;data.days=[+dayVal];}
+  if(WKEDIT.id){
+    const t=S.tasks.find(x=>x.id===WKEDIT.id);
+    if(t){Object.assign(t,data);toast('کار به‌روزرسانی شد');}
+  }else{
+    data.id='t'+Date.now();data.xp=15;data.done=false;
+    S.tasks.push(data);
+    toast('کار هفتگی اضافه شد');
+  }
+  closeModalById('weeklyModal');
+  save();
+});
+
+/* ── ماه (تقویم + فیلترها + خلاصه + پریود + جمع‌بندی) ── */
+function gregParts(d){
+  try{
+    const o={};
+    new Intl.DateTimeFormat('fa-IR-u-ca-gregory',{year:'numeric',month:'long',day:'numeric'}).formatToParts(parseISO(d)).forEach(p=>o[p.type]=p.value);
+    return o;
+  }catch(e){return{day:'',month:'',year:''};}
+}
+function monthCellLines(d){
+  const lines=[];
+  const types=UI.monthTypes||{routine:true,task:true,goal:true};
+  if(types.routine){
+    S.tasks.filter(t=>t.rep==='روزانه').forEach(t=>lines.push({t:t.t,done:taskDoneOn(t,d),kind:'routine'}));
+  }
+  if(types.task){
+    const ws=weekStart(d);
+    S.tasks.filter(t=>weekMatches(t,ws)&&weeklyDays(t).includes(wIdxOf(d))).forEach(t=>lines.push({t:t.t,done:weeklyDone(t,ws),kind:'week'}));
+    S.tasks.filter(t=>t.rep==='موقت'&&t.date===d).forEach(t=>lines.push({t:t.t,done:!!t.done,kind:'temp'}));
+    S.reminders.filter(r=>r.date===d).forEach(r=>lines.push({t:'🔔 '+r.t,done:!!r.done,kind:'rem'}));
+  }
+  if(types.goal){
+    S.goals.filter(g=>g.deadline===d&&!g.archived).forEach(g=>{
+      const sg=(g.subs||[]).find(s=>!s.done)||{t:g.t};
+      lines.push({t:'🎯 '+sg.t,done:false,kind:'goal'});
+    });
+  }
+  const f=UI.monthDone||'all';
+  if(f==='done')return lines.filter(l=>l.done);
+  if(f==='undone')return lines.filter(l=>!l.done);
+  return lines;
+}
+function renderMonth(){
+  $('#monthSumIcon').innerHTML=ic('chart');
+  $('#monthGoalIcon').innerHTML=ic('target');
+  $('#monthJournalIcon').innerHTML=ic('book');
+  const mr=jalaliMonthOffset(TODAY,UI.monthOff||0);
+  const gf=gregParts(mr.first),gl=gregParts(mr.last);
+  $('#monthTitle').textContent=JMONTHS[mr.month-1]+' '+fa(mr.year)+'  /  '+gf.month+' – '+gl.month+' '+fa(gl.year);
+  const cur=jparts(parseISO(TODAY));
+  const ys=$('#monthYearSel'),ms=$('#monthSel');
+  if(ys){
+    ys.innerHTML=[cur.y-1,cur.y,cur.y+1].map(y=>`<option value="${y}" ${y===mr.year?'selected':''}>${fa(y)}</option>`).join('');
+  }
+  if(ms){
+    ms.innerHTML=JMONTHS.map((n,i)=>`<option value="${i+1}" ${i+1===mr.month?'selected':''}>${n}</option>`).join('');
+  }
+  if(!UI.monthTypes)UI.monthTypes={routine:true,task:true,goal:true};
+  const tf=$('#monthTypeFilters');
+  if(tf){
+    const allOn=UI.monthTypes.routine&&UI.monthTypes.task&&UI.monthTypes.goal;
+    const pill=(key,label)=>`<button class="fpill ${UI.monthTypes[key]?'on':''}" data-act="monthTypeToggle" data-t="${key}">${UI.monthTypes[key]?'◉':'○'} ${label}</button>`;
+    tf.innerHTML=`<button class="fpill ${allOn?'on':''}" data-act="monthTypeAll">همه</button>`+pill('routine','روتین')+pill('task','کارها')+pill('goal','اهداف');
+  }
+  const df=$('#monthDoneFilters');
+  if(df){
+    df.innerHTML=[['all','همه'],['done','انجام‌شده'],['undone','انجام‌نشده']].map(([v,l])=>`<button class="fpill ${(UI.monthDone||'all')===v?'on':''}" data-act="monthDoneFilter" data-f="${v}">${l}</button>`).join('');
+  }
+  const lead=wIdxOf(mr.first);
+  const totalCells=Math.ceil((lead+mr.days.length)/7)*7;
+  let html=JDAYS.map(n=>`<div style="text-align:center;font-size:11px;color:var(--muted);font-weight:800">${n}</div>`).join('');
+  for(let ci=0;ci<totalCells;ci++){
+    const d=addDays(mr.first,ci-lead);
+    const inMonth=jparts(parseISO(d)).m===mr.month&&jparts(parseISO(d)).y===mr.year;
+    const lines=monthCellLines(d);
+    const show=lines.slice(0,5);
+    html+=`<div class="cd ${d===TODAY?'td':''} ${inMonth?'':'filler'}" data-act="calDayGo" data-d="${d}" style="cursor:pointer">
+      <div class="n num">${fa(jparts(parseISO(d)).d)}</div>
+      <span class="gregnum num">${fa(gregParts(d).day)}</span>
+      ${show.map(l=>`<span class="tt2 ${l.done?'done':''}">${l.done?'✓ ':''}${l.t}</span>`).join('')}
+      ${lines.length>5?`<span class="tt2" style="color:var(--accent);font-weight:800">+${fa(lines.length-5)} مورد دیگر</span>`:''}
+    </div>`;
+  }
+  $('#calendar2').innerHTML=html;
+  const daily=S.tasks.filter(t=>t.rep==='روزانه');
+  let dDone=0,dTot=0;
+  mr.days.forEach(d=>{if(d>TODAY)return;daily.forEach(t=>{dTot++;if(taskDoneOn(t,d))dDone++;});});
+  const wkInMonth=S.tasks.filter(t=>t.rep==='هفتگی'&&weeklyDays(t).some(di=>{
+    const d=addDays(mr.first,di-wIdxOf(mr.first));
+    return mr.days.includes(d);
+  }));
+  const wDone=wkInMonth.filter(t=>{
+    const ws=weekStart(addDays(mr.first,weeklyDays(t)[0]||0));
+    return weeklyDone(t,ws);
+  }).length;
+  const remDone=S.reminders.filter(r=>r.done).length;
+  const sumBar=(label,done,tot,color)=>`<div class="sumrow"><span class="sumlbl">${label}</span><span class="pbar sumbar"><i style="width:${tot?done/tot*100:0}%;background:${color}"></i></span><span class="hint num">${fa(done)} / ${fa(tot)}</span></div>`;
+  let sumHtml=sumBar('کارهای روزانه',dDone,dTot,'#3ba770')+sumBar('کارهای هفتگی',wDone,wkInMonth.length,'#6ea8dd')+sumBar('یادم باشه',remDone,S.reminders.length,'#4db6ac');
+  effCats().forEach(c=>{sumHtml+=`<div class="rowline"><span>ساعت ${c.n}</span><b class="num">${faDur(catMinutes(c.id,mr.first,mr.last))}</b></div>`;});
+  sumHtml+=`<div class="rowline"><span>کل ساعت‌ها</span><b class="num">${faDur(rangeMinutes(mr.first,mr.last))}</b></div>`;
+  sumHtml+=`<div class="rowline"><span>روزهای فعال</span><b class="num">${fa(activeDays(mr.first,mr.last,d=>histEntry(d).totalMin>0))} / ${fa(mr.days.length)}</b></div>`;
+  $('#monthSummaryCard').innerHTML=sumHtml;
+  const monthly=S.goals.filter(g=>g.type==='ماهانه'&&!g.archived);
+  $('#monthGoalsList').innerHTML=monthly.length?monthly.map(g=>{
+    const col=catOf(g.cat).c;
+    return `<div class="item" data-act="gotoGoals" style="cursor:pointer">
+      <span class="dotc" style="background:${col};width:11px;height:11px"></span>
+      <div style="flex:1"><div class="t">${g.t}</div><div class="sub2 num">${fa(g.count||0)} از ${fa(g.target||1)} ${g.unit||''}</div></div>
+      <div class="chips"><button class="btn ghost sm" data-act="goalCount" data-id="${g.id}" data-delta="-1">−</button><button class="btn sm" data-act="goalCount" data-id="${g.id}" data-delta="1">＋۱</button></div>
+    </div>`;
+  }).join(''):'<div class="empty">هدفی برای این ماه نداری</div>';
+  renderPeriod(mr);
+  const mj=S.monthJournal[mr.first]||'';
+  if(document.activeElement!==$('#monthJournalText'))$('#monthJournalText').value=mj;
+}
+function renderPeriod(mr){
+  if(!S.period)S.period={last:addDays(TODAY,-6),cycle:28,remind:false,remindDays:0,hiddenStarts:[]};
+  const p=S.period;
+  const cycle=+(p.cycle||28);
+  const next=addDays(p.last,cycle);
+  const daysLeft=Math.round((parseISO(next)-parseISO(TODAY))/864e5);
+  const hidden=p.hiddenStarts||[];
+  const prevs=[0,1,2,3].map(i=>addDays(p.last,-i*cycle)).filter(d=>!hidden.includes(d));
+  const rd=p.remindDays!=null?p.remindDays:(p.remind?1:0);
+  const dropSvg='<svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><path d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 1 1-13 0C5.5 9.7 12 2.7 12 2.7z"/></svg>';
+  $('#periodCard').innerHTML=`
+    <div class="sec-h">
+      <span class="sec-t" style="margin:0;font-size:15px"><span style="color:#e5839f">${ic('flame')}</span> سلامت بانوان</span>
+      <button class="btn sm" data-act="periodAdd" style="background:#c94f78;color:#fff">＋ ثبت دوره</button>
+    </div>
+    <div class="periodhero" style="margin-top:12px">
+      <div class="dropwrap">${dropSvg}</div>
+      <div style="flex:1">
+        <div style="font-size:12px;opacity:.85">دوره‌ی بعدی (تخمینی)</div>
+        <div style="font-size:19px;font-weight:900" class="num">${jd(next)}</div>
+        <div style="font-size:12.5px">${daysLeft>=0?fa(daysLeft)+' روز دیگه':'گذشته'}</div>
+      </div>
+      <div style="text-align:center;background:rgba(255,255,255,.12);border-radius:14px;padding:10px 14px">
+        <div style="font-size:19px;font-weight:900" class="num">${fa(cycle)}</div>
+        <div style="font-size:11px">روز چرخه</div>
+      </div>
+    </div>
+    <div style="margin-top:10px">
+      ${prevs.map(d=>`<div class="item">
+        <span style="color:#e5839f">${ic('flame','sm')}</span>
+        <span class="num" style="font-weight:700">${jd(d)}</span>
+        <div class="chips">
+          <button class="iconbtn" data-act="periodEdit" data-d="${d}" title="ویرایش">✎</button>
+          <button class="iconbtn" data-act="periodDeletePast" data-d="${d}" title="حذف از لیست">✕</button>
+        </div>
+      </div>`).join('')}
+    </div>
+    <div class="rowline" style="margin-top:8px">
+      <span>${ic('bell','sm')} یادآور قبل از دوره‌ی بعدی</span>
+      <select id="periodRemindSel">
+        <option value="0" ${rd===0?'selected':''}>خاموش</option>
+        <option value="1" ${rd===1?'selected':''}>۱ روز قبل</option>
+        <option value="3" ${rd===3?'selected':''}>۳ روز قبل</option>
+      </select>
+    </div>
+    <div class="hint">برای ثبت دوره‌ی جدید روی «ثبت دوره» بزن؛ دوره‌های قبلی خودکار از روی چرخه حساب می‌شن.</div>`;
+}
+function openPeriodModal(dateStr){
+  $('#pdDate').value=dateStr||(S.period?S.period.last:TODAY);
+  $('#pdCycle').value=S.period?(S.period.cycle||28):28;
+  $('#periodModal').classList.add('open');
+}
+$('#periodModalForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!S.period)S.period={remind:false,remindDays:0,hiddenStarts:[]};
+  S.period.last=$('#pdDate').value||TODAY;
+  S.period.cycle=+$('#pdCycle').value||28;
+  closeModalById('periodModal');
+  toast('دوره ثبت شد');
+  save();
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='periodRemindSel'){
+    if(!S.period)S.period={last:addDays(TODAY,-6),cycle:28,remind:false,remindDays:0,hiddenStarts:[]};
+    S.period.remindDays=+e.target.value;
+    S.period.remind=S.period.remindDays>0;
+    save();
+  }
+  if(e.target.id==='monthSel'||e.target.id==='monthYearSel'){
+    const cur=jparts(parseISO(TODAY));
+    const y=+($('#monthYearSel').value||cur.y);
+    const m=+($('#monthSel').value||cur.m);
+    UI.monthOff=(y-cur.y)*12+(m-cur.m);
+    renderMonth();
+  }
+  if(e.target.id==='weekJumpDate'&&e.target.value){
+    const diff=Math.round((parseISO(weekStart(e.target.value))-parseISO(weekStart(TODAY)))/6048e5);
+    UI.weekOff=diff;
+    renderWeek();
+  }
+});
+
+/* ── اهداف (فیلترها + کارت‌های تو در تو + مودال‌های هدف/مرحله) ── */
+IC.archive='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg>';
+IC.edit='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg>';
+IC.trash='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M8 6V4h8v2M6 6l1 14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-14M10 11v6M14 11v6"/></svg>';
+function subDone(s){if(s.subs&&s.subs.length)return s.subs.every(x=>x.done);return !!s.done;}
+function goalPct(g){
+  if(g.type==='ماهانه')return g.target?Math.min(100,Math.round((g.count||0)/g.target*100)):0;
+  const subs=g.subs||[];
+  if(!subs.length)return 0;
+  return Math.round(subs.filter(subDone).length/subs.length*100);
+}
+function goalDoneCount(g){
+  if(g.type==='ماهانه')return g.count||0;
+  return (g.subs||[]).filter(subDone).length;
+}
+function goalTotalCount(g){
+  if(g.type==='ماهانه')return g.target||1;
+  return (g.subs||[]).length;
+}
+function isComplete(g){
+  if(g.type==='ماهانه')return (g.count||0)>=(g.target||1);
+  const subs=g.subs||[];
+  return subs.length>0&&subs.every(subDone);
+}
+function goalCard(g){
+  const open=UI.openGoals.includes(g.id);
+  const pct=goalPct(g);
+  const doneC=goalDoneCount(g),totC=goalTotalCount(g);
+  const typeChip=g.type==='بلندمدت'?'<span class="chip cat">بلندمدت</span>':g.type==='کوتاه‌مدت'?'<span class="chip ok">کوتاه‌مدت</span>':'<span class="chip" style="background:#7a6ff0;color:#fff">ماهانه</span>';
+  let metaParts=[];
+  if(g.start)metaParts.push('▶ از '+jd(g.start));
+  if(g.deadline){const days=Math.round((parseISO(g.deadline)-parseISO(TODAY))/864e5);metaParts.push('⏰ '+(days>=0?fa(days)+' روز مونده':'گذشته')+' · '+jd(g.deadline));}
+  if(g.cat)metaParts.push(catOf(g.cat).n);
+  if(g.targetText)metaParts.push(g.targetText);
+  const meta=metaParts.length?`<div class="goalmeta">${metaParts.join(' · ')}</div>`:'';
+  let h=`<div class="goalcard" style="border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--card)">
+    <div class="goalhead">
+      <span class="ic sm" style="color:var(--muted)">${IC.grip}</span>
+      <div class="chk ${isComplete(g)?'on':''}" data-act="goalCheckAll" data-id="${g.id}">✔</div>
+      <button class="chevbtn" data-act="goalCollapse" data-id="${g.id}">${open?'▾':'‹'}</button>
+      <span style="font-weight:900;font-size:15px">${g.t}</span>
+      ${typeChip}
+      ${g.type==='ماهانه'?`<span class="hint num">${(g.start?jd(g.start):'')} ${g.deadline?'· '+jd(g.deadline):''}</span>`:`<span class="hint num">${fa(totC)} زیرهدف</span>`}
+      ${g.archived?'<span class="chip">آرشیو شده</span>':''}
+      <span style="margin-inline-start:auto;display:flex;gap:6px">
+        <button class="iconbtn" data-act="goalArchive" data-id="${g.id}" title="${g.archived?'بازگردانی از آرشیو':'آرشیو'}">${''}<span class="ic">${IC.archive}</span></button>
+        <button class="iconbtn" data-act="goalEdit" data-id="${g.id}" title="ویرایش"><span class="ic">${IC.edit}</span></button>
+        <button class="iconbtn" data-act="delGoal" data-id="${g.id}" title="حذف"><span class="ic">${IC.trash}</span></button>
+      </span>
+    </div>
+    ${meta}
+    <div class="sec-h" style="margin-top:4px"><span class="hint num">${fa(doneC)} / ${fa(totC)}</span><span class="hint num" style="margin:0">${fa(pct)}٪</span></div>
+    <div class="pbar" style="margin-top:4px"><i style="width:${pct}%"></i></div>`;
+  if(open){
+    if(g.type==='ماهانه'){
+      h+=`<div class="item" style="margin-top:8px">
+        <div style="flex:1"><div class="t">پیشرفت این ماه</div><div class="sub2 num">${fa(g.count||0)} از ${fa(g.target||1)} ${g.unit||''}</div></div>
+        <div class="chips"><button class="btn ghost sm" data-act="goalCount" data-id="${g.id}" data-delta="-1">−۱</button><button class="btn sm" data-act="goalCount" data-id="${g.id}" data-delta="1">＋۱</button></div>
+      </div>`;
+    }else{
+      const subs=g.subs||[];
+      h+=subs.map((s,si)=>{
+        const dn=subDone(s);
+        const key=g.id+':'+si;
+        const subOpen=UI.openSubs.includes(key);
+        let sh=`<div class="subrow">
+          <div class="chk ${dn?'on':''}" data-act="subgoal" data-gid="${g.id}" data-i="${si}">✔</div>
+          ${s.subs?`<button class="chevbtn" data-act="subExpand" data-gid="${g.id}" data-i="${si}">${subOpen?'▾':'‹'}</button>`:''}
+          <div style="flex:1;min-width:0">
+            <span class="${dn?'done':''}">${s.t}</span>
+            ${s.deadline&&!dn?(()=>{const dd=Math.round((parseISO(s.deadline)-parseISO(TODAY))/864e5);return `<span class="chip ${dd<=7?'urgent':'soon'}" style="margin-inline-start:6px">⏰ ${fa(dd)} روز مونده · ${jd(s.deadline)}</span>`;})():''}
+            ${dn&&s.date?`<span class="hint" style="margin-inline-start:8px;color:#3ba770">✓ انجام شد · ${jd(s.date)}</span>`:''}
+            ${s.subs?`<div class="hint num">${fa(s.subs.filter(x=>x.done).length)}/${fa(s.subs.length)} مرحله (${fa(s.subs.length?Math.round(s.subs.filter(x=>x.done).length/s.subs.length*100):0)}٪)</div>`:''}
+          </div>
+          <button class="iconbtn" data-act="delGSub" data-gid="${g.id}" data-i="${si}" title="حذف مرحله"><span class="ic">${IC.trash}</span></button>
+        </div>`;
+        if(s.subs&&subOpen){
+          sh+=s.subs.map((st,sti)=>`<div class="subrow nested">
+            <div class="chk ${st.done?'on':''}" data-act="subStep" data-gid="${g.id}" data-i="${si}" data-si="${sti}">✔</div>
+            <span class="${st.done?'done':''}" style="flex:1">${st.t}</span>
+            ${st.done&&st.date?`<span class="hint" style="color:#3ba770">✓ انجام شد · ${jd(st.date)}</span>`:''}
+            <button class="iconbtn" data-act="delGStep" data-gid="${g.id}" data-i="${si}" data-si="${sti}" title="حذف"><span class="ic">${IC.trash}</span></button>
+          </div>`).join('');
+          sh+=`<div class="quickrow2" style="margin-inline-start:22px">
+            <input data-quickstep="${g.id}:${si}" placeholder="مرحله سریع...">
+            <button class="btn ghost sm" data-act="quickStep" data-gid="${g.id}" data-i="${si}">＋</button>
+            <button class="btn ghost sm" data-act="openStepSub" data-gid="${g.id}" data-i="${si}">کامل</button>
+          </div>`;
+        }
+        return sh;
+      }).join('');
+      h+=`<div class="quickrow2">
+        <input data-quickgoal="${g.id}" placeholder="${subs.length?'مرحله سریع...':'افزودن مرحله...'}">
+        <button class="btn ghost sm" data-act="quickSub" data-gid="${g.id}">＋</button>
+        <button class="btn ghost sm" data-act="openStep" data-gid="${g.id}">کامل</button>
+      </div>`;
+    }
+  }
+  h+='</div>';
+  return h;
+}
+function renderGoals(){
+  $('#goalsHeadIcon').innerHTML=ic('target');
+  if(!UI.openInit){
+    UI.openInit=true;
+    if(S.goals.length&&!UI.openGoals.length)UI.openGoals=[S.goals[0].id];
+  }
+  const types=['همه','بلندمدت','کوتاه‌مدت','ماهانه'];
+  $('#goalTypeFilters').innerHTML=types.map(t=>{
+    const n=t==='همه'?S.goals.filter(g=>!g.archived).length:S.goals.filter(g=>g.type===t&&!g.archived).length;
+    return `<button class="fpill ${UI.goalType===t?'on':''}" data-act="goalTypeFilter" data-f="${t}">${t} <span class="num">${fa(n)}</span></button>`;
+  }).join('');
+  const st=$('#goalStatusSel');
+  if(st&&document.activeElement!==st)st.value=UI.goalStatus||'فعال';
+  let list=S.goals.filter(g=>{
+    if(UI.goalType&&UI.goalType!=='همه'&&g.type!==UI.goalType)return false;
+    const s=UI.goalStatus||'فعال';
+    if(s==='فعال')return !g.archived&&!isComplete(g);
+    if(s==='تموم شده')return !g.archived&&isComplete(g);
+    if(s==='آرشیو شده')return !!g.archived;
+    return true;
+  });
+  const dir=UI.goalSortDir||1;
+  if(UI.goalSort==='progress')list.sort((a,b)=>dir*(goalPct(b)-goalPct(a)));
+  else list.sort((a,b)=>{
+    const da=a.deadline||'9999-12-31',db=b.deadline||'9999-12-31';
+    return dir*(da<db?-1:da>db?1:0);
+  });
+  $('#goalsWrap').innerHTML=list.length?list.map(goalCard).join(''):'<div class="empty">هدفی در این فیلتر نیست</div>';
+}
+let GOALEDIT={id:null};
+function openGoalModal(id){
+  GOALEDIT.id=id||null;
+  const g=id?S.goals.find(x=>x.id===id):null;
+  $('#gmHead').textContent=g?'ویرایش هدف':'هدف جدید';
+  $('#gmTitle').value=g?g.t:'';
+  $('#gmDesc').value=g?(g.desc||''):'';
+  $('#gmType').value=g?g.type:'بلندمدت';
+  $('#gmCat').innerHTML=effCats().map(c=>`<option value="${c.id}" ${g&&g.cat===c.id?'selected':''}>${c.n}</option>`).join('');
+  $('#gmLink').value=g?(g.link||''):'';
+  $('#gmTarget').value=g?((g.type==='ماهانه'?(g.target||''):(g.targetText||''))):'';
+  $('#gmStart').value=g?(g.start||''):'';
+  $('#gmDeadline').value=g?(g.deadline||''):'';
+  $('#goalModal').classList.add('open');
+  setTimeout(()=>$('#gmTitle').focus(),60);
+}
+$('#goalModalForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const title=$('#gmTitle').value.trim();
+  if(!title){toast('عنوان هدف رو بنویس');return;}
+  const type=$('#gmType').value;
+  const targetRaw=$('#gmTarget').value.trim();
+  const data={
+    t:title,desc:$('#gmDesc').value.trim(),type,cat:$('#gmCat').value,
+    link:$('#gmLink').value.trim(),start:$('#gmStart').value||null,deadline:$('#gmDeadline').value||null,
+  };
+  if(type==='ماهانه'){
+    data.target=Math.max(1,parseInt(targetRaw.replace(/[^\d]/g,''))||1);
+    data.targetText='';
+    if(!data.unit)data.unit='';
+  }else{
+    data.targetText=targetRaw;
+  }
+  if(GOALEDIT.id){
+    const g=S.goals.find(x=>x.id===GOALEDIT.id);
+    if(g){
+      const wasMonthly=g.type==='ماهانه';
+      Object.assign(g,data);
+      if(type==='ماهانه'){if(g.count==null)g.count=0;if(!g.unit)g.unit='';}
+      else if(wasMonthly&&!g.subs)g.subs=[];
+      toast('هدف به‌روزرسانی شد');
+    }
+  }else{
+    const g={id:'g'+Date.now(),archived:false,...data};
+    if(type==='ماهانه'){g.count=0;if(!g.unit)g.unit='';}
+    else g.subs=[];
+    S.goals.push(g);
+    if(!UI.openGoals.includes(g.id))UI.openGoals.push(g.id);
+    toast('هدف اضافه شد');
+  }
+  closeModalById('goalModal');
+  save();
+});
+let STEPCTX={gid:null,parentIdx:-1};
+function openStepModal(gid,parentIdx){
+  STEPCTX={gid,parentIdx:parentIdx==null?-1:parentIdx};
+  $('#smTitle').value='';$('#smDesc').value='';$('#smDeadline').value='';$('#smLink').value='';
+  $('#stepModal').classList.add('open');
+  setTimeout(()=>$('#smTitle').focus(),60);
+}
+$('#stepModalForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const t=$('#smTitle').value.trim();
+  if(!t){toast('عنوان مرحله رو بنویس');return;}
+  const g=S.goals.find(x=>x.id===STEPCTX.gid);
+  if(!g)return;
+  const step={t,desc:$('#smDesc').value.trim(),deadline:$('#smDeadline').value||null,link:$('#smLink').value.trim(),done:false};
+  if(STEPCTX.parentIdx>=0){
+    const p=g.subs[STEPCTX.parentIdx];
+    if(p){if(!p.subs)p.subs=[];p.subs.push(step);}
+  }else{
+    if(!g.subs)g.subs=[];
+    g.subs.push(step);
+  }
+  closeModalById('stepModal');
+  toast('مرحله اضافه شد');
+  save();
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='goalStatusSel'){UI.goalStatus=e.target.value;renderGoals();}
+});
+
+/* ── عادت‌ها (تکرار روزانه/هفتگی/ماهانه + هدف ماهانه + مودال عادت جدید) ── */
+function habitBaseDate(h,d){
+  if(!h||!h.freq||h.freq==='روزانه')return d;
+  if(h.freq==='هفتگی'){
+    const wd=h.weekday!=null?h.weekday:5;
+    return addDays(d,wIdxOf(d)-wd);
+  }
+  if(h.freq==='ماهانه')return d.slice(0,8)+'01';
+  return d;
+}
+function habitDone(d,hid){
+  const h=effHabits().find(x=>x.id===hid);
+  const base=h?habitBaseDate(h,d):d;
+  const k=base+'|'+hid;
+  if(k in S.habitsLog)return !!S.habitsLog[k];
+  if(base>=TODAY)return false;
+  const rate=h?h.rate||.6:.6;
+  const seedKey=h&&h.freq==='هفتگی'?'hbw'+base+hid:h&&h.freq==='ماهانه'?'hbm'+base+hid:'hb'+base+'|'+hid;
+  return seeded(seedKey)<rate;
+}
+function habitScheduled(h,d){
+  if(!h||!h.freq||h.freq==='روزانه')return true;
+  if(h.freq==='هفتگی')return wIdxOf(d)===(h.weekday!=null?h.weekday:5);
+  if(h.freq==='ماهانه')return jparts(parseISO(d)).d===1;
+  return true;
+}
+function scheduleDays(h,from,to){
+  const out=[];let d=from,g=0;
+  while(d<=to&&g<400){if(habitScheduled(h,d))out.push(d);d=addDays(d,1);g++;}
+  return out;
+}
+function habitStreak(hid){
+  const h=effHabits().find(x=>x.id===hid);
+  if(h&&h.freq==='هفتگی'){
+    let n=0,base=habitBaseDate(h,TODAY);
+    if(!habitDone(base,hid))base=addDays(base,-7);
+    let g=0;
+    while(habitDone(base,hid)&&g<60){n++;base=addDays(base,-7);g++;}
+    return n;
+  }
+  if(h&&h.freq==='ماهانه'){
+    let n=0,off=0;
+    let base=jalaliMonthOffset(TODAY,-off).first;
+    if(!habitDone(base,hid)){off=1;base=jalaliMonthOffset(TODAY,-off).first;}
+    let g=0;
+    while(habitDone(base,hid)&&g<24){n++;off++;base=jalaliMonthOffset(TODAY,-off).first;g++;}
+    return n;
+  }
+  let n=0,d=TODAY;
+  if(!habitDone(d,hid))d=addDays(d,-1);
+  let g=0;
+  while(habitDone(d,hid)&&g<400){n++;d=addDays(d,-1);g++;}
+  return n;
+}
+function habitBest(hid){
+  const h=effHabits().find(x=>x.id===hid);
+  if(h&&h.freq==='هفتگی'){
+    let best=0,run=0;
+    for(let i=51;i>=0;i--){
+      const base=addDays(habitBaseDate(h,TODAY),-7*i);
+      if(habitDone(base,hid)){run++;best=Math.max(best,run);}else run=0;
+    }
+    return best;
+  }
+  let best=0,run=0;
+  for(let off=89;off>=0;off--){const d=addDays(TODAY,-off);if(habitDone(d,hid)){run++;best=Math.max(best,run);}else run=0;}
+  return best;
+}
+function habitStatsRange(hid,from,to){
+  const h=effHabits().find(x=>x.id===hid);
+  const days=scheduleDays(h,from,to<TODAY?to:TODAY);
+  const done=days.filter(d=>habitDone(d,hid)).length;
+  return{done,tot:days.length,pct:days.length?Math.round(done/days.length*100):0};
+}
+function miniRing(pct){
+  const C=2*Math.PI*18;
+  return `<div class="miniring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="var(--soft)" stroke-width="5"/><circle cx="22" cy="22" r="18" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct/100)}"/></svg><div class="rv num">${fa(pct)}٪</div></div>`;
+}
+function renderHabits(){
+  $('#habitsHeadIcon').innerHTML=ic('repeat');
+  $('#bestHabitIcon').innerHTML=ic('trophy');
+  $('#streakHabitIcon').innerHTML=ic('flame');
+  const hsAll=effHabits();
+  const f=UI.habitFilter||'همه';
+  const hs=f==='همه'?hsAll:hsAll.filter(h=>(h.freq||'روزانه')===f);
+  $('#habitFilters').innerHTML=['همه','روزانه','هفتگی'].map(x=>`<button class="fpill ${f===x?'on':''}" data-act="habitFilter" data-f="${x}">${x}</button>`).join('');
+  const mr=jalaliMonthOffset(TODAY,UI.habitMonthOff||0);
+  $('#habitMonthLabel').textContent=JMONTHS[mr.month-1]+' '+fa(mr.year);
+  const ws=weekStart(TODAY);
+  const todaySched=hs.filter(h=>habitScheduled(h,TODAY));
+  const todayDone=todaySched.filter(h=>habitDone(TODAY,h.id)).length;
+  const weekStats=hs.reduce((a,h)=>{const s=habitStatsRange(h.id,ws,TODAY);a.done+=s.done;a.tot+=s.tot;return a;},{done:0,tot:0});
+  const curMr=jalaliMonthRange(TODAY);
+  const monthStats=hs.reduce((a,h)=>{const s=habitStatsRange(h.id,curMr.first,TODAY);a.done+=s.done;a.tot+=s.tot;return a;},{done:0,tot:0});
+  const last7=hs.reduce((a,h)=>{const s=habitStatsRange(h.id,addDays(TODAY,-6),TODAY);a.done+=s.done;a.tot+=s.tot;return a;},{done:0,tot:0});
+  const prev7=hs.reduce((a,h)=>{const s=habitStatsRange(h.id,addDays(TODAY,-13),addDays(TODAY,-7));a.done+=s.done;a.tot+=s.tot;return a;},{done:0,tot:0});
+  const p7=last7.tot?Math.round(last7.done/last7.tot*100):0;
+  const pp7=prev7.tot?Math.round(prev7.done/prev7.tot*100):0;
+  const wpct=weekStats.tot?Math.round(weekStats.done/weekStats.tot*100):0;
+  const mpct=monthStats.tot?Math.round(monthStats.done/monthStats.tot*100):0;
+  const tpct=todaySched.length?Math.round(todayDone/todaySched.length*100):0;
+  $('#habitStats').innerHTML=`
+    <div class="stat ringstat">${miniRing(tpct)}<div><div class="big num" style="font-size:17px">${fa(todayDone)}/${fa(todaySched.length)}</div><div class="lbl">امروز</div></div></div>
+    <div class="stat ringstat">${miniRing(wpct)}<div><div class="big num" style="font-size:17px">${fa(weekStats.done)}/${fa(weekStats.tot)}</div><div class="lbl">این هفته تا امروز</div></div></div>
+    <div class="stat ringstat">${miniRing(mpct)}<div><div class="big num" style="font-size:17px">${fa(monthStats.done)}/${fa(monthStats.tot)}</div><div class="lbl">این ماه</div></div></div>
+    <div class="stat ringstat">${miniRing(p7)}<div><div class="big num" style="font-size:17px">${fa(p7)}٪</div><div class="lbl">۷ روز اخیر</div><div class="sub num">قبلش ${fa(pp7)}٪ ${p7>=pp7?'↑':'↓'}</div></div></div>`;
+  const monthPossible=hs.reduce((a,h)=>a+scheduleDays(h,mr.first,mr.last).length,0);
+  const monthDone=hs.reduce((a,h)=>a+scheduleDays(h,mr.first,mr.last).filter(d=>habitDone(d,h.id)).length,0);
+  const daysLeft=mr.days.filter(d=>d>TODAY).length;
+  $('#habitLegend').innerHTML=`<span class="dotc" style="background:#3ba770"></span> انجام‌شده <b class="num">${fa(monthDone)}</b> · <span class="dotc" style="background:var(--accent)"></span> مانده <b class="num">${fa(monthPossible-monthDone)}</b> · <b class="num">${fa(daysLeft)}</b> روز تا آخر ماه`;
+  const weeksN=Math.ceil(mr.days.length/7);
+  let th='<tr><th rowspan="2" style="text-align:right">عادت</th>';
+  for(let w=0;w<weeksN;w++)th+=`<th colspan="7">هفته‌ی ${fa(w+1)}</th>`;
+  th+='<th rowspan="2">هدف و پیشرفت</th></tr><tr>';
+  mr.days.forEach(d=>{th+=`<th class="num">${fa(jparts(parseISO(d)).d)}</th>`;});
+  th+='</tr>';
+  let tb='';
+  hs.forEach(h=>{
+    const days=scheduleDays(h,mr.first,mr.last);
+    const doneC=days.filter(d=>habitDone(d,h.id)).length;
+    const target=h.monthTarget||days.length||1;
+    const pct=target?Math.round(doneC/target*100):0;
+    tb+=`<tr><td><span class="habitico">${h.ic||'•'}</span>${h.n}${h.freq&&h.freq!=='روزانه'?` <span class="chip">${h.freq}</span>`:''}</td>`;
+    mr.days.forEach(d=>{
+      if(!habitScheduled(h,d)){tb+='<td><div class="cell" style="visibility:hidden"></div></td>';return;}
+      const on=habitDone(d,h.id);
+      const fut=d>TODAY;
+      tb+=`<td><div class="cell ${on?'on':''} ${d===TODAY?'today':''} ${fut?'fut':''}" ${fut?'':`data-act="habitCell" data-d="${d}" data-id="${h.id}"`}>${on?'✔':''}</div></td>`;
+    });
+    tb+=`<td><div data-act="habitTargetOpen" data-id="${h.id}" style="cursor:pointer;min-width:76px" title="هدف ماهانه"><div style="font-weight:900" class="num">${fa(pct)}٪</div><div class="hint num">${fa(doneC)}/${fa(target)}</div><div class="pbar" style="height:5px;margin-top:3px"><i style="width:${Math.min(100,pct)}%"></i></div></div></td></tr>`;
+  });
+  $('#habitTableWrap').innerHTML=hs.length?`<table class="ht">${th}${tb}</table>`:'<div class="empty">عادتی در این فیلتر نیست</div>';
+  const pts=[];
+  for(let off=29;off>=0;off--){
+    const d=addDays(TODAY,-off);
+    const sched=hsAll.filter(h=>habitScheduled(h,d));
+    const dn=sched.filter(h=>habitDone(d,h.id)).length;
+    pts.push({d,pct:sched.length?dn/sched.length*100:0});
+  }
+  const W=560,H=150,P=30;
+  const coords=pts.map((x,i)=>[(P+i*(W-2*P)/29).toFixed(1),(H-P-(x.pct/100)*(H-2*P)).toFixed(1)]);
+  const avg=Math.round(pts.reduce((a,x)=>a+x.pct,0)/pts.length);
+  $('#trendChart').innerHTML=`
+    <div class="hint" style="margin-bottom:6px">${JMONTHS[jparts(parseISO(addDays(TODAY,-29))).m-1]} — میانگین <b class="num">${fa(avg)}٪</b></div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;direction:ltr">
+      ${[0,.28,.56,.84,1].map(fr=>`<line x1="${P}" x2="${W-P}" y1="${H-P-fr*(H-2*P)}" y2="${H-P-fr*(H-2*P)}" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/><text x="${P-4}" y="${H-P-fr*(H-2*P)+4}" font-size="10" fill="var(--muted)" text-anchor="end">${fa(Math.round(fr*100))}٪</text>`).join('')}
+      <polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="${coords.map(c=>c.join(',')).join(' ')}"/>
+      ${coords.map((c,i)=>`<g data-act="trendDay" data-d="${pts[i].d}" data-p="${Math.round(pts[i].pct)}" style="cursor:pointer"><circle cx="${c[0]}" cy="${c[1]}" r="7" fill="transparent"/><circle cx="${c[0]}" cy="${c[1]}" r="3" fill="var(--accent)"><title>${jd(pts[i].d)} — ${fa(Math.round(pts[i].pct))}٪</title></circle></g>`).join('')}
+      <text x="${P}" y="${H-6}" font-size="10" fill="var(--muted)">${fa(jparts(parseISO(addDays(TODAY,-29))).d)} ${JMONTHS[jparts(parseISO(addDays(TODAY,-29))).m-1]}</text>
+      <text x="${W-P}" y="${H-6}" font-size="10" fill="var(--muted)" text-anchor="end">${fa(jparts(parseISO(TODAY)).d)}</text>
+    </svg>
+    <div class="hint">روی هر نقطه بزن تا اون روز رو ببینی.</div>`;
+  const medals=['#f0b429','#c0c8d4','#d08a4e','#8fa6c2'];
+  const best=hsAll.map(h=>({h,s:habitStatsRange(h.id,mr.first,mr.last)})).filter(x=>x.s.tot>0).sort((a,b)=>b.s.pct-a.s.pct).slice(0,4);
+  $('#bestHabits').innerHTML=best.map((x,i)=>`<div style="padding:8px 2px">
+    <div class="sec-h"><span class="dotc" style="background:${medals[i]||'#8fa6c2'};width:12px;height:12px"></span><span style="font-weight:800">${x.h.n}</span><span class="hint num" style="margin:0">${fa(x.s.done)}/${fa(x.s.tot)} · ${fa(x.s.pct)}٪</span></div>
+    <div class="pbar" style="height:5px;margin-top:5px"><i style="width:${x.s.pct}%"></i></div>
+  </div>`).join('')||'<div class="empty">داده‌ای نیست</div>';
+  $('#streakCards').innerHTML=hsAll.map(h=>{
+    const cur=habitStreak(h.id),bst=habitBest(h.id);
+    return `<div class="item"><span style="color:#e8a13c">${ic('flame','sm')}</span>
+      <span style="flex:1;font-weight:800">${h.n}</span>
+      <span class="chip cat num">استریک فعلی ${fa(cur)}</span>
+      <span class="chip num">بهترین ${fa(bst)}</span>
+    </div>`;
+  }).join('')||'<div class="empty">عادتی نیست</div>';
+}
+const HABIT_ICONS=['★','♥','♦','●','▲','■','◆','☀','☾','⚑','♪','☺','✿','❀','⚡','✦','⬢','◈','♚','⚙','✚','❖','⚽','✈'];
+function renderHabitIconGrid(){
+  $('#hmIcons').innerHTML=HABIT_ICONS.map(ch=>`<button type="button" class="${UI.habitModalIcon===ch?'sel':''}" data-act="habitIconPick" data-ic="${ch}">${ch}</button>`).join('');
+}
+function renderHabitPerDaySeg(){
+  document.querySelectorAll('#hmPerDaySeg .fpill').forEach(b=>b.classList.toggle('sel',b.dataset.v===UI.habitModalPerDay));
+}
+function openHabitModal(){
+  UI.habitModalIcon='★';
+  UI.habitModalPerDay='یک بار در روز';
+  $('#hmName').value='';$('#hmDesc').value='';$('#hmTime').value='';
+  $('#hmTimeWrap').style.display='none';
+  $('#hmGroup').value='بدون گروه';
+  $('#hmFreq').value='روزانه';
+  renderHabitIconGrid();
+  renderHabitPerDaySeg();
+  $('#habitModal').classList.add('open');
+  setTimeout(()=>$('#hmName').focus(),60);
+}
+$('#habitModalForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('#hmName').value.trim();
+  if(!n){toast('نام عادت رو بنویس');return;}
+  if(!S.habitCustom)S.habitCustom=[];
+  const freq=$('#hmFreq').value;
+  S.habitCustom.push({
+    id:'h'+Date.now(),n,desc:$('#hmDesc').value.trim(),ic:UI.habitModalIcon||'★',
+    freq,group:$('#hmGroup').value,perDay:UI.habitModalPerDay||'یک بار در روز',
+    alertTime:$('#hmTimeWrap').style.display!=='none'?$('#hmTime').value:'',
+    weekday:freq==='هفتگی'?5:null,rate:.6,monthTarget:null,
+  });
+  closeModalById('habitModal');
+  toast('عادت اضافه شد');
+  save();
+});
+let HTARGET={id:null};
+function openHabitTarget(id){
+  const h=effHabits().find(x=>x.id===id);
+  if(!h)return;
+  HTARGET.id=id;
+  $('#htName').textContent=h.n;
+  $('#htDays').value=h.monthTarget||'';
+  $('#habitTargetModal').classList.add('open');
+}
+$('#habitTargetForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  let h=effHabits().find(x=>x.id===HTARGET.id);
+  if(!h)return;
+  const v=$('#htDays').value;
+  const val=v===''?null:Math.max(1,Math.min(31,parseInt(v)||1));
+  const base=ROUTINE.find(x=>x.id===h.id);
+  if(base){base.monthTarget=val;}
+  else{
+    const c=(S.habitCustom||[]).find(x=>x.id===h.id);
+    if(c)c.monthTarget=val;
+  }
+  closeModalById('habitTargetModal');
+  toast(val?'هدف ماهانه ثبت شد':'هدف ماهانه خودکار شد');
+  save();
+});
+
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');
   if(el){
@@ -2328,6 +3375,168 @@ document.addEventListener('click',e=>{
       S.subsExtra[c]=(S.subsExtra[c]||[]).filter(x=>x!==s);
       save();return;
     }
+    if(act==='taskDay'){
+      const t=S.tasks.find(x=>x.id===el.dataset.id);
+      if(t)toggleTask(t,el.dataset.d||SEL);
+      return;
+    }
+    if(act==='weekPrev'){UI.weekOff=(UI.weekOff||0)-1;renderWeek();return;}
+    if(act==='weekNext'){UI.weekOff=(UI.weekOff||0)+1;renderWeek();return;}
+    if(act==='weekThis'){UI.weekOff=0;renderWeek();return;}
+    if(act==='weekViewTable'){UI.weekView='table';renderWeek();return;}
+    if(act==='weekViewList'){UI.weekView='list';renderWeek();return;}
+    if(act==='weekDayToggle'){
+      const d=el.dataset.d;
+      if(!UI.weekListOpen)UI.weekListOpen=[];
+      if(UI.weekListOpen.includes(d))UI.weekListOpen=UI.weekListOpen.filter(x=>x!==d);
+      else UI.weekListOpen.push(d);
+      renderWeek();return;
+    }
+    if(act==='weekGoDay'){SEL=el.dataset.d;CUR='today';renderAll();window.scrollTo({top:0,behavior:'smooth'});return;}
+    if(act==='wkEdit'){
+      const t=S.tasks.find(x=>x.id===el.dataset.id);
+      if(!t)return;
+      if(t.rep==='هفتگی')openWeeklyModal(t.id);else openTaskModal(t.id);
+      return;
+    }
+    if(act==='openWeeklyNew'){openWeeklyModal(null);return;}
+    if(act==='transferWeek'){
+      const ws=addDays(weekStart(TODAY),(UI.weekOff||0)*7);
+      const undone=S.tasks.filter(t=>weekMatches(t,ws)&&!weeklyDone(t,ws));
+      if(!undone.length){toast('کار ناتموم هفتگی‌ای برای انتقال نیست');return;}
+      openConfirm('این '+fa(undone.length)+' کار ناتموم رو می‌خوای به هفته‌ی بعد منتقل کنی؟',()=>{
+        const nxt=addDays(ws,7);
+        undone.forEach(t=>{t.week=nxt;});
+        toast(fa(undone.length)+' کار به هفته‌ی بعد منتقل شد');
+        save();
+      });
+      return;
+    }
+    if(act==='confirmYes'){closeModalById('confirmModal');if(CONFIRM_FN){const f=CONFIRM_FN;CONFIRM_FN=null;f();}return;}
+    if(act==='goalWeekToggle'){
+      if(!S.goalWeeks)S.goalWeeks={};
+      const ws=addDays(weekStart(TODAY),(UI.weekOff||0)*7);
+      if(!S.goalWeeks[el.dataset.id])S.goalWeeks[el.dataset.id]={};
+      S.goalWeeks[el.dataset.id][ws]=!S.goalWeeks[el.dataset.id][ws];
+      if(!S.goalWeeks[el.dataset.id][ws])delete S.goalWeeks[el.dataset.id][ws];
+      save();return;
+    }
+    if(act==='journalPrompt'){
+      const ta=el.dataset.target==='month'?$('#monthJournalText'):$('#weekJournalText');
+      if(!ta)return;
+      const p=el.dataset.prompt;
+      ta.value+=(ta.value&&!ta.value.endsWith('\n')?'\n':'')+p+' ';
+      ta.focus();
+      if(el.dataset.target==='month'){S.monthJournal[jalaliMonthRange(TODAY).first]=ta.value;}
+      else{S.weekJournal[weekStart(TODAY)]=ta.value;}
+      localStorage.setItem(KEY,JSON.stringify(S));
+      return;
+    }
+    if(act==='calDayGo'){SEL=el.dataset.d;CUR='today';renderAll();window.scrollTo({top:0,behavior:'smooth'});return;}
+    if(act==='monthPrev'){UI.monthOff=(UI.monthOff||0)-1;renderMonth();return;}
+    if(act==='monthNext'){UI.monthOff=(UI.monthOff||0)+1;renderMonth();return;}
+    if(act==='monthTypeToggle'){
+      if(!UI.monthTypes)UI.monthTypes={routine:true,task:true,goal:true};
+      const k=el.dataset.t;
+      UI.monthTypes[k]=!UI.monthTypes[k];
+      renderMonth();return;
+    }
+    if(act==='monthTypeAll'){UI.monthTypes={routine:true,task:true,goal:true};renderMonth();return;}
+    if(act==='monthDoneFilter'){UI.monthDone=el.dataset.f;renderMonth();return;}
+    if(act==='goalTypeFilter'){UI.goalType=el.dataset.f;renderGoals();return;}
+    if(act==='goalSort'){
+      const by=el.dataset.by;
+      if(UI.goalSort===by)UI.goalSortDir=(UI.goalSortDir||1)*-1;
+      else{UI.goalSort=by;UI.goalSortDir=1;}
+      renderGoals();return;
+    }
+    if(act==='goalCollapse'){
+      const id=el.dataset.id;
+      if(UI.openGoals.includes(id))UI.openGoals=UI.openGoals.filter(x=>x!==id);
+      else UI.openGoals.push(id);
+      renderGoals();return;
+    }
+    if(act==='goalCheckAll'){
+      const g=S.goals.find(x=>x.id===el.dataset.id);
+      if(!g)return;
+      const all=isComplete(g);
+      if(g.type==='ماهانه'){g.count=all?0:(g.target||1);}
+      else{
+        const setAll=(s)=>{s.done=!all;s.date=!all?TODAY:null;if(s.subs)s.subs.forEach(setAll);};
+        (g.subs||[]).forEach(setAll);
+      }
+      save();return;
+    }
+    if(act==='goalArchive'){
+      const g=S.goals.find(x=>x.id===el.dataset.id);
+      if(g){g.archived=!g.archived;toast(g.archived?'به آرشیو رفت':'از آرشیو برگشت');save();}
+      return;
+    }
+    if(act==='goalEdit'){openGoalModal(el.dataset.id);return;}
+    if(act==='goalNew'){openGoalModal(null);return;}
+    if(act==='subExpand'){
+      const key=el.dataset.gid+':'+el.dataset.i;
+      if(UI.openSubs.includes(key))UI.openSubs=UI.openSubs.filter(x=>x!==key);
+      else UI.openSubs.push(key);
+      renderGoals();return;
+    }
+    if(act==='subStep'){
+      const g=S.goals.find(x=>x.id===el.dataset.gid);
+      if(!g)return;
+      const p=g.subs[+el.dataset.i];
+      const st=p&&p.subs?p.subs[+el.dataset.si]:null;
+      if(st){st.done=!st.done;st.date=st.done?TODAY:null;p.done=p.subs.every(x=>x.done);p.date=p.done?TODAY:null;save();}
+      return;
+    }
+    if(act==='delGSub'){
+      const g=S.goals.find(x=>x.id===el.dataset.gid);
+      if(g&&confirm('این مرحله حذف بشه؟')){g.subs.splice(+el.dataset.i,1);save();}
+      return;
+    }
+    if(act==='delGStep'){
+      const g=S.goals.find(x=>x.id===el.dataset.gid);
+      if(g&&confirm('این مرحله حذف بشه؟')){
+        const p=g.subs[+el.dataset.i];
+        if(p&&p.subs){p.subs.splice(+el.dataset.si,1);p.done=p.subs.length?p.subs.every(x=>x.done):p.done;save();}
+      }
+      return;
+    }
+    if(act==='quickSub'){
+      const inp=document.querySelector('[data-quickgoal="'+el.dataset.gid+'"]');
+      const v=inp&&inp.value.trim();if(!v)return;
+      const g=S.goals.find(x=>x.id===el.dataset.gid);
+      if(g){if(!g.subs)g.subs=[];g.subs.push({t:v,done:false});if(!UI.openGoals.includes(g.id))UI.openGoals.push(g.id);save();}
+      return;
+    }
+    if(act==='quickStep'){
+      const inp=document.querySelector('[data-quickstep="'+el.dataset.gid+':'+el.dataset.i+'"]');
+      const v=inp&&inp.value.trim();if(!v)return;
+      const g=S.goals.find(x=>x.id===el.dataset.gid);
+      const p=g&&g.subs[+el.dataset.i];
+      if(p){if(!p.subs)p.subs=[];p.subs.push({t:v,done:false});save();}
+      return;
+    }
+    if(act==='openStep'){openStepModal(el.dataset.gid,-1);return;}
+    if(act==='openStepSub'){openStepModal(el.dataset.gid,+el.dataset.i);return;}
+    if(act==='habitFilter'){UI.habitFilter=el.dataset.f;renderHabits();return;}
+    if(act==='habitMonthPrev'){UI.habitMonthOff=(UI.habitMonthOff||0)-1;renderHabits();return;}
+    if(act==='habitMonthNext'){UI.habitMonthOff=(UI.habitMonthOff||0)+1;renderHabits();return;}
+    if(act==='habitGear'){CUR='settings';renderAll();window.scrollTo({top:0,behavior:'smooth'});return;}
+    if(act==='habitTargetOpen'){openHabitTarget(el.dataset.id);return;}
+    if(act==='habitNewOpen'){openHabitModal();return;}
+    if(act==='habitIconPick'){UI.habitModalIcon=el.dataset.ic;renderHabitIconGrid();return;}
+    if(act==='hmPerDay'){UI.habitModalPerDay=el.dataset.v;renderHabitPerDaySeg();return;}
+    if(act==='hmTimeToggle'){const w=$('#hmTimeWrap');w.style.display=w.style.display==='none'?'inline':'none';return;}
+    if(act==='trendDay'){toast(jd(el.dataset.d)+' — '+fa(el.dataset.p)+'٪');return;}
+    if(act==='periodAdd'){openPeriodModal(TODAY);return;}
+    if(act==='periodEdit'){openPeriodModal(el.dataset.d);return;}
+    if(act==='periodDeletePast'){
+      if(!S.period)S.period={last:addDays(TODAY,-6),cycle:28,remind:false,remindDays:0,hiddenStarts:[]};
+      if(!S.period.hiddenStarts)S.period.hiddenStarts=[];
+      S.period.hiddenStarts.push(el.dataset.d);
+      save();return;
+    }
+
   }
   const pm=e.target.closest('[data-pmode]');
   if(pm){
@@ -2347,7 +3556,7 @@ document.addEventListener('change',e=>{
     const a=el.dataset.actCh;
     if(a==='assignDay'){
       const t=S.tasks.find(x=>x.id===el.dataset.id);
-      if(t){t.day=+el.value;save();}
+      if(t){if(el.value==='-1'){t.day=null;t.days=[];}else{t.day=+el.value;t.days=[+el.value];}save();}
     }
     if(a==='libStatus'){const l=S.library.find(x=>x.id===el.dataset.id);if(l){l.status=el.value;save();}}
     if(a==='libRating'){const l=S.library.find(x=>x.id===el.dataset.id);if(l){l.rating=+el.value;save();}}
@@ -2379,7 +3588,7 @@ $('#cardForm').addEventListener('submit',e=>{
   $('#cardQ').value='';$('#cardA').value='';
   toast('کارت اضافه شد');save();
 });
-$('#goalForm').addEventListener('submit',e=>{
+$('#goalForm')?.addEventListener('submit',e=>{
   e.preventDefault();
   const t=$('#gTitle').value.trim();if(!t)return;
   const type=$('#gType').value;
@@ -2390,7 +3599,7 @@ $('#goalForm').addEventListener('submit',e=>{
   $('#gTitle').value='';
   toast('هدف اضافه شد');save();
 });
-$('#habitForm').addEventListener('submit',e=>{
+$('#habitForm')?.addEventListener('submit',e=>{
   e.preventDefault();
   const n=$('#habitName').value.trim();if(!n)return;
   if(!S.habitCustom)S.habitCustom=[];
