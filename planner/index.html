@@ -301,6 +301,45 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 .icongrid button.sel{background:var(--accent);color:var(--accent-ink,#fff)}
 .seg2{display:flex;gap:6px;flex-wrap:wrap}
 
+
+/* ── فاز ۳: کتابخانه/مسیر/برنامهٔ هفتگی/تاریخچه/مالی/دفترچه/آمار ── */
+.libitem{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px}
+.libico{width:34px;height:34px;border-radius:11px;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--accent);flex:none}
+.phase2{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px 16px}
+.tt2grid{display:grid;grid-template-columns:84px repeat(7,1fr);gap:6px;min-width:640px}
+.tt2grid .hd{text-align:center;font-size:11.5px;color:var(--muted);font-weight:800;padding:4px 0}
+.tt2grid .tm2{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--muted);background:var(--soft);border-radius:10px;cursor:pointer;padding:6px 2px;text-align:center}
+.tt2grid .slot2{min-height:36px;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;padding:4px;text-align:center}
+.tt2grid .slot2.filled{color:#16283c;border-color:transparent}
+.histmonth{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:11px 14px;cursor:pointer}
+.histrow{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:11px 14px;cursor:pointer}
+.histrow:hover{border-color:var(--accent)}
+.fin3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.fin3 .btn{padding:12px 8px;font-size:14px}
+.accitem{border:1px solid var(--line);border-radius:15px;padding:11px 14px;background:var(--card)}
+.accico{width:38px;height:38px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+.donutwrap{position:relative;width:118px;height:118px;flex:none;margin-inline:auto}
+.donutwrap svg{transform:rotate(-90deg)}
+.donutctr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 14px}
+.tbarwrap{display:flex;align-items:flex-end;gap:3px;height:120px;justify-content:center}
+.tbar{width:13px;border-radius:4px 4px 0 0}
+.txrow{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:9px 12px}
+.txico{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;flex:none;color:#fff}
+.debtcard{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:13px 15px}
+.stackchart{display:flex;align-items:flex-end;gap:8px;height:190px;border-bottom:1px solid var(--line);padding-top:8px}
+.stackcol{flex:1;display:flex;flex-direction:column-reverse;min-width:0;height:100%;justify-content:flex-start}
+.stackcol .seg{width:100%}
+.ycell{width:9px;height:9px;border-radius:2.5px;flex:none}
+.icongrid2{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.icongrid2 button{height:38px;border-radius:11px;border:1px solid var(--line);background:var(--soft);font-size:18px;cursor:pointer}
+.icongrid2 button.sel{border-color:var(--accent);background:var(--accent);color:#fff}
+.catminis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.catmini{background:var(--soft);border-radius:13px;padding:9px 6px;text-align:center}
+.catmini .v{font-weight:900;font-size:14.5px}
+.catmini .l{font-size:10.5px;color:var(--muted);margin-top:2px}
+#pomoFab{left:auto;right:16px}
+#pomoPanel{left:auto;right:16px}
+
 </style>
 </head>
 <body data-theme="ocean">
@@ -699,7 +738,21 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 </section>
 
 <!-- ═══ مسیر ═══ -->
+<!-- ═══ نقشه راه ═══ -->
 <section class="view" id="v-road">
+  <div class="stack">
+    <div class="card">
+      <div class="sec-h">
+        <span class="sec-t" style="margin:0;font-size:16px"><span id="roadHeadIcon"></span> نقشه راه</span>
+        <button class="btn sm" data-act="phaseNewOpen">＋ فاز جدید</button>
+      </div>
+      <div class="hint" style="margin-top:6px">کارهای کل و فازهای مسیر یادگیری</div>
+      <div class="stack" id="roadWrap" style="margin-top:12px"></div>
+    </div>
+  </div>
+</section>
+
+
   <div class="stack">
     <div class="sec-t">نقشه راه <span class="hint">کارهای کلی و فازهای مسیر یادگیری</span></div>
     <div class="stack" id="roadmapWrap"></div>
@@ -711,7 +764,39 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 </section>
 
 <!-- ═══ آمار ═══ -->
+<!-- ═══ آمار پیشرفته ═══ -->
 <section class="view" id="v-stats">
+  <div class="stack">
+    <div class="card">
+      <div class="sec-h">
+        <span class="sec-t" style="margin:0;font-size:16px"><span id="statsHeadIcon"></span> ساعت هر دسته</span>
+        <span class="chips" style="margin:0">
+          <span class="jfilters" id="statsRangePills" style="margin:0"></span>
+          <button class="iconbtn" data-act="statsGear" title="تنظیمات">⚙</button>
+        </span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;justify-content:center;margin:12px 0 4px">
+        <button class="btn ghost sm" data-act="statsPrev">›</button>
+        <b id="statsRangeTitle" class="num" style="text-align:center"></b>
+        <button class="btn ghost sm" data-act="statsNext">‹</button>
+      </div>
+      <div class="g3" id="statsTiles"></div>
+      <div id="statsChart" style="margin-top:14px"></div>
+      <div class="jfilters" id="statsLegend" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <div class="sec-t" style="font-size:15px">سال هر دسته <span class="hint">۱۲ ماه اخیر · هر خونه یه روزه؛ روی روز بزن تا ساعتش بیاد</span></div>
+      <div class="stack" id="catYearWrap" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <div class="sec-t" style="font-size:15px"><span id="overallHeadIcon"></span> آمار کلی</div>
+      <div class="g4" id="overallTiles" style="margin-top:10px"></div>
+      <div class="stack" id="overallCatCards" style="margin-top:12px"></div>
+    </div>
+  </div>
+</section>
+
+
   <div class="stack">
     <div class="card">
       <div class="sec-h"><span class="sec-t" style="margin:0;font-size:15px" id="weekChartTitle">ساعت هر دسته</span><span class="hint">این هفته · ستون رو بزن تا ریزش بیاد</span></div>
@@ -731,7 +816,24 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 </section>
 
 <!-- ═══ دفترچه ═══ -->
+<!-- ═══ دفترچه‌ی من (تب) ═══ -->
 <section class="view" id="v-journal">
+  <div class="stack">
+    <div class="card">
+      <div class="sec-h">
+        <span class="sec-t" style="margin:0;font-size:16px"><span id="journalHeadIcon"></span> دفترچه‌ی من</span>
+      </div>
+      <div class="hint" style="margin-top:6px">یادداشت روزانه، ژورنال هفته و جمع‌بندی ماه؛ همه اینجا</div>
+      <input id="journalSearch" placeholder="جستجو در دفترچه..." style="width:100%;margin-top:10px">
+      <div class="jfilters" id="journalTypeFilters"></div>
+      <div class="jfilters" id="journalCatFilters" style="margin-top:2px"></div>
+      <div class="jfilters" id="journalTagFilters" style="margin-top:2px"></div>
+      <div id="journalList"></div>
+    </div>
+  </div>
+</section>
+
+
   <div class="stack">
     <div class="sec-t">دفترچه‌ی من <span class="hint">— یادداشت روزانه، ژورنال هفته و جمع‌بندی ماه، همه این‌جا</span></div>
     <form class="f card" id="journalForm" style="margin-top:0">
@@ -745,7 +847,22 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 </section>
 
 <!-- ═══ تاریخچه ═══ -->
+<!-- ═══ تاریخچه ═══ -->
 <section class="view" id="v-history">
+  <div class="stack">
+    <div class="card">
+      <div class="sec-h">
+        <span class="sec-t" style="margin:0;font-size:16px"><span id="histHeadIcon"></span> تاریخچه</span>
+        <select id="histFilterSel" style="padding:7px 10px">
+          <option>همه روزها</option><option>فقط روزهای فعال</option><option>فقط ناتمام</option><option>فقط Free Day ها</option>
+        </select>
+      </div>
+      <div class="stack" id="historyWrap" style="margin-top:12px"></div>
+    </div>
+  </div>
+</section>
+
+
   <div class="card">
     <div class="sec-t" style="font-size:16px">تاریخچه</div>
     <div id="historyWrap"></div>
@@ -753,7 +870,85 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 </section>
 
 <!-- ═══ مالی ═══ -->
+<!-- ═══ مالی ═══ -->
 <section class="view" id="v-finance">
+  <div class="stack">
+    <div class="fin3">
+      <button class="btn" data-act="finTxOpen" data-ty="in" style="background:#2e9e62;color:#fff">＋ ثبت درآمد</button>
+      <button class="btn" data-act="finTxOpen" data-ty="out" style="background:#d9534f;color:#fff">− ثبت خرج</button>
+      <button class="btn ghost" data-act="finTransferOpen">⇄ انتقال</button>
+    </div>
+    <div class="card">
+      <div class="sec-h">
+        <span class="sec-t" style="margin:0;font-size:15px"><span id="finHeadIcon"></span> <span id="finMonthLabel" class="num"></span></span>
+        <span class="chips" style="margin:0">
+          <button class="btn ghost sm" data-act="finMonthPrev">›</button>
+          <select id="finMonthSel" style="padding:6px 9px"></select>
+          <select id="finYearSel" style="padding:6px 9px"></select>
+          <button class="btn ghost sm" data-act="finMonthNext">‹</button>
+        </span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:10px">
+        <span class="hint" style="margin:0">حساب‌ها · مجموع: <b class="num" id="finTotalLbl"></b></span>
+        <button class="btn ghost sm" data-act="finAccNewOpen" style="margin-inline-start:auto">＋ حساب جدید</button>
+      </div>
+      <div class="stack" id="finAccounts" style="margin-top:10px"></div>
+      <div class="g3" id="finTiles" style="margin-top:12px"></div>
+      <div class="g2" style="margin-top:12px">
+        <div style="border:1px solid var(--line);border-radius:16px;padding:14px">
+          <div class="sec-t" style="font-size:13.5px">درآمد بر اساس دسته</div>
+          <div id="finDonutIn"></div>
+        </div>
+        <div style="border:1px solid var(--line);border-radius:16px;padding:14px">
+          <div class="sec-t" style="font-size:13.5px">خرج بر اساس دسته</div>
+          <div id="finDonutOut"></div>
+        </div>
+      </div>
+      <div style="border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px">
+        <div class="sec-h">
+          <span class="sec-t" style="margin:0;font-size:13.5px">روند ۶ ماه <span class="hint num" id="finTrendLabel"></span></span>
+          <span class="chips" style="margin:0">
+            <button class="btn ghost sm" data-act="finTrendPrev">›</button>
+            <button class="btn ghost sm" data-act="finTrendNext">‹</button>
+          </span>
+        </div>
+        <div id="finTrendChart" style="margin-top:8px"></div>
+        <div class="hint" style="text-align:center;margin-top:6px"><span class="dotc" style="background:#3ba770"></span> درآمد <span class="dotc" style="background:#e0526e"></span> خرج</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sec-h">
+        <span class="sec-t" style="margin:0;font-size:15px"><span id="finBudgetIcon"></span> بودجه دسته‌ها</span>
+        <button class="btn ghost sm" data-act="finBudgetOpen">⊙ تنظیم بودجه</button>
+      </div>
+      <div id="finBudgetList" style="margin-top:8px"></div>
+    </div>
+    <div class="card">
+      <div class="sec-h">
+        <span class="sec-t" style="margin:0;font-size:15px"><span id="finTxIcon"></span> تراکنش‌های این ماه</span>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <input id="finTxSearch" placeholder="جستجو در تراکنش‌ها..." style="flex:1;min-width:170px">
+        <span class="jfilters" id="finTxFilters" style="margin:0"></span>
+      </div>
+      <div class="stack" id="finTxList" style="margin-top:12px"></div>
+    </div>
+    <div class="card">
+      <div class="sec-h">
+        <span class="sec-t" style="margin:0;font-size:15px"><span id="debtHeadIcon"></span> قرض‌ها</span>
+        <span class="chips" style="margin:0">
+          <button class="btn sm" data-act="finDebtOpen" data-ty="طلب" style="background:#2e9e62;color:#fff">＋ قرض دادم</button>
+          <button class="btn sm" data-act="finDebtOpen" data-ty="بدهی" style="background:#e8a13c;color:#fff">− قرض گرفتم</button>
+        </span>
+      </div>
+      <div class="g3" id="debtTiles" style="margin-top:12px"></div>
+      <div class="jfilters" id="debtFilterPills"></div>
+      <div class="stack" id="debtList" style="margin-top:4px"></div>
+    </div>
+  </div>
+</section>
+
+
   <div class="stack">
     <div class="card">
       <div class="sec-h"><span class="sec-t" style="margin:0;font-size:15px" id="finTitle">حساب‌ها</span><span class="hint" id="finTotal"></span></div>
@@ -808,7 +1003,23 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 </section>
 
 <!-- ═══ کتابخانه ═══ -->
+<!-- ═══ کتابخانه من ═══ -->
 <section class="view" id="v-library">
+  <div class="stack">
+    <div class="card">
+      <div class="sec-h">
+        <span class="sec-t" style="margin:0;font-size:16px"><span id="libHeadIcon"></span> کتابخانه من</span>
+        <button class="btn sm" data-act="libAddOpen">＋ افزودن</button>
+      </div>
+      <div class="hint" style="margin-top:6px">کتاب‌ها، پادکست‌ها و فیلم‌هایی که می‌خوای ببینی یا دیدی — با یادداشت و امتیاز</div>
+      <div class="jfilters" id="libTypeFilters"></div>
+      <div class="hint num" id="libStatsLine" style="margin-bottom:10px"></div>
+      <div class="stack" id="libList"></div>
+    </div>
+  </div>
+</section>
+
+
   <div class="stack">
     <div class="sec-h"><span class="sec-t" style="margin:0">کتابخانه من</span><span class="hint" id="libStats"></span></div>
     <div class="hint">کتاب‌ها، پادکست‌ها و فیلم‌هایی که می‌خوای ببینی یا دیدی — با یادداشت و امتیاز.</div>
@@ -824,7 +1035,21 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 </section>
 
 <!-- ═══ برنامه هفتگی (جدول ثابت) ═══ -->
+<!-- ═══ برنامه هفتگی (جدول ثابت) ═══ -->
 <section class="view" id="v-table">
+  <div class="stack">
+    <div class="card">
+      <div class="sec-h">
+        <span class="sec-t" style="margin:0;font-size:16px"><span id="ttHeadIcon"></span> برنامه هفتگی</span>
+        <button class="btn sm" data-act="wkTableAddRow">＋ افزودن ردیف</button>
+      </div>
+      <div class="scrollx" style="margin-top:12px"><div id="ttWrap"></div></div>
+      <div class="hint" style="margin-top:10px">روی هر خانه بزن تا درس رو انتخاب کنی، روی ساعتِ ردیف تا تغییرش بدی</div>
+    </div>
+  </div>
+</section>
+
+
   <div class="card">
     <div class="sec-t" style="font-size:16px">برنامه هفتگی</div>
     <div class="hint" style="margin-bottom:10px">روی هر خانه بزن تا درس انتخاب کنی. روی ساعت بزن تا تغییرش بدی.</div>
@@ -890,7 +1115,7 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 
 <button id="pomoFab" title="پومودورو">◷</button>
 <div id="pomoPanel">
-  <div style="font-weight:900;text-align:center">پومودورو</div>
+  <div style="display:flex;align-items:center"><span style="font-weight:900">پومودورو</span><button class="del" id="pomoClose" style="margin-inline-start:auto">✕</button></div>
   <div id="pomoTime">25:00</div>
   <div class="hint" style="text-align:center" id="pomoCycleLabel">دور ۱ · ۰ جلسه امروز</div>
   <div class="cyc" id="pomoDots"></div>
@@ -899,11 +1124,12 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
     <button class="btn ghost sm" data-pmode="short">کوتاه</button>
     <button class="btn ghost sm" data-pmode="long">بلند</button>
   </div>
-  <div class="rowline"><span>ثبت زمان تمرکز در:</span><select id="pomoCatSel"></select></div>
+  <div style="margin-top:8px"><select id="pomoCatSel" style="width:100%"></select></div>
   <div style="display:flex;gap:8px;margin-top:10px">
     <button class="btn sm" id="pomoStart" style="flex:1">شروع</button>
-    <button class="btn ghost sm" id="pomoReset" style="flex:1">از نو</button>
+    <button class="btn ghost sm" id="pomoReset" style="flex:1">⟲</button>
   </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px;text-align:center"><div class="catmini"><div class="v num" id="pomoStatFocus">۲۵</div><div class="l">تمرکز</div></div><div class="catmini"><div class="v num" id="pomoStatShort">۵</div><div class="l">کوتاه</div></div><div class="catmini"><div class="v num" id="pomoStatLong">۱۵</div><div class="l">بلند</div></div></div>
 </div>
 <!-- ═══ مودال کار هفتگی جدید ═══ -->
 <div class="overlay" id="weeklyModal">
@@ -1031,6 +1257,125 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
       <button class="btn ghost" data-act="closeModal" data-m="confirmModal">انصراف</button>
     </div>
   </div>
+</div>
+
+
+<!-- ═══ مودال افزودن به کتابخانه ═══ -->
+<div class="overlay" id="libModal">
+  <form class="modalcard" id="libModalForm">
+    <div class="mtitle"><span id="lmHead">افزودن به کتابخانه</span><button class="del" type="button" data-act="closeModal" data-m="libModal">✕</button></div>
+    <div class="fld"><label>نوع</label><select id="lmType"><option>📚 کتاب</option><option>🎧 پادکست</option><option>🎬 فیلم</option></select></div>
+    <div class="fld"><label>عنوان</label><input id="lmTitle" placeholder="اسم کتاب/پادکست/فیلم"></div>
+    <div class="fld"><label>نویسنده / سازنده (اختیاری)</label><input id="lmCreator"></div>
+    <div class="fld"><label>وضعیت</label><select id="lmStatus"><option>می‌خوام ببینم/بخونم</option><option>در حال انجام</option><option>تمام شد</option></select></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="fld"><label>کل صفحه‌ها (اختیاری)</label><input id="lmTotal" type="number" min="0" placeholder="مثلاً ۳۲۰"></div>
+      <div class="fld"><label>الان صفحه‌ی چندم (اختیاری)</label><input id="lmCur" type="number" min="0" placeholder="مثلاً ۱۱۰"></div>
+    </div>
+    <div class="fld"><label>امتیاز (اختیاری)</label>
+      <div style="display:flex;align-items:center;gap:4px" id="lmStars"></div>
+    </div>
+    <div class="fld"><label>یادداشت (اختیاری)</label><textarea id="lmNote" rows="3" placeholder="نظرت، نکته‌ها، جمله‌های خوب..."></textarea></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn" type="submit">ذخیره ✓</button>
+      <button class="btn ghost" type="button" data-act="closeModal" data-m="libModal">انصراف</button>
+    </div>
+  </form>
+</div>
+
+<!-- ═══ مودال فاز جدید ═══ -->
+<div class="overlay" id="phaseModal">
+  <form class="modalcard" id="phaseModalForm" style="width:min(460px,100%)">
+    <div class="mtitle"><span id="phHead">فاز جدید</span><button class="del" type="button" data-act="closeModal" data-m="phaseModal">✕</button></div>
+    <div class="fld"><label>عنوان</label><input id="phTitle"></div>
+    <div class="fld"><label>بازه زمانی</label><input id="phRange" placeholder="مثلاً: مهر تا دی"></div>
+    <div class="fld"><label>توضیحات</label><textarea id="phDesc" rows="3"></textarea></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn" type="submit">ذخیره ✓</button>
+      <button class="btn ghost" type="button" data-act="closeModal" data-m="phaseModal">انصراف</button>
+    </div>
+  </form>
+</div>
+
+<!-- ═══ مودال ثبت تراکنش ═══ -->
+<div class="overlay" id="txModal">
+  <form class="modalcard" id="txModalForm">
+    <div class="mtitle"><span id="fmHead">ثبت خرج</span><button class="del" type="button" data-act="closeModal" data-m="txModal">✕</button></div>
+    <div class="fld"><label>مبلغ (تومان)</label><input id="fmAmt" inputmode="numeric" placeholder="مثلاً ۲۰۰,۰۰۰"></div>
+    <div class="fld"><label>دسته‌بندی</label><div class="jfilters" id="fmCats" style="margin-top:2px"></div></div>
+    <div class="fld"><label>شرح</label><input id="fmTitle" placeholder="مثلاً: خرید هفته"></div>
+    <div class="fld"><label>حساب</label><select id="fmAccount"></select></div>
+    <div class="fld"><label>توضیحات (اختیاری)</label><input id="fmDesc"></div>
+    <div class="fld"><label>تاریخ</label><input id="fmDate" type="date"></div>
+    <label style="display:flex;gap:8px;align-items:flex-start;background:var(--soft);border-radius:13px;padding:10px 12px;font-size:12.5px;cursor:pointer">
+      <input type="checkbox" id="fmRepeat" style="width:16px;height:16px;margin-top:2px">
+      <span><b>هر ماه تکرار شود (هزینه ثابت)</b><br><span class="hint">مثل اجاره، اشتراک... هر ماه در همین روز خودکار ثبت می‌شه</span></span>
+    </label>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button class="btn" type="submit">ذخیره ✓</button>
+      <button class="btn ghost" type="button" data-act="closeModal" data-m="txModal">انصراف</button>
+    </div>
+  </form>
+</div>
+
+<!-- ═══ مودال انتقال بین حساب‌ها ═══ -->
+<div class="overlay" id="transferModal">
+  <form class="modalcard" id="transferModalForm">
+    <div class="mtitle"><span>انتقال بین حساب‌ها</span><button class="del" type="button" data-act="closeModal" data-m="transferModal">✕</button></div>
+    <div class="fld"><label>مبلغ (تومان)</label><input id="trAmt" inputmode="numeric" placeholder="مثلاً ۵۰۰,۰۰۰"></div>
+    <div class="fld"><label>از حساب</label><select id="trFrom"></select></div>
+    <div class="fld"><label>به حساب</label><select id="trTo"></select></div>
+    <div class="fld"><label>توضیحات (اختیاری)</label><input id="trDesc"></div>
+    <div class="fld"><label>تاریخ</label><input id="trDate" type="date"></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn" type="submit">ثبت انتقال ✓</button>
+      <button class="btn ghost" type="button" data-act="closeModal" data-m="transferModal">انصراف</button>
+    </div>
+  </form>
+</div>
+
+<!-- ═══ مودال حساب جدید/ویرایش ═══ -->
+<div class="overlay" id="accountModal">
+  <form class="modalcard" id="accountModalForm">
+    <div class="mtitle"><span id="acHead">حساب جدید</span><button class="del" type="button" data-act="closeModal" data-m="accountModal">✕</button></div>
+    <div class="fld"><label>نام حساب</label><input id="acName" placeholder="مثلاً: نقدی، بانک ملت، کیف پول"></div>
+    <div class="fld"><label>موجودی اولیه (تومان)</label><input id="acBal" inputmode="numeric" placeholder="۰"><div class="hint" style="margin-top:3px">موجودی قبل از اولین تراکنش</div></div>
+    <div class="fld"><label>آیکون</label><div class="icongrid2" id="acIcons"></div></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn" type="submit">ذخیره ✓</button>
+      <button class="btn ghost" type="button" data-act="closeModal" data-m="accountModal">انصراف</button>
+    </div>
+  </form>
+</div>
+
+<!-- ═══ مودال قرض ═══ -->
+<div class="overlay" id="debtModal">
+  <form class="modalcard" id="debtModalForm">
+    <div class="mtitle"><span id="dbHead">قرض دادم (طلب)</span><button class="del" type="button" data-act="closeModal" data-m="debtModal">✕</button></div>
+    <div class="fld"><label>طرف حساب</label><input id="dbWho" placeholder="مثلاً: علی"></div>
+    <div class="fld"><label>مبلغ (تومان)</label><input id="dbAmt" inputmode="numeric" placeholder="مثلاً ۵۰۰,۰۰۰"></div>
+    <div class="fld"><label>حساب</label><select id="dbAccount"></select></div>
+    <div class="fld"><label>توضیحات (اختیاری)</label><input id="dbDesc"></div>
+    <div class="fld"><label>تاریخ</label><input id="dbDate" type="date"></div>
+    <div class="fld"><label>مهلت بازپرداخت (اختیاری)</label><input id="dbDeadline" type="date"></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn" type="submit">ذخیره ✓</button>
+      <button class="btn ghost" type="button" data-act="closeModal" data-m="debtModal">انصراف</button>
+    </div>
+  </form>
+</div>
+
+<!-- ═══ مودال بودجه دسته ═══ -->
+<div class="overlay" id="budgetModal">
+  <form class="modalcard" id="budgetModalForm" style="width:min(440px,100%)">
+    <div class="mtitle"><span>تنظیم بودجه</span><button class="del" type="button" data-act="closeModal" data-m="budgetModal">✕</button></div>
+    <div class="fld"><label>دسته</label><select id="bgCat"></select></div>
+    <div class="fld"><label>سقف خرج ماهانه (تومان)</label><input id="bgCap" inputmode="numeric" placeholder="مثلاً ۳,۰۰۰,۰۰۰"></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn" type="submit">ذخیره ✓</button>
+      <button class="btn ghost" type="button" data-act="closeModal" data-m="budgetModal">انصراف</button>
+    </div>
+  </form>
 </div>
 
 
@@ -1377,7 +1722,7 @@ const TABS=[
   {id:'history',n:'تاریخچه'},{id:'finance',n:'مالی'},{id:'library',n:'کتابخانه'},{id:'table',n:'برنامه هفتگی'},{id:'settings',n:'تنظیمات'},
 ];
 let CUR='dash';
-let UI={weekOff:0,weekView:'table',weekListOpen:null,monthOff:0,monthTypes:null,monthDone:'all',habitMonthOff:0,habitFilter:'همه',goalType:'همه',goalStatus:'فعال',goalSort:'deadline',goalSortDir:1,openGoals:[],openSubs:[],openInit:false,habitModalIcon:'★',habitModalPerDay:'یک بار در روز',heatMode:'hours',calOpen:new Set(),weekDayDetail:null,expanded:new Set(),showTags:false,showCats:false,diaryFilter:'همه',diaryCat:'همه‌ی دسته‌ها',diarySearch:'',catOff:0,catModal:null};
+let UI={libType:'همه',histFilter:'همه روزها',histOpen:[],finOff:0,finTxFilter:'همه',finTxSearch:'',finTrendOff:0,debtFilter:'باز',journalType:'همه',journalCat:'همه‌ی دسته‌ها',journalTag:'همه',journalSearch:'',statsRange:'هفته',statsOff:0,statsCatOpen:[],roadOpen:null,weekOff:0,weekView:'table',weekListOpen:null,monthOff:0,monthTypes:null,monthDone:'all',habitMonthOff:0,habitFilter:'همه',goalType:'همه',goalStatus:'فعال',goalSort:'deadline',goalSortDir:1,openGoals:[],openSubs:[],openInit:false,habitModalIcon:'★',habitModalPerDay:'یک بار در روز',heatMode:'hours',calOpen:new Set(),weekDayDetail:null,expanded:new Set(),showTags:false,showCats:false,diaryFilter:'همه',diaryCat:'همه‌ی دسته‌ها',diarySearch:'',catOff:0,catModal:null};
 
 /* ═══ رندر ═══ */
 function renderAll(){
@@ -3169,6 +3514,844 @@ $('#habitTargetForm').addEventListener('submit',e=>{
   save();
 });
 
+/* ── کتابخانه من ── */
+const dmin=(a,b)=>a<b?a:b;
+let LMEDIT={id:null,rate:0};
+function libTypeIcon(t){return (t||'').includes('پادکست')?'🎧':(t||'').includes('فیلم')?'🎬':'📚';}
+function libNormStatus(s){return s==='می‌خوام'?'می‌خوام ببینم/بخونم':(s||'می‌خوام ببینم/بخونم');}
+function renderLibrary(){
+  $('#libHeadIcon').innerHTML=ic('book');
+  const types=['همه','کتاب','پادکست','فیلم'];
+  $('#libTypeFilters').innerHTML=types.map(t=>`<button class="fpill ${UI.libType===t?'on':''}" data-act="libTypeFilter" data-f="${t}">${t==='همه'?'همه':libTypeIcon(t)+' '+t} <span class="num">${fa(t==='همه'?S.library.length:S.library.filter(l=>(l.type||'').includes(t)).length)}</span></button>`).join('');
+  const doneBooks=S.library.filter(l=>(l.type||'').includes('کتاب')&&libNormStatus(l.status)==='تمام شد').length;
+  const reading=S.library.filter(l=>libNormStatus(l.status)==='در حال انجام').length;
+  $('#libStatsLine').textContent='امسال '+fa(doneBooks)+' کتاب تموم شده · الان در حال انجام '+fa(reading)+' مورد';
+  const list=(UI.libType==='همه'?S.library:S.library.filter(l=>(l.type||'').includes(UI.libType)));
+  $('#libList').innerHTML=list.length?list.map(l=>{
+    const eps=l.episodes||[];
+    const epDone=eps.filter(e=>e.done).length;
+    const st=libNormStatus(l.status);
+    const prog=l.total?Math.min(100,Math.round((l.cur||0)/l.total*100)):0;
+    return `<div class="libitem">
+      <div class="sec-h">
+        <span class="libico">${libTypeIcon(l.type)}</span>
+        <div style="flex:1;min-width:0">
+          <div style="font-weight:900">${l.t}</div>
+          ${l.creator?`<div class="hint">${l.creator}</div>`:''}
+        </div>
+        <span class="chips" style="margin:0">
+          <button class="iconbtn" data-act="libEdit" data-id="${l.id}" title="ویرایش"><span class="ic">${IC.edit}</span></button>
+          <button class="iconbtn" data-act="delLib" data-id="${l.id}" title="حذف"><span class="ic">${IC.trash}</span></button>
+        </span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px">
+        <span class="chip cat">${l.type}</span>
+        <select data-act-ch="libStatus2" data-id="${l.id}" style="padding:3px 8px;font-size:12px">${['می‌خوام ببینم/بخونم','در حال انجام','تمام شد'].map(s=>`<option ${st===s?'selected':''}>${s}</option>`).join('')}</select>
+        ${l.rating?`<span>${Array.from({length:5},(_,i)=>`<span style="color:${i<l.rating?'#f0b429':'#ddd3c0'}">★</span>`).join('')}</span>`:''}
+        ${l.total?`<span class="chip num">صفحه‌ی ${fa(l.cur||0)} از ${fa(l.total)}</span>`:''}
+        ${eps.length?`<span class="chip num">${fa(epDone)}/${fa(eps.length)} قسمت</span>`:''}
+      </div>
+      ${l.total?`<div class="pbar" style="margin-top:8px"><i style="width:${prog}%"></i></div>`:''}
+      ${l.note?`<div class="hint" style="margin-top:6px">${l.note}</div>`:''}
+      ${eps.length?`<div style="margin-top:8px">${eps.map((e,ei)=>`<div class="subgoal" style="padding:5px 2px"><span class="chk ${e.done?'on':''}" data-act="libEpToggle" data-id="${l.id}" data-i="${ei}">✔</span><span class="${e.done?'done':''}" style="flex:1">${e.t}</span><button class="del" data-act="libEpDel" data-id="${l.id}" data-i="${ei}">✕</button></div>`).join('')}</div>`:''}
+      ${((l.type||'').includes('پادکست')||(l.type||'').includes('فیلم'))?`<button class="btn ghost sm" data-act="libEpAdd" data-id="${l.id}" style="width:100%;margin-top:8px;border-style:dashed">＋ افزودن قسمت‌ها</button>`:''}
+    </div>`;
+  }).join(''):'<div class="empty">موردی در این فیلتر نیست — با «افزودن» اضافه کن</div>';
+}
+function renderLmStars(){
+  $('#lmStars').innerHTML=Array.from({length:5},(_,i)=>`<button type="button" data-act="lmStar" data-i="${i+1}" style="background:none;border:none;font-size:22px;cursor:pointer;color:${i<LMEDIT.rate?'#f0b429':'#ddd3c0'}">★</button>`).join('')+(LMEDIT.rate?`<button type="button" data-act="lmStar" data-i="0" style="background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer;margin-inline-start:6px">پاک کن</button>`:'');
+}
+function openLibModal(id){
+  LMEDIT.id=id||null;
+  const l=id?S.library.find(x=>x.id===id):null;
+  $('#lmHead').textContent=l?'ویرایش':'افزودن به کتابخانه';
+  $('#lmType').value=l?(l.type||'📚 کتاب'):'📚 کتاب';
+  $('#lmTitle').value=l?l.t:'';
+  $('#lmCreator').value=l?(l.creator||''):'';
+  $('#lmStatus').value=l?libNormStatus(l.status):'می‌خوام ببینم/بخونم';
+  $('#lmTotal').value=l?(l.total||''):'';
+  $('#lmCur').value=l?(l.cur||''):'';
+  LMEDIT.rate=l?(l.rating||0):0;
+  $('#lmNote').value=l?(l.note||''):'';
+  renderLmStars();
+  $('#libModal').classList.add('open');
+  setTimeout(()=>$('#lmTitle').focus(),60);
+}
+$('#libModalForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const t=$('#lmTitle').value.trim();
+  if(!t){toast('عنوان رو بنویس');return;}
+  const data={
+    t,type:$('#lmType').value,creator:$('#lmCreator').value.trim(),
+    status:$('#lmStatus').value,total:parseInt($('#lmTotal').value)||null,
+    cur:parseInt($('#lmCur').value)||0,rating:LMEDIT.rate,note:$('#lmNote').value.trim(),
+  };
+  if(LMEDIT.id){
+    const l=S.library.find(x=>x.id===LMEDIT.id);
+    if(l){Object.assign(l,data);toast('به‌روزرسانی شد');}
+  }else{
+    S.library.unshift({id:'l'+Date.now(),episodes:[],...data});
+    toast('به کتابخانه اضافه شد');
+  }
+  closeModalById('libModal');
+  save();
+});
+document.addEventListener('change',e=>{
+  const sel=e.target.closest('[data-act-ch="libStatus2"]');
+  if(!sel)return;
+  const l=S.library.find(x=>x.id===sel.dataset.id);
+  if(l){l.status=sel.value;save();}
+});
+
+/* ── نقشه راه ── */
+function renderRoad(){
+  $('#roadHeadIcon').innerHTML=ic('flag');
+  if(!UI.roadOpen)UI.roadOpen=S.roadmap.map((_,i)=>i);
+  $('#roadWrap').innerHTML=S.roadmap.map((ph,pi)=>{
+    const items=ph.items||[];
+    const done=items.filter(i=>i.done).length;
+    const pct=items.length?Math.round(done/items.length*100):0;
+    const open=UI.roadOpen.includes(pi);
+    return `<div class="phase2">
+      <div class="sec-h">
+        <span class="ic sm" style="color:var(--muted)">${IC.grip||'⋮⋮'}</span>
+        <span style="font-weight:900">${ph.t}</span>
+        ${ph.range?`<span class="chip num">${ph.range}</span>`:''}
+        <span class="hint num" style="margin:0">${fa(done)}/${fa(items.length)} · ${fa(pct)}٪</span>
+        <span style="margin-inline-start:auto;display:flex;gap:6px">
+          <button class="iconbtn" data-act="phaseEdit" data-i="${pi}" title="ویرایش"><span class="ic">${IC.edit}</span></button>
+          <button class="iconbtn" data-act="delPhase" data-i="${pi}" title="حذف"><span class="ic">${IC.trash}</span></button>
+          <button class="chevbtn" data-act="roadCollapse" data-i="${pi}">${open?'▾':'‹'}</button>
+        </span>
+      </div>
+      ${ph.desc?`<div class="hint" style="margin:4px 0">${ph.desc}</div>`:''}
+      <div class="pbar" style="margin:6px 0 8px"><i style="width:${pct}%"></i></div>
+      ${open?items.map((it,ii)=>`<div class="subgoal" data-act="roadItem" data-p="${pi}" data-i="${ii}"><span class="chk ${it.done?'on':''}">✔</span><span class="${it.done?'done':''}">${it.t}</span><button class="del" data-act="delRoadItem" data-p="${pi}" data-i="${ii}" style="margin-inline-start:auto">✕</button></div>`).join(''):''}
+      ${open?`<form class="f" data-roadform2="${pi}" style="border:none;padding-top:8px"><input placeholder="قدم تازه..." data-roadinput2 style="flex:1;min-width:150px"><button class="btn ghost sm" type="submit">＋</button></form>`:''}
+    </div>`;
+  }).join('')||'<div class="empty">فازی نیست — با «فاز جدید» شروع کن</div>';
+  document.querySelectorAll('[data-roadform2]').forEach(f=>{
+    f.onsubmit=e=>{
+      e.preventDefault();
+      const inp=f.querySelector('[data-roadinput2]');
+      const t=inp.value.trim();if(!t)return;
+      const ph=S.roadmap[+f.dataset.roadform2];
+      ph.items=ph.items||[];
+      ph.items.push({t,done:false});
+      save();
+    };
+  });
+}
+let PHEDIT={i:null};
+function openPhaseModal(i){
+  PHEDIT.i=(i==null?null:i);
+  const ph=i!=null?S.roadmap[i]:null;
+  $('#phHead').textContent=ph?'ویرایش فاز':'فاز جدید';
+  $('#phTitle').value=ph?ph.t:'';
+  $('#phRange').value=ph?(ph.range||''):'';
+  $('#phDesc').value=ph?(ph.desc||''):'';
+  $('#phaseModal').classList.add('open');
+  setTimeout(()=>$('#phTitle').focus(),60);
+}
+$('#phaseModalForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const t=$('#phTitle').value.trim();
+  if(!t){toast('عنوان فاز رو بنویس');return;}
+  const data={t,range:$('#phRange').value.trim(),desc:$('#phDesc').value.trim()};
+  if(PHEDIT.i!=null){
+    Object.assign(S.roadmap[PHEDIT.i],data);
+    toast('فاز به‌روزرسانی شد');
+  }else{
+    S.roadmap.push({items:[],...data});
+    if(!UI.roadOpen)UI.roadOpen=[];
+    UI.roadOpen.push(S.roadmap.length-1);
+    toast('فاز اضافه شد');
+  }
+  closeModalById('phaseModal');
+  save();
+});
+
+/* ── برنامه هفتگی (جدول ثابت) ── */
+function ttEnsure(){
+  if(!S.ttRows||!S.ttRows.length){
+    S.ttRows=[{time:'09:00-09:30'},{time:'09:45-11:15'},{time:'11:00-13:00'},{time:'14:00-15:30'},{time:'15:45-17:15'}];
+    if(!S.timetable)S.timetable={};
+    const seed={'0:0':'آمار','1:0':'ریاضی ۲','2:1':'آمار','3:2':'اقتصاد خرد','4:3':'ریاضی ۲'};
+    Object.keys(seed).forEach(k=>{if(!S.timetable[k])S.timetable[k]=seed[k];});
+    try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+  }
+  if(!S.timetable)S.timetable={};
+}
+const TT_COLORS=['#f6c6d4','#f9dc7a','#bfe3cd','#aecfee','#dccdf5','#f7cfa9','#a9dede','#f3b8b8','#c9e7a8'];
+function ttColor(txt){
+  let h=0;txt=String(txt||'');
+  for(let i=0;i<txt.length;i++)h=(h*31+txt.charCodeAt(i))>>>0;
+  return TT_COLORS[h%TT_COLORS.length];
+}
+function renderTable(){
+  $('#ttHeadIcon').innerHTML=ic('cal');
+  ttEnsure();
+  let html='<div class="tt2grid"><div class="hd">ساعت</div>'+JDAYS.map(n=>`<div class="hd">${n}</div>`).join('');
+  S.ttRows.forEach((r,si)=>{
+    html+=`<div class="tm2 num" data-act="wkTableTime" data-i="${si}" title="تغییر ساعت">${r.time}</div>`;
+    for(let d=0;d<7;d++){
+      const v=S.timetable[d+':'+si]||'';
+      html+=`<div class="slot2 ${v?'filled':''}" ${v?`style="background:${ttColor(v)}"`:''} data-act="wkTableCell" data-d="${d}" data-s="${si}">${v||'—'}</div>`;
+    }
+  });
+  html+='</div>';
+  $('#ttWrap').innerHTML=html;
+}
+
+/* ── تاریخچه ── */
+function renderHistory(){
+  $('#histHeadIcon').innerHTML=ic('clock');
+  const sel=$('#histFilterSel');
+  if(sel&&document.activeElement!==sel)sel.value=UI.histFilter||'همه روزها';
+  const f=UI.histFilter||'همه روزها';
+  const notes={};
+  diaryEntries().forEach(e=>{notes[e.date]=e;});
+  const months=[];
+  let cur=null;
+  for(let off=0;off<365;off++){
+    const d=addDays(TODAY,-off);
+    const j=jparts(parseISO(d));
+    const key=j.y+'-'+j.m;
+    if(!cur||cur.key!==key){cur={key,y:j.y,m:j.m,days:[]};months.push(cur);}
+    cur.days.push(d);
+  }
+  if(!UI.histOpen)UI.histOpen=[];
+  let html='';
+  months.forEach((mo,mi)=>{
+    const actDays=mo.days.filter(d=>histEntry(d).totalMin>0).length;
+    const mins=mo.days.reduce((a,d)=>a+histEntry(d).totalMin,0);
+    const xp=mo.days.reduce((a,d)=>a+histEntry(d).xp,0);
+    const filtered=mo.days.filter(d=>{
+      const e=histEntry(d);
+      const rest=!!(S.restDays&&S.restDays[d]);
+      if(f==='فقط روزهای فعال')return e.totalMin>0;
+      if(f==='فقط Free Day ها')return rest;
+      if(f==='فقط ناتمام')return !rest&&e.totalMin===0;
+      return true;
+    });
+    const isCur=mi===0;
+    const open=isCur||UI.histOpen.includes(mo.key);
+    if(!isCur){
+      html+=`<div class="histmonth" data-act="histMonthToggle" data-k="${mo.key}">
+        <div class="sec-h"><span style="font-weight:900">${JMONTHS[mo.m-1]} <span class="num">${fa(mo.y)}</span></span><span class="hint num" style="margin:0">${fa(mo.days.length)} روز · ${fa(actDays)} فعال · ${faDur(mins)} · XP ${fa(xp)} ${open?'▴':'⌄'}</span></div>
+      </div>`;
+    }
+    if(open){
+      html+=filtered.length?filtered.map(d=>{
+        const e=histEntry(d);
+        const nt=notes[d];
+        const rest=!!(S.restDays&&S.restDays[d]);
+        const stars=nt?(nt.stars||0):(e.stars||0);
+        const sleep=nt&&nt.sleep?nt.sleep:(e.sleep?String(e.sleep):'');
+        const note=nt?(nt.tx||''):(e.note||'');
+        const jp=jparts(parseISO(d));
+        return `<div class="histrow" data-act="histDayGo" data-d="${d}">
+          <div class="sec-h">
+            <span style="font-weight:900">${jwd(d)} <span class="num">${fa(jp.d)} ${JMONTHS[jp.m-1]} ${fa(jp.y)}</span></span>
+            <span class="hint num" style="margin:0">${stars?Array.from({length:5},(_,i)=>`<span style="color:${i<stars?'#f0b429':'#ddd3c0'}">★</span>`).join(''):''}${sleep?' · ☾ '+fa(sleep):''}${e.totalMin?' · ◷ '+faDur(e.totalMin):''}${e.xp?' · XP '+fa(e.xp):''}</span>
+          </div>
+          ${rest?'<span class="chip soon" style="margin-top:6px">Free Day</span>':''}
+          ${note?`<div style="font-size:13px;margin-top:6px">${note}</div>`:''}
+          ${nt&&((nt.tags&&nt.tags.length)||(nt.cats&&nt.cats.length))?`<div class="notecat">${(nt.cats||[]).map(c=>`<span class="chip">${c}</span>`).join('')}${(nt.tags||[]).map(t=>`<span class="chip cat">${t}</span>`).join('')}</div>`:''}
+        </div>`;
+      }).join(''):'<div class="empty">روزی در این فیلتر نیست</div>';
+    }
+  });
+  $('#historyWrap').innerHTML=html;
+}
+document.addEventListener('change',e=>{
+  if(e.target.id==='histFilterSel'){UI.histFilter=e.target.value;renderHistory();}
+});
+
+/* ── دفترچه‌ی من (تب) ── */
+function renderJournal(){
+  $('#journalHeadIcon').innerHTML=ic('book');
+  const types=['همه','روزانه','هفتگی','ماهانه'];
+  $('#journalTypeFilters').innerHTML=types.map(t=>{
+    const n=t==='همه'?diaryEntries().length:diaryEntries().filter(e=>e.type===t).length;
+    return `<button class="fpill ${UI.journalType===t?'on':''}" data-act="journalTypeFilter" data-f="${t}">${t} <span class="num">${fa(n)}</span></button>`;
+  }).join('');
+  const allCats=['همه‌ی دسته‌ها'];
+  diaryEntries().forEach(e=>(e.cats||[]).forEach(c=>{if(!allCats.includes(c))allCats.push(c);}));
+  effCats().forEach(c=>{if(!allCats.includes(c.n))allCats.push(c.n);});
+  $('#journalCatFilters').innerHTML=allCats.map(cn=>`<button class="fpill ${UI.journalCat===cn?'on':''}" data-act="journalCatFilter" data-c="${cn}">${cn}</button>`).join('');
+  const allTags=['همه'];
+  diaryEntries().forEach(e=>(e.tags||[]).forEach(t=>{if(!allTags.includes(t))allTags.push(t);}));
+  $('#journalTagFilters').innerHTML=allTags.map(t=>`<button class="fpill ${UI.journalTag===t?'on':''}" data-act="journalTagFilter" data-t="${t}">${t==='همه'?'همه‌ی تگ‌ها':t}</button>`).join('');
+  const q=(UI.journalSearch||'').trim();
+  let list=diaryEntries();
+  if(UI.journalType&&UI.journalType!=='همه')list=list.filter(e=>e.type===UI.journalType);
+  if(UI.journalCat&&UI.journalCat!=='همه‌ی دسته‌ها')list=list.filter(e=>(e.cats||[]).includes(UI.journalCat));
+  if(UI.journalTag&&UI.journalTag!=='همه')list=list.filter(e=>(e.tags||[]).includes(UI.journalTag));
+  if(q)list=list.filter(e=>(e.tx+' '+(e.tags||[]).join(' ')+' '+(e.cats||[]).join(' ')).includes(q));
+  const groups={};
+  list.forEach(e=>{const j=jparts(parseISO(e.date));const k=JMONTHS[j.m-1]+' '+fa(j.y);if(!groups[k])groups[k]=[];groups[k].push(e);});
+  $('#journalList').innerHTML=Object.keys(groups).length?Object.keys(groups).map(k=>`
+    <div class="sec-t" style="font-size:13.5px;margin-top:16px">${k} <span class="hint num">${fa(groups[k].length)} نوشته</span></div>
+    ${groups[k].map(e=>`<div class="jentry" data-act="diaryEntry" data-d="${e.date}">
+      <div class="jhead">
+        <span class="chip cat">${e.type}</span>
+        <span class="num" style="font-weight:800">${jd(e.date)}</span>
+        ${e.stars?Array.from({length:5},(_,i)=>`<span style="color:${i<e.stars?'#f0b429':'#ddd3c0'}">★</span>`).join(''):''}
+        ${e.sleep?`<span class="chip num">خواب: ${fa(e.sleep)}</span>`:''}
+        <span class="hint" style="margin-inline-start:auto">‹</span>
+      </div>
+      <div style="margin-top:8px;font-size:13.5px">${e.tx||'<span class="hint">—</span>'}</div>
+      ${(e.tags&&e.tags.length)||(e.cats&&e.cats.length)?`<div class="notecat">${(e.cats||[]).map(c=>`<span class="chip">${c}</span>`).join('')}${(e.tags||[]).map(t=>`<span class="chip cat">${t}</span>`).join('')}</div>`:''}
+    </div>`).join('')}`).join('')
+  :'<div class="empty" style="margin-top:14px">نوشته‌ای پیدا نشد</div>';
+}
+document.addEventListener('input',e=>{
+  if(e.target.id==='journalSearch'){UI.journalSearch=e.target.value;renderJournal();}
+  if(e.target.id==='finTxSearch'){UI.finTxSearch=e.target.value;renderFinance();}
+});
+
+/* ── مالی ── */
+function finAccounts(){
+  const F=S.finance;
+  if(!Array.isArray(F.accounts)){
+    const old=F.accounts||{};
+    F.accounts=[
+      {id:'main',name:'حساب اصلی',bal:+old.main||0,icon:'🏦',primary:true},
+      {id:'saving',name:'پس‌انداز',bal:+old.saving||0,icon:'🐷'},
+    ];
+    try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+  }
+  if(!F.accounts.length)F.accounts=[{id:'main',name:'حساب اصلی',bal:0,icon:'🏦',primary:true}];
+  return F.accounts;
+}
+function finAccById(id){return finAccounts().find(a=>a.id===id)||finAccounts().find(a=>a.name===id);}
+function finAccName(id){const a=finAccById(id);return a?a.name:(id||'حساب اصلی');}
+function finPrimaryId(){const a=finAccounts().find(x=>x.primary)||finAccounts()[0];return a?a.id:'main';}
+function finApplyTx(t,dir){
+  const a=finAccById(t.account)||finAccounts()[0];
+  if(!a)return;
+  a.bal=(a.bal||0)+(t.ty==='in'?t.amt:-t.amt)*dir;
+}
+function parseAmt(s){
+  s=String(s||'').replace(/[۰-۹]/g,ch=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(ch)).replace(/[^\d]/g,'');
+  return s?parseInt(s,10):0;
+}
+const FIN_CATS_OUT=['خوراک','حمل‌ونقل','اجاره','تفریح','ورزش','آموزش','حقوق','بیمه','خرید','سایر'];
+const FIN_CATS_IN=['حقوق','پروژه','فریلنس','هدیه','سرمایه‌گذاری','سایر'];
+function finCats(ty){
+  const F=S.finance;
+  if(!F.extraCats)F.extraCats=[];
+  return [...(ty==='in'?FIN_CATS_IN:FIN_CATS_OUT),...F.extraCats];
+}
+function finMaterializeRepeats(){
+  const F=S.finance;
+  if(!F.repTpl||!F.repTpl.length)return;
+  let changed=false;
+  const cur=jparts(parseISO(TODAY));
+  F.repTpl.forEach(tpl=>{
+    const st=jparts(parseISO(tpl.date));
+    const off=(cur.y-st.y)*12+(cur.m-st.m);
+    for(let i=1;i<=off&&i<36;i++){
+      const mr=jalaliMonthOffset(tpl.date,i);
+      const key=tpl.id+'|'+mr.year+'-'+mr.month;
+      if(F.tx.some(x=>x.repKey===key))continue;
+      const day=Math.min(tpl.day||1,mr.days.length);
+      const date=mr.days[day-1];
+      if(date>TODAY)continue;
+      const tx={id:'tx'+key.replace(/[^a-z0-9]/gi,''),t:tpl.t,cat:tpl.cat,ty:tpl.ty,amt:tpl.amt,date,account:tpl.account,desc:tpl.desc||'',repKey:key};
+      F.tx.push(tx);
+      finApplyTx(tx,1);
+      changed=true;
+    }
+  });
+  if(changed){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+}
+const FIN_COLORS=['#3ba770','#6ea8dd','#e8a13c','#e0526e','#7a6ff0','#4db6ac','#d65d9e','#f0b429','#5b8def','#8a7f8d'];
+function finDonutHTML(txs,ty){
+  const g={};
+  txs.filter(t=>t.ty===ty).forEach(t=>{g[t.cat]=(g[t.cat]||0)+t.amt;});
+  const entries=Object.entries(g).sort((a,b)=>b[1]-a[1]);
+  const tot=entries.reduce((a,e)=>a+e[1],0);
+  if(!tot)return '<div class="empty">موردی نیست</div>';
+  const R=42,C=2*Math.PI*R;
+  let cum=0;
+  const segs=entries.map((e,i)=>{
+    const len=e[1]/tot*C;
+    const s=`<circle cx="55" cy="55" r="${R}" fill="none" stroke="${FIN_COLORS[i%FIN_COLORS.length]}" stroke-width="15" stroke-dasharray="${len.toFixed(1)} ${(C-len).toFixed(1)}" stroke-dashoffset="${(-cum).toFixed(1)}"/>`;
+    cum+=len;
+    return s;
+  }).join('');
+  const legend=entries.map((e,i)=>`<div style="display:flex;gap:7px;align-items:center;font-size:12px;padding:2.5px 0"><span class="dotc" style="background:${FIN_COLORS[i%FIN_COLORS.length]}"></span><span style="font-weight:700">${e[0]}</span><span class="hint num" style="margin-inline-start:auto">${faNum(e[1])} · ${fa(Math.round(e[1]/tot*100))}٪</span></div>`).join('');
+  return `<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px"><div class="donutwrap"><svg viewBox="0 0 110 110" width="118" height="118">${segs}</svg><div class="donutctr"><b class="num" style="font-size:13px">${faNum(tot)}</b><span class="hint" style="font-size:10px">تومان</span></div></div><div style="flex:1;min-width:150px">${legend}</div></div>`;
+}
+function renderFinance(){
+  finAccounts();
+  finMaterializeRepeats();
+  $('#finHeadIcon').innerHTML=ic('wallet');
+  $('#finBudgetIcon').innerHTML=ic('target');
+  $('#finTxIcon').innerHTML=ic('swap');
+  $('#debtHeadIcon').innerHTML=ic('hand');
+  const F=S.finance;
+  const mr=jalaliMonthOffset(TODAY,UI.finOff||0);
+  $('#finMonthLabel').textContent=JMONTHS[mr.month-1]+' '+fa(mr.year);
+  const cur=jparts(parseISO(TODAY));
+  const ms=$('#finMonthSel'),ys=$('#finYearSel');
+  if(ms&&document.activeElement!==ms)ms.innerHTML=JMONTHS.map((n,i)=>`<option value="${i+1}" ${i+1===mr.month?'selected':''}>${n}</option>`).join('');
+  if(ys&&document.activeElement!==ys)ys.innerHTML=[cur.y-1,cur.y,cur.y+1].map(y=>`<option value="${y}" ${y===mr.year?'selected':''}>${fa(y)}</option>`).join('');
+  const accs=finAccounts();
+  const total=accs.reduce((a,x)=>a+(x.bal||0),0);
+  $('#finTotalLbl').textContent=faMoney(total);
+  $('#finAccounts').innerHTML=accs.map(a=>`<div class="accitem">
+    <div style="display:flex;align-items:center;gap:10px">
+      <span class="accico">${a.icon||'💳'}</span>
+      <div style="flex:1;min-width:0"><div style="font-weight:900">${a.name}</div></div>
+      <b class="num" style="font-size:15px">${faMoney(a.bal||0)}</b>
+      <span class="chips" style="margin:0">
+        <button class="iconbtn" data-act="finAccPrimary" data-id="${a.id}" title="حساب اصلی" style="color:${a.primary?'#f0b429':'inherit'}">★</button>
+        <button class="iconbtn" data-act="finAccEdit" data-id="${a.id}" title="ویرایش"><span class="ic">${IC.edit}</span></button>
+        <button class="iconbtn" data-act="finAccDel" data-id="${a.id}" title="حذف"><span class="ic">${IC.trash}</span></button>
+      </span>
+    </div></div>`).join('')||'<div class="empty">حسابی نیست</div>';
+  const inMonth=d=>{const j=jparts(parseISO(d));return j.y===mr.year&&j.m===mr.month;};
+  const mtx=F.tx.filter(t=>inMonth(t.date));
+  const inc=mtx.filter(t=>t.ty==='in').reduce((a,t)=>a+t.amt,0);
+  const exp=mtx.filter(t=>t.ty==='out').reduce((a,t)=>a+t.amt,0);
+  $('#finTiles').innerHTML=`
+    <div class="stat"><div class="big num" style="color:#2e9e62">${faNum(inc)}</div><div class="lbl">درآمد این ماه</div></div>
+    <div class="stat"><div class="big num" style="color:#d9534f">${faNum(exp)}</div><div class="lbl">خرج این ماه</div></div>
+    <div class="stat"><div class="big num" style="color:${inc-exp>=0?'#2e9e62':'#d9534f'}">${faNum(inc-exp)}</div><div class="lbl">مانده این ماه</div></div>`;
+  $('#finDonutIn').innerHTML=finDonutHTML(mtx,'in');
+  $('#finDonutOut').innerHTML=finDonutHTML(mtx,'out');
+  const endOff=(UI.finOff||0)+(UI.finTrendOff||0);
+  const tMonths=[];
+  for(let i=5;i>=0;i--)tMonths.push(jalaliMonthOffset(TODAY,endOff-i));
+  $('#finTrendLabel').textContent='· '+JMONTHS[tMonths[0].month-1]+' تا '+JMONTHS[tMonths[5].month-1]+' '+fa(mr.year);
+  const tData=tMonths.map(mm=>{
+    const tt=F.tx.filter(t=>{const j=jparts(parseISO(t.date));return j.y===mm.year&&j.m===mm.month;});
+    return{mm,inc:tt.filter(t=>t.ty==='in').reduce((a,t)=>a+t.amt,0),exp:tt.filter(t=>t.ty==='out').reduce((a,t)=>a+t.amt,0)};
+  });
+  const tMax=Math.max(1,...tData.flatMap(x=>[x.inc,x.exp]));
+  $('#finTrendChart').innerHTML=`<div style="display:flex;justify-content:space-around;align-items:flex-end">${tData.map(x=>`<div style="display:flex;flex-direction:column;align-items:center;gap:2px"><div style="display:flex;align-items:flex-end;gap:3px;height:120px"><div class="tbar" style="height:${Math.max(2,x.inc/tMax*100)}%;background:#3ba770" title="درآمد ${JMONTHS[x.mm.month-1]}: ${faMoney(x.inc)}"></div><div class="tbar" style="height:${Math.max(2,x.exp/tMax*100)}%;background:#e0526e" title="خرج ${JMONTHS[x.mm.month-1]}: ${faMoney(x.exp)}"></div></div><div class="num" style="font-size:9.5px;color:var(--muted)">${faNum(x.inc+x.exp)}</div><div style="font-size:10.5px;font-weight:700">${JMONTHS[x.mm.month-1]}</div></div>`).join('')}</div>`;
+  const budgets=F.budgets||[];
+  $('#finBudgetList').innerHTML=budgets.length?budgets.map((b,i)=>{
+    const spent=mtx.filter(t=>t.ty==='out'&&t.cat===b.cat).reduce((a,t)=>a+t.amt,0);
+    const pct=b.cap?Math.min(100,Math.round(spent/b.cap*100)):0;
+    return `<div style="padding:7px 2px;border-bottom:1px dashed var(--line)"><div class="sec-h"><span style="font-weight:800">${b.cat}</span><span class="hint num" style="margin:0">${faNum(spent)} از ${faNum(b.cap)} · ${fa(pct)}٪</span><button class="del" data-act="finBudgetDel" data-i="${i}">✕</button></div><div class="pbar" style="height:6px;margin-top:5px"><i style="width:${pct}%;background:${pct>=100?'#d9534f':pct>=75?'#e8a13c':'#3ba770'}"></i></div></div>`;
+  }).join(''):'<div class="empty"><div style="font-size:22px;margin-bottom:6px">◎</div>هنوز بودجه‌ای تعریف نشده<br><span class="hint">برای هر دسته یه سقف خرج ماهانه بذار تا کنترل دستت باشه</span></div>';
+  const tf=UI.finTxFilter||'همه';
+  const tq=(UI.finTxSearch||'').trim();
+  $('#finTxFilters').innerHTML=[['همه','همه'],['in','درآمد'],['out','خرج']].map(([v,l])=>`<button class="fpill ${tf===v?'on':''}" data-act="finTxFilter" data-f="${v}">${l}</button>`).join('');
+  let list=mtx.slice().sort((a,b)=>a.date<b.date?1:-1);
+  if(tf!=='همه')list=list.filter(t=>t.ty===tf);
+  if(tq)list=list.filter(t=>(t.t+' '+t.cat+' '+(t.desc||'')).includes(tq));
+  const byDay={};
+  list.forEach(t=>{(byDay[t.date]=byDay[t.date]||[]).push(t);});
+  $('#finTxList').innerHTML=Object.keys(byDay).length?Object.keys(byDay).map(d=>{
+    const net=byDay[d].reduce((a,t)=>a+(t.ty==='in'?t.amt:-t.amt),0);
+    const label=d===TODAY?'امروز':d===addDays(TODAY,-1)?'دیروز':jwd(d)+' '+jd(d);
+    return `<div><div class="sec-h"><span style="font-weight:900;font-size:13px">${label}</span><span class="hint num" style="margin:0;color:${net>=0?'#2e9e62':'#d9534f'}">${net>=0?'+':''}${faNum(net)}</span></div>
+    <div class="stack" style="gap:8px;margin-top:8px">${byDay[d].map(t=>`<div class="txrow">
+      <span class="txico" style="background:${t.ty==='in'?'#2e9e62':'#d9534f'}">${t.ty==='in'?'↗':'↙'}</span>
+      <div style="flex:1;min-width:0"><div style="font-weight:800">${t.cat}<span class="hint" style="font-weight:400"> · ${t.t}</span></div><div class="sub2 num">${jd(t.date)} · ${finAccName(t.account)}</div></div>
+      <b class="num" style="color:${t.ty==='in'?'#2e9e62':'#d9534f'}">${t.ty==='in'?'+':'−'}${faNum(t.amt)}</b>
+      <span class="chips" style="margin:0"><button class="iconbtn" data-act="finTxEdit" data-id="${t.id}" title="ویرایش"><span class="ic">${IC.edit}</span></button><button class="iconbtn" data-act="finDelTx" data-id="${t.id}" title="حذف"><span class="ic">${IC.trash}</span></button></span>
+    </div>`).join('')}</div></div>`;
+  }).join(''):'<div class="empty">تراکنشی در این ماه نیست</div>';
+  const debts=F.debts||[];
+  const remOf=d=>Math.max(0,d.amt-(d.paid||0));
+  const claimTot=debts.filter(d=>d.type==='طلب').reduce((a,d)=>a+remOf(d),0);
+  const debtTot=debts.filter(d=>d.type==='بدهی').reduce((a,d)=>a+remOf(d),0);
+  $('#debtTiles').innerHTML=`
+    <div class="stat"><div class="big num" style="color:#2e9e62">${faNum(claimTot)}</div><div class="lbl">طلب من (دارم)</div></div>
+    <div class="stat"><div class="big num" style="color:#e8a13c">${faNum(debtTot)}</div><div class="lbl">بدهی من (باید بدم)</div></div>
+    <div class="stat"><div class="big num" style="color:${claimTot-debtTot>=0?'#2e9e62':'#d9534f'}">${faNum(claimTot-debtTot)}</div><div class="lbl">خالص</div></div>`;
+  const df=UI.debtFilter||'باز';
+  $('#debtFilterPills').innerHTML=['باز','تسویه شده','همه'].map(x=>`<button class="fpill ${df===x?'on':''}" data-act="debtFilter" data-f="${x}">${x}</button>`).join('');
+  const dlist=debts.filter(d=>df==='همه'?true:df==='باز'?remOf(d)>0:remOf(d)===0);
+  $('#debtList').innerHTML=dlist.length?dlist.map(d=>{
+    const rem=remOf(d);
+    const pct=d.amt?Math.round((d.paid||0)/d.amt*100):0;
+    const settled=rem===0;
+    let due='';
+    if(d.deadline){
+      const dd=Math.round((parseISO(d.deadline)-parseISO(TODAY))/864e5);
+      due=dd<0?' · مهلت گذشته':dd===0?' · مهلت: امروز':' · '+fa(dd)+' روز تا مهلت';
+    }
+    return `<div class="debtcard" style="${settled?'opacity:.65':''}">
+      <div style="display:flex;gap:10px;align-items:flex-start">
+        <div class="chk ${settled?'on':''}" data-act="finDebtSettle" data-id="${d.id}" title="تسویه سریع">✔</div>
+        <div style="flex:1;min-width:0">
+          <div class="sec-h"><span style="font-weight:900">${d.who}</span><span class="chip ${d.type==='بدهی'?'soon':'ok'}">${d.type==='بدهی'?'بدهی':'طلب'}</span><span class="chips" style="margin:0"><button class="iconbtn" data-act="finDebtEdit" data-id="${d.id}" title="ویرایش"><span class="ic">${IC.edit}</span></button><button class="iconbtn" data-act="finDebtDel" data-id="${d.id}" title="حذف"><span class="ic">${IC.trash}</span></button></span></div>
+          ${d.t?`<div style="font-size:13px;margin-top:2px">${d.t}</div>`:''}
+          <div class="hint num" style="margin-top:2px">${jd(d.date||TODAY)}${due} · ${finAccName(d.account)}</div>
+          <div class="pbar" style="height:6px;margin-top:8px"><i style="width:${pct}%;background:${d.type==='بدهی'?'#e8a13c':'#2e9e62'}"></i></div>
+          <div class="hint num" style="margin-top:4px">پرداخت‌شده ${faNum(d.paid||0)} از ${faNum(d.amt)} · ${fa(pct)}٪</div>
+        </div>
+        <div style="text-align:left;flex:none"><b class="num" style="font-size:15px">${faNum(rem)}</b><div class="hint" style="font-size:10.5px">تومان مانده</div>
+        ${!settled?`<button class="btn ghost sm" data-act="finDebtPay" data-id="${d.id}" style="margin-top:6px">ثبت پرداخت</button>`:'<span class="chip ok" style="margin-top:6px">تسویه شد ✓</span>'}
+        </div>
+      </div></div>`;
+  }).join(''):'<div class="empty">قرضی در این فیلتر نیست</div>';
+}
+document.addEventListener('change',e=>{
+  if(e.target.id==='finMonthSel'||e.target.id==='finYearSel'){
+    const cur=jparts(parseISO(TODAY));
+    const y=+($('#finYearSel').value||cur.y),m=+($('#finMonthSel').value||cur.m);
+    UI.finOff=(y-cur.y)*12+(m-cur.m);
+    renderFinance();
+  }
+});
+document.addEventListener('input',e=>{
+  if(['fmAmt','trAmt','acBal','dbAmt','bgCap'].includes(e.target.id)){
+    const v=parseAmt(e.target.value);
+    e.target.value=v?Number(v).toLocaleString('fa-IR'):'';
+  }
+});
+/* مودال تراکنش */
+let TXEDIT={id:null,ty:'out',cat:''};
+function renderFmCats(){
+  const cats=finCats(TXEDIT.ty);
+  const extra=S.finance.extraCats||[];
+  $('#fmCats').innerHTML=cats.map(c=>`<span class="fpill ${TXEDIT.cat===c?'on':''}" data-act="finCatPick" data-c="${c}" style="cursor:pointer">${c}${extra.includes(c)?` <button type="button" class="del" data-act="finCatDel" data-c="${c}" style="padding:0 1px">✕</button>`:''}</span>`).join('')+`<button type="button" class="fpill" data-act="finCatAdd">＋</button>`;
+}
+function openTxModal(ty,id){
+  TXEDIT={id:id||null,ty:ty||'out',cat:''};
+  const t=id?S.finance.tx.find(x=>x.id===id):null;
+  if(t){TXEDIT.ty=t.ty;TXEDIT.cat=t.cat;}
+  $('#fmHead').textContent=t?(t.ty==='in'?'ویرایش درآمد':'ویرایش خرج'):(TXEDIT.ty==='in'?'ثبت درآمد':'ثبت خرج');
+  $('#fmAmt').value=t?faNum(t.amt):'';
+  $('#fmTitle').value=t?t.t:'';
+  const accs=finAccounts();
+  $('#fmAccount').innerHTML=accs.map(a=>`<option value="${a.id}" ${t&&t.account===a.id?'selected':''}>${a.name}</option>`).join('');
+  if(!t)$('#fmAccount').value=finPrimaryId();
+  $('#fmDesc').value=t?(t.desc||''):'';
+  $('#fmDate').value=t?(t.date||TODAY):TODAY;
+  $('#fmRepeat').checked=false;
+  $('#fmRepeat').closest('label').style.display=t?'none':'flex';
+  renderFmCats();
+  $('#txModal').classList.add('open');
+}
+$('#txModalForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const amt=parseAmt($('#fmAmt').value);
+  if(!amt){toast('مبلغ رو بنویس');return;}
+  const cat=TXEDIT.cat||finCats(TXEDIT.ty)[0];
+  const title=$('#fmTitle').value.trim()||cat;
+  const data={t:title,cat,ty:TXEDIT.ty,amt,date:$('#fmDate').value||TODAY,account:$('#fmAccount').value||finPrimaryId(),desc:$('#fmDesc').value.trim()};
+  const F=S.finance;
+  if(TXEDIT.id){
+    const old=F.tx.find(x=>x.id===TXEDIT.id);
+    if(old){finApplyTx(old,-1);Object.assign(old,data);finApplyTx(old,1);}
+    toast('تراکنش به‌روزرسانی شد');
+  }else{
+    const tx={id:'tx'+Date.now(),...data};
+    if($('#fmRepeat').checked){
+      const tpl={id:'rep'+Date.now(),ty:tx.ty,cat:tx.cat,t:tx.t,amt:tx.amt,account:tx.account,desc:tx.desc,date:tx.date,day:jparts(parseISO(tx.date)).d};
+      F.repTpl=F.repTpl||[];
+      F.repTpl.push(tpl);
+      const j=jparts(parseISO(tx.date));
+      tx.repKey=tpl.id+'|'+j.y+'-'+j.m;
+    }
+    F.tx.push(tx);
+    finApplyTx(tx,1);
+    toast('ثبت شد');
+  }
+  closeModalById('txModal');
+  save();
+});
+/* مودال انتقال */
+function openTransferModal(){
+  const accs=finAccounts();
+  const opts=sel=>accs.map(a=>`<option value="${a.id}" ${a.id===sel?'selected':''}>${a.name}</option>`).join('');
+  $('#trFrom').innerHTML=opts(finPrimaryId());
+  const other=accs.find(a=>a.id!==finPrimaryId())||accs[0];
+  $('#trTo').innerHTML=opts(other?other.id:finPrimaryId());
+  $('#trAmt').value='';
+  $('#trDesc').value='';
+  $('#trDate').value=TODAY;
+  $('#transferModal').classList.add('open');
+}
+$('#transferModalForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const amt=parseAmt($('#trAmt').value);
+  if(!amt){toast('مبلغ رو بنویس');return;}
+  const fromId=$('#trFrom').value,toId=$('#trTo').value;
+  if(fromId===toId){toast('حساب مبدأ و مقصد نباید یکی باشه');return;}
+  const from=finAccById(fromId),to=finAccById(toId);
+  if(!from||!to)return;
+  const date=$('#trDate').value||TODAY;
+  const desc=$('#trDesc').value.trim();
+  from.bal=(from.bal||0)-amt;
+  to.bal=(to.bal||0)+amt;
+  S.finance.tx.push({id:'tx'+Date.now()+'a',t:'انتقال به '+to.name,cat:'انتقال',ty:'out',amt,date,account:fromId,desc});
+  S.finance.tx.push({id:'tx'+Date.now()+'b',t:'انتقال از '+from.name,cat:'انتقال',ty:'in',amt,date,account:toId,desc});
+  closeModalById('transferModal');
+  toast('انتقال ثبت شد');
+  save();
+});
+/* مودال حساب */
+const FIN_ACC_ICONS=['🏦','💳','💰','🐷','👛','📈','💵','🏧','🧾','🎁','✈️','🚗','🏠','🍔','🎓','💊'];
+let ACCEDIT={id:null,icon:'💳'};
+function renderAcIcons(){
+  $('#acIcons').innerHTML=FIN_ACC_ICONS.map(ic2=>`<button type="button" class="${ACCEDIT.icon===ic2?'sel':''}" data-act="acIconPick" data-ic="${ic2}">${ic2}</button>`).join('');
+}
+function openAccountModal(id){
+  ACCEDIT.id=id||null;
+  const a=id?finAccById(id):null;
+  $('#acHead').textContent=a?'ویرایش حساب':'حساب جدید';
+  $('#acName').value=a?a.name:'';
+  $('#acBal').value=a?faNum(a.bal||0):'';
+  ACCEDIT.icon=a?(a.icon||'💳'):'💳';
+  renderAcIcons();
+  $('#accountModal').classList.add('open');
+  setTimeout(()=>$('#acName').focus(),60);
+}
+$('#accountModalForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('#acName').value.trim();
+  if(!name){toast('نام حساب رو بنویس');return;}
+  const bal=parseAmt($('#acBal').value);
+  if(ACCEDIT.id){
+    const a=finAccById(ACCEDIT.id);
+    if(a){a.name=name;a.bal=bal;a.icon=ACCEDIT.icon;}
+    toast('حساب به‌روزرسانی شد');
+  }else{
+    finAccounts().push({id:'acc'+Date.now(),name,bal,icon:ACCEDIT.icon});
+    toast('حساب جدید اضافه شد');
+  }
+  closeModalById('accountModal');
+  save();
+});
+/* مودال قرض */
+let DEBTEDIT={id:null,ty:'طلب'};
+function openDebtModal(ty,id){
+  DEBTEDIT={id:id||null,ty:ty||'طلب'};
+  const d=id?S.finance.debts.find(x=>x.id===id):null;
+  if(d)DEBTEDIT.ty=d.type;
+  $('#dbHead').textContent=d?'ویرایش قرض':(DEBTEDIT.ty==='طلب'?'قرض دادم (طلب)':'قرض گرفتم (بدهی)');
+  $('#dbWho').value=d?d.who:'';
+  $('#dbAmt').value=d?faNum(d.amt):'';
+  const accs=finAccounts();
+  $('#dbAccount').innerHTML=accs.map(a=>`<option value="${a.id}" ${d&&d.account===a.id?'selected':''}>${a.name}</option>`).join('');
+  if(!d)$('#dbAccount').value=finPrimaryId();
+  $('#dbDesc').value=d?(d.t||''):'';
+  $('#dbDate').value=d?(d.date||TODAY):TODAY;
+  $('#dbDeadline').value=d?(d.deadline||''):'';
+  $('#debtModal').classList.add('open');
+}
+$('#debtModalForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const who=$('#dbWho').value.trim();
+  const amt=parseAmt($('#dbAmt').value);
+  if(!who){toast('طرف حساب رو بنویس');return;}
+  if(!amt){toast('مبلغ رو بنویس');return;}
+  const data={who,amt,account:$('#dbAccount').value||finPrimaryId(),t:$('#dbDesc').value.trim(),date:$('#dbDate').value||TODAY,deadline:$('#dbDeadline').value||null,type:DEBTEDIT.ty};
+  if(DEBTEDIT.id){
+    const d=S.finance.debts.find(x=>x.id===DEBTEDIT.id);
+    if(d)Object.assign(d,data);
+    toast('قرض به‌روزرسانی شد');
+  }else{
+    S.finance.debts.unshift({id:'db'+Date.now(),paid:0,...data});
+    toast('قرض ثبت شد');
+  }
+  closeModalById('debtModal');
+  save();
+});
+function finDebtAdjust(d,delta){
+  const a=finAccounts().find(x=>x.id===d.account||x.name===d.account)||finAccounts()[0];
+  if(!a)return;
+  a.bal=(a.bal||0)+(d.type==='بدهی'?-delta:delta);
+}
+/* مودال بودجه */
+function openBudgetModal(){
+  $('#bgCat').innerHTML=finCats('out').map(c=>`<option>${c}</option>`).join('');
+  $('#bgCap').value='';
+  $('#budgetModal').classList.add('open');
+}
+$('#budgetModalForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const cap=parseAmt($('#bgCap').value);
+  if(!cap){toast('سقف بودجه رو بنویس');return;}
+  const cat=$('#bgCat').value;
+  const F=S.finance;
+  if(!F.budgets)F.budgets=[];
+  const ex=F.budgets.find(b=>b.cat===cat);
+  if(ex)ex.cap=cap;else F.budgets.push({cat,cap});
+  closeModalById('budgetModal');
+  toast('بودجه تنظیم شد');
+  save();
+});
+
+/* ── آمار پیشرفته ── */
+function statsRangeCalc(mode,off){
+  if(mode==='ماه'){
+    const mr=jalaliMonthOffset(TODAY,off);
+    return{mode,from:mr.first,to:mr.last,buckets:mr.days.map(d=>({from:d,to:d,label:String(fa(jparts(parseISO(d)).d))})),title:JMONTHS[mr.month-1]+' '+fa(mr.year)+(off===0?' · این ماه':'')};
+  }
+  if(mode==='۳ ماه'){
+    const endW=addDays(weekStart(TODAY),off*7);
+    const start=addDays(endW,-84);
+    const buckets=[];
+    for(let i=0;i<13;i++){const f=addDays(start,i*7);buckets.push({from:f,to:addDays(f,6),label:jd(f)});}
+    return{mode,from:start,to:addDays(endW,6),buckets,title:jd(start)+' تا '+jd(addDays(endW,6))+' · ۳ ماه اخیر'};
+  }
+  if(mode==='سال'){
+    const cur=jalaliMonthOffset(TODAY,off);
+    const y=jparts(parseISO(cur.first)).y;
+    const m1=jalaliMonthOffset(TODAY,(y-jparts(parseISO(TODAY)).y)*12+(1-jparts(parseISO(TODAY)).m)+off*12);
+    const buckets=[];
+    for(let i=0;i<12;i++){const mm=jalaliMonthOffset(m1.first,i);buckets.push({from:mm.first,to:mm.last,label:JMONTHS[i]});}
+    return{mode,from:buckets[0].from,to:buckets[11].to,buckets,title:fa(y)+(off===0?' · امسال':'')};
+  }
+  const ws=addDays(weekStart(TODAY),off*7);
+  const days=[];
+  for(let i=0;i<7;i++)days.push(addDays(ws,i));
+  return{mode:'هفته',from:ws,to:addDays(ws,6),buckets:days.map(d=>({from:d,to:d,label:jwd(d)})),title:jd(ws)+' تا '+jd(addDays(ws,6))+(off===0?' · این هفته':off===-1?' · هفته‌ی قبل':'')};
+}
+function catSubMinutes(cid,from,to){
+  const res={};
+  let d=from,g=0;
+  while(d<=to&&g<400){
+    tasksForDate(d).forEach(t=>{if(t.cat===cid&&taskDoneOn(t,d)){const k=t.sub||catOf(cid).n;res[k]=(res[k]||0)+(t.min||0);}});
+    d=addDays(d,1);
+    g++;
+  }
+  return res;
+}
+function renderStats(){
+  $('#statsHeadIcon').innerHTML=ic('chart');
+  $('#overallHeadIcon').innerHTML=ic('chart');
+  const modes=['هفته','ماه','۳ ماه','سال'];
+  $('#statsRangePills').innerHTML=modes.map(m=>`<button class="fpill ${(UI.statsRange||'هفته')===m?'on':''}" data-act="statsRange" data-f="${m}">${m}</button>`).join('');
+  const rc=statsRangeCalc(UI.statsRange||'هفته',UI.statsOff||0);
+  $('#statsRangeTitle').textContent=rc.title;
+  const toEff=dmin(rc.to,TODAY);
+  const cats=effCats();
+  const bucketData=rc.buckets.map(b=>{
+    const seg={};
+    let tot=0;
+    cats.forEach(c=>{const m=catMinutes(c.id,b.from,dmin(b.to,TODAY));seg[c.id]=m;tot+=m;});
+    return{...b,seg,tot};
+  });
+  const total=bucketData.reduce((a,b)=>a+b.tot,0);
+  const maxB=Math.max(1,...bucketData.map(b=>b.tot));
+  const elapsedDays=Math.max(1,Math.round((parseISO(toEff)-parseISO(rc.from))/864e5)+1);
+  const perDay=Math.round(total/elapsedDays);
+  const prev=statsRangeCalc(UI.statsRange||'هفته',(UI.statsOff||0)-1);
+  const prevTotal=cats.reduce((a,c)=>a+catMinutes(c.id,prev.from,dmin(prev.to,TODAY)),0);
+  const diff=prevTotal?Math.round((total-prevTotal)/prevTotal*100):0;
+  $('#statsTiles').innerHTML=`
+    <div class="stat"><div class="big num" style="font-size:17px">${fmtHM(total)}</div><div class="lbl">کل</div></div>
+    <div class="stat"><div class="big num" style="font-size:17px">${fmtHM(perDay)}</div><div class="lbl">میانگین روزانه</div></div>
+    <div class="stat"><div class="big num" style="font-size:17px;color:${diff>=0?'#2e9e62':'#d9534f'}">${diff>=0?'▲':'▼'} ${fa(Math.abs(diff))}٪</div><div class="lbl">${diff>=0?'بیش‌تر':'کم‌تر'} از دوره‌ی قبل (${faDur(prevTotal)})</div></div>`;
+  $('#statsChart').innerHTML=`<div class="stackchart">${bucketData.map(b=>`<div style="flex:1;height:100%;display:flex;flex-direction:column-reverse;justify-content:flex-start;min-width:0" title="${b.label}: ${faDur(b.tot)}">${cats.map(c=>b.seg[c.id]?`<div class="seg" style="height:${(b.seg[c.id]/maxB*100).toFixed(1)}%;background:${c.c}" title="${b.label} · ${c.n}: ${faDur(b.seg[c.id])}"></div>`:'').join('')}</div>`).join('')}</div><div style="display:flex;gap:8px;margin-top:6px">${bucketData.map(b=>`<div style="flex:1;text-align:center;font-size:9.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap" class="num">${b.label}</div>`).join('')}</div>`;
+  $('#statsLegend').innerHTML=cats.map(c=>{
+    const m=catMinutes(c.id,rc.from,toEff);
+    return `<span class="chip num"><span class="dotc" style="background:${c.c}"></span>${c.n} · ${fa(total?Math.round(m/total*100):0)}٪</span>`;
+  }).join('');
+  const curJ=jparts(parseISO(TODAY));
+  const yStart=jalaliMonthOffset(TODAY,1-curJ.m).first;
+  const wStart=weekStart(yStart);
+  const yearDays=[];
+  {let d=wStart,g=0;while(d<=TODAY&&g<420){yearDays.push(d);d=addDays(d,1);g++;}}
+  const weeks=[];
+  for(let i=0;i<yearDays.length;i+=7)weeks.push(yearDays.slice(i,i+7));
+  $('#catYearWrap').innerHTML=cats.map(c=>{
+    const mins=yearDays.map(x=>histEntry(x).min[c.id]||0);
+    const mx=Math.max(1,...mins);
+    const totalY=mins.reduce((a,b)=>a+b,0);
+    const streak=catStreak(c.id);
+    return `<div style="border:1px solid var(--line);border-radius:16px;padding:12px 14px">
+      <div class="sec-h"><span style="font-weight:900"><span class="dotc" style="background:${c.c}"></span> ${c.n}</span>
+      <span class="hint num" style="margin:0">${faDur(totalY)}</span>
+      ${streak?`<span class="chip soon num">🔥 ${fa(streak)}</span>`:''}<span class="chip ok">امروز</span></div>
+      <div style="display:flex;gap:2px;margin-top:8px;overflow-x:auto;padding-bottom:2px">
+        ${weeks.map(wk=>{
+          const firstInWk=wk.find(x=>jparts(parseISO(x)).d===1);
+          const mLabel=firstInWk?JMONTHS[jparts(parseISO(firstInWk)).m-1]:'';
+          return `<div style="display:flex;flex-direction:column;gap:2px">
+            <div style="font-size:8.5px;color:var(--muted);height:12px;min-width:9px;white-space:nowrap">${mLabel}</div>
+            ${wk.map(x=>{
+              const mm=histEntry(x).min[c.id]||0;
+              return `<div class="ycell" title="${jd(x)} · ${c.n}: ${faDur(mm)}" style="background:${mm?c.c:'var(--soft)'};opacity:${mm?(.25+.75*mm/mx):1};${x===TODAY?'outline:1.5px solid #fff;outline-offset:-1px':''}"></div>`;
+            }).join('')}
+          </div>`;
+        }).join('')}
+      </div></div>`;
+  }).join('');
+  let active365=0,sumMin=0,sumXP=0,sleepSum=0,sleepN=0;
+  for(let off=364;off>=0;off--){
+    const d=addDays(TODAY,-off);
+    const e=histEntry(d);
+    if(e.totalMin>0)active365++;
+    sumMin+=e.totalMin;
+    sumXP+=e.xp||0;
+    if(e.sleep){sleepSum+=+e.sleep;sleepN++;}
+  }
+  const avgSleep=sleepN?sleepSum/sleepN:0;
+  const sleepTxt=avgSleep?fa(Math.floor(avgSleep))+':'+fa(String(Math.round((avgSleep%1)*60)).padStart(2,'0')):'—';
+  $('#overallTiles').innerHTML=`
+    <div class="stat"><div class="big num" style="color:#2e9e62;font-size:18px">${fa(active365)}</div><div class="lbl">روزهای فعال</div><div class="sub num">از ${fa(365)} روز</div></div>
+    <div class="stat"><div class="big num" style="font-size:18px">${fmtHM(sumMin)}</div><div class="lbl">ساعت کل کار</div></div>
+    <div class="stat"><div class="big num" style="color:#e8a13c;font-size:18px">${fa(sumXP)}</div><div class="lbl">XP کل</div></div>
+    <div class="stat"><div class="big num" style="font-size:18px">${sleepTxt}</div><div class="lbl">میانگین خواب</div></div>`;
+  const ws2=weekStart(TODAY);
+  const mr2=jalaliMonthRange(TODAY);
+  if(!UI.statsCatOpen)UI.statsCatOpen=[];
+  $('#overallCatCards').innerHTML=cats.map(c=>{
+    const todayM=histEntry(TODAY).min[c.id]||0;
+    const weekM=catMinutes(c.id,ws2,TODAY);
+    const monthM=catMinutes(c.id,mr2.first,TODAY);
+    const yearM=catMinutes(c.id,addDays(TODAY,-364),TODAY);
+    const activeM=activeDays(mr2.first,TODAY,d=>(histEntry(d).min[c.id]||0)>0);
+    const openCal=UI.statsCatOpen.includes('cal:'+c.id);
+    const openSubs=UI.statsCatOpen.includes('sub:'+c.id);
+    let extra='';
+    if(openCal){
+      extra+=`<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px">${JDAYS.map(n=>`<div style="text-align:center;font-size:10px;color:var(--muted);font-weight:800">${n}</div>`).join('')}${Array.from({length:wIdxOf(mr2.first)},()=>'<div></div>').join('')}${mr2.days.map(d=>{
+        const mm=histEntry(d).min[c.id]||0;
+        return `<div class="num" title="${jd(d)} · ${faDur(mm)}" style="text-align:center;font-size:11px;padding:5px 0;border-radius:8px;background:${mm?c.c+'33':'var(--soft)'};${d===TODAY?'outline:1.5px solid var(--accent)':''}">${fa(jparts(parseISO(d)).d)}</div>`;
+      }).join('')}</div>`;
+    }
+    if(openSubs){
+      const subs=catSubMinutes(c.id,mr2.first,TODAY);
+      const totS=Object.values(subs).reduce((a,b)=>a+b,0)||1;
+      extra+=`<div style="margin-top:10px">${Object.entries(subs).sort((a,b)=>b[1]-a[1]).map(([sn,sm])=>`<div class="rowline num"><span>${sn}</span><b>${faDur(sm)}</b></div><div class="pbar" style="height:5px;margin:3px 0 7px"><i style="width:${Math.round(sm/totS*100)}%;background:${c.c}"></i></div>`).join('')||'<div class="hint">این ماه فعالیتی برای زیرشاخه‌ها ثبت نشده</div>'}</div>`;
+    }
+    return `<div style="border:1px solid var(--line);border-radius:16px;padding:13px 15px">
+      <div class="sec-h"><span class="sec-t" style="margin:0;font-size:14px"><span class="dotc" style="background:${c.c}"></span> ساعت‌های ${c.n}</span></div>
+      <div class="catminis" style="margin-top:10px">
+        <div class="catmini"><div class="v num">${fmtHM(todayM)}</div><div class="l">امروز</div></div>
+        <div class="catmini"><div class="v num">${fmtHM(weekM)}</div><div class="l">این هفته</div></div>
+        <div class="catmini"><div class="v num">${fmtHM(monthM)}</div><div class="l">این ماه</div></div>
+        <div class="catmini"><div class="v num">${fmtHM(yearM)}</div><div class="l">کل</div></div>
+      </div>
+      <div class="sec-h" style="margin-top:9px"><span class="hint num" style="margin:0">${fa(activeM)} روز فعال در ${JMONTHS[mr2.month-1]}</span><button class="btn ghost sm" data-act="statsCatCal" data-id="${c.id}">تقویم ${openCal?'▴':'⌄'}</button></div>
+      ${extra}
+      <button class="btn ghost sm" data-act="statsCatSubs" data-id="${c.id}" style="width:100%;margin-top:10px">تفکیک زیرشاخه‌ها ${openSubs?'▴':'⌄'}</button>
+    </div>`;
+  }).join('');
+}
+/* پومودورو — نمای جدید */
+function renderPomo(){
+  const m=Math.floor(POMO.left/60),s=POMO.left%60;
+  const pt=$('#pomoTime');if(pt)pt.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  const sess=pomoSessionsToday();
+  const cyc=(sess%6)+1;
+  const cl=$('#pomoCycleLabel');if(cl)cl.textContent='دور '+fa(cyc)+' · جلسه امروز';
+  const pd=$('#pomoDots');if(pd)pd.innerHTML=Array.from({length:6},(_,i)=>`<i class="${i<cyc?'on':''}"></i>`).join('');
+  document.querySelectorAll('[data-pmode]').forEach(b=>b.classList.toggle('on',b.dataset.pmode===POMO.mode));
+  const st=$('#pomoStart');if(st)st.textContent=POMO.running?'توقف':'شروع ▷';
+  const pc=$('#pomoCatSel');
+  if(pc){const v=pc.value;pc.innerHTML='<option value="">ثبت برای کارها — بدون دسته —</option>'+effCats().map(c=>`<option value="${c.id}">${c.n}</option>`).join('');pc.value=v||'';}
+  const f1=$('#pomoStatFocus'),f2=$('#pomoStatShort'),f3=$('#pomoStatLong');
+  if(f1)f1.textContent=fa(POMO_DUR.focus/60);
+  if(f2)f2.textContent=fa(POMO_DUR.short/60);
+  if(f3)f3.textContent=fa(POMO_DUR.long/60);
+}
+$('#pomoClose')?.addEventListener('click',()=>{const p=$('#pomoPanel');if(p)p.classList.remove('open');});
+
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');
   if(el){
@@ -3537,6 +4720,169 @@ document.addEventListener('click',e=>{
       save();return;
     }
 
+    if(act==='libTypeFilter'){UI.libType=el.dataset.f;renderLibrary();return;}
+    if(act==='libAddOpen'){openLibModal(null);return;}
+    if(act==='libEdit'){openLibModal(el.dataset.id);return;}
+    if(act==='lmStar'){LMEDIT.rate=+el.dataset.i;renderLmStars();return;}
+    if(act==='libEpAdd'){
+      const l=S.library.find(x=>x.id===el.dataset.id);
+      if(!l)return;
+      const v=prompt('اسم قسمت جدید:');
+      if(v&&v.trim()){l.episodes=l.episodes||[];l.episodes.push({t:v.trim(),done:false});save();}
+      return;
+    }
+    if(act==='libEpToggle'){
+      const l=S.library.find(x=>x.id===el.dataset.id);
+      const e=l&&l.episodes[+el.dataset.i];
+      if(e){e.done=!e.done;save();}
+      return;
+    }
+    if(act==='libEpDel'){
+      const l=S.library.find(x=>x.id===el.dataset.id);
+      if(l&&confirm('این قسمت حذف بشه؟')){l.episodes.splice(+el.dataset.i,1);save();}
+      return;
+    }
+    if(act==='phaseNewOpen'){openPhaseModal(null);return;}
+    if(act==='phaseEdit'){openPhaseModal(+el.dataset.i);return;}
+    if(act==='roadCollapse'){
+      const i=+el.dataset.i;
+      if(!UI.roadOpen)UI.roadOpen=[];
+      if(UI.roadOpen.includes(i))UI.roadOpen=UI.roadOpen.filter(x=>x!==i);
+      else UI.roadOpen.push(i);
+      renderRoad();return;
+    }
+    if(act==='wkTableAddRow'){
+      ttEnsure();
+      const v=prompt('ساعت (مثلاً 08:00-09:30):','00:00-00:00');
+      if(v===null)return;
+      S.ttRows.push({time:v.trim()||'00:00-00:00'});
+      save();return;
+    }
+    if(act==='wkTableTime'){
+      ttEnsure();
+      const i=+el.dataset.i;
+      const v=prompt('ساعت (مثلاً 08:00-09:30):',S.ttRows[i].time);
+      if(v!==null&&v.trim()){S.ttRows[i].time=v.trim();save();}
+      return;
+    }
+    if(act==='wkTableCell'){
+      ttEnsure();
+      const k=el.dataset.d+':'+el.dataset.s;
+      const cur=S.timetable[k]||'';
+      const v=prompt('درس این خانه:',cur);
+      if(v===null)return;
+      if(v.trim())S.timetable[k]=v.trim();else delete S.timetable[k];
+      save();return;
+    }
+    if(act==='histMonthToggle'){
+      if(!UI.histOpen)UI.histOpen=[];
+      const k=el.dataset.k;
+      if(UI.histOpen.includes(k))UI.histOpen=UI.histOpen.filter(x=>x!==k);
+      else UI.histOpen.push(k);
+      renderHistory();return;
+    }
+    if(act==='histDayGo'){SEL=el.dataset.d;CUR='today';renderAll();window.scrollTo({top:0,behavior:'smooth'});return;}
+    if(act==='finMonthPrev'){UI.finOff=(UI.finOff||0)-1;renderFinance();return;}
+    if(act==='finMonthNext'){UI.finOff=(UI.finOff||0)+1;renderFinance();return;}
+    if(act==='finTrendPrev'){UI.finTrendOff=(UI.finTrendOff||0)-1;renderFinance();return;}
+    if(act==='finTrendNext'){UI.finTrendOff=(UI.finTrendOff||0)+1;renderFinance();return;}
+    if(act==='finTxFilter'){UI.finTxFilter=el.dataset.f;renderFinance();return;}
+    if(act==='finTxOpen'){openTxModal(el.dataset.ty,null);return;}
+    if(act==='finTxEdit'){openTxModal(null,el.dataset.id);return;}
+    if(act==='finDelTx'){
+      const t=S.finance.tx.find(x=>x.id===el.dataset.id);
+      if(t&&confirm('این تراکنش حذف بشه؟')){finApplyTx(t,-1);S.finance.tx=S.finance.tx.filter(x=>x.id!==t.id);save();}
+      return;
+    }
+    if(act==='finTransferOpen'){openTransferModal();return;}
+    if(act==='finAccNewOpen'){openAccountModal(null);return;}
+    if(act==='finAccEdit'){openAccountModal(el.dataset.id);return;}
+    if(act==='finAccPrimary'){
+      finAccounts().forEach(a=>{a.primary=a.id===el.dataset.id;});
+      save();return;
+    }
+    if(act==='finAccDel'){
+      const accs=finAccounts();
+      if(accs.length<=1){toast('حداقل یه حساب لازم داری');return;}
+      if(!confirm('این حساب حذف بشه؟'))return;
+      const id=el.dataset.id;
+      S.finance.tx.forEach(t=>{if(t.account===id)t.account=accs.find(a=>a.id!==id).id;});
+      S.finance.accounts=accs.filter(a=>a.id!==id);
+      if(!finAccounts().some(a=>a.primary))finAccounts()[0].primary=true;
+      save();return;
+    }
+    if(act==='acIconPick'){ACCEDIT.icon=el.dataset.ic;renderAcIcons();return;}
+    if(act==='finCatPick'){TXEDIT.cat=el.dataset.c;renderFmCats();return;}
+    if(act==='finCatDel'){
+      const c=el.dataset.c;
+      S.finance.extraCats=(S.finance.extraCats||[]).filter(x=>x!==c);
+      if(TXEDIT.cat===c)TXEDIT.cat='';
+      renderFmCats();return;
+    }
+    if(act==='finCatAdd'){
+      const v=prompt('نام دسته‌ی تازه:');
+      if(v&&v.trim()){
+        const c=v.trim();
+        if(!S.finance.extraCats)S.finance.extraCats=[];
+        if(!S.finance.extraCats.includes(c))S.finance.extraCats.push(c);
+        TXEDIT.cat=c;
+        renderFmCats();
+      }
+      return;
+    }
+    if(act==='finBudgetOpen'){openBudgetModal();return;}
+    if(act==='finBudgetDel'){
+      if(confirm('این بودجه حذف بشه؟')){S.finance.budgets.splice(+el.dataset.i,1);save();}
+      return;
+    }
+    if(act==='finDebtOpen'){openDebtModal(el.dataset.ty,null);return;}
+    if(act==='finDebtEdit'){openDebtModal(null,el.dataset.id);return;}
+    if(act==='finDebtDel'){
+      if(confirm('این قرض حذف بشه؟')){S.finance.debts=S.finance.debts.filter(x=>x.id!==el.dataset.id);save();}
+      return;
+    }
+    if(act==='finDebtSettle'){
+      const d=S.finance.debts.find(x=>x.id===el.dataset.id);
+      if(!d)return;
+      const rem=Math.max(0,d.amt-(d.paid||0));
+      if(rem>0){
+        if(!confirm('تسویه‌ی کامل («'+d.who+'») ثبت بشه؟'))return;
+        finDebtAdjust(d,rem);
+        d.paid=d.amt;
+      }else{
+        finDebtAdjust(d,-d.amt);
+        d.paid=0;
+      }
+      save();return;
+    }
+    if(act==='finDebtPay'){
+      const d=S.finance.debts.find(x=>x.id===el.dataset.id);
+      if(!d)return;
+      const rem=Math.max(0,d.amt-(d.paid||0));
+      const v=prompt('مبلغ پرداختی (تومان) — مانده: '+faNum(rem),String(rem));
+      if(v===null)return;
+      const amt=Math.min(rem,parseAmt(v));
+      if(amt<=0){toast('مبلغ معتبری نیست');return;}
+      d.paid=(d.paid||0)+amt;
+      finDebtAdjust(d,amt);
+      toast('پرداخت ثبت شد');
+      save();return;
+    }
+    if(act==='debtFilter'){UI.debtFilter=el.dataset.f;renderFinance();return;}
+    if(act==='journalTypeFilter'){UI.journalType=el.dataset.f;renderJournal();return;}
+    if(act==='journalCatFilter'){UI.journalCat=el.dataset.c;renderJournal();return;}
+    if(act==='journalTagFilter'){UI.journalTag=el.dataset.t;renderJournal();return;}
+    if(act==='statsRange'){UI.statsRange=el.dataset.f;UI.statsOff=0;renderStats();return;}
+    if(act==='statsPrev'){UI.statsOff=(UI.statsOff||0)-1;renderStats();return;}
+    if(act==='statsNext'){UI.statsOff=(UI.statsOff||0)+1;renderStats();return;}
+    if(act==='statsGear'){CUR='settings';renderAll();window.scrollTo({top:0,behavior:'smooth'});return;}
+    if(act==='statsCatCal'||act==='statsCatSubs'){
+      if(!UI.statsCatOpen)UI.statsCatOpen=[];
+      const k=(act==='statsCatCal'?'cal:':'sub:')+el.dataset.id;
+      if(UI.statsCatOpen.includes(k))UI.statsCatOpen=UI.statsCatOpen.filter(x=>x!==k);
+      else UI.statsCatOpen.push(k);
+      renderStats();return;
+    }
   }
   const pm=e.target.closest('[data-pmode]');
   if(pm){
