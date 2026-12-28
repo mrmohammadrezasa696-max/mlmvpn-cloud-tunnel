@@ -340,6 +340,28 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 #pomoFab{left:auto;right:16px}
 #pomoPanel{left:auto;right:16px}
 
+
+/* ── فاز ۴: تنظیمات/تم‌ها/همه‌ی تب‌ها/تور/FAQ ── */
+.appbtn{flex:1;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px 8px;text-align:center;cursor:pointer;color:var(--ink);font-family:inherit}
+.appbtn.sel{background:var(--accent);color:var(--accent-ink,#fff);border-color:transparent;font-weight:900}
+.setcatrow{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px}
+.swrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sw{width:26px;height:26px;border-radius:8px;border:2px solid transparent;cursor:pointer;padding:0}
+.sw.sel{border-color:#fff;box-shadow:0 0 0 2px var(--accent)}
+.icongrid3{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;max-height:150px;overflow:auto}
+.icongrid3 button{height:36px;border-radius:10px;border:1px solid var(--line);background:var(--soft);font-size:17px;cursor:pointer}
+.icongrid3 button.sel{border-color:var(--accent);background:var(--accent);color:#fff}
+.themecard{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:10px 12px;cursor:pointer;color:var(--ink);font-family:inherit;font-size:13px;font-weight:700}
+.themecard.sel{border-color:var(--accent);background:var(--accent);color:var(--accent-ink,#fff)}
+.tabtile{display:flex;flex-direction:column;align-items:center;gap:7px;border:1px solid var(--line);background:var(--soft);border-radius:16px;padding:16px 6px;cursor:pointer;color:var(--ink);font-family:inherit;font-size:13px;font-weight:800}
+.tabtile.sel{border-color:var(--accent);background:var(--accent);color:var(--accent-ink,#fff)}
+#tourCard{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:min(430px,calc(100vw - 24px));z-index:120;background:#22344d;color:#eaf2fb;border:1px solid #3a5578;border-radius:20px;padding:18px 20px;box-shadow:0 18px 44px rgba(0,0,0,.45);display:none}
+.faqitem{border-bottom:1px dashed var(--line)}
+.faqitem:last-child{border-bottom:none}
+.faqq{display:flex;align-items:center;gap:8px;width:100%;background:none;border:none;color:var(--ink);font-family:inherit;font-size:14px;font-weight:800;padding:13px 2px;cursor:pointer;text-align:right}
+.faqa{display:none;font-size:13px;color:var(--muted);padding:0 2px 14px;line-height:1.9}
+.faqitem.open .faqa{display:block}
+.habitcard2{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px 16px}
 </style>
 </head>
 <body data-theme="ocean">
@@ -376,6 +398,8 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 
 
 <!-- ═══ داشبورد ═══ -->
+<!-- ═══ هفته ═══ -->
+<!-- ═══ هفته ═══ -->
 <section class="view" id="v-dash">
   <div class="stack">
     <div class="card">
@@ -544,23 +568,6 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 </section>
 
 <!-- ═══ فلش‌کارت ═══ -->
-<section class="view" id="v-flash">
-  <div class="card">
-    <div class="sec-h"><span class="sec-t" style="margin:0;font-size:16px">فلش‌کارت‌های امروز</span><span class="hint">قانون مرور: قرمز=۱ · زرد=۳ · سبز=۷ روز</span></div>
-    <div id="fcDueBar" class="hint" style="margin:8px 0 12px"></div>
-    <div class="fc-grid" id="fcGrid"></div>
-    <form class="f" id="cardForm">
-      <select id="cardCourse"></select>
-      <input id="cardQ" placeholder="سوال" style="flex:1;min-width:150px">
-      <input id="cardA" placeholder="جواب" style="flex:1;min-width:150px">
-      <button class="btn sm" type="submit">افزودن کارت</button>
-    </form>
-    <div id="taskListMini" style="margin-top:14px"></div>
-  </div>
-</section>
-
-<!-- ═══ هفته ═══ -->
-<!-- ═══ هفته ═══ -->
 <section class="view" id="v-week">
   <div class="stack">
     <div class="card">
@@ -1058,56 +1065,72 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 </section>
 
 <!-- ═══ تنظیمات ═══ -->
+<!-- ═══ تنظیمات ═══ -->
 <section class="view" id="v-settings">
   <div class="stack">
     <div class="card">
-      <div class="sec-t" style="font-size:16px">ظاهر</div>
-      <div class="hint" style="margin-bottom:10px">«همراه گوشی» یعنی هر وقت گوشی یا لپ‌تاپت تیره بود، پلنر هم تیره می‌شه. این انتخاب فقط برای همین دستگاهه.</div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
-        <span style="font-weight:800;font-size:13px">حالت نمایش:</span>
-        <select id="appearanceMode"><option value="light">روشن</option><option value="dark">تیره</option><option value="auto">همراه گوشی</option></select>
+      <div class="sec-t" style="font-size:15px">🎨 ظاهر</div>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <button class="appbtn" data-act="setAppearance" data-v="light"><div style="font-size:20px">☀️</div><div style="margin-top:5px;font-weight:800">روشن</div></button>
+        <button class="appbtn" data-act="setAppearance" data-v="dark"><div style="font-size:20px">🌙</div><div style="margin-top:5px;font-weight:800">تیره</div></button>
+        <button class="appbtn" data-act="setAppearance" data-v="auto"><div style="font-size:20px">📱</div><div style="margin-top:5px;font-weight:800">همراه گوشی</div></button>
       </div>
-      <div style="font-weight:800;font-size:13px;margin-bottom:8px">تم رنگی</div>
-      <div id="themeWrap" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+      <div class="hint" style="margin-top:10px">«همراه گوشی» یعنی هر وقت گوشی با اینترنت تیره بود، پلنر هم تیره می‌شه. این انتخاب فقط برای همین دستگاهه.</div>
     </div>
     <div class="card">
-      <div class="sec-t" style="font-size:16px">دسته‌بندی‌ها</div>
-      <div id="catsSettings"></div>
-      <form class="f" id="catForm">
-        <input id="newCatName" placeholder="دسته جدید" style="flex:1;min-width:140px">
-        <button class="btn sm" type="submit">افزودن دسته</button>
-      </form>
-      <form class="f" id="subForm">
-        <select id="subCatSel"></select>
-        <input id="newSubName" placeholder="زیرشاخه جدید (مثلاً اسم درس)" style="flex:1;min-width:150px">
-        <button class="btn sm" type="submit">افزودن زیرشاخه</button>
-      </form>
-      <div class="rowline" style="margin-top:10px"><span>استریک روی کدام دسته شمرده بشه؟</span>
-        <select id="streakCatSel"></select></div>
-      <div class="hint">ساعت روی زیرشاخه‌ها ثبت می‌شه و جمعشون زیر دسته‌ی اصلی میاد.</div>
+      <div class="sec-h">
+        <span class="sec-t" style="margin:0;font-size:15px">🗂 دسته‌بندی‌ها</span>
+        <button class="btn sm" data-act="setCatNew">＋ دسته جدید</button>
+      </div>
+      <div class="stack" id="setCatsWrap" style="margin-top:12px;gap:8px"></div>
+      <div class="rowline" style="margin-top:14px"><span>استریک روی کدام دسته شمرده بشه؟</span>
+        <select id="streakCatSel" style="padding:7px 10px"></select></div>
+      <div class="hint">این دسته روی داشبورد و ادامه‌ی استریک اثر می‌ذاره.</div>
     </div>
     <div class="card">
-      <div class="sec-t" style="font-size:16px">نوتیفیکیشن و یادآورها</div>
-      <div class="hint" style="margin-bottom:8px">یادآورها وقتی به گوشیت میان که با حساب یاسی‌پلن وارد شده باشی.</div>
-      <div class="rowline"><span>ددلاین‌ها رو هم یادم بنداز (یه روز قبل و خود روز)</span><input type="checkbox" id="ntDeadline"></div>
-      <div class="rowline"><span>ساعتش</span><span><input id="ntHour" type="number" min="0" max="23" style="width:70px"> : <input id="ntMin" type="number" min="0" max="59" style="width:70px"></span></div>
-      <div class="rowline"><span>حالت محاسبه XP</span><select id="xpModeSel"><option value="item">آیتمی (XP هر کار)</option><option value="minute">دقیقه‌ای (بر اساس زمان)</option></select></div>
+      <div class="sec-t" style="font-size:15px">🔁 مدل عادت‌ها</div>
+      <div style="display:flex;gap:10px;margin-top:12px" id="habitModelWrap">
+        <button class="appbtn" data-act="setHabitModel" data-v="جدول ماه" style="text-align:right"><div style="font-weight:900">▦ جدول ماه</div><div class="hint" style="margin-top:4px">بدون روزهای ماه؛ کار این‌جا هر خونه یه تیک</div></button>
+        <button class="appbtn" data-act="setHabitModel" data-v="کارت‌ها" style="text-align:right"><div style="font-weight:900">▤ کارت‌ها</div><div class="hint" style="margin-top:4px">هر عادت یه کارت با اپیزود و استریک</div></button>
+      </div>
+      <div class="hint" style="margin-top:10px">تنظیمات روی همین دستگاه اعمال می‌شه، دفعات مصرف هم فقط روی همین دستگاه.</div>
     </div>
     <div class="card">
-      <div class="sec-t" style="font-size:16px">پشتیبان‌گیری</div>
-      <div id="backupState" class="hint" style="margin-bottom:10px"></div>
+      <div class="sec-t" style="font-size:15px">🔔 نوتیفیکیشن و یادآورها</div>
+      <div class="hint" style="margin-top:6px">یادآورها وقتی به گوشیت میان که با حساب یاسی‌پلن وارد شده باشی.</div>
+      <div class="rowline" style="margin-top:10px"><span>ددلاین‌ها رو هم یادم بنداز (یه روز قبل و خود روز)</span><input type="checkbox" id="ntDeadline" style="width:19px;height:19px"></div>
+      <div class="rowline" style="margin-top:8px"><span>ساعتش</span><span style="display:flex;gap:6px;align-items:center"><input id="ntHour" type="number" min="0" max="23" style="width:64px"> : <input id="ntMin" type="number" min="0" max="59" style="width:64px"></span></div>
+    </div>
+    <div class="card">
+      <div class="sec-t" style="font-size:15px">⚡ تنظیمات XP</div>
+      <div class="hint" style="margin-top:6px">حالت محاسبه XP</div>
+      <select id="xpModeSel" style="width:100%;margin-top:8px">
+        <option value="item">واقعی • پونوس (پیشنهادی)</option>
+        <option value="simple">ساده‌تر</option>
+        <option value="full">ساده — XP کامل که تیک خورده</option>
+      </select>
+    </div>
+    <div class="card">
+      <div class="sec-t" style="font-size:15px">💾 پشتیبان‌گیری</div>
+      <div id="backupState" class="hint" style="margin:8px 0 10px"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn sm" id="exportBtn" type="button">گرفتن پشتیبان (دانلود JSON)</button>
-        <label class="btn ghost sm" style="cursor:pointer">بازگردانی از فایل<input type="file" id="importFile" accept=".json" style="display:none"></label>
+        <button class="btn sm" id="exportBtn" type="button">⬇ خروجی JSON</button>
+        <label class="btn ghost sm" style="cursor:pointer">⬆ باز‌یابی JSON<input type="file" id="importFile" accept=".json" style="display:none"></label>
       </div>
+      <div class="hint" style="margin-top:8px">یه نسخه‌ی کامل از همه‌ی داده‌هات (کارها، هدف‌ها، عادت‌ها و مالی) می‌گیری.</div>
     </div>
     <div class="card" style="border-color:#e5b4b4">
-      <div class="sec-t" style="font-size:16px;color:#c0392b">منطقه خطر</div>
-      <div class="hint" style="margin-bottom:10px">اگه پلنرت روی این دستگاه درست نشون نمی‌ده: داده‌ی این دستگاه پاک می‌شه و دوباره از حالت اول ساخته می‌شه.</div>
-      <button class="btn sm" id="resetDeviceBtn" type="button" style="background:#c0392b">بازنشانی این دستگاه</button>
+      <div class="sec-t" style="font-size:15px;color:#e0526e">⚠ منطقه خطر</div>
+      <div class="hint" style="margin:8px 0 10px">اگه پلنرت روی این دستگاه درست نشون نمی‌ده: داده‌ی این دستگاه پاک می‌شه و دوباره از اول ساخته می‌شه. چیزی که از سرور گرفته بودی برمی‌گرده.</div>
+      <button class="btn sm" id="resetDeviceBtn" type="button" style="background:#c0392b;color:#fff">↻ گرفتن دوباره از سرور</button>
     </div>
-    <div class="hint" style="text-align:center">نسخه 2.0 · یاسی‌پلن (نسخه‌ی شخصی)</div>
+    <div class="hint num" style="text-align:center">نسخه ۱٫۰</div>
+    <div class="card" style="margin-top:16px">
+      <div class="sec-t" style="font-size:15px">❓ پرتکرارترین سوالات درباره پلن شخصی‌سازی‌شده یاسی پلن</div>
+      <div id="faqList" style="margin-top:6px"></div>
+    </div>
   </div>
+</section>
 </section>
 
 <div class="foot">داده‌ها روی مرورگر خودت ذخیره می‌شن · همه‌ی بخش‌ها دقیقاً مثل نسخه‌ی نمایشی یاسی‌پلن</div>
@@ -1444,6 +1467,67 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 
 <div id="toast"></div>
 
+<!-- ═══ مودال دسته‌بندی (تنظیمات) ═══ -->
+<div class="overlay" id="catSetModal">
+  <form class="modalcard" id="catSetModalForm">
+    <div class="mtitle"><span id="cmHead">دسته‌بندی جدید</span><button class="del" type="button" data-act="closeModal" data-m="catSetModal">✕</button></div>
+    <div class="fld"><label>نام</label><input id="cmName"></div>
+    <div class="fld"><label>شناسه (انگلیسی)</label><input id="cmSlug" dir="ltr" style="text-align:left" placeholder="study"></div>
+    <div class="fld"><label>زیرمجموعه‌ی</label><select id="cmParent"></select></div>
+    <div class="fld"><label>رنگ</label>
+      <div class="swrow" id="cmColors"></div>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:9px">
+        <input type="color" id="cmColorPick" style="width:44px;height:34px;border:none;background:none;cursor:pointer">
+        <input id="cmHex" dir="ltr" style="text-align:left;flex:1" placeholder="#3ba770">
+        <span class="hint">رنگ دلخواه</span>
+      </div>
+    </div>
+    <div class="fld"><label>آیکون</label>
+      <div class="icongrid3" id="cmIcons"></div>
+      <input id="cmIconName" dir="ltr" style="text-align:left;margin-top:8px" placeholder="school">
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn" type="submit">ذخیره ✓</button>
+      <button class="btn ghost" type="button" data-act="closeModal" data-m="catSetModal">انصراف</button>
+    </div>
+  </form>
+</div>
+
+<!-- ═══ مودال انتخاب تم ═══ -->
+<div class="overlay" id="themesModal">
+  <div class="modalcard" style="width:min(620px,100%)">
+    <div class="mtitle"><span>رنگ‌ها رو امتحان کن</span><button class="del" data-act="closeModal" data-m="themesModal">✕</button></div>
+    <div class="hint" style="margin-bottom:12px">روی هر رنگ بزن تا تم رو همون لحظه ببینی؛ فقط برای امتحانه و چیزی رو خراب نمی‌کنه.</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px" id="themesGrid"></div>
+  </div>
+</div>
+
+<!-- ═══ مودال همه‌ی تب‌ها ═══ -->
+<div class="overlay" id="allTabsModal">
+  <div class="modalcard" style="width:min(560px,100%)">
+    <div class="mtitle"><span>همه‌ی تب‌ها</span><button class="del" data-act="closeModal" data-m="allTabsModal">✕</button></div>
+    <input id="allTabsSearch" placeholder="پیدا کردن تب..." style="width:100%;margin-bottom:12px">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px" id="allTabsGrid"></div>
+  </div>
+</div>
+
+<!-- ═══ تور راهنما ═══ -->
+<div id="tourCard">
+  <div style="display:flex;align-items:flex-start;gap:8px">
+    <div id="tourTitle" style="font-weight:900;font-size:16px"></div>
+    <button class="del" data-act="tourSkip" style="margin-inline-start:auto">✕</button>
+  </div>
+  <div id="tourText" style="font-size:13.5px;line-height:1.9;margin-top:8px;color:#c9d8ea"></div>
+  <div style="display:flex;align-items:center;gap:6px;margin-top:14px">
+    <span id="tourDots" style="display:flex;gap:5px;align-items:center"></span>
+    <span style="margin-inline-start:auto;display:flex;gap:8px">
+      <button class="btn ghost sm" data-act="tourSkip">رد کن</button>
+      <button class="btn sm" id="tourNext" data-act="tourNext">بعدی</button>
+    </span>
+  </div>
+</div>
+
+
 <script>
 const $=s=>document.querySelector(s);
 const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
@@ -1717,7 +1801,7 @@ const isDue=c=>!c.last||nextDate(c)<=TODAY;
 
 /* ── تب‌ها ── */
 const TABS=[
-  {id:'dash',n:'داشبورد'},{id:'today',n:'امروز'},{id:'flash',n:'فلش‌کارت'},{id:'week',n:'هفته'},{id:'month',n:'ماه'},
+  {id:'dash',n:'داشبورد'},{id:'today',n:'امروز'},{id:'week',n:'هفته'},{id:'month',n:'ماه'},
   {id:'goals',n:'اهداف'},{id:'habits',n:'عادت‌ها'},{id:'road',n:'مسیر'},{id:'stats',n:'آمار پیشرفته'},{id:'journal',n:'دفترچه'},
   {id:'history',n:'تاریخچه'},{id:'finance',n:'مالی'},{id:'library',n:'کتابخانه'},{id:'table',n:'برنامه هفتگی'},{id:'settings',n:'تنظیمات'},
 ];
@@ -3364,7 +3448,7 @@ function miniRing(pct){
   const C=2*Math.PI*18;
   return `<div class="miniring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="var(--soft)" stroke-width="5"/><circle cx="22" cy="22" r="18" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct/100)}"/></svg><div class="rv num">${fa(pct)}٪</div></div>`;
 }
-function renderHabits(){
+function renderHabitsTable(){
   $('#habitsHeadIcon').innerHTML=ic('repeat');
   $('#bestHabitIcon').innerHTML=ic('trophy');
   $('#streakHabitIcon').innerHTML=ic('flame');
@@ -4883,8 +4967,56 @@ document.addEventListener('click',e=>{
       else UI.statsCatOpen.push(k);
       renderStats();return;
     }
+      if(act==='setAppearance'){S.appearance=el.dataset.v;save();return;}
+    if(act==='setHabitModel'){
+      if(!S.settings)S.settings={};
+      S.settings.habitModel=el.dataset.v;
+      save();return;
+    }
+    if(act==='setCatNew'){openCatModal({kind:'new'});return;}
+    if(act==='setCatEdit'||act==='setCatIcon'){openCatModal({kind:'cat',id:el.dataset.id});return;}
+    if(act==='setSubEdit'){openCatModal({kind:'sub',cat:el.dataset.c,sub:el.dataset.s});return;}
+    if(act==='setCatDel'){
+      const id=el.dataset.id;
+      const c=effCats().find(x=>x.id===id);
+      if(!c)return;
+      if(!confirm('دسته‌ی «'+c.n+'» حذف بشه؟'))return;
+      const isCustom=(S.catsExtra||[]).some(x=>x.id===id);
+      if(isCustom){
+        S.catsExtra=S.catsExtra.filter(x=>x.id!==id);
+        if(S.catOverrides)delete S.catOverrides[id];
+      }else{
+        if(!S.deletedCats)S.deletedCats=[];
+        if(!S.deletedCats.includes(id))S.deletedCats.push(id);
+      }
+      save();return;
+    }
+    if(act==='cmColorPick'){CMEDIT.color=el.dataset.c;renderCmColors();return;}
+    if(act==='cmIconPick'){CMEDIT.icon=el.dataset.ic;renderCmIcons();return;}
+    if(act==='allTabsOpen'){openAllTabsModal();return;}
+    if(act==='allTabsGo'){
+      CUR=el.dataset.id;
+      closeModalById('allTabsModal');
+      renderAll();
+      window.scrollTo({top:0,behavior:'smooth'});
+      return;
+    }
+    if(act==='tourNext'){
+      UI.tourStep=(UI.tourStep||0)+1;
+      if(UI.tourStep>=TOUR_STEPS.length)endTour();
+      else showTour();
+      return;
+    }
+    if(act==='tourSkip'){endTour();return;}
+    if(act==='faqToggle'){
+      if(!UI.faqOpen)UI.faqOpen=[];
+      const i=+el.dataset.i;
+      if(UI.faqOpen.includes(i))UI.faqOpen=UI.faqOpen.filter(x=>x!==i);
+      else UI.faqOpen.push(i);
+      renderFaq();return;
+    }
   }
-  const pm=e.target.closest('[data-pmode]');
+const pm=e.target.closest('[data-pmode]');
   if(pm){
     POMO.mode=pm.dataset.pmode;POMO.left=POMO_DUR[POMO.mode];
     POMO.running=false;clearInterval(POMO.timer);POMO.timer=null;
@@ -4927,7 +5059,7 @@ $('#remForm2').addEventListener('submit',e=>{
   $('#remText2').value='';$('#remDate2').value='';
   toast('یادم باشه ثبت شد');save();
 });
-$('#cardForm').addEventListener('submit',e=>{
+$('#cardForm')?.addEventListener('submit',e=>{
   e.preventDefault();
   const q=$('#cardQ').value.trim();if(!q)return;
   S.cards.push({id:'c'+Date.now(),k:$('#cardCourse').value,q,a:$('#cardA').value.trim(),lv:'قرمز',last:null});
@@ -4998,7 +5130,7 @@ $('#libForm').addEventListener('submit',e=>{
   $('#lTitle').value='';$('#lNote').value='';
   toast('به کتابخانه اضافه شد');save();
 });
-$('#catForm').addEventListener('submit',e=>{
+$('#catForm')?.addEventListener('submit',e=>{
   e.preventDefault();
   const n=$('#newCatName').value.trim();if(!n)return;
   if(!S.catsExtra)S.catsExtra=[];
@@ -5006,7 +5138,7 @@ $('#catForm').addEventListener('submit',e=>{
   $('#newCatName').value='';
   save();
 });
-$('#subForm').addEventListener('submit',e=>{
+$('#subForm')?.addEventListener('submit',e=>{
   e.preventDefault();
   const n=$('#newSubName').value.trim();if(!n)return;
   const cid=$('#subCatSel').value;
@@ -5084,6 +5216,288 @@ $('#pomoReset').addEventListener('click',()=>{
   renderPomo();
 });
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener&&window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>renderAll());
+
+/* ── تنظیمات + تم‌ها + همه‌ی تب‌ها + تور راهنما + FAQ + حذف تب فلش‌کارت ── */
+function renderFlash(){}
+function effCats(){
+  const ovs=S.catOverrides||{};
+  const cats=BASE_CATS.map(c=>{
+    const ov=ovs[c.id]||{};
+    return{...c,n:ov.n||c.n,c:ov.c||c.c,icon:ov.icon||c.icon||'',subs:[...c.subs,...((S.subsExtra||{})[c.id]||[])].filter(s=>!(((S.deletedSubs||{})[c.id])||[]).includes(s))};
+  }).filter(c=>!(S.deletedCats||[]).includes(c.id));
+  (S.catsExtra||[]).forEach(c=>{
+    const ov=ovs[c.id]||{};
+    cats.push({id:c.id,n:ov.n||c.n,c:ov.c||c.c,icon:ov.icon||c.icon||'',subs:[...((S.subsExtra||{})[c.id]||[])].filter(s=>!(((S.deletedSubs||{})[c.id])||[]).includes(s))});
+  });
+  return cats;
+}
+const CAT_COLORS=['#a97c50','#4c9ee0','#7a6ff0','#3ba770','#e8a13c','#e0526e','#67b7a5','#d65d9e','#8a7f8d','#f0b429'];
+const CAT_ICONS=[
+  {n:'school',g:'🎓'},{n:'briefcase',g:'💼'},{n:'language',g:'🗣️'},{n:'sport',g:'🏃'},
+  {n:'book',g:'📚'},{n:'home',g:'🏠'},{n:'heart',g:'❤️'},{n:'star',g:'⭐'},
+  {n:'music',g:'🎵'},{n:'food',g:'🍔'},{n:'travel',g:'✈️'},{n:'money',g:'💰'},
+  {n:'health',g:'💊'},{n:'code',g:'💻'},{n:'art',g:'🎨'},{n:'game',g:'🎮'},
+  {n:'car',g:'🚗'},{n:'gift',g:'🎁'},{n:'bulb',g:'💡'},{n:'target',g:'🎯'},
+  {n:'calendar',g:'📅'},{n:'clock',g:'⏰'},{n:'leaf',g:'🌿'},{n:'flame',g:'🔥'},
+];
+function ensureSubsExtra(cid){if(!S.subsExtra)S.subsExtra={};if(!S.subsExtra[cid])S.subsExtra[cid]=[];}
+function removeSubEverywhere(cid,sub){
+  ensureSubsExtra(cid);
+  S.subsExtra[cid]=S.subsExtra[cid].filter(x=>x!==sub);
+  const base=BASE_CATS.find(c=>c.id===cid);
+  if(base&&base.subs.includes(sub)){
+    if(!S.deletedSubs)S.deletedSubs={};
+    if(!S.deletedSubs[cid])S.deletedSubs[cid]=[];
+    if(!S.deletedSubs[cid].includes(sub))S.deletedSubs[cid].push(sub);
+  }
+}
+function addSubTo(cid,sub){
+  ensureSubsExtra(cid);
+  if(S.deletedSubs&&S.deletedSubs[cid])S.deletedSubs[cid]=S.deletedSubs[cid].filter(x=>x!==sub);
+  if(!S.subsExtra[cid].includes(sub))S.subsExtra[cid].push(sub);
+}
+function remapCatId(oldId,newId){
+  (S.catsExtra||[]).forEach(c=>{if(c.id===oldId)c.id=newId;});
+  S.tasks.forEach(t=>{if(t.cat===oldId)t.cat=newId;});
+  S.goals.forEach(g=>{if(g.cat===oldId)g.cat=newId;});
+  if(S.subsExtra&&S.subsExtra[oldId]){S.subsExtra[newId]=S.subsExtra[oldId];delete S.subsExtra[oldId];}
+  if(S.deletedSubs&&S.deletedSubs[oldId]){S.deletedSubs[newId]=S.deletedSubs[oldId];delete S.deletedSubs[oldId];}
+  if((S.catOverrides||{})[oldId]){S.catOverrides[newId]=S.catOverrides[oldId];delete S.catOverrides[oldId];}
+  Object.values(S.log||{}).forEach(l=>{if(l.minutesByCat&&l.minutesByCat[oldId]!=null){l.minutesByCat[newId]=(l.minutesByCat[newId]||0)+l.minutesByCat[oldId];delete l.minutesByCat[oldId];}});
+  Object.values(HIST_BASE).forEach(e=>{if(e.min&&e.min[oldId]!=null){e.min[newId]=(e.min[newId]||0)+e.min[oldId];delete e.min[oldId];}});
+  if(S.streakCat===oldId)S.streakCat=newId;
+}
+function renderSettings(){
+  document.querySelectorAll('[data-act="setAppearance"]').forEach(b=>b.classList.toggle('sel',b.dataset.v===(S.appearance||'auto')));
+  document.querySelectorAll('[data-act="setHabitModel"]').forEach(b=>b.classList.toggle('sel',b.dataset.v===((S.settings&&S.settings.habitModel)||'جدول ماه')));
+  const wrap=$('#setCatsWrap');
+  if(wrap){
+    const iconBtns=(editAct,delAct,attrs)=>`<span class="chips" style="margin:0">
+      <button class="iconbtn" data-act="setCatIcon" ${attrs} title="آیکون و رنگ">🖼</button>
+      <button class="iconbtn" data-act="${editAct}" ${attrs} title="ویرایش"><span class="ic">${IC.edit}</span></button>
+      <button class="iconbtn" data-act="${delAct}" ${attrs} title="حذف" style="color:#e0526e"><span class="ic">${IC.trash}</span></button>
+    </span>`;
+    let html='';
+    effCats().forEach(c=>{
+      html+=`<div class="setcatrow">
+        <span class="ic sm" style="color:var(--muted)">⠿</span>
+        <span style="width:15px;height:15px;border-radius:5px;background:${c.c};flex:none"></span>
+        <div style="flex:1;min-width:0"><div style="font-weight:800">${c.icon?c.icon+' ':''}${c.n}</div><div class="hint" style="font-size:11px">زیرمجموعه‌های ${c.n} · <span class="num">${fa(c.subs.length)}</span> مورد</div></div>
+        ${iconBtns('setCatEdit','setCatDel','data-id="'+c.id+'"')}
+      </div>`;
+      c.subs.forEach(s=>{
+        html+=`<div class="setcatrow" style="margin-inline-start:22px">
+          <span class="ic sm" style="color:var(--muted)">⠿</span>
+          <span style="width:12px;height:12px;border-radius:4px;background:${c.c};opacity:.55;flex:none"></span>
+          <div style="flex:1;min-width:0"><div style="font-weight:700;font-size:13.5px">${s}</div><div class="hint" style="font-size:11px">زیرمجموعه‌ی ${c.n}</div></div>
+          <span class="chips" style="margin:0">
+            <button class="iconbtn" data-act="setSubEdit" data-c="${c.id}" data-s="${s}" title="ویرایش"><span class="ic">${IC.edit}</span></button>
+            <button class="iconbtn" data-act="delSub" data-c="${c.id}" data-s="${s}" title="حذف" style="color:#e0526e"><span class="ic">${IC.trash}</span></button>
+          </span>
+        </div>`;
+      });
+    });
+    wrap.innerHTML=html||'<div class="empty">دسته‌ای نیست</div>';
+  }
+  const ss=$('#streakCatSel');
+  if(ss&&document.activeElement!==ss){ss.innerHTML=effCats().map(c=>`<option value="${c.id}">${c.n}</option>`).join('');ss.value=S.streakCat||'study';}
+  const nd=$('#ntDeadline');if(nd&&document.activeElement!==nd)nd.checked=!!S.settings.deadlineRemind;
+  const nh=$('#ntHour');if(nh&&document.activeElement!==nh)nh.value=S.settings.hour;
+  const nm=$('#ntMin');if(nm&&document.activeElement!==nm)nm.value=S.settings.min;
+  const xm=$('#xpModeSel');if(xm&&document.activeElement!==xm)xm.value=['item','simple','full'].includes(S.settings.xpMode)?S.settings.xpMode:'item';
+  const bs=$('#backupState');if(bs)bs.textContent=S.backupAt?('آخرین پشتیبان: '+jd(S.backupAt)):'هنوز بکاپی نگرفتی';
+  renderFaq();
+}
+/* FAQ */
+const FAQ_ITEMS=[
+  ['آیا این پلن خارج از ایران هم کار می‌کنه؟','بله، شما می‌تونین از داخل و خارج ایران از این پلن استفاده کنین؛ چون همه‌چی روی مرورگر و دستگاه خودت ذخیره می‌شه.'],
+  ['می‌خوام این پلن رو روی گوشی، تبلت و لپ‌تاپ داشته باشم؟','بله، روی همه‌ی دستگاه‌ها با مرورگر باز می‌شه. برای جابه‌جایی داده بین دستگاه‌ها از تنظیمات، خروجی JSON بگیر و توی دستگاه بعدی بازگردانی کن.'],
+  ['این پلنر اپلیکیشنه، سایت یا فایل PDF و گوگل شیت؟','یه فایل HTML تک‌فایله که مستقیم توی مرورگر اجرا می‌شه؛ نه نصبی لازم داره، نه اکانت، نه اینترنت.'],
+  ['آیا برای استفاده از پلن به فیلترشکن نیاز دارم؟','نه. همه‌چی آفلاینه و روی دستگاه خودته.'],
+  ['تقویم این پلن فارسیه؟','بله، تقویم اصلی شمسیه و تاریخ میلادی هر روز هم کنارش نشون داده می‌شه.'],
+  ['این پلن پایه شامل چه بخش‌هایی می‌شه؟','داشبورد، امروز، هفته، ماه، اهداف، عادت‌ها، کتابخانه، نقشه راه، برنامه‌ی هفتگی، دفترچه، تاریخچه، مالی، آمار و تنظیمات.'],
+  ['قیمت این پلن پایه و افزونه‌ها چقدره؟','قیمت پلن پایه ۱,۸۰۰,۰۰۰ تومانه و هر افزونه ۱۱۰,۰۰۰ تومانه؛ پرداخت یک‌باره‌ست و برای همیشه مال توئه.'],
+  ['اگر بعد از دریافت پلن بخوام تغییری بدم، امکانش هست؟','بله، همه‌چیز قابل شخصی‌سازیه؛ دسته‌ها، عادت‌ها، تم‌ها و ساعت‌ها رو هر وقت خواستی عوض کن.'],
+  ['داده‌هام کجا ذخیره می‌شه و اگه پاک بشه چی؟','فقط روی مرورگر همین دستگاه (localStorage). برای امنیت، از بخش پشتیبان‌گیری مرتب خروجی JSON بگیر.'],
+  ['می‌تونم دسته‌بندی‌های خودم رو اضافه کنم؟','بله، از تنظیمات می‌تونی دسته‌ی تازه بسازی، زیرمجموعه تعریف کنی، رنگ و آیکونش رو انتخاب کنی یا دسته‌های فعلی رو ویرایش و حذف کنی.'],
+  ['یادآورها چطور کار می‌کنن؟','برای هر کار و عادت می‌تونی ساعت یادآور بذاری؛ ددلاین هدف‌ها هم یه روز قبل و خود روز یادآوری می‌شن.'],
+  ['چطور شروع کنم؟','از تب «امروز» شروع کن: کارهات رو بنویس، تیک بزن و شب «روز رو ببند» رو بزن تا آمار و استریکت گم نشه.'],
+];
+function renderFaq(){
+  const w=$('#faqList');if(!w)return;
+  if(!UI.faqOpen)UI.faqOpen=[0];
+  w.innerHTML=FAQ_ITEMS.map((f,i)=>`<div class="faqitem ${UI.faqOpen.includes(i)?'open':''}">
+    <button class="faqq" data-act="faqToggle" data-i="${i}"><span class="num hint" style="font-size:11px">${fa(i+1)}.</span><span style="flex:1">${f[0]}</span><span>${UI.faqOpen.includes(i)?'▴':'＋'}</span></button>
+    <div class="faqa">${f[1]}</div>
+  </div>`).join('');
+}
+/* مودال دسته‌بندی تنظیمات */
+let CMEDIT={kind:'new',id:null,cat:null,sub:null,color:'#3ba770',icon:'🎓'};
+function renderCmColors(){
+  $('#cmColors').innerHTML=CAT_COLORS.map(k=>`<button type="button" class="sw ${CMEDIT.color===k?'sel':''}" data-act="cmColorPick" data-c="${k}" style="background:${k}"></button>`).join('');
+  const hx=$('#cmHex');if(hx)hx.value=CMEDIT.color;
+  const pk=$('#cmColorPick');if(pk)pk.value=CMEDIT.color;
+}
+function renderCmIcons(){
+  $('#cmIcons').innerHTML=CAT_ICONS.map(o=>`<button type="button" class="${CMEDIT.icon===o.g?'sel':''}" data-act="cmIconPick" data-ic="${o.g}" title="${o.n}">${o.g}</button>`).join('');
+  const nm=$('#cmIconName');if(nm)nm.value=(CAT_ICONS.find(o=>o.g===CMEDIT.icon)||{}).n||'';
+}
+function openCatModal(ctx){
+  CMEDIT={kind:ctx.kind,id:ctx.id||null,cat:ctx.cat||null,sub:ctx.sub||null,color:'#3ba770',icon:'🎓'};
+  let title='دسته‌بندی جدید',name='',slug='',parentSel='';
+  if(ctx.kind==='cat'){
+    const c=effCats().find(x=>x.id===ctx.id);
+    if(!c)return;
+    title='ویرایش دسته';name=c.n;slug=c.id;CMEDIT.color=c.c;CMEDIT.icon=c.icon||'🎓';
+  }
+  if(ctx.kind==='sub'){
+    const pc=effCats().find(x=>x.id===ctx.cat);
+    title='ویرایش دسته';name=ctx.sub;parentSel=ctx.cat;
+    CMEDIT.color=pc?pc.c:'#3ba770';
+  }
+  $('#cmHead').textContent=title;
+  $('#cmName').value=name;
+  $('#cmSlug').value=slug;
+  $('#cmParent').innerHTML='<option value="">— بدون والد (ندارم) —</option>'+effCats().map(c=>`<option value="${c.id}" ${parentSel===c.id?'selected':''}>${c.n}</option>`).join('');
+  if(ctx.kind==='cat')$('#cmParent').value='';
+  renderCmColors();
+  renderCmIcons();
+  $('#catSetModal').classList.add('open');
+  setTimeout(()=>$('#cmName').focus(),60);
+}
+$('#catSetModalForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('#cmName').value.trim();
+  if(!name){toast('نام دسته رو بنویس');return;}
+  const parent=$('#cmParent').value||null;
+  const slugRaw=($('#cmSlug').value.trim()||'').replace(/[^a-zA-Z0-9_-]/g,'');
+  if(!S.catOverrides)S.catOverrides={};
+  if(CMEDIT.kind==='new'){
+    if(parent){
+      addSubTo(parent,name);
+      toast('زیرمجموعه اضافه شد');
+    }else{
+      const id=slugRaw||('c'+Date.now());
+      if(effCats().some(c=>c.id===id)){toast('این شناسه (انگلیسی) قبلاً استفاده شده');return;}
+      if(!S.catsExtra)S.catsExtra=[];
+      S.catsExtra.push({id,n:name,c:CMEDIT.color,icon:CMEDIT.icon});
+      toast('دسته جدید اضافه شد');
+    }
+  }else if(CMEDIT.kind==='cat'){
+    const id=CMEDIT.id;
+    if(parent&&parent!==id){toast('دسته‌ی اصلی نمی‌تونه زیرمجموعه‌ی دسته‌ی دیگه بشه');return;}
+    S.catOverrides[id]={n:name,c:CMEDIT.color,icon:CMEDIT.icon};
+    const custom=(S.catsExtra||[]).find(c=>c.id===id);
+    if(custom&&slugRaw&&slugRaw!==id&&!effCats().some(c=>c.id===slugRaw)){
+      remapCatId(id,slugRaw);
+    }
+    toast('دسته به‌روزرسانی شد');
+  }else if(CMEDIT.kind==='sub'){
+    const target=parent||CMEDIT.cat;
+    removeSubEverywhere(CMEDIT.cat,CMEDIT.sub);
+    addSubTo(target,name);
+    toast('زیرمجموعه به‌روزرسانی شد');
+  }
+  closeModalById('catSetModal');
+  save();
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='cmColorPick'){CMEDIT.color=e.target.value;renderCmColors();}
+  if(e.target.id==='cmIconName'){
+    const f=CAT_ICONS.find(o=>o.n===e.target.value.trim());
+    if(f){CMEDIT.icon=f.g;renderCmIcons();}
+  }
+  if(e.target.id==='allTabsSearch'){UI.allTabsQ=e.target.value;renderAllTabsGrid();}
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='cmHex'){
+    const v=e.target.value.trim();
+    if(/^#[0-9a-fA-F]{6}$/.test(v)){CMEDIT.color=v;renderCmColors();}
+  }
+});
+/* تم‌ها */
+function openThemesModal(){
+  const g=$('#themesGrid');if(!g)return;
+  g.innerHTML=THEMES.map(t=>`<button class="themecard ${S.theme===t.id?'sel':''}" data-act="theme" data-id="${t.id}"><span class="sw" style="background:${t.c};width:18px;height:18px;border-radius:6px;flex:none"></span>${t.n}</button>`).join('');
+  $('#themesModal').classList.add('open');
+}
+/* همه‌ی تب‌ها */
+const TAB_ICONS={dash:'🏠',today:'📅',week:'🗓️',month:'📆',goals:'🎯',habits:'🔁',road:'🧭',stats:'📊',journal:'📓',history:'🕘',finance:'💰',library:'📚',table:'🗂️',settings:'⚙️'};
+function renderTabs(){
+  $('#tabsBar').innerHTML=`<button class="tab" data-act="allTabsOpen" title="همه‌ی تب‌ها">⊞</button>`+TABS.map(t=>`<button class="tab ${t.id===CUR?'on':''}" data-act="tab" data-id="${t.id}">${t.n}</button>`).join('');
+}
+function renderAllTabsGrid(){
+  const q=(UI.allTabsQ||'').trim();
+  const list=TABS.filter(t=>!q||t.n.includes(q));
+  $('#allTabsGrid').innerHTML=list.length?list.map(t=>`<button class="tabtile ${t.id===CUR?'sel':''}" data-act="allTabsGo" data-id="${t.id}"><span style="font-size:21px">${TAB_ICONS[t.id]||'•'}</span>${t.n}</button>`).join(''):'<div class="empty">تبی پیدا نشد</div>';
+}
+function openAllTabsModal(){
+  UI.allTabsQ='';
+  const s=$('#allTabsSearch');if(s)s.value='';
+  renderAllTabsGrid();
+  $('#allTabsModal').classList.add('open');
+}
+/* تور راهنما */
+const TOUR_STEPS=[
+  {tab:'today',t:'امروزت اینجاست',x:'کارهای امروز، روتین‌ها و یادم‌باشه‌ها از همین‌جا مدیریت می‌شن. هر کاری رو تیک بزنی، ساعتش خودش توی آمار حساب می‌شه.'},
+  {tab:'week',t:'هفته‌ات به‌جا',x:'کل هفته رو این‌جا می‌بینی؛ کلاسبندی، کار، ورزش و قرارها هر روز جدا. هر کاری رو تیک بزنی ساعتش خودش توی آمار حساب می‌شه.'},
+  {tab:'goals',t:'هدف‌ها و ریزمرحله‌ها',x:'برای هر هدف، مرحله و زیرمرحله بساز و پیشرفتت رو درصد ببین؛ ددلاین‌ها هم توی امروز یادآوری می‌شن.'},
+  {tab:'habits',t:'عادت‌ها و استریک',x:'عادت‌های روزانه‌ت رو تیک بزن و استریکت رو حفظ کن؛ آمار هفتگی و ماهانه‌ش خودکار حساب می‌شه.'},
+  {tab:'finance',t:'مالی',x:'درآمد، خرج، حساب‌ها و قرض‌ها؛ همه‌ی پولت این‌جاست و نمودار روندش هم خودکار کشیده می‌شه.'},
+  {tab:'stats',t:'آمار ساعت‌ها',x:'ببین ساعت‌هات کجا می‌رن؛ بر اساس هر دسته، هر هفته و کل سال، با هیتمپ رنگی هر روز.'},
+];
+function startTour(){UI.tourStep=0;showTour();}
+function showTour(){
+  const i=UI.tourStep||0;
+  const st=TOUR_STEPS[i];
+  if(!st){endTour();return;}
+  CUR=st.tab;
+  const tt=$('#tourTitle');if(tt)tt.textContent=st.t;
+  const tx=$('#tourText');if(tx)tx.textContent=st.x;
+  const dt=$('#tourDots');if(dt)dt.innerHTML=TOUR_STEPS.map((_,k)=>`<span style="width:7px;height:7px;border-radius:50%;display:inline-block;background:${k===i?'#6ea8dd':'#3a5578'}"></span>`).join('');
+  const nx=$('#tourNext');if(nx)nx.textContent=i===TOUR_STEPS.length-1?'تمومه ✓':'بعدی';
+  const card=$('#tourCard');if(card)card.style.display='block';
+  renderAll();
+}
+function endTour(){
+  const c=$('#tourCard');if(c)c.style.display='none';
+  try{localStorage.setItem('yasi-tour-done','1');}catch(e){}
+}
+setTimeout(()=>{try{if(!localStorage.getItem('yasi-tour-done'))startTour();}catch(e){}},700);
+/* مدل کارت‌های عادت‌ها */
+function renderHabits(){
+  if(!(S.settings&&S.settings.habitModel==='کارت‌ها')){renderHabitsTable();return;}
+  renderHabitsTable();
+  const hsAll=effHabits();
+  const f=UI.habitFilter||'همه';
+  const hs=f==='همه'?hsAll:hsAll.filter(h=>(h.freq||'روزانه')===f);
+  const mr=jalaliMonthRange(TODAY);
+  const lg=$('#habitLegend');if(lg)lg.textContent='مدل کارت‌ها: هر عادت یه کارت با استریک و پیشرفت امروز و این ماه';
+  const tw=$('#habitTableWrap');
+  if(tw){
+    tw.innerHTML=`<div class="g2">${hs.map(h=>{
+      const schedToday=habitScheduled(h,TODAY);
+      const on=habitDone(TODAY,h.id);
+      const ms=habitStatsRange(h.id,mr.first,TODAY);
+      const streak=habitStreak(h.id);
+      let weekDots='';
+      for(let i=6;i>=0;i--){
+        const d=addDays(TODAY,-i);
+        if(!habitScheduled(h,d))continue;
+        const dn=habitDone(d,h.id);
+        weekDots+=`<span title="${jd(d)}" style="width:17px;height:17px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;background:${dn?'#3ba770':'var(--soft)'};color:${dn?'#fff':'var(--muted)'}">${dn?'✔':''}</span>`;
+      }
+      return `<div class="habitcard2">
+        <div class="sec-h"><span class="habitico">${h.ic||'•'}</span><span style="font-weight:900">${h.n}</span>${h.freq&&h.freq!=='روزانه'?`<span class="chip">${h.freq}</span>`:''}<span class="chip soon num" style="margin-inline-start:auto">🔥 ${fa(streak)}</span></div>
+        <div style="display:flex;gap:4px;margin-top:10px">${weekDots}</div>
+        <div class="hint num" style="margin-top:8px">این ماه: ${fa(ms.done)}/${fa(ms.tot)} · ${fa(ms.pct)}٪</div>
+        <div class="pbar" style="margin-top:5px"><i style="width:${ms.pct}%"></i></div>
+        ${schedToday?`<button class="btn ${on?'':'ghost'} sm" data-act="habitToday" data-id="${h.id}" data-d="${TODAY}" style="width:100%;margin-top:10px">${on?'انجام شد ✓':'ثبت امروز'}</button>`:'<div class="hint" style="margin-top:10px">امروز نوبتش نیست</div>'}
+      </div>`;
+    }).join('')||'<div class="empty">عادتی نیست</div>'}</div>`;
+  }
+}
+
 
 renderAll();
 </script>
