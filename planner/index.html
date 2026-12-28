@@ -145,8 +145,8 @@ table.rt td:first-child{text-align:right;font-weight:800;white-space:nowrap}
 .themechip .sw{width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,.7)}
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--card);padding:9px 20px;border-radius:999px;font-size:13.5px;font-weight:800;opacity:0;transition:.3s;z-index:99}
 #toast.show{transform:translateX(-50%) translateY(0);opacity:1}
-#pomoFab{position:fixed;bottom:20px;left:16px;z-index:80;width:52px;height:52px;border-radius:50%;border:none;background:var(--accent);color:#fff;font-size:19px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.2)}
-#pomoPanel{position:fixed;bottom:84px;left:16px;z-index:80;width:292px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:none;box-shadow:0 14px 34px rgba(0,0,0,.16)}
+#pomoFab{position:fixed;bottom:20px;right:16px;z-index:80;width:52px;height:52px;border-radius:50%;border:none;background:var(--accent);color:#fff;font-size:19px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+#pomoPanel{position:fixed;bottom:84px;right:16px;z-index:80;width:292px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:none;box-shadow:0 14px 34px rgba(0,0,0,.16)}
 #pomoPanel.open{display:block}
 #pomoTime{font-size:34px;font-weight:900;text-align:center;direction:ltr}
 .pmod{display:flex;gap:6px;justify-content:center;margin:8px 0}
@@ -362,10 +362,30 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 .faqa{display:none;font-size:13px;color:var(--muted);padding:0 2px 14px;line-height:1.9}
 .faqitem.open .faqa{display:block}
 .habitcard2{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px 16px}
+
+/* ── فاز ۵: بازبینی کامل ── */
+.demostrip{background:#86bfdf;color:#0d2f47;text-align:center;font-size:13px;font-weight:700;padding:9px 14px;line-height:1.8}
+.tsw2{width:26px;height:18px;border-radius:6px;border:1px solid var(--line);display:inline-block;flex:none}
+.popbdg{background:#f0b429;color:#4a3200;font-size:10px;font-weight:900;border-radius:20px;padding:1px 7px}
+.themegrp{font-weight:900;font-size:13px;margin:14px 0 8px;color:var(--ink)}
+.slugchip{font-family:monospace;font-size:10px;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--muted);direction:ltr}
+.grpchip{font-size:10px;font-weight:900;background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:1px 8px;color:var(--muted)}
+.catdelbtn{width:28px;height:28px;border-radius:50%;background:#c0392b;color:#fff;border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.catdelbtn .ic{color:#fff}
+.iconbtn.charton{background:var(--accent);color:var(--accent-ink,#fff);border-radius:9px}
+.ordacc-h{display:flex;align-items:center;gap:8px;width:100%;background:none;border:none;color:var(--ink);font-family:inherit;font-size:14px;font-weight:900;padding:4px 0;cursor:pointer;text-align:right}
+.addonrow{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);background:var(--soft);border-radius:14px;padding:10px 12px;margin-top:8px}
+.addonrow.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card))}
+.ordbar{position:sticky;bottom:10px;z-index:40;background:#22344d;color:#eaf2fb;border:1px solid #3a5578;border-radius:18px;padding:12px 16px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.ordtxt{background:#0d1b2e;color:#cfe3f5;border:1px solid #2c4258;border-radius:12px;padding:12px;font-size:12px;white-space:pre-wrap;direction:rtl;text-align:right;max-height:220px;overflow:auto}
+.segwrap{display:flex;gap:6px;flex-wrap:wrap}
+.segbtn{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:11px;padding:8px 14px;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.segbtn.sel{background:var(--accent);color:var(--accent-ink,#fff);border-color:transparent}
 </style>
 </head>
-<body data-theme="ocean">
+<body data-theme="cappuccino">
 <div class="announce">نسخه‌ی نمایشی — هرچی دوست داری امتحان کن؛ چیزی ذخیره نمی‌شه. پلنر خودت با اسم، رنگ و بخش‌هایی که انتخاب می‌کنی ساخته می‌شه.</div>
+<div class="demostrip">نسخه‌ی نمایشی هرچی دوست داری امتحان کن؛ چیزی ذخیره نمی‌شه. پلنر خودت با اسم، رنگ و بخش‌هایی که انتخاب می‌کنی ساخته می‌شه.</div>
 <header class="top">
   <div class="topin">
     <div class="toprow">
@@ -374,9 +394,7 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
         نسخه‌ی نمایشی <span style="color:var(--muted);font-size:12px;font-weight:600">· چیزی ذخیره نمی‌شه</span>
       </div>
       <div style="margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap">
-        <button class="headbtn" data-act="headThemes"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r=".6" fill="currentColor"/><circle cx="12" cy="7.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="10" r=".6" fill="currentColor"/><path d="M12 21a3 3 0 0 0 3-3h2a4 4 0 0 0 4-4"/></svg></span> رنگ‌ها</button>
-        <button class="headbtn" data-act="headGuide"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></span> راهنما</button>
-        <button class="headbtn orderbtn" data-act="orderBtn"><span class="ic sm" style="color:#0d2036"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h15l-1.5 9h-12z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span> سفارش پلنر · ۱٬۸۰۰٬۰۰۰ تومان · یکبار</button>
+        <button class="headbtn orderbtn" data-act="orderBtn"><span class="ic sm" style="color:#0d2036"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h15l-1.5 9h-12z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span> سفارش پلنر · ۱٬۸۰۰٬۰۰۰ تومان · یک‌بار</button>        <button class="headbtn" data-act="headGuide"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></span> راهنما</button>        <button class="headbtn" data-act="headThemes"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r=".6" fill="currentColor"/><circle cx="12" cy="7.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="10" r=".6" fill="currentColor"/><path d="M12 21a3 3 0 0 0 3-3h2a4 4 0 0 0 4-4"/></svg></span> رنگ‌ها</button>
       </div>
     </div>
     <nav class="tabsbar" id="tabsBar"></nav>
@@ -1066,8 +1084,10 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 
 <!-- ═══ تنظیمات ═══ -->
 <!-- ═══ تنظیمات ═══ -->
+<section class="view" id="v-order"><div id="orderWrap"></div></section>
 <section class="view" id="v-settings">
   <div class="stack">
+    <div class="hint num" style="text-align:center">نسخه 20260828-2040</div>
     <div class="card">
       <div class="sec-t" style="font-size:15px">🎨 ظاهر</div>
       <div style="display:flex;gap:10px;margin-top:12px">
@@ -1075,7 +1095,7 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
         <button class="appbtn" data-act="setAppearance" data-v="dark"><div style="font-size:20px">🌙</div><div style="margin-top:5px;font-weight:800">تیره</div></button>
         <button class="appbtn" data-act="setAppearance" data-v="auto"><div style="font-size:20px">📱</div><div style="margin-top:5px;font-weight:800">همراه گوشی</div></button>
       </div>
-      <div class="hint" style="margin-top:10px">«همراه گوشی» یعنی هر وقت گوشی با اینترنت تیره بود، پلنر هم تیره می‌شه. این انتخاب فقط برای همین دستگاهه.</div>
+      <div class="hint" style="margin-top:10px">«همراه گوشی» یعنی هر وقت گوشی یا لپ‌تاپت تیره بود، پلنر هم تیره می‌شه. این انتخاب فقط برای همین دستگاهه.</div>
     </div>
     <div class="card">
       <div class="sec-h">
@@ -1083,9 +1103,9 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
         <button class="btn sm" data-act="setCatNew">＋ دسته جدید</button>
       </div>
       <div class="stack" id="setCatsWrap" style="margin-top:12px;gap:8px"></div>
-      <div class="rowline" style="margin-top:14px"><span>استریک روی کدام دسته شمرده بشه؟</span>
+      <div class="rowline" style="margin-top:14px"><span>استریک روی کدام دسته؟</span>
         <select id="streakCatSel" style="padding:7px 10px"></select></div>
-      <div class="hint">این دسته روی داشبورد و ادامه‌ی استریک اثر می‌ذاره.</div>
+      <div class="hint">آیکون نمودار کنار هر دسته رو بزن تا در آمار و داشبورد نشون داده بشه. استریک روی دسته‌ای که اینجا انتخاب می‌کنی شمرده می‌شه.</div>
     </div>
     <div class="card">
       <div class="sec-t" style="font-size:15px">🔁 مدل عادت‌ها</div>
@@ -1093,19 +1113,19 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
         <button class="appbtn" data-act="setHabitModel" data-v="جدول ماه" style="text-align:right"><div style="font-weight:900">▦ جدول ماه</div><div class="hint" style="margin-top:4px">بدون روزهای ماه؛ کار این‌جا هر خونه یه تیک</div></button>
         <button class="appbtn" data-act="setHabitModel" data-v="کارت‌ها" style="text-align:right"><div style="font-weight:900">▤ کارت‌ها</div><div class="hint" style="margin-top:4px">هر عادت یه کارت با اپیزود و استریک</div></button>
       </div>
-      <div class="hint" style="margin-top:10px">تنظیمات روی همین دستگاه اعمال می‌شه، دفعات مصرف هم فقط روی همین دستگاه.</div>
+      <div class="hint" style="margin-top:10px">انتخابت روی همه‌ی دستگاه‌هات اعمال می‌شه. داده‌ها همونه؛ هر وقت خواستی برگرد.</div>
     </div>
     <div class="card">
       <div class="sec-t" style="font-size:15px">🔔 نوتیفیکیشن و یادآورها</div>
       <div class="hint" style="margin-top:6px">یادآورها وقتی به گوشیت میان که با حساب یاسی‌پلن وارد شده باشی.</div>
       <div class="rowline" style="margin-top:10px"><span>ددلاین‌ها رو هم یادم بنداز (یه روز قبل و خود روز)</span><input type="checkbox" id="ntDeadline" style="width:19px;height:19px"></div>
-      <div class="rowline" style="margin-top:8px"><span>ساعتش</span><span style="display:flex;gap:6px;align-items:center"><input id="ntHour" type="number" min="0" max="23" style="width:64px"> : <input id="ntMin" type="number" min="0" max="59" style="width:64px"></span></div>
+      <div class="rowline" style="margin-top:8px"><span>ساعتش</span><span style="display:flex;gap:6px;align-items:center"><select id="ntHour" style="width:74px"></select> : <select id="ntMin" style="width:74px"></select></span></div>
     </div>
     <div class="card">
       <div class="sec-t" style="font-size:15px">⚡ تنظیمات XP</div>
       <div class="hint" style="margin-top:6px">حالت محاسبه XP</div>
       <select id="xpModeSel" style="width:100%;margin-top:8px">
-        <option value="item">واقعی • پونوس (پیشنهادی)</option>
+        <option value="item">واقعی + پاداش (پیشنهادی)</option>
         <option value="simple">ساده‌تر</option>
         <option value="full">ساده — XP کامل که تیک خورده</option>
       </select>
@@ -1117,22 +1137,21 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
         <button class="btn sm" id="exportBtn" type="button">⬇ خروجی JSON</button>
         <label class="btn ghost sm" style="cursor:pointer">⬆ باز‌یابی JSON<input type="file" id="importFile" accept=".json" style="display:none"></label>
       </div>
-      <div class="hint" style="margin-top:8px">یه نسخه‌ی کامل از همه‌ی داده‌هات (کارها، هدف‌ها، عادت‌ها و مالی) می‌گیری.</div>
     </div>
     <div class="card" style="border-color:#e5b4b4">
       <div class="sec-t" style="font-size:15px;color:#e0526e">⚠ منطقه خطر</div>
-      <div class="hint" style="margin:8px 0 10px">اگه پلنرت روی این دستگاه درست نشون نمی‌ده: داده‌ی این دستگاه پاک می‌شه و دوباره از اول ساخته می‌شه. چیزی که از سرور گرفته بودی برمی‌گرده.</div>
+      <div class="hint" style="margin:8px 0 10px">اگه پلنرت روی این دستگاه درست نشون نمی‌ده: داده‌ی این دستگاه پاک می‌شه و از سرور دوباره گرفته می‌شه. چیزی از حسابت پاک نمی‌شه.</div>
       <button class="btn sm" id="resetDeviceBtn" type="button" style="background:#c0392b;color:#fff">↻ گرفتن دوباره از سرور</button>
     </div>
     <div class="hint num" style="text-align:center">نسخه ۱٫۰</div>
-    <div class="card" style="margin-top:16px">
-      <div class="sec-t" style="font-size:15px">❓ پرتکرارترین سوالات درباره پلن شخصی‌سازی‌شده یاسی پلن</div>
-      <div id="faqList" style="margin-top:6px"></div>
-    </div>
-  </div>
+      </div>
 </section>
 </section>
 
+<div class="card" id="faqCard" style="margin-top:18px;text-align:right">
+  <div class="sec-t" style="font-size:15px">🌱 پرتکرارترین سوالات درباره پلن شخصی‌سازی‌شده یاسی پلن</div>
+  <div id="faqList" style="margin-top:6px"></div>
+</div>
 <div class="foot">داده‌ها روی مرورگر خودت ذخیره می‌شن · همه‌ی بخش‌ها دقیقاً مثل نسخه‌ی نمایشی یاسی‌پلن</div>
 </div>
 
@@ -1575,7 +1594,7 @@ const ROUTINE=[
 const NOTES_POOL=['امروز تمرکزم خیلی بهتر بود؛ تکنیک پومودورو واقعاً جواب می‌ده.','ایده: هفته‌ای یک روز فقط برای مرور بذارم.','ماک تست خوب شد ولی مرور شبانه لازم دارم.','جلسه‌ی تیم طول کشید و تکلیف موند برای شب.','خسته بودم ولی برنامه رو نپیچوندم.','هفته‌ی پرباری بود؛ میان‌ترم هم خوب پیش رفت.'];
 
 const SEED={
-  theme:'ocean',appearance:'auto',
+  theme:'cappuccino',appearance:'auto',
   tasks:[
     {id:'d1',t:'کلاس‌های دانشگاه',cat:'study',sub:'کلاس‌ها',min:180,xp:30,pri:'مهم',rep:'روزانه',start:'09:30',end:'11:30'},
     {id:'d2',t:'مرور فلش‌کارت‌های امروز',cat:'study',sub:'فیزیولوژی',min:30,xp:15,pri:'متوسط',rep:'روزانه'},
@@ -1678,14 +1697,30 @@ const subList=catId=>catOf(catId).subs||[];
 /* ── تاریخچه‌ی ساخته‌شده (مثل دمو پر) + داده‌ی واقعی کاربر ── */
 const HIST_BASE={};
 (function buildHist(){
-  const weights={study:.42,lang:.10,work:.18,sport:.12,read:.07,family:.06,fun:.05};
-  for(let off=364;off>=1;off--){
+  const W={study:.374,lang:.128,work:.178,sport:.137,read:.061,family:.072,fun:.050};
+  const TARGET={study:7820,lang:2650,work:3675,sport:2945,read:1285,family:1575,fun:1070};
+  const hand={
+    0:{study:125},
+    1:{study:265,lang:45,sport:65},
+    2:{study:210,lang:50,work:65,sport:65,read:30},
+    3:{work:160,read:30,family:45,fun:25},
+    4:{study:75,lang:90,work:70,sport:30,read:25,family:40,fun:25},
+    5:{study:75,lang:90,work:70,sport:35,read:25,family:40,fun:25},
+    6:{study:70,lang:80,work:70,sport:25,read:20,family:40,fun:20},
+    7:{study:120,work:60,sport:40,lang:20,read:20},
+    8:{study:115,work:60,sport:35,lang:25,read:20},
+    9:{study:110,work:55,sport:40,lang:25,read:20},
+  };
+  const sleeps={0:7.75,1:7.5,2:8,3:7.25,4:7,5:7.5,6:6.75,7:7,8:7.5,9:7};
+  const xps={0:24,1:78,2:84,3:70,4:62,5:66,6:58,7:52,8:50,9:48};
+  for(let off=0;off<=9;off++){const d=addDays(TODAY,-off);HIST_BASE[d]={min:Object.assign({},hand[off]),sleep:sleeps[off],stars:off===0?4:3,xp:xps[off],note:off===3?NOTES_POOL[0]:''};}
+  for(let off=10;off<=364;off++){
     const d=addDays(TODAY,-off);
     const r=seeded('day'+d);
     const e={min:{},sleep:Math.round((5.5+seeded('sl'+d)*3)*4)/4,stars:0,xp:0,note:''};
-    if(r>=.16){
-      const total=Math.round((90+seeded('tot'+d)*330)/5)*5;
-      Object.keys(weights).forEach(cid=>{const m=Math.round(total*weights[cid]*(0.5+seeded(d+cid)) /5)*5;if(m>=15)e.min[cid]=m;});
+    if(r<.206){
+      const total=Math.round((150+seeded('tot'+d)*280)/5)*5;
+      Object.keys(W).forEach(cid=>{const m=Math.round(total*W[cid]*(0.45+seeded(d+cid)*1.1)/5)*5;if(m>=15)e.min[cid]=m;});
       e.stars=2+Math.floor(seeded('st'+d)*4);
       const tm=Object.values(e.min).reduce((a,b)=>a+b,0);
       e.xp=Math.round(tm*.18)+10*Math.floor(seeded('xp'+d)*5);
@@ -1693,6 +1728,23 @@ const HIST_BASE={};
     }
     HIST_BASE[d]=e;
   }
+  Object.keys(TARGET).forEach(cid=>{
+    let sum=0;for(let off=10;off<=364;off++)sum+=HIST_BASE[addDays(TODAY,-off)].min[cid]||0;
+    if(!sum)return;const f=TARGET[cid]/sum;
+    for(let off=10;off<=364;off++){const e=HIST_BASE[addDays(TODAY,-off)];if(e.min[cid])e.min[cid]=Math.max(5,Math.round(e.min[cid]*f/5)*5);}
+  });
+  const TT={study:8985,lang:3075,work:4285,sport:3280,read:1475,family:1740,fun:1165};
+  Object.keys(TT).forEach(cid=>{
+    for(let pass=0;pass<40;pass++){
+      let sum=0;for(let off=0;off<=364;off++)sum+=HIST_BASE[addDays(TODAY,-off)].min[cid]||0;
+      let diff=TT[cid]-sum;if(!diff)break;
+      let bo=null,bv=-1;for(let off=10;off<=364;off++){const e=HIST_BASE[addDays(TODAY,-off)];if(e.min[cid]&&e.min[cid]>bv){bv=e.min[cid];bo=e;}}
+      if(!bo)break;
+      bo.min[cid]=Math.max(5,bv+diff);
+    }
+  });
+  let xs=0;for(let off=0;off<=364;off++)xs+=HIST_BASE[addDays(TODAY,-off)].xp||0;
+  if(xs>0){const f=5110/xs;for(let off=0;off<=364;off++){const e=HIST_BASE[addDays(TODAY,-off)];e.xp=Math.round(e.xp*f);}let xs2=0;for(let off=0;off<=364;off++)xs2+=HIST_BASE[addDays(TODAY,-off)].xp||0;HIST_BASE[TODAY].xp+=5110-xs2;}
 })();
 function histEntry(d){
   const base=HIST_BASE[d]?JSON.parse(JSON.stringify(HIST_BASE[d])):{min:{},sleep:0,stars:0,xp:0,note:''};
@@ -1716,8 +1768,8 @@ function catStreak(cid){
   return n;
 }
 const LV_STEP=500;
-const LV_NAMES=['تازه‌کار','کوشا','پیشرو','مشتاق','مصمم','استوار','کهکشانی'];
-function lvl(){const x=totalXP();const i=Math.floor(x/LV_STEP);return{n:i+1,p:x%LV_STEP,name:LV_NAMES[Math.min(i,LV_NAMES.length-1)]};}
+const LV_NAMES=['تازه‌کار','کوشا','مصمم','پیشرو','مشتاق','استوار','کهکشانی'];
+function lvl(){const x=totalXP();let n=1,need=LV_STEP,base=0;while(x>=base+need&&n<50){base+=need;n++;need=Math.min(need*2,2000);}return{n,p:x-base,need,name:LV_NAMES[Math.min(n-1,LV_NAMES.length-1)]};}
 
 /* ── XP / دقیقه روی لاگ روزانه ── */
 function ensureLog(d){if(!S.log[d])S.log[d]={awards:{},minutesByCat:{}};if(!S.log[d].awards)S.log[d].awards={};if(!S.log[d].minutesByCat)S.log[d].minutesByCat={};if(!S.log[d].taskSpent)S.log[d].taskSpent={};if(!S.log[d].taskCredit)S.log[d].taskCredit={};return S.log[d];}
@@ -1802,8 +1854,8 @@ const isDue=c=>!c.last||nextDate(c)<=TODAY;
 /* ── تب‌ها ── */
 const TABS=[
   {id:'dash',n:'داشبورد'},{id:'today',n:'امروز'},{id:'week',n:'هفته'},{id:'month',n:'ماه'},
-  {id:'goals',n:'اهداف'},{id:'habits',n:'عادت‌ها'},{id:'road',n:'مسیر'},{id:'stats',n:'آمار پیشرفته'},{id:'journal',n:'دفترچه'},
-  {id:'history',n:'تاریخچه'},{id:'finance',n:'مالی'},{id:'library',n:'کتابخانه'},{id:'table',n:'برنامه هفتگی'},{id:'settings',n:'تنظیمات'},
+  {id:'goals',n:'اهداف'},{id:'habits',n:'عادت‌ها'},{id:'library',n:'کتابخانه'},{id:'road',n:'مسیر'},{id:'table',n:'برنامه هفتگی'},
+  {id:'history',n:'تاریخچه'},{id:'finance',n:'مالی'},{id:'journal',n:'دفترچه'},{id:'order',n:'سفارش'},{id:'stats',n:'آمار'},{id:'settings',n:'تنظیمات'},
 ];
 let CUR='dash';
 let UI={libType:'همه',histFilter:'همه روزها',histOpen:[],finOff:0,finTxFilter:'همه',finTxSearch:'',finTrendOff:0,debtFilter:'باز',journalType:'همه',journalCat:'همه‌ی دسته‌ها',journalTag:'همه',journalSearch:'',statsRange:'هفته',statsOff:0,statsCatOpen:[],roadOpen:null,weekOff:0,weekView:'table',weekListOpen:null,monthOff:0,monthTypes:null,monthDone:'all',habitMonthOff:0,habitFilter:'همه',goalType:'همه',goalStatus:'فعال',goalSort:'deadline',goalSortDir:1,openGoals:[],openSubs:[],openInit:false,habitModalIcon:'★',habitModalPerDay:'یک بار در روز',heatMode:'hours',calOpen:new Set(),weekDayDetail:null,expanded:new Set(),showTags:false,showCats:false,diaryFilter:'همه',diaryCat:'همه‌ی دسته‌ها',diarySearch:'',catOff:0,catModal:null};
@@ -1814,7 +1866,7 @@ function renderAll(){
   renderTabs();renderHeader();
   renderDash();renderToday();renderFlash();renderWeek();renderMonth();renderGoals();
   renderHabits();renderRoad();renderStats();renderJournal();renderHistory();
-  renderFinance();renderLibrary();renderTable();renderSettings();renderPomo();
+  renderFinance();renderLibrary();renderTable();renderSettings();renderPomo();renderOrder();
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+CUR));
 }
 function renderTabs(){
@@ -1825,11 +1877,16 @@ function renderHeader(){
   const a=$('#lvlPill');if(a)a.textContent='سطح '+fa(L.n);
   const b=$('#xpPill');if(b)b.textContent=faNum(totalXP())+' XP';
 }
-function applyTheme(){
-  document.body.dataset.theme=S.theme||'ocean';
-  const dark=S.appearance==='dark'||(S.appearance==='auto'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
-  document.body.classList.toggle('dark',!!dark);
+function applyThemeFor(tid){
+  const t=(typeof THEMES!=='undefined')?THEMES.find(x=>x.id===tid):null;
+  const b=document.body;
+  b.dataset.theme=tid||'cappuccino';
+  ['bg','card','ink','muted','line','accent','accent2','soft','accent-ink'].forEach(k=>b.style.removeProperty('--'+k));
+  if(t&&t.pal)Object.entries(t.pal).forEach(([k,v])=>b.style.setProperty('--'+k,v));
+  const appDark=S.appearance==='dark'||(S.appearance==='auto'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+  document.body.classList.toggle('dark',!!(appDark||(t&&t.dark)));
 }
+function applyTheme(){applyThemeFor(S.theme||'cappuccino');}
 
 function renderDash(){
   const td=tasksForDate(TODAY);
@@ -1871,8 +1928,8 @@ function renderDash(){
   </div>`).join(''):'<div class="empty">یادآوری نداری — آرومی</div>';
   const L=lvl();const sc=S.streakCat||'study';
   $('#levelCard').innerHTML=`
-    <div class="sec-h"><span style="font-weight:900">سطح ${fa(L.n)} · ${L.name}</span><span class="hint num" style="margin:0">${faNum(L.p)} / ${faNum(LV_STEP)} XP</span></div>
-    <div class="pbar" style="margin:10px 0 4px"><i style="width:${L.p/LV_STEP*100}%"></i></div>`;
+    <div class="sec-h"><span style="font-weight:900">سطح ${fa(L.n)} · ${L.name}</span><span class="hint num" style="margin:0">${faNum(L.p)} / ${faNum(L.need)} XP</span></div>
+    <div class="pbar" style="margin:10px 0 4px"><i style="width:${L.p/L.need*100}%"></i></div>`;
   const tiles=[];
   tiles.push({label:'روز فعلی',val:fa(jparts(parseISO(TODAY)).d)});
   tiles.push({label:'استریک '+catOf(sc).n,val:'<span style="color:#e8a13c">🔥</span> '+fa(catStreak(sc))});
@@ -1880,7 +1937,8 @@ function renderDash(){
   effCats().forEach(c=>{
     let tot=0;for(let off=364;off>=0;off--)tot+=histEntry(addDays(TODAY,-off)).min[c.id]||0;
     totAll+=tot;
-    tiles.push({label:'ساعت '+c.n,val:fmtHM(tot),cat:c.id});
+    if(S.chartCats&&!S.chartCats.includes(c.id))return;
+    tiles.push({label:c.n,val:fmtHM(tot),cat:c.id});
   });
   tiles.push({label:'کل ساعت‌ها',val:fmtHM(totAll)});
   $('#levelTiles').innerHTML=tiles.map(t=>`<div class="tile ${t.cat?'clickable':''}" ${t.cat?`data-act="openCat" data-id="${t.cat}" title="دیدن ساعت‌های ${catOf(t.cat).n}"`:''}>
@@ -2746,11 +2804,38 @@ function renderTable(){
 }
 
 const THEMES=[
-  {id:'ocean',n:'اقیانوس آرام',c:'#2b4a73'},{id:'cappuccino',n:'کاپوچینو',c:'#a97c50'},{id:'paper',n:'کاغذ و جوهر',c:'#eeeeee'},
-  {id:'matcha',n:'ماچا',c:'#6d8f5a'},{id:'raspberry',n:'رزبری',c:'#c94f78'},
-  {id:'sky',n:'آبی آسمانی',c:'#4c9ee0'},{id:'lavender',n:'لوندر',c:'#7a6ff0'},
-  {id:'rose',n:'یاسی و صورتی',c:'#d65d9e'},{id:'mint',n:'نعنایی و یخی',c:'#3ba770'},
-  {id:'navy',n:'سرمه‌ای و نارنجی',c:'#2b3a67'},{id:'charcoal',n:'زغالی استخوانی',c:'#6b5436'},
+  {id:'cappuccino',n:'کاپوچینو',c:'#a97c50',c2:'#c49a6c',pop:1},{id:'paper',n:'کاغذ و جوهر',c:'#eeeeee',c2:'#222222',pop:1},
+  {id:'matcha',n:'ماچا',c:'#6d8f5a',c2:'#eaf1de',pop:1},{id:'raspberry',n:'رزبری',c:'#c94f78',c2:'#fbe3eb'},
+  {id:'sky',n:'آبی آسمانی',c:'#4c9ee0',c2:'#e2f0fb'},{id:'southsea',n:'دریای جنوب',c:'#1f8aa5',c2:'#bfe6ee',pal:{bg:'#e8f4f6',card:'#fbfeff',ink:'#1e3f46',muted:'#6f9aa5',line:'#cfe6ec',accent:'#1f8aa5',accent2:'#57b8cf',soft:'#dceef2'}},
+  {id:'lavender',n:'لوندر',c:'#7a6ff0',c2:'#e9e6fa'},{id:'rose',n:'یاسی و صورتی',c:'#d65d9e',c2:'#fae4f1'},
+  {id:'barbie',n:'باربی',c:'#ec4f9a',c2:'#fde4ef',pal:{bg:'#fff0f6',card:'#fffafd',ink:'#5c1f3d',muted:'#c27ba0',line:'#f8d3e6',accent:'#ec4f9a',accent2:'#f78fbd',soft:'#fde4ef'}},
+  {id:'rosegold',n:'رزگلد',c:'#c47e5f',c2:'#f6e7db',pal:{bg:'#f9efe9',card:'#fffaf6',ink:'#5b3a2e',muted:'#b98d76',line:'#eed9cb',accent:'#c47e5f',accent2:'#e0aa8b',soft:'#f6e7db'}},
+  {id:'pearl',n:'مرواریدی',c:'#8a8fa3',c2:'#ececf1',pal:{bg:'#f2f2f4',card:'#ffffff',ink:'#33333d',muted:'#9a9aa8',line:'#e4e4ea',accent:'#8a8fa3',accent2:'#b9bdd0',soft:'#ececf1'}},
+  {id:'orangeleaf',n:'برگ پرتقال',c:'#e07b24',c2:'#fcebd4',pal:{bg:'#fff3e6',card:'#fffaf3',ink:'#5c3a17',muted:'#c0935f',line:'#f8dfc2',accent:'#e07b24',accent2:'#f2a85c',soft:'#fcebd4'}},
+  {id:'mint',n:'نعنایی و یخی',c:'#3ba770',c2:'#def3e9'},
+  {id:'bluelemon',n:'بلوبری و لیمو',c:'#3d63c8',c2:'#d9b93a',pal:{bg:'#eef3fd',card:'#fcfdff',ink:'#26355c',muted:'#7f90b8',line:'#d3ddf2',accent:'#3d63c8',accent2:'#d9b93a',soft:'#e2e9fa'}},
+  {id:'bluelemon2',n:'بلوبری و لیمو ۲',c:'#2f6fd6',c2:'#e8cf3d',pal:{bg:'#f3f7fe',card:'#fcfdff',ink:'#223457',muted:'#7e93bd',line:'#d3def4',accent:'#2f6fd6',accent2:'#e8cf3d',soft:'#e4ecfb'}},
+  {id:'cherryvanilla',n:'چری وانیلا',c:'#c93a52',c2:'#f6e6da',pal:{bg:'#faf0ea',card:'#fffaf5',ink:'#55262e',muted:'#b98a86',line:'#f0dcd2',accent:'#c93a52',accent2:'#d99a6c',soft:'#f6e6da'}},
+  {id:'magenta',n:'سرخابی',c:'#d81b8c',c2:'#fbdff0',pal:{bg:'#fdeef7',card:'#fffafc',ink:'#571c45',muted:'#bf80ab',line:'#f6d3ea',accent:'#d81b8c',accent2:'#f062b2',soft:'#fbdff0'}},
+  {id:'burgundy',n:'بورگاندی',c:'#8e2434',c2:'#f2dedf',pal:{bg:'#f6ecec',card:'#fdf7f7',ink:'#4d1f26',muted:'#a87f82',line:'#ecd4d4',accent:'#8e2434',accent2:'#b8576a',soft:'#f2dedf'}},
+  {id:'peach',n:'گلبهی',c:'#e87a5d',c2:'#fde5da',pal:{bg:'#fff1ec',card:'#fffcfa',ink:'#63392b',muted:'#c79a83',line:'#f9ddd0',accent:'#e87a5d',accent2:'#f4a487',soft:'#fde5da'}},
+  {id:'springgreen',n:'سبز بهاری',c:'#4caf50',c2:'#ddf3dd',pal:{bg:'#ecf8ec',card:'#fbfffa',ink:'#274d2c',muted:'#7fa87f',line:'#d2ecd4',accent:'#4caf50',accent2:'#8ed08a',soft:'#ddf3dd'}},
+  {id:'ultraviolet',n:'فرابنفش',c:'#6d28d9',c2:'#e6e2fb',pal:{bg:'#f0efff',card:'#fcfbff',ink:'#362a63',muted:'#958cc4',line:'#dbd6f7',accent:'#6d28d9',accent2:'#9a6cf2',soft:'#e6e2fb'}},
+  {id:'ocean',n:'اقیانوس آرام',c:'#2b6cb0',c2:'#dbe9f6',pal:{bg:'#e9f2fa',card:'#fcfdff',ink:'#1d3d5c',muted:'#6f93b5',line:'#cbdeef',accent:'#2b6cb0',accent2:'#6cb3e8',soft:'#dbe9f6'}},
+  {id:'dustvanilla',n:'داست وانیلا',c:'#a98a68',c2:'#efe5d2',pal:{bg:'#f5efe6',card:'#fffcf6',ink:'#5a4a38',muted:'#b09a7e',line:'#eadfc9',accent:'#a98a68',accent2:'#c8b294',soft:'#efe5d2'}},
+  {id:'indigoorg',n:'نیلی و نارنجی',c:'#4338ca',c2:'#f0842c',pal:{bg:'#eef0fa',card:'#fcfcff',ink:'#2c2a5e',muted:'#8583b8',line:'#d5d8f0',accent:'#4338ca',accent2:'#f0842c',soft:'#e2e4f7'}},
+  {id:'cherrybaby',n:'چری و بیبی بلو',c:'#d64570',c2:'#7fb3e8',pal:{bg:'#f2f4fd',card:'#fcfdff',ink:'#57304a',muted:'#a88bb5',line:'#f3dbe4',accent:'#d64570',accent2:'#7fb3e8',soft:'#fbe7ee'}},
+  {id:'espresso',n:'اسپرسو',c:'#6f4e37',c2:'#9c7a57',pal:{bg:'#efe8e0',card:'#fdfaf5',ink:'#3d2c20',muted:'#9a8266',line:'#e2d5c2',accent:'#6f4e37',accent2:'#9c7a57',soft:'#eae0d0'}},
+  {id:'charcoal',n:'زغالی استخوانی',c:'#6b5436',c2:'#eee3cf'},
+  {id:'petrol',n:'نفتی و کهربایی',c:'#0f766e',c2:'#e0a53c',pal:{bg:'#e9f3f3',card:'#fafdfd',ink:'#1f4448',muted:'#6f999e',line:'#cfe4e4',accent:'#0f766e',accent2:'#e0a53c',soft:'#d9eeee'}},
+  {id:'jaguar',n:'جگوار',c:'#d8c9a3',c2:'#2c2c31',dark:1,pal:{bg:'#141416',card:'#1e1e22',ink:'#f0eee8',muted:'#9c9a94',line:'#2e2e33',accent:'#d8c9a3',accent2:'#a89a76',soft:'#26262b','accent-ink':'#141416'}},
+  {id:'goldblack',n:'مشکی طلایی',c:'#d4af37',c2:'#3a3320',dark:1,pal:{bg:'#0e0e0e',card:'#181713',ink:'#f3ead2',muted:'#a89a78',line:'#2b281e',accent:'#d4af37',accent2:'#f0d27a',soft:'#201e16','accent-ink':'#141003'}},
+  {id:'gamer',n:'گیمر',c:'#00e5ff',c2:'#ff2ea6',dark:1,pal:{bg:'#0d0d1a',card:'#151528',ink:'#e6e6ff',muted:'#8f8fc0',line:'#27274a',accent:'#00e5ff',accent2:'#ff2ea6',soft:'#1c1c38','accent-ink':'#04121a'}},
+  {id:'ferrari',n:'فراری',c:'#e10600',c2:'#ff6b5e',dark:1,pal:{bg:'#160d0d',card:'#201414',ink:'#ffe9e5',muted:'#b08a84',line:'#3a2222',accent:'#e10600',accent2:'#ff6b5e',soft:'#2b1919','accent-ink':'#ffffff'}},
+  {id:'neon',n:'سرمه‌ای و نئون',c:'#00d4ff',c2:'#7c5cff',dark:1,pal:{bg:'#0a1128',card:'#101a3c',ink:'#e2f2ff',muted:'#7fa3c9',line:'#22325f',accent:'#00d4ff',accent2:'#7c5cff',soft:'#16244d','accent-ink':'#04101f'}},
+  {id:'silver',n:'سرمه‌ای و نقره‌ای',c:'#c0c8d8',c2:'#26375a',dark:1,pal:{bg:'#0f1626',card:'#162036',ink:'#e8eef8',muted:'#8fa3c4',line:'#26375a',accent:'#c0c8d8',accent2:'#7d93bd',soft:'#1e2c4a','accent-ink':'#101725'}},
+  {id:'navyorg',n:'نارنجی و سرمه‌ای',c:'#f07f2e',c2:'#131a2e',dark:1,pal:{bg:'#131a2e',card:'#1a2440',ink:'#f2ecdf',muted:'#93a3c9',line:'#2b3a66',accent:'#f07f2e',accent2:'#ffb26b',soft:'#232f52','accent-ink':'#241304'}},
+  {id:'ultra2',n:'فرابنفش ۲',c:'#9a5cff',c2:'#261a4d',dark:1,pal:{bg:'#150e26',card:'#1e153d',ink:'#f0e9ff',muted:'#a58fd4',line:'#342458',accent:'#9a5cff',accent2:'#c39aff',soft:'#261a4d','accent-ink':'#170b33'}},
 ];
 function renderSettings(){
   $('#themeWrap').innerHTML=THEMES.map(t=>`<button class="themechip ${S.theme===t.id?'on':''}" data-act="theme" data-id="${t.id}"><span class="sw" style="background:${t.c}"></span>${t.n}</button>`).join('');
@@ -2763,8 +2848,8 @@ function renderSettings(){
   const sc=$('#subCatSel');if(sc){const v=sc.value;sc.innerHTML=effCats().map(c=>`<option value="${c.id}">${c.n}</option>`).join('');if(v)sc.value=v;}
   const ss=$('#streakCatSel');if(ss){ss.innerHTML=effCats().map(c=>`<option value="${c.id}">${c.n}</option>`).join('');ss.value=S.streakCat||'study';}
   const nd=$('#ntDeadline');if(nd&&document.activeElement!==nd)nd.checked=!!S.settings.deadlineRemind;
-  const nh=$('#ntHour');if(nh&&document.activeElement!==nh)nh.value=S.settings.hour;
-  const nm=$('#ntMin');if(nm&&document.activeElement!==nm)nm.value=S.settings.min;
+  const nh=$('#ntHour');if(nh&&!nh.options.length){for(let i=0;i<24;i++){const o=document.createElement('option');o.value=i;o.textContent=fa(String(i).padStart(2,'0'));nh.appendChild(o);}}if(nh&&document.activeElement!==nh)nh.value=S.settings.hour;
+  const nm=$('#ntMin');if(nm&&!nm.options.length){for(let i=0;i<60;i++){const o=document.createElement('option');o.value=i;o.textContent=fa(String(i).padStart(2,'0'));nm.appendChild(o);}}if(nm&&document.activeElement!==nm)nm.value=S.settings.min;
   const xm=$('#xpModeSel');if(xm)xm.value=S.settings.xpMode;
   $('#backupState').textContent=S.backupAt?('آخرین پشتیبان: '+jd(S.backupAt)):'هنوز بکاپی نگرفتی';
 }
@@ -4323,19 +4408,20 @@ function renderStats(){
   const elapsedDays=Math.max(1,Math.round((parseISO(toEff)-parseISO(rc.from))/864e5)+1);
   const perDay=Math.round(total/elapsedDays);
   const prev=statsRangeCalc(UI.statsRange||'هفته',(UI.statsOff||0)-1);
-  const prevTotal=cats.reduce((a,c)=>a+catMinutes(c.id,prev.from,dmin(prev.to,TODAY)),0);
+  const prevToEff=dmin(prev.to,addDays(prev.from,elapsedDays-1));
+  const prevTotal=cats.reduce((a,c)=>a+catMinutes(c.id,prev.from,prevToEff),0);
   const diff=prevTotal?Math.round((total-prevTotal)/prevTotal*100):0;
   $('#statsTiles').innerHTML=`
     <div class="stat"><div class="big num" style="font-size:17px">${fmtHM(total)}</div><div class="lbl">کل</div></div>
     <div class="stat"><div class="big num" style="font-size:17px">${fmtHM(perDay)}</div><div class="lbl">میانگین روزانه</div></div>
-    <div class="stat"><div class="big num" style="font-size:17px;color:${diff>=0?'#2e9e62':'#d9534f'}">${diff>=0?'▲':'▼'} ${fa(Math.abs(diff))}٪</div><div class="lbl">${diff>=0?'بیش‌تر':'کم‌تر'} از دوره‌ی قبل (${faDur(prevTotal)})</div></div>`;
+    <div class="stat"><div class="big num" style="font-size:17px;color:${diff>=0?'#2e9e62':'#d9534f'}">${diff>=0?'▲':'▼'} ${fa(Math.abs(diff))}٪</div><div class="lbl">نسبت به دوره‌ی قبل${prevToEff<prev.to?` (${fa(elapsedDays)} روز اول)`:''}</div></div>`;
   $('#statsChart').innerHTML=`<div class="stackchart">${bucketData.map(b=>`<div style="flex:1;height:100%;display:flex;flex-direction:column-reverse;justify-content:flex-start;min-width:0" title="${b.label}: ${faDur(b.tot)}">${cats.map(c=>b.seg[c.id]?`<div class="seg" style="height:${(b.seg[c.id]/maxB*100).toFixed(1)}%;background:${c.c}" title="${b.label} · ${c.n}: ${faDur(b.seg[c.id])}"></div>`:'').join('')}</div>`).join('')}</div><div style="display:flex;gap:8px;margin-top:6px">${bucketData.map(b=>`<div style="flex:1;text-align:center;font-size:9.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap" class="num">${b.label}</div>`).join('')}</div>`;
   $('#statsLegend').innerHTML=cats.map(c=>{
     const m=catMinutes(c.id,rc.from,toEff);
     return `<span class="chip num"><span class="dotc" style="background:${c.c}"></span>${c.n} · ${fa(total?Math.round(m/total*100):0)}٪</span>`;
   }).join('');
   const curJ=jparts(parseISO(TODAY));
-  const yStart=jalaliMonthOffset(TODAY,1-curJ.m).first;
+  const yStart=addDays(TODAY,-364);
   const wStart=weekStart(yStart);
   const yearDays=[];
   {let d=wStart,g=0;while(d<=TODAY&&g<420){yearDays.push(d);d=addDays(d,1);g++;}}
@@ -4383,7 +4469,7 @@ function renderStats(){
   const ws2=weekStart(TODAY);
   const mr2=jalaliMonthRange(TODAY);
   if(!UI.statsCatOpen)UI.statsCatOpen=[];
-  $('#overallCatCards').innerHTML=cats.map(c=>{
+  $('#overallCatCards').innerHTML=cats.filter(c=>!S.chartCats||S.chartCats.includes(c.id)).map(c=>{
     const todayM=histEntry(TODAY).min[c.id]||0;
     const weekM=catMinutes(c.id,ws2,TODAY);
     const monthM=catMinutes(c.id,mr2.first,TODAY);
@@ -4445,14 +4531,14 @@ document.addEventListener('click',e=>{
     if(act==='gotoGoals'){CUR='goals';renderAll();window.scrollTo({top:0,behavior:'smooth'});return;}
     if(act==='gotoHabits'){CUR='habits';renderAll();window.scrollTo({top:0,behavior:'smooth'});return;}
     if(act==='gotoTab'){CUR=el.dataset.id;const hb=$('#heroResults');if(hb){hb.classList.remove('show');}renderAll();window.scrollTo({top:0,behavior:'smooth'});return;}
-    if(act==='headThemes'){CUR='settings';renderAll();window.scrollTo({top:0,behavior:'smooth'});return;}
-    if(act==='headGuide'){toast('از تب‌های بالا بخش موردنظرت رو انتخاب کن — تنظیمات هر بخش داخل خودشه.');return;}
-    if(act==='orderBtn'){toast('این نسخه‌ی شخصی شماست؛ رایگان و بدون خرید');return;}
+    if(act==='headThemes'){openThemesModal();return;}
+    if(act==='headGuide'){startTour();return;}
+    if(act==='orderBtn'){CUR='order';renderAll();window.scrollTo({top:0,behavior:'smooth'});return;}
     if(act==='heroSearchBtn'){doHeroSearch($('#heroSearch').value);return;}
     if(act==='openCat'){openCatModal(el.dataset.id);return;}
     if(act==='catPrev'){UI.catOff=(UI.catOff||0)-1;renderCatModal();return;}
     if(act==='catNext'){UI.catOff=(UI.catOff||0)+1;renderCatModal();return;}
-    if(act==='closeModal'){closeModalById(el.dataset.m);return;}
+    if(act==='closeModal'){if(el.dataset.m==='themesModal'&&UI.themeFrom){S.theme=UI.themeFrom;UI.themeFrom=null;applyTheme();}closeModalById(el.dataset.m);return;}
     if(act==='openTaskNew'){openTaskModal(null);return;}
     if(act==='editTask'){openTaskModal(el.dataset.id);return;}
     if(act==='tmAlertToggle'){const w=$('#tmTimeWrap');w.style.display=w.style.display==='none'?'inline':'none';return;}
@@ -4633,6 +4719,20 @@ document.addEventListener('click',e=>{
       return;
     }
     if(act==='theme'){S.theme=el.dataset.id;save();return;}
+    if(act==='themePrev'){applyThemeFor(el.dataset.id);renderThemesGrid(el.dataset.id);return;}
+    if(act==='ordSeg'){ordInit();UI.order[el.dataset.k]=el.dataset.v;renderOrder();return;}
+    if(act==='ordTheme'){ordInit();UI.order.theme=el.dataset.id;renderOrder();return;}
+    if(act==='ordSec'){ordInit();const id=el.dataset.id;if(UI.order.secsOff[id])delete UI.order.secsOff[id];else UI.order.secsOff[id]=1;renderOrder();return;}
+    if(act==='ordGrp'){ordInit();const g=el.dataset.g;if(UI.order.grpOpen[g])delete UI.order.grpOpen[g];else UI.order.grpOpen[g]=1;renderOrder();return;}
+    if(act==='ordAddon'){ordInit();const n=el.dataset.n;let it=null;ORDER_ADDONS.forEach(g=>g.items.forEach(x=>{if(x[0]===n)it=x;}));if(it&&ordAddonSoon(it)){toast('این افزونه هنوز آماده نشده');return;}if(UI.order.addons[n])delete UI.order.addons[n];else{UI.order.addons[n]=1;if(n==='ورزش')delete UI.order.addons['تمرین باشگاه بدنسازی (ست، تکرار، وزنه)'];if(n==='تمرین باشگاه بدنسازی (ست، تکرار، وزنه)')delete UI.order.addons['ورزش'];}renderOrder();return;}
+    if(act==='ordCatAdd'){ordInit();UI.order.cats.push({n:'',chart:true,subs:['']});renderOrder();return;}
+    if(act==='ordCatDel'){ordInit();UI.order.cats.splice(+el.dataset.i,1);renderOrder();return;}
+    if(act==='ordSubAdd'){ordInit();UI.order.cats[+el.dataset.i].subs.push('');renderOrder();return;}
+    if(act==='ordSubDel'){ordInit();UI.order.cats[+el.dataset.i].subs.splice(+el.dataset.j,1);renderOrder();return;}
+    if(act==='ordCatChart'){ordInit();const cc=UI.order.cats[+el.dataset.i];cc.chart=!cc.chart;renderOrder();return;}
+    if(act==='ordAgree'){ordInit();UI.order.agree=!UI.order.agree;renderOrder();return;}
+    if(act==='ordCopy'){ordCopyText(UI.order.placedText||ordBuildText());return;}
+    if(act==='ordSubmit'){ordInit();const O=UI.order;const mobEl=document.getElementById('ordMobile');const mob=(mobEl?mobEl.value:O.mobile||'').trim();if(!mob){toast('شماره موبایل رو وارد کن');return;}if(!O.agree){toast('قوانین رو بپذیر تا سفارشت ثبت بشه');return;}O.placedText=ordBuildText();O.placed=true;ordCopyText(O.placedText);renderOrder();window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});return;}
     if(act==='delSub'){
       const c=el.dataset.c,s=el.dataset.s;
       if(!confirm('زیرشاخه‌ی «'+s+'» حذف بشه؟'))return;
@@ -4974,6 +5074,7 @@ document.addEventListener('click',e=>{
       save();return;
     }
     if(act==='setCatNew'){openCatModal({kind:'new'});return;}
+    if(act==='setCatChart'){const id=el.dataset.id;if(!S.chartCats)S.chartCats=effCats().map(x=>x.id);const ci=S.chartCats.indexOf(id);if(ci>=0)S.chartCats.splice(ci,1);else S.chartCats.push(id);save();return;}
     if(act==='setCatEdit'||act==='setCatIcon'){openCatModal({kind:'cat',id:el.dataset.id});return;}
     if(act==='setSubEdit'){openCatModal({kind:'sub',cat:el.dataset.c,sub:el.dataset.s});return;}
     if(act==='setCatDel'){
@@ -5268,15 +5369,16 @@ function remapCatId(oldId,newId){
   if(S.streakCat===oldId)S.streakCat=newId;
 }
 function renderSettings(){
+  const tw=$('#themeWrap');if(tw)tw.innerHTML=THEMES.map(t=>`<button class="themechip ${S.theme===t.id?'on':''}" data-act="theme" data-id="${t.id}"><span class="sw" style="background:linear-gradient(135deg,${t.c} 50%,${t.c2||t.c} 50%)"></span>${t.n}</button>`).join('');
   document.querySelectorAll('[data-act="setAppearance"]').forEach(b=>b.classList.toggle('sel',b.dataset.v===(S.appearance||'auto')));
   document.querySelectorAll('[data-act="setHabitModel"]').forEach(b=>b.classList.toggle('sel',b.dataset.v===((S.settings&&S.settings.habitModel)||'جدول ماه')));
   const wrap=$('#setCatsWrap');
   if(wrap){
-    const iconBtns=(editAct,delAct,attrs)=>`<span class="chips" style="margin:0">
-      <button class="iconbtn" data-act="setCatIcon" ${attrs} title="آیکون و رنگ">🖼</button>
+    const iconBtns=(editAct,delAct,attrs)=>{const cid=(attrs.match(/data-id="([^"]+)"/)||[])[1]||'';const on=!S.chartCats||S.chartCats.includes(cid);return `<span class="chips" style="margin:0">
+      <button class="iconbtn ${on?'charton':''}" data-act="setCatChart" data-id="${cid}" title="نمایش نمودار ساعت در آمار و داشبورد">📊</button>
       <button class="iconbtn" data-act="${editAct}" ${attrs} title="ویرایش"><span class="ic">${IC.edit}</span></button>
-      <button class="iconbtn" data-act="${delAct}" ${attrs} title="حذف" style="color:#e0526e"><span class="ic">${IC.trash}</span></button>
-    </span>`;
+      <button class="iconbtn catdelbtn" data-act="${delAct}" ${attrs} title="حذف"><span class="ic">${IC.trash}</span></button>
+    </span>`;};
     let html='';
     effCats().forEach(c=>{
       html+=`<div class="setcatrow">
@@ -5292,7 +5394,7 @@ function renderSettings(){
           <div style="flex:1;min-width:0"><div style="font-weight:700;font-size:13.5px">${s}</div><div class="hint" style="font-size:11px">زیرمجموعه‌ی ${c.n}</div></div>
           <span class="chips" style="margin:0">
             <button class="iconbtn" data-act="setSubEdit" data-c="${c.id}" data-s="${s}" title="ویرایش"><span class="ic">${IC.edit}</span></button>
-            <button class="iconbtn" data-act="delSub" data-c="${c.id}" data-s="${s}" title="حذف" style="color:#e0526e"><span class="ic">${IC.trash}</span></button>
+            <button class="iconbtn catdelbtn" data-act="delSub" data-c="${c.id}" data-s="${s}" title="حذف"><span class="ic">${IC.trash}</span></button>
           </span>
         </div>`;
       });
@@ -5302,8 +5404,8 @@ function renderSettings(){
   const ss=$('#streakCatSel');
   if(ss&&document.activeElement!==ss){ss.innerHTML=effCats().map(c=>`<option value="${c.id}">${c.n}</option>`).join('');ss.value=S.streakCat||'study';}
   const nd=$('#ntDeadline');if(nd&&document.activeElement!==nd)nd.checked=!!S.settings.deadlineRemind;
-  const nh=$('#ntHour');if(nh&&document.activeElement!==nh)nh.value=S.settings.hour;
-  const nm=$('#ntMin');if(nm&&document.activeElement!==nm)nm.value=S.settings.min;
+  const nh=$('#ntHour');if(nh&&!nh.options.length){for(let i=0;i<24;i++){const o=document.createElement('option');o.value=i;o.textContent=fa(String(i).padStart(2,'0'));nh.appendChild(o);}}if(nh&&document.activeElement!==nh)nh.value=S.settings.hour;
+  const nm=$('#ntMin');if(nm&&!nm.options.length){for(let i=0;i<60;i++){const o=document.createElement('option');o.value=i;o.textContent=fa(String(i).padStart(2,'0'));nm.appendChild(o);}}if(nm&&document.activeElement!==nm)nm.value=S.settings.min;
   const xm=$('#xpModeSel');if(xm&&document.activeElement!==xm)xm.value=['item','simple','full'].includes(S.settings.xpMode)?S.settings.xpMode:'item';
   const bs=$('#backupState');if(bs)bs.textContent=S.backupAt?('آخرین پشتیبان: '+jd(S.backupAt)):'هنوز بکاپی نگرفتی';
   renderFaq();
@@ -5416,13 +5518,18 @@ document.addEventListener('change',e=>{
   }
 });
 /* تم‌ها */
-function openThemesModal(){
+function renderThemesGrid(curId){
   const g=$('#themesGrid');if(!g)return;
-  g.innerHTML=THEMES.map(t=>`<button class="themecard ${S.theme===t.id?'sel':''}" data-act="theme" data-id="${t.id}"><span class="sw" style="background:${t.c};width:18px;height:18px;border-radius:6px;flex:none"></span>${t.n}</button>`).join('');
+  const chip=t=>`<button class="themecard ${curId===t.id?'sel':''}" data-act="themePrev" data-id="${t.id}"><span class="tsw2" style="background:linear-gradient(135deg,${t.c} 50%,${t.c2||t.c} 50%)"></span><span style="flex:1">${t.n}</span>${t.pop?'<span class="popbdg">پرطرفدار</span>':''}</button>`;
+  g.innerHTML=`<div class="themegrp" style="grid-column:1/-1">روشن</div>`+THEMES.filter(t=>!t.dark).map(chip).join('')+`<div class="themegrp" style="grid-column:1/-1">تیره</div>`+THEMES.filter(t=>t.dark).map(chip).join('');
+}
+function openThemesModal(){
+  UI.themeFrom=S.theme;
+  renderThemesGrid(S.theme);
   $('#themesModal').classList.add('open');
 }
 /* همه‌ی تب‌ها */
-const TAB_ICONS={dash:'🏠',today:'📅',week:'🗓️',month:'📆',goals:'🎯',habits:'🔁',road:'🧭',stats:'📊',journal:'📓',history:'🕘',finance:'💰',library:'📚',table:'🗂️',settings:'⚙️'};
+const TAB_ICONS={dash:'🏠',today:'📅',week:'🗓️',month:'📆',goals:'🎯',habits:'🔁',road:'🧭',stats:'📊',journal:'📓',history:'🕘',finance:'💰',library:'📚',table:'🗂️',order:'🛍️',settings:'⚙️'};
 function renderTabs(){
   $('#tabsBar').innerHTML=`<button class="tab" data-act="allTabsOpen" title="همه‌ی تب‌ها">⊞</button>`+TABS.map(t=>`<button class="tab ${t.id===CUR?'on':''}" data-act="tab" data-id="${t.id}">${t.n}</button>`).join('');
 }
@@ -5437,6 +5544,242 @@ function openAllTabsModal(){
   renderAllTabsGrid();
   $('#allTabsModal').classList.add('open');
 }
+/* ═══ سفارش پلنر ═══ */
+const ORDER_SECS=[
+  {g:'امروز',items:[
+    {id:'today',n:'امروز',d:'صفحه‌ی اصلی پلنر: کارهای روز، ثبت ساعت هر کار و تیک عادت‌ها',alw:1},
+    {id:'week',n:'هفته',d:'برنامه‌ریزی هفتگی کارها'},
+    {id:'month',n:'ماه',d:'تقویم ماهانه با خلاصه‌ی هر روز'},
+    {id:'table',n:'برنامه هفتگی',d:'جدول ثابت ساعت‌های هفته'}]},
+  {g:'اهداف و روتین',items:[
+    {id:'goals',n:'اهداف',d:'هدف‌های بلندمدت با مرحله و ددلاین'},
+    {id:'habits',n:'عادت‌ها',d:'تیک زدن روتین‌های روزانه'},
+    {id:'road',n:'مسیر',d:'فازبندی یه مسیر بلند'}]},
+  {g:'آمار و دفترچه',items:[
+    {id:'stats',n:'آمار پیشرفته',d:'نمودار ساعت هر دسته و تفکیکش'},
+    {id:'journal',n:'دفترچه',d:'یادداشت روزانه، ژورنال هفته و جمع‌بندی ماه، همه یک‌جا'},
+    {id:'history',n:'تاریخچه',d:'مرور روزهای گذشته'}]},
+  {g:'سلامت',items:[{id:'period',n:'پریود ترکر',d:'برای ثبت دوران قاعدگی خانم‌ها'}]},
+  {g:'زندگی',items:[
+    {id:'finance',n:'مالی',d:'درآمد و خرج، حساب، بودجه، قرض'},
+    {id:'library',n:'کتابخانه',d:'کتاب، پادکست، فیلم و سریال'}]},
+];
+const ORDER_ADDONS=[
+  {g:'بدن و سلامت',items:[
+    ['کالری شماری','برای ثبت کالری وعده‌های هر روز'],
+    ['ردیاب آب','برای ثبت لیوان‌های آبی که هر روز می‌خوری'],
+    ['ورزش','برای ثبت ورزش هر روز، دقیقه‌هاش و کالری‌ای که سوزوندی — یا این، یا «تمرین باشگاه بدنسازی (ست، تکرار، وزنه)»','pair'],
+    ['تمرین باشگاه بدنسازی (ست، تکرار، وزنه)','مخصوص باشگاهی‌ها برای ثبت حرکت‌ها، ست، تکرار و وزنه‌ی هر جلسه — یا این، یا «ورزش»','pair'],
+    ['وزن و سایز','برای ثبت وزن و سایزهای بدنت و دیدن نمودار تغییراتشون'],
+    ['الگوی خواب','برای ثبت ساعت خواب هر شب و دیدن نظم خوابت'],
+    ['قرص','برای برنامه‌ی قرص‌ها، ساعت هر نوبت و تیک زدن وقتی خوردی']]},
+  {g:'درس و یادگیری',badge:'جدید',items:[
+    ['دانشگاه','برای مدیریت پروژه‌ها و امتحانات دانشگاهت','','محبوب بین دانشجوها'],
+    ['افزونه‌ی دوره‌های آموزشی','برای مدیریت دوره‌های مختلفی که می‌بینی'],
+    ['جعبه لایتنر کارتی','برای مرور لغات و مباحث درس‌ها'],
+    ['جعبه لایتنر مرور','واسه اینکه مرورهای فاصله‌دارت رو ثبت کنی'],
+    ['هدف هفتگی مطالعه و صفحه‌های مطالعه','برای ثبت صفحه‌هایی که هر روز می‌خونی و هدف هفتگی ساعت و صفحه‌ی مطالعه'],
+    ['تایم بلاکینگ','برنامه‌ی ساعت‌به‌ساعت روزت رو بلوک‌بندی کن','','محبوب آدم‌های پرمشغله'],
+    ['اپلای','برای پیگیری اپلای دانشگاه‌ها: مدارک، ددلاین، بورسیه، استاد و وضعیت هر درخواست'],
+    ['آزمون دستیاری','مخصوص پزشک‌هایی که برای امتحان تخصص آماده می‌شن',800000,'تخصصی'],
+    ['زبان','برای یادگیری زبان یا آمادگی آزمون‌هایی مثل آیلتس: لغت، مهارت‌ها، تمرین روزانه و پیشرفت',1000000,'تخصصی · جدید'],
+    ['کنکور','برای داوطلب‌های کنکور: برنامه‌ی درس‌ها، ساعت مطالعه، آزمون‌ها و درصدها',1000000,'تخصصی · جدید']]},
+  {g:'کار و پروژه',items:[
+    ['کارها و واگذاری','برای جدا کردن کارهای خودت از کارهایی که به بقیه سپردی و پیگیریشون'],
+    ['مدیریت پروژه‌ی ساده','برای مشاهده‌ی وضعیت‌های انجام هر پروژه'],
+    ['قراردادها','مخصوص فریلنسرها برای مدیریت قراردادها، پرداختی‌ها و وضعیت کار با هر کارفرما'],
+    ['شیفت','مخصوص پزشکان و پرستاران برای مدیریت شیفت‌های ماهانه'],
+    ['نوبت‌دهی','برای کارهای خدماتی مثل ناخن یا مژه یا مریض‌های مطب و مدیریت نوبت‌ها'],
+    ['شاگردها','مخصوص معلمان زبان، ساز و … که شاگرد خصوصی دارند برای مدیریت جلسات و هزینه‌ی پرداخت‌شده'],
+    ['کلاینت‌ها','مخصوص مشاورهای روانشناس، یا مشاوران کسب‌وکار یا مشاورین تحصیلی برای ثبت جلسه‌های هر کلاینت روی تقویم و پرداخت‌هاش'],
+    ['وکالت','مخصوص وکیل‌ها برای مدیریت تمام موکل‌ها',800000,'تخصصی'],
+    ['تولید محتوا','مخصوص تولیدکننده‌های محتوا برای مدیریت ایده‌ها، مراحل تولید، تقویم انتشار و نتیجه‌ی هر محتوا',1000000,'تخصصی · به‌زودی'],
+    ['نسخه‌ها و بیمه','مخصوص داروخانه‌ها برای ثبت نسخه‌هایی که به هر بیمه تحویل دادی، واریزهای بیمه، کسورات و مانده‌ی هر بیمه',0,'تخصصی · به‌زودی']]},
+  {g:'مالی پیشرفته',items:[
+    ['پس‌انداز','برای خرید یک وسیله‌ی بزرگ‌تر پس‌انداز کن'],
+    ['اقساط','قسط کلی، قسط ماهانه و تاریخ پرداخت رو مدیریت کن'],
+    ['چک‌ها','چک‌های داده‌شده و دریافت‌شده و تاریخ‌هاش رو مدیریت کن'],
+    ['خواسته‌ها و نیازها','فرق هست بین چیزی که واقعاً می‌خوای بخری و چیزی که فقط هوسش رو کردی'],
+    ['فروش دوره‌ی آموزشی','مخصوص مدرسانی که دوره‌ی آموزشی می‌فروشند، برای تعداد و میزان فروش کل'],
+    ['ترید','برای تریدرها: ژورنال معاملات، دلیل ورود، سود و زیان و نتیجه‌ی هر معامله',0,'تخصصی · به‌زودی']]},
+  {g:'خانه و سبک زندگی',items:[
+    ['خانه‌داری','برنامه‌ی نظافت و کارهای خونه، با لیست خرید هفتگی'],
+    ['آشپزخانه','منوی غذای هفته (صبحانه، ناهار، شام)، و یخچال و فریزر با تاریخ خرید و انقضا؛ هر چی داره خراب می‌شه میاد بالا'],
+    ['ماشین','هزینه‌های ماشین، بیمه، بنزین و تعویض روغن؛ نزدیک تمدید بیمه یا سرویس، توی پلنر علامت می‌خوره'],
+    ['سرویس‌های دوره‌ای','سرویس‌های ماشین، موتور و وسایل خونه، مثل تعویض روغن یا سرویس کولر؛ نزدیک موعدشون یادآوری می‌گیری'],
+    ['سفرها','سفرهای پیش رو و گذشته، با لیست وسایل و یادداشت هر سفر'],
+    ['حیوان خانگی (Pet)','کارهای روزانه، هفتگی و ماهانه‌ی گربه یا سگ، وزنش و یادداشت‌های دامپزشکی مثل واکسن‌ها']]},
+  {g:'ذهن و معنویت',items:[
+    ['مود ترکر','برای ثبت حس و حال هر روزت و دیدنش روی تقویم ماه'],
+    ['شکرگزاری','برای نوشتن چیزهایی که هر روز بابتشون شکرگزاری'],
+    ['تخلیه ذهن','ایده‌ها، فکرهای مزاحم و کارهای ناگهانی رو بنویس، بعد دسته‌بندی و مدیریتشون کن'],
+    ['خاطرات','تقویم خاطره‌ها: برای هر روز یه یادداشت و چند عکس'],
+    ['ویژن برد','برای چیدن آرزوها و خواسته‌هات با عکس، کنار هدف‌های پلنرت'],
+    ['نماز','ثبت نمازهای خونده‌شده و نمازهایی که سر وقت خوندی، روز به روز'],
+    ['دعا و نیایش','برای نگه داشتن دعاهایی که هر ماه می‌خونی، با متن و لینکشون'],
+    ['حفظ قرآن','از جزء و سوره تا آیه: پیشرفت حفظ و مرور هر سوره برای تثبیت محفوظات']]},
+];
+const ORDER_FAQ=[
+  ['آیا پلن خارج از ایران هم کار می‌کنه؟','بله، شما می‌تونین از داخل و خارج ایران از پلن استفاده کنین.'],
+  ['می‌تونم پلن رو روی گوشی، تبلت و لپ‌تاپم داشته باشم؟','بله، پلن روی دستگاه‌های مختلف قابل استفاده‌ست و اطلاعاتتون بین دستگاه‌ها سینک می‌شه؛ یعنی هر تغییری که ایجاد کنین، روی دستگاه‌های دیگه هم قابل مشاهده‌ست.'],
+  ['پلن اپلیکیشنه، سایته یا فایل PDF و گوگل شیت؟','پلن یاسی پلن یک سیستم اختصاصی و تحت وبه که از طریق سایت تخصصی خودمون در اختیارتون قرار می‌گیره. بعد از ثبت سفارش، نام کاربری و رمز عبورتون رو دریافت می‌کنین و می‌تونین از پلنتون استفاده کنین.'],
+  ['آیا برای استفاده از پلن به فیلترشکن نیاز دارم؟','خیر، نیازی به فیلترشکن ندارین. پلن روی اینترنت ملی هم قابل دسترسه و حتی در صورت قطع اینترنت بین‌الملل، دسترسی‌تون بهش قطع نمی‌شه.'],
+  ['تقویم پلن فارسیه؟','بله، پلن دارای تقویم شمسیه تا بتونین برنامه‌ریزی‌هاتون رو مطابق تقویم فارسی انجام بدین.'],
+  ['پلن پایه شامل چه بخش‌هاییه؟','پلن پایه شامل این بخش‌هاست:\n• برنامه‌ریزی روزانه، هفتگی و ماهانه\n• هدف‌گذاری و پیگیری پیشرفت اهداف\n• مدیریت عادت‌ها\n• کتابخانه و مدیریت فیلم و سریال\n• مدیریت مالی\n• ژورنال‌نویسی\n\nعلاوه بر این بخش‌ها، می‌تونین متناسب با نیازتون تب‌های اختصاصی دیگه‌ای هم به پلنتون اضافه کنین.'],
+  ['قیمت پلن پایه و افزونه‌ها چقدره؟','قیمت پلن پایه ۱ میلیون و ۸۰۰ هزار تومنه. هر افزونه (هر تب اضافه) ۱۱۰ هزار تومان به مبلغ پلن اضافه می‌کنه و توی فرم سفارش، قیمت با هر انتخاب همون لحظه حساب می‌شه. بخش‌های تخصصی قیمت خودشون رو دارن: «آزمون دستیاری» و «وکالت» هرکدوم ۸۰۰ هزار تومن، «زبان» و «کنکور» هرکدوم ۱ میلیون تومن.'],
+  ['اگر بعد از دریافت پلن بخوام تغییرش بدم، امکانش هست؟','بله! بعد از دریافت پلن هم می‌تونین درخواست شخصی‌سازی و ویرایش بدین. هزینه‌ی ویرایش هر تب ۱۱۰ هزار تومانه. تغییر رنگ پلن و حذف یه تب رایگانه.'],
+  ['آیا اطلاعات شخصی من امن می‌مونه؟','اطلاعات پلنتون روی سرورهای اختصاصی ذخیره می‌شه و از طریق حساب کاربری خودتون بهش دسترسی دارین. ما برای حفظ امنیت اطلاعاتتون اهمیت قائلیم.'],
+];
+const ordEsc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const ordMoney=n=>n.toLocaleString('fa-IR');
+function ordInit(){if(UI.order)return;UI.order={name:'',motto:'',lang:'فارسی',cal:'شمسی',theme:'cappuccino',cats:[{n:'',chart:true,subs:['']}],secsOff:{table:1,road:1,history:1,period:1,finance:1,library:1},addons:{},grpOpen:{0:1},mobile:'',tg:'',ref:'',agree:false,placed:false,placedText:''};}
+function ordAddonPrice(it){return typeof it[2]==='number'?it[2]:110000;}
+function ordAddonSoon(it){return !!(it[3]&&it[3].includes('به‌زودی'));}
+function ordAddonCount(){ordInit();let n=0;ORDER_ADDONS.forEach(g=>g.items.forEach(it=>{if(UI.order.addons[it[0]]&&!ordAddonSoon(it))n++;}));return n;}
+function ordTotal(){ordInit();let t=1800000;ORDER_ADDONS.forEach(g=>g.items.forEach(it=>{if(UI.order.addons[it[0]]&&!ordAddonSoon(it))t+=ordAddonPrice(it);}));return t;}
+function ordSecsFlat(){const out=[];ORDER_SECS.forEach(g=>g.items.forEach(it=>out.push(it)));return out;}
+function renderOrder(){
+  ordInit();const O=UI.order;const wrap=$('#orderWrap');if(!wrap)return;
+  {const gv=id=>{const e=document.getElementById(id);return e?e.value:null;};
+   if(gv('ordName')!==null){O.name=gv('ordName');O.motto=gv('ordMotto');O.mobile=gv('ordMobile');O.tg=gv('ordTg');O.ref=gv('ordRef');
+     document.querySelectorAll('.ordcatrow').forEach((row,i)=>{if(O.cats[i]){const n=row.querySelector('.ordcatn');if(n)O.cats[i].n=n.value;const sb=[...row.querySelectorAll('.ordsubn')].map(x=>x.value);if(sb.length)O.cats[i].subs=sb;}});}}
+  const total=ordTotal();const addonCount=ordAddonCount();
+  const stn=n=>`<span class="num" style="background:var(--accent);color:var(--accent-ink,#fff);border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;margin-inline-end:6px">${fa(n)}</span>`;
+  const soc=`<a class="btn ghost sm" href="https://t.me/costumizedplanners" target="_blank" rel="noopener">نمونه‌ی بخش‌های اضافه <b>@costumizedplanners</b></a> <a class="btn ghost sm" href="https://t.me/yasi_plann" target="_blank" rel="noopener">پشتیبانی <b>@yasi_plann</b></a> <a class="btn ghost sm" href="https://t.me/yasiplannadmin" target="_blank" rel="noopener">پشتیبانی <b>@yasiplannadmin</b></a> <a class="btn ghost sm" href="https://www.instagram.com/yasiplann/" target="_blank" rel="noopener">اینستاگرام <b>@yasiplann</b></a>`;
+  const seg=(k,opts)=>`<div class="segwrap">${opts.map(o=>`<button class="segbtn ${O[k]===o?'sel':''}" data-act="ordSeg" data-k="${k}" data-v="${o}">${o}</button>`).join('')}</div>`;
+  const themeChips=THEMES.map(t=>`<button class="themechip ${O.theme===t.id?'on':''}" data-act="ordTheme" data-id="${t.id}"><span class="sw" style="background:linear-gradient(135deg,${t.c} 50%,${t.c2||t.c} 50%)"></span>${t.n}${t.pop?'<span class="popbdg">پرطرفدار</span>':''}</button>`).join('');
+  const catRows=O.cats.map((c,i)=>`
+    <div class="ordcatrow" style="border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:9px">
+      <div style="display:flex;gap:7px;align-items:center">
+        <input class="ordcatn" style="flex:1" placeholder="نام دسته (مثلاً: درس)" value="${ordEsc(c.n)}" onchange="UI.order.cats[${i}].n=this.value">
+        <button class="iconbtn ${c.chart?'charton':''}" data-act="ordCatChart" data-i="${i}" title="نمودار ساعت">📊</button>
+        <button class="iconbtn" data-act="ordSubAdd" data-i="${i}" title="افزودن زیرشاخه">＋</button>
+        ${O.cats.length>1?`<button class="iconbtn catdelbtn" data-act="ordCatDel" data-i="${i}" title="حذف دسته"><span class="ic">${IC.trash}</span></button>`:''}
+      </div>
+      <div class="hint" style="margin-top:4px">ساعت روی زیرشاخه‌ها ثبت می‌شه و جمعشون زیر دسته‌ی اصلی میاد.</div>
+      ${c.subs.map((sb,j)=>`<div style="display:flex;gap:7px;align-items:center;margin:6px 0 0 0;padding-inline-start:22px"><input class="ordsubn" style="flex:1" placeholder="زیرشاخه" value="${ordEsc(sb)}" onchange="UI.order.cats[${i}].subs[${j}]=this.value">${c.subs.length>1?`<button class="iconbtn" data-act="ordSubDel" data-i="${i}" data-j="${j}" title="حذف زیرشاخه" style="color:#e0526e">✕</button>`:''}</div>`).join('')}
+    </div>`).join('');
+  const secGroups=ORDER_SECS.map(g=>`
+    <div style="margin-top:12px"><div style="font-weight:900;font-size:13px;margin-bottom:2px">${g.g}</div>
+    ${g.items.map(it=>{const off=O.secsOff[it.id]&&!it.alw;return `<div class="addonrow ${off?'':'sel'}" ${it.alw?'':`data-act="ordSec" data-id="${it.id}" style="cursor:pointer"`}>
+      <span style="font-size:17px">${off?'☐':'☑'}</span>
+      <span style="flex:1"><b>${it.n}</b>${it.alw?' <span class="popbdg">همیشه</span>':''}<div class="hint">${it.d}</div></span></div>`;}).join('')}
+    </div>`).join('');
+  const addonGroups=ORDER_ADDONS.map((g,gi)=>{const open=O.grpOpen[gi];const picked=g.items.filter(it=>O.addons[it[0]]).length;return `
+    <div style="margin-top:10px;border:1px solid var(--line);border-radius:14px;overflow:hidden">
+      <div class="ordacc-h" data-act="ordGrp" data-g="${gi}" style="cursor:pointer;display:flex;gap:8px;align-items:center;padding:11px 13px;background:var(--soft)">
+        <b style="flex:1">${g.g}</b>${g.badge?`<span class="popbdg">${g.badge}</span>`:''}${picked?`<span class="chip num">${fa(picked)} انتخاب شده</span>`:''}<span>${open?'▴':'⌄'}</span>
+      </div>
+      ${open?`<div style="padding:2px 12px 12px">${g.items.map(it=>{const soon=ordAddonSoon(it);const on=!!O.addons[it[0]];const pr=ordAddonPrice(it);return `<div class="addonrow ${on?'sel':''}" data-act="ordAddon" data-n="${ordEsc(it[0])}" style="cursor:pointer;${soon?'opacity:.55':''}">
+        <span style="font-size:17px">${on?'☑':'☐'}</span>
+        <span style="flex:1"><b>${it[0]}</b>${it[3]?` <span class="popbdg">${it[3]}</span>`:''}${pr>0&&typeof it[2]==='number'?` <span class="hint num">· ${ordMoney(pr)} تومان</span>`:''}<div class="hint">${it[1]}</div></span></div>`;}).join('')}</div>`:''}
+    </div>`;}).join('');
+  wrap.innerHTML=`
+<div class="card">
+  <div class="sec-t" style="font-size:17px">سفارش پلنر خودت</div>
+  <p class="hint" style="color:var(--ink);font-size:13px;line-height:1.9;margin-top:4px">فرم سفارش همین‌جاست. پرش کن و «ارسال سفارش» رو بزن؛ متن سفارشت کپی می‌شه و فقط کافیه توی تلگرام برامون بفرستی.</p>
+  <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px">${soc}</div>
+</div>
+<div class="card">
+  <div class="sec-t" style="font-size:16px">فرم سفارش پلنر یاسی‌پلن</div>
+  <div class="sec-t" style="margin-top:16px">${stn(1)}مشخصات پلنر</div>
+  <div class="hint">اسم پلنر و جمله‌ای که بالای صفحه می‌شینن، و زبان پلنر.</div>
+  <div class="fld"><label>اسم پلنر</label><input id="ordName" placeholder="زیر جمله‌ی انگیزشی میاد" value="${ordEsc(O.name)}" onchange="UI.order.name=this.value"></div>
+  <div class="fld"><label>جمله‌ی انگیزشی</label><input id="ordMotto" placeholder="اختیاری · بالای صفحه با خط درشت میاد" value="${ordEsc(O.motto)}" onchange="UI.order.motto=this.value"></div>
+  <div class="fld"><label>زبان پلنر</label>${seg('lang',['فارسی','انگلیسی'])}</div>
+  <div class="fld"><label>تقویم</label>${seg('cal',['شمسی','میلادی','هر دو'])}</div>
+  <div class="sec-t" style="margin-top:20px">${stn(2)}رنگ پلنر</div>
+  <div class="hint">رنگ کلی پلنر. همه‌ی این رنگ‌ها رو می‌تونی توی <a href="https://yasiplann.ir/demo/" target="_blank" rel="noopener">دمو</a> روی پلنر امتحان کنی.</div>
+  <div class="fld"><label>تم رنگی</label><div style="display:flex;flex-wrap:wrap;gap:7px">${themeChips}</div></div>
+  <div class="sec-t" style="margin-top:20px">${stn(3)}دسته‌بندی‌ها <span class="hint">اختیاری</span></div>
+  <div class="hint" style="line-height:1.9">اینجا ابعاد مختلف زندگیت رو وارد می‌کنی.<br>مثل کار، مطالعه، ورزش؛ برای هر کدوم می‌تونی وقت ثبت کنی.<br>اگه پرش نکنی هم اشکالی نداره؛ بعداً توی پلنرت می‌تونی اضافه‌شون کنی.<br>دکمه‌ی 📊 یعنی برای اون دسته نمودار ساعت داشته باشی. اگه دسته‌ای زیرشاخه داره (مثلاً «درس» که چند درس زیرشه)، دکمه‌ی ＋ همون ردیف رو بزن.</div>
+  ${catRows}
+  <button class="btn ghost sm" data-act="ordCatAdd" style="margin-top:9px">＋ دسته‌ی جدید</button>
+  <div class="sec-t" style="margin-top:20px">${stn(4)}بخش‌های پلنر</div>
+  <div class="hint" style="line-height:1.9">بخش‌ها حوزه به حوزه چیده شدن؛ روی هر حوزه بزن تا باز بشه. هر کدوم رو نمی‌خوای بردار تا پلنرت سبک‌تر و ساده‌تر بشه. هر بخش رو می‌تونی توی <a href="https://yasiplann.ir/demo/" target="_blank" rel="noopener">نسخه‌ی دمو</a> امتحان کنی.</div>
+  <div class="addonrow sel"><span style="font-size:17px">☑</span><span style="flex:1"><b>این‌ها همیشه هست</b><div class="hint">داشبورد · امتیاز و سطح · استریک (روزهای پشت‌سرهم) · یادآورهای روزانه · تنظیمات · گرفتن پشتیبان از اطلاعات</div></span></div>
+  ${secGroups}
+  <div class="sec-t" style="margin-top:20px">${stn(5)}افزونه‌ها</div>
+  <div class="hint" style="line-height:1.9">اگه پلنرت چیزی بیشتر از بخش‌های پایه لازم داره، از افزونه‌های زیر تیک بزن.<br>روی هر حوزه بزن تا باز بشه. هر افزونه ۱۱۰٬۰۰۰ تومانه و همون لحظه پایین صفحه، توی «هزینه»، به قیمت اضافه می‌شه. بخش‌های «تخصصی» قیمت خودشون رو دارن که روی کارتشون نوشته شده. اونایی که «به‌زودی» دارن هنوز آماده نشدن.</div>
+  ${addonGroups}
+  <div class="hint" style="margin-top:10px;line-height:1.9">نمونه‌ی خیلی از این افزونه‌ها رو توی کانال نمونه‌ها می‌تونی ببینی. <a href="https://t.me/costumizedplanners" target="_blank" rel="noopener"><b>دیدن نمونه‌ها در کانال @costumizedplanners</b></a></div>
+  <ul class="hint" style="line-height:2;margin:6px 16px 0 0">
+    <li>هر افزونه: <b>۱۱۰٬۰۰۰ تومان</b>، جدا جدا حساب می‌شه</li>
+    <li>بخش‌های «تخصصی»: قیمت خودشون رو دارن و روی کارتشون نوشته شده؛ «به‌زودی» یعنی هنوز آماده نشده</li>
+    <li>مثلاً سه افزونه: ۳۳۰٬۰۰۰ تومان.</li>
+    <li>قیمت افزونه‌هایی که تیک می‌زنی، پایین صفحه توی «هزینه» حساب می‌شه.</li>
+  </ul>
+  <div class="fld" style="margin-top:14px"><label>شماره موبایل</label><input id="ordMobile" inputmode="tel" placeholder="۰۹۱۲…" value="${ordEsc(O.mobile)}" onchange="UI.order.mobile=this.value"><div class="hint" style="margin-top:3px">حساب پلنرت روی همین شماره ساخته می‌شه و باهاش وارد می‌شی. حتماً درست بنویس.</div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div class="fld"><label>آیدی تلگرام</label><input id="ordTg" placeholder="اختیاری" value="${ordEsc(O.tg)}" onchange="UI.order.tg=this.value"></div>
+    <div class="fld"><label>کد معرف</label><input id="ordRef" placeholder="اختیاری" value="${ordEsc(O.ref)}" onchange="UI.order.ref=this.value"></div>
+  </div>
+  <div class="sec-t" style="margin-top:20px">${stn(6)}هزینه</div>
+  <div class="hint">قیمت پلنرت با همین انتخاب‌ها، همون لحظه حساب می‌شه.</div>
+  <div style="margin-top:10px;border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--soft)">
+    <div class="hint"><b style="color:var(--ink)">فقط یک‌بار خرید</b> — بدون اشتراک ماهانه؛ پلنر برای همیشه مال خودته</div>
+    <div class="num" style="font-size:26px;font-weight:900;margin:6px 0">${ordMoney(total)} <span style="font-size:13px;color:var(--muted);font-weight:700">تومان</span></div>
+    <div class="rowline num"><span>قیمت پایه (شامل همه‌ی بخش‌های قسمت ۴)</span><b>${ordMoney(1800000)}</b></div>
+    <div class="rowline num"><span>افزونه‌ها (${fa(addonCount)} تا)</span><b>${ordMoney(total-1800000)}</b></div>
+    <div class="hint" style="margin-top:6px">قیمت پایه شامل همه‌ی بخش‌های قسمت ۴ است و یک‌بار پرداخت می‌شه. هر افزونه‌ای که تیک بزنی، همین‌جا به قیمت اضافه می‌شه.</div>
+  </div>
+  <div class="addonrow ${O.agree?'sel':''}" data-act="ordAgree" style="cursor:pointer">
+    <span style="font-size:17px">${O.agree?'☑':'☐'}</span>
+    <span style="flex:1">قوانین یاسی‌پلن را خواندم و می‌پذیرم. <a href="https://yasiplann.ir/terms/" target="_blank" rel="noopener">خواندن قوانین</a></span>
+  </div>
+  <div class="hint" style="margin-top:10px">پر کردنش چند دقیقه بیشتر نیست. بعدش <b>دکمه‌ی ثبت سفارش</b> پایین صفحه رو بزن و متن رو برامون بفرست.</div>
+  ${O.placed?`<div style="margin-top:14px;border:1px solid var(--line);border-radius:16px;padding:13px">
+    <div style="font-weight:900">سفارشت آماده‌ست</div>
+    <div class="hint" style="margin:5px 0">«ثبت سفارش» رو بزن تا مستقیم به دستمون برسه و کد پیگیری بگیری. یا توی تلگرام بفرست؛ متن سفارشت کپی شده، فقط کافیه پیست کنی.</div>
+    <pre class="ordtxt">${ordEsc(O.placedText)}</pre>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:9px">
+      <a class="btn sm" href="https://t.me/yasi_plann" target="_blank" rel="noopener">فرستادن به <b>@yasi_plann</b></a>
+      <a class="btn sm" href="https://t.me/yasiplannadmin" target="_blank" rel="noopener">فرستادن به <b>@yasiplannadmin</b></a>
+      <button class="btn ghost sm" data-act="ordCopy">کپی دوباره‌ی متن سفارش</button>
+    </div>
+    <div class="hint" style="margin-top:6px">به هر کدوم بفرستی، جواب می‌گیری.</div>
+  </div>`:''}
+</div>
+<div class="ordbar" style="display:flex;align-items:center;gap:10px;margin-top:4px">
+  <span style="flex:1;font-weight:800">${O.placed?'سفارشت آماده‌ست ✓':'برگه‌ی سفارش'} <span class="num" style="opacity:.85">${ordMoney(total)} تومان</span></span>
+  <button class="btn" data-act="ordSubmit">${O.placed?'ثبت دوباره‌ی سفارش':'ثبت سفارش'}</button>
+</div>
+<div class="card" style="margin-top:14px">
+  <div class="sec-t" style="font-size:16px">پراتکرارترین سؤالات درباره پلن شخصی‌سازی‌شده یاسی پلن 🌱</div>
+  ${ORDER_FAQ.map((f,i)=>`<div style="margin-top:13px"><div style="font-weight:800">${fa(i+1)}. ${f[0]}</div><div class="hint" style="color:var(--ink);font-size:13px;line-height:1.95;margin-top:3px;white-space:pre-line">${f[1]}</div></div>`).join('')}
+  <div class="sec-t" style="margin-top:20px;font-size:15px">ما رو کجا پیدا کنی</div>
+  <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:7px">${soc}</div>
+</div>`;
+}
+function ordBuildText(){
+  ordInit();const O=UI.order;
+  const gv=id=>{const e=document.getElementById(id);return e?e.value.trim():'';};
+  O.name=gv('ordName')||O.name;O.motto=gv('ordMotto')||O.motto;O.mobile=gv('ordMobile')||O.mobile;O.tg=gv('ordTg')||O.tg;O.ref=gv('ordRef')||O.ref;
+  const catNames=[];document.querySelectorAll('.ordcatrow').forEach((row,i)=>{const nm=(row.querySelector('.ordcatn')?row.querySelector('.ordcatn').value:'').trim();if(!nm)return;const subs=[...row.querySelectorAll('.ordsubn')].map(x=>x.value.trim()).filter(Boolean);catNames.push('• '+nm+(O.cats[i]&&!O.cats[i].chart?' (بدون نمودار ساعت)':'')+(subs.length?'\n  زیرشاخه‌ها: '+subs.join('، '):''));});
+  const secsOn=[],secsOff=[];
+  ordSecsFlat().forEach(it=>{if(it.alw||!O.secsOff[it.id])secsOn.push(it.n);else secsOff.push(it.n);});
+  const adds=[];ORDER_ADDONS.forEach(g=>g.items.forEach(it=>{if(O.addons[it[0]]&&!ordAddonSoon(it))adds.push(it[0]);}));
+  const total=ordTotal();
+  const L=[];
+  L.push('سفارش پلنر یاسی‌پلن','','■ مشخصات','اسم پلنر: '+(O.name||'(خالی)'));
+  if(O.motto)L.push('جمله‌ی انگیزشی: '+O.motto);
+  L.push('زبان: '+O.lang+' · تقویم: '+O.cal);
+  const th=THEMES.find(t=>t.id===O.theme);L.push('تم رنگی: '+(th?th.n:''));
+  L.push('','■ دسته‌بندی‌ها');if(catNames.length)L.push(...catNames);else L.push('(خالی)');
+  L.push('','■ بخش‌های انتخاب‌شده',secsOn.join(' · '));
+  L.push('','■ بخش‌هایی که نمی‌خوام',secsOff.length?secsOff.join(' · '):'(هیچ‌کدام)');
+  L.push('','■ افزونه‌ها',adds.length?adds.map(a=>'• '+a).join('\n'):'(هیچ‌کدام)');
+  L.push('','■ تماس','شماره موبایل: '+O.mobile);if(O.tg)L.push('آیدی تلگرام: '+O.tg);if(O.ref)L.push('کد معرف: '+O.ref);
+  L.push('','■ هزینه','پایه: '+ordMoney(1800000)+' تومان','افزونه‌ها: '+ordMoney(total-1800000)+' تومان','جمع: '+ordMoney(total)+' تومان');
+  return L.join('\n');
+}
+function ordCopyFallback(txt){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();}
+function ordCopyText(txt){
+  const done=()=>toast('متن سفارشت کپی شد؛ توی تلگرام برامون بفرست');
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>{ordCopyFallback(txt);done();});}
+  else{ordCopyFallback(txt);done();}
+}
+
 /* تور راهنما */
 const TOUR_STEPS=[
   {tab:'today',t:'امروزت اینجاست',x:'کارهای امروز، روتین‌ها و یادم‌باشه‌ها از همین‌جا مدیریت می‌شن. هر کاری رو تیک بزنی، ساعتش خودش توی آمار حساب می‌شه.'},
