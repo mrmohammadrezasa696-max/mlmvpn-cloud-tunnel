@@ -1563,7 +1563,7 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 </div>
 
 
-<script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.view').forEach(function(v){var on=v.id==='v-today';v.style.display=on?'block':'none';v.hidden=!on;});});</script>
+<script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('section[id^="v-"]').forEach(function(v){var on=v.id==='v-today';try{v.style.setProperty('display',on?'block':'none','important');}catch(e){v.style.display=on?'block':'none';}v.hidden=!on;});});</script>
 <script>
 const $=s=>document.querySelector(s);
 const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
@@ -1702,7 +1702,7 @@ const SEED={
 const KEY='yasi-planner-v3';
 let S;
 try{const raw=localStorage.getItem(KEY);const base=JSON.parse(JSON.stringify(SEED));S=raw?Object.assign(base,JSON.parse(raw)):base;}catch(e){S=JSON.parse(JSON.stringify(SEED));}
-const save=()=>{localStorage.setItem(KEY,JSON.stringify(S));renderAll();};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}renderAll();};
 /* پاک‌سازی داده‌های قدیمی + سید لاگ دیروز (برای جزئیات تاریخچه) */
 let SEED_LOG_XP=0;
 try{
@@ -1892,14 +1892,17 @@ let CUR='dash';
 let UI={libType:'همه',histFilter:'همه روزها',histOpen:[],finOff:0,finTxFilter:'همه',finTxSearch:'',finTrendOff:0,debtFilter:'باز',journalType:'همه',journalCat:'همه‌ی دسته‌ها',journalTag:'همه',journalSearch:'',statsRange:'هفته',statsOff:0,statsCatOpen:[],roadOpen:null,weekOff:0,weekView:'table',weekListOpen:null,monthOff:0,monthTypes:null,monthDone:'all',habitMonthOff:0,habitFilter:'همه',goalType:'همه',goalStatus:'فعال',goalSort:'deadline',goalSortDir:1,openGoals:[],openSubs:[],openInit:false,habitModalIcon:'★',habitModalPerDay:'یک بار در روز',heatMode:'hours',calOpen:new Set(),weekDayDetail:null,expanded:new Set(),showTags:false,showCats:false,diaryFilter:'همه',diaryCat:'همه‌ی دسته‌ها',diarySearch:'',catOff:0,catModal:null};
 
 /* ═══ رندر ═══ */
+function toggleViews(){
+  document.querySelectorAll('section[id^="v-"]').forEach(v=>{const on=v.id==='v-'+CUR;try{v.classList.toggle('on',on);}catch(e){}try{v.style.setProperty('display',on?'block':'none','important');}catch(e){v.style.display=on?'block':'none';}v.hidden=!on;});
+}
 function renderAll(){
-  applyTheme();
+  toggleViews();
   const safe=f=>{try{f();}catch(e){console.error(e);}};
+  safe(applyTheme);
   safe(renderTabs);safe(renderHeader);
   safe(renderDash);safe(renderToday);safe(renderFlash);safe(renderWeek);safe(renderMonth);safe(renderGoals);
   safe(renderHabits);safe(renderRoad);safe(renderStats);safe(renderJournal);safe(renderHistory);
   safe(renderFinance);safe(renderLibrary);safe(renderTable);safe(renderSettings);safe(renderPomo);safe(renderOrder);
-  document.querySelectorAll('.view').forEach(v=>{const on=v.id==='v-'+CUR;v.classList.toggle('on',on);v.style.display=on?'block':'none';v.hidden=!on;});
 }
 function renderTabs(){
   $('#tabsBar').innerHTML=TABS.map(t=>`<button class="tab ${t.id===CUR?'on':''}" data-act="tab" data-id="${t.id}">${t.n}</button>`).join('');
