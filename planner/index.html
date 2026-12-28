@@ -418,7 +418,7 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 <!-- ═══ داشبورد ═══ -->
 <!-- ═══ هفته ═══ -->
 <!-- ═══ هفته ═══ -->
-<section class="view" id="v-dash">
+<section class="view" id="v-dash" style="display:none">
   <div class="stack">
     <div class="card">
       <div class="sec-h">
@@ -477,7 +477,7 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 </section>
 
 <!-- ═══ امروز ═══ -->
-<section class="view" id="v-today">
+<section class="view on" id="v-today" style="display:block">
   <div class="stack">
     <div class="card">
       <div class="sec-h">
@@ -582,7 +582,7 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 </section>
 
 <!-- ═══ فلش‌کارت ═══ -->
-<section class="view" id="v-week">
+<section class="view" id="v-week" style="display:none">
   <div class="stack">
     <div class="card">
       <div class="daybar" style="margin-top:0">
@@ -645,7 +645,7 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 
 <!-- ═══ ماه ═══ -->
 <!-- ═══ ماه ═══ -->
-<section class="view" id="v-month">
+<section class="view" id="v-month" style="display:none">
   <div class="stack">
     <div class="card">
       <div class="monthctrl">
@@ -699,7 +699,7 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 
 <!-- ═══ اهداف ═══ -->
 <!-- ═══ اهداف ═══ -->
-<section class="view" id="v-goals">
+<section class="view" id="v-goals" style="display:none">
   <div class="stack">
     <div class="card">
       <div class="sec-h">
@@ -724,7 +724,7 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 
 <!-- ═══ عادت‌ها ═══ -->
 <!-- ═══ عادت‌ها ═══ -->
-<section class="view" id="v-habits">
+<section class="view" id="v-habits" style="display:none">
   <div class="stack">
     <div class="card">
       <div class="sec-h">
@@ -760,7 +760,7 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 
 <!-- ═══ مسیر ═══ -->
 <!-- ═══ نقشه راه ═══ -->
-<section class="view" id="v-road">
+<section class="view" id="v-road" style="display:none">
   <div class="stack">
     <div class="card">
       <div class="sec-h">
@@ -786,7 +786,7 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 
 <!-- ═══ آمار ═══ -->
 <!-- ═══ آمار پیشرفته ═══ -->
-<section class="view" id="v-stats">
+<section class="view" id="v-stats" style="display:none">
   <div class="stack">
     <div class="card">
       <div class="sec-h">
@@ -838,7 +838,7 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 
 <!-- ═══ دفترچه ═══ -->
 <!-- ═══ دفترچه‌ی من (تب) ═══ -->
-<section class="view" id="v-journal">
+<section class="view" id="v-journal" style="display:none">
   <div class="stack">
     <div class="card">
       <div class="sec-h">
@@ -869,7 +869,7 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 
 <!-- ═══ تاریخچه ═══ -->
 <!-- ═══ تاریخچه ═══ -->
-<section class="view" id="v-history">
+<section class="view" id="v-history" style="display:none">
   <div class="stack">
     <div class="card">
       <div class="sec-h">
@@ -892,7 +892,7 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 
 <!-- ═══ مالی ═══ -->
 <!-- ═══ مالی ═══ -->
-<section class="view" id="v-finance">
+<section class="view" id="v-finance" style="display:none">
   <div class="stack">
     <div class="fin3">
       <button class="btn" data-act="finTxOpen" data-ty="in" style="background:#2e9e62;color:#fff">＋ ثبت درآمد</button>
@@ -1025,7 +1025,7 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 
 <!-- ═══ کتابخانه ═══ -->
 <!-- ═══ کتابخانه من ═══ -->
-<section class="view" id="v-library">
+<section class="view" id="v-library" style="display:none">
   <div class="stack">
     <div class="card">
       <div class="sec-h">
@@ -1057,7 +1057,7 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 
 <!-- ═══ برنامه هفتگی (جدول ثابت) ═══ -->
 <!-- ═══ برنامه هفتگی (جدول ثابت) ═══ -->
-<section class="view" id="v-table">
+<section class="view" id="v-table" style="display:none">
   <div class="stack">
     <div class="card">
       <div class="sec-h">
@@ -1080,8 +1080,8 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 
 <!-- ═══ تنظیمات ═══ -->
 <!-- ═══ تنظیمات ═══ -->
-<section class="view" id="v-order"><div id="orderWrap"></div></section>
-<section class="view" id="v-settings">
+<section class="view" id="v-order" style="display:none"><div id="orderWrap"></div></section>
+<section class="view" id="v-settings" style="display:none">
   <div class="stack">
     <div class="hint num" style="text-align:center">نسخه 20260828-2040</div>
     <div class="card">
@@ -1898,7 +1898,7 @@ function renderAll(){
   safe(renderDash);safe(renderToday);safe(renderFlash);safe(renderWeek);safe(renderMonth);safe(renderGoals);
   safe(renderHabits);safe(renderRoad);safe(renderStats);safe(renderJournal);safe(renderHistory);
   safe(renderFinance);safe(renderLibrary);safe(renderTable);safe(renderSettings);safe(renderPomo);safe(renderOrder);
-  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+CUR));
+  document.querySelectorAll('.view').forEach(v=>{const on=v.id==='v-'+CUR;v.classList.toggle('on',on);v.style.display=on?'block':'none';});
 }
 function renderTabs(){
   $('#tabsBar').innerHTML=TABS.map(t=>`<button class="tab ${t.id===CUR?'on':''}" data-act="tab" data-id="${t.id}">${t.n}</button>`).join('');
