@@ -738,3 +738,18 @@ $('#pomoReset').addEventListener('click',()=>{
 });
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener&&window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(S.appearance==='auto')setAppearance('auto');else renderAll();});
 
+/* ── E13 keyboard shortcuts ── */
+document.addEventListener('keydown',e=>{
+  const t=e.target,tag=(t&&t.tagName)||'';
+  const typing=tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||!!(t&&t.isContentEditable);
+  if(e.key==='Escape'){const ov=document.querySelector('.overlay.open');if(ov)closeModalById(ov.id);return;}
+  if((e.ctrlKey||e.metaKey)&&e.key&&e.key.toLowerCase()==='k'){e.preventDefault();const hs=document.querySelector('#heroSearch');if(hs)hs.focus();return;}
+  if(e.altKey&&/^[1-9]$/.test(e.key)){const tab=(typeof TABS!=='undefined')?TABS[+e.key-1]:null;if(tab){e.preventDefault();CUR=tab.id;renderAll();window.scrollTo({top:0,behavior:'smooth'});}return;}
+  if(typing)return;
+  if(e.key==='/'){e.preventDefault();const hs=document.querySelector('#heroSearch');if(hs)hs.focus();}
+  else if(e.key==='?'){const m=document.querySelector('#shortcutsModal');if(m)m.classList.add('open');}
+});
+document.addEventListener('click',e=>{
+  const el=e.target.closest?e.target.closest('[data-act="openShortcuts"]'):null;
+  if(el){const m=document.querySelector('#shortcutsModal');if(m)m.classList.add('open');}
+});

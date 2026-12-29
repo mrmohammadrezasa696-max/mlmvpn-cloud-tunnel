@@ -631,6 +631,7 @@
         <button class="btn ghost sm fontbtn" data-act="setFont" data-v="shabnam" type="button" style="font-family:'Shabnam'">شبنم</button>
       </div>
       <div class="hint">فونت انتخاب‌شده فقط روی همین دستگاه ذخیره می‌شود و با یک کلیک به وزیرمتن برمی‌گردد.</div>
+      <button class="btn ghost sm" data-act="openShortcuts" type="button" style="margin-top:10px">میانبرهای صفحه‌کلید</button>
     </div>
     <div class="card">
       <div class="sec-h">
@@ -1156,5 +1157,17 @@
 <script src="js/components/pomo.js"></script>
 <script src="js/core/events.js"></script>
 <script src="js/boot.js"></script>
+<div class="overlay" id="shortcutsModal">
+  <div class="modalcard">
+    <div class="mtitle"><span>میانبرهای صفحه‌کلید</span><button class="del" type="button" data-act="closeModal" data-m="shortcutsModal"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <div class="stack" style="gap:10px;margin-top:6px">
+      <div style="display:flex;align-items:center;gap:8px"><span class="kbd">Ctrl</span><span class="kbd">K</span><span class="hint" style="margin-inline-start:auto">یا فقط</span><span class="kbd">/</span><span>جستجو در هدر</span></div>
+      <div style="display:flex;align-items:center;gap:8px"><span class="kbd">Alt</span><span class="kbd">1</span><span class="hint">تا</span><span class="kbd">9</span><span>جابه‌جایی بین ۹ تب اول</span></div>
+      <div style="display:flex;align-items:center;gap:8px"><span class="kbd">?</span><span>نمایش همین پنجره</span></div>
+      <div style="display:flex;align-items:center;gap:8px"><span class="kbd">Esc</span><span>بستن پنجره‌ی باز</span></div>
+      <div class="hint">میانبرها وقتی کار می‌کنن که داخل کادر متنی نباشی؛ تایپ کردن معمولی هیچ‌وقت مختل نمی‌شه.</div>
+    </div>
+  </div>
+</div>
 </body>
 </html>
