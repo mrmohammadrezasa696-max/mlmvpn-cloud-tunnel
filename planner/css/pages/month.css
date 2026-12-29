@@ -1,8 +1,22 @@
 /* month: summary + month-goals pairing, legend hint own row */
-#v-month .stack{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-content:start}
-#v-month .stack>.card{margin:0}
-#v-month .stack>.card:nth-child(1){grid-row:1;grid-column:1/span 12}
-#v-month .stack>.card:nth-child(2){grid-row:2;grid-column:1/span 5}
-#v-month .stack>.card:nth-child(3){grid-row:2;grid-column:6/span 7}
-#v-month .stack>.hint{grid-row:3;grid-column:1/span 12}
-#v-month .stack>.card:nth-child(5){grid-row:4;grid-column:1/span 12}
+#v-month>.stack{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-content:start}
+#v-month>.stack>.card{margin:0;min-width:0}
+#v-month>.stack>.card:nth-child(1){grid-row:1;grid-column:1/span 12}
+#v-month>.stack>.card:nth-child(2){grid-row:2;grid-column:1/span 5}
+#v-month>.stack>.card:nth-child(3){grid-row:2;grid-column:6/span 7}
+#v-month>.stack>.hint{grid-row:3;grid-column:1/span 12}
+#v-month>.stack>.card:nth-child(5){grid-row:4;grid-column:1/span 12}
+@media(max-width:1023px){
+  #v-month>.stack>.card:nth-child(2),
+  #v-month>.stack>.card:nth-child(3){grid-column:1/-1}
+}
+
+/* ── E12 Month page polish (scoped #v-month) ── */
+#v-month .sec-t{font-weight:700}
+#v-month .monthctrl .btn{min-width:44px;min-height:44px}
+#v-month .monthctrl select{min-height:42px;border-radius:10px;padding:8px 10px}
+#v-month .fpill{border-radius:10px;min-height:38px}
+#v-month .cal .cd{border-radius:12px}
+#v-month .chk{width:26px;height:26px}
+#v-month .iconbtn{width:40px;height:40px;border-radius:10px}
+#v-month .empty{padding:22px 12px}
