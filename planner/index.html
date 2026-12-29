@@ -370,8 +370,9 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 .segwrap{display:flex;gap:6px;flex-wrap:wrap}
 .segbtn{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:11px;padding:8px 14px;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer}
 .segbtn.sel{background:var(--accent);color:var(--accent-ink,#fff);border-color:transparent}
-.herosearch{max-width:560px;margin:14px auto 0;display:flex;gap:8px}
-.herosearch input{flex:1;background:var(--bg)}
+.herosearch{max-width:640px;margin:16px auto 0;display:flex;gap:6px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:5px}
+.herosearch input{flex:1;background:transparent;border:none;outline:none;box-shadow:none;font-size:14px;padding:6px 10px;color:var(--ink);min-width:0}
+.herosearch .btn.sm{width:36px;height:36px;min-width:36px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:11px;background:var(--card);border:1px solid var(--line);flex:none}
 #heroResults{display:none;text-align:right;max-width:560px;margin:10px auto 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
 #heroResults.show{display:block}
 #heroResults button{width:100%;text-align:right;background:none;border:none;border-bottom:1px dashed var(--line);color:var(--ink);font-family:inherit;font-size:13px;padding:10px 14px;cursor:pointer}
@@ -397,8 +398,8 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 
 <div class="wrap">
   <div class="herosearch">
-    <button class="btn sm" data-act="heroSearchBtn" title="جستجو"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></button>
     <input id="heroSearch" placeholder="جستجو...">
+    <button class="btn sm" data-act="heroSearchBtn" title="جستجو"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></button>
   </div>
   <div id="heroResults"></div>
 
