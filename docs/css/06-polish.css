@@ -1,0 +1,179 @@
+/* YasiPlanner UI Polish — final, scoped presentation layer.
+   Loaded after 05-clarity.css. Existing actions, views and theme palettes stay intact. */
+
+/* Compact, balanced header. */
+header.top{margin-top:10px}
+.topin{display:block}
+.toprow{flex-wrap:nowrap;min-height:36px;padding-bottom:8px}
+.headactions{gap:8px;flex-wrap:nowrap}
+.headactions .headbtn{white-space:nowrap}
+.hero-panel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:14px 16px}
+.brandhero{justify-content:flex-start;margin:0;text-align:right}
+.brandhero .logo{font-size:18px}
+header .herosearch{width:100%;max-width:none;min-height:44px;margin:0}
+header .herosearch input{min-width:0}
+header #heroResults{grid-column:1/-1;width:100%;max-width:none;margin:8px 0 0}
+.wrap{padding-bottom:70px}
+
+/* Desktop uses the existing sidebar; the top tab bar is not a second navigation system. */
+@media(min-width:1024px){
+  #sidebar{display:flex!important;visibility:visible;pointer-events:auto}
+  .tabsbar{display:none!important}
+  #sbBurger{display:none!important}
+  body{padding-inline-start:var(--sb-w)!important}
+  body.sb-collapsed{padding-inline-start:var(--sb-wc)!important}
+  #pomoFab,#pomoPanel{right:calc(var(--sb-w) + 16px)}
+  body.sb-collapsed #pomoFab,body.sb-collapsed #pomoPanel{right:calc(var(--sb-wc) + 16px)}
+}
+
+/* Mobile/tablet: one fixed, scrollable bottom navigation and the existing drawer. */
+@media(max-width:1023px){
+  body{padding-inline-start:0!important}
+  #sbBurger{display:inline-flex!important;align-items:center;justify-content:center}
+  #sidebar{display:flex!important;visibility:hidden;pointer-events:none}
+  body.sb-open #sidebar{visibility:visible;pointer-events:auto;transform:none}
+  #sbOverlay{display:none!important}
+  body.sb-open #sbOverlay{display:block!important}
+  .tabsbar{position:fixed;left:0;right:0;bottom:0;z-index:100;width:auto;max-width:none;margin:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));border-radius:16px 16px 0 0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .tabsbar .tab{flex:0 0 auto;min-width:104px;min-height:44px}
+  .tabsbar .tab:first-child{flex:0 0 44px;min-width:44px}
+  .wrap{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+  #pomoFab{right:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+  #pomoPanel{left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));width:auto;max-height:calc(100dvh - 180px);overflow-y:auto}
+  #toast{bottom:calc(88px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 24px);z-index:110}
+}
+
+@media(max-width:640px){
+  .hero-panel{grid-template-columns:auto minmax(0,1fr);gap:8px;padding:12px}
+  .brandhero .logo{font-size:16px}
+  .toprow{gap:6px}
+  .headactions{gap:6px}
+  .headactions .headbtn{padding-inline:9px}
+}
+
+/* Finance: responsive account rows and a compact action row. */
+#v-finance .fin3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#v-finance .fin3 .btn{min-width:0;min-height:44px;padding:8px 6px;font-size:12px;white-space:normal}
+#v-finance .fin3 .btn.green{background:var(--success-soft);color:var(--success-text);border:1px solid color-mix(in srgb,var(--success) 24%,var(--border-color))}
+#v-finance .fin3 .btn.danger{background:var(--danger-soft);color:var(--danger-text);border:1px solid color-mix(in srgb,var(--danger) 24%,var(--border-color))}
+#v-finance .fin3 .btn:not(.green):not(.danger){background:var(--ink);color:var(--card)}
+#finAccounts .accitem-main{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 10px;align-items:center}
+#finAccounts .accitem-name{min-width:0;font-weight:var(--fw-card);overflow-wrap:anywhere}
+#finAccounts .accitem-balance{font-size:15px;white-space:nowrap;text-align:left}
+#finAccounts .accitem-actions{grid-column:1/-1;justify-content:flex-end;margin:0;flex-wrap:nowrap}
+#finAccounts .accitem-actions .iconbtn{flex:none}
+@media(min-width:700px){
+  #finAccounts .accitem-main{grid-template-columns:auto minmax(0,1fr) auto auto}
+  #finAccounts .accitem-actions{grid-column:auto}
+}
+@media(max-width:380px){
+  #v-finance .fin3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #v-finance .fin3 .btn:last-child{grid-column:1/-1}
+}
+
+/* Week range: keep the Jalali range readable instead of collapsing into five lines. */
+#weekRangePill{min-width:0;min-height:44px;white-space:normal;line-height:1.45;padding:7px 10px;overflow-wrap:anywhere}
+#weekRangePill .num{white-space:normal}
+#weekRangePill .chip{flex:none;font-size:10px;padding:1px 5px}
+#v-week .daybar{align-items:center}
+#v-week .daybar .btn{flex:none}
+@media(max-width:639px){
+  #v-week .daybar{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;width:100%}
+  #v-week .daybar .btn[data-act="weekPrev"]{grid-column:1;grid-row:1}
+  #weekRangePill{grid-column:2;grid-row:1;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;min-height:48px;font-size:11px;align-items:center}
+  #weekRangePill .ic{grid-column:1;grid-row:1}
+  #weekRangePill .num{grid-column:2;grid-row:1;white-space:nowrap;font-size:10px}
+  #weekRangePill .chip{grid-column:1/-1;grid-row:2;justify-self:center}
+  #v-week .daybar .btn[data-act="weekNext"]{grid-column:3;grid-row:1}
+  #v-week .daybar .btn[data-act="weekThis"]{grid-column:1/-1;grid-row:2;justify-self:start;min-height:36px}
+}
+
+/* Goals quick-add rows must be allowed to shrink and wrap on narrow screens. */
+#v-goals .quickrow2{flex-wrap:wrap;min-width:0}
+#v-goals .quickrow2 input{flex:1 1 120px;min-width:0}
+#v-goals .quickrow2 .btn{flex:none}
+
+/* Week columns fit the available content width, including the desktop sidebar. */
+#v-week .weekcols{grid-template-columns:repeat(7,minmax(0,1fr))}
+#v-week .wcol,#v-week .wkchip{min-width:0;overflow-wrap:anywhere}
+@media(max-width:1100px){#v-week .weekcols{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){#v-week .weekcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Task cards: details and actions exist only in the expanded state. */
+#v-today .tkcard{padding:12px 14px;box-shadow:var(--shadow-card);transition:box-shadow var(--dur-hover) var(--ease),border-color var(--dur-hover) var(--ease)}
+#v-today .tkcard:hover{transform:none;box-shadow:var(--shadow-card)}
+#v-today .tkcard.expanded{border-color:color-mix(in srgb,var(--page-accent,var(--accent)) 32%,var(--border-color));background:var(--surface-main)}
+#v-today .tkhead{flex-wrap:wrap;row-gap:6px}
+#v-today .tkhead>div:nth-child(2){flex:1 1 160px;min-width:0}
+#v-today .tkmeta{margin-inline-start:auto;white-space:nowrap}
+#v-today .task-expand-btn{flex:none;min-width:40px;min-height:40px;padding:6px;border-radius:var(--r-sm)}
+#v-today .task-expand-btn:focus-visible{outline:2px solid var(--border-focus);outline-offset:2px;box-shadow:var(--focus-ring)}
+#v-today .tkcard:not(.expanded) .tk-times,#v-today .tkcard:not(.expanded) .tk-actions{display:none}
+#v-today .tk-times,#v-today .tk-actions{gap:6px;margin-top:8px}
+#v-today .tk-times .btn,#v-today .tk-actions .btn{min-height:40px}
+@media(max-width:640px){
+  #v-today .tkhead>div:nth-child(2){flex-basis:calc(100% - 52px)}
+  #v-today .tkmeta{font-size:11px}
+}
+
+/* Jalali date controls: ISO inputs stay intact but are not visibly Gregorian. */
+input.polish-date-native,input.polish-date-native-hidden{display:none}
+.polish-week-jump-hidden{display:none}
+.jalali-date-trigger{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:40px;padding:7px 10px;border:1px solid var(--border-color);border-radius:var(--r-md);background:var(--surface-main);color:var(--ink);font-family:inherit;font-size:var(--fs-caption);font-weight:var(--fw-label);line-height:var(--lh-caption);text-align:right;cursor:pointer}
+.jalali-date-trigger .ic{color:var(--page-accent,var(--accent))}
+.jalali-date-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jalali-date-trigger:hover{background:var(--surface-secondary)}
+.jalali-date-trigger:focus-visible,.polish-date-jalali-label:focus-visible{outline:2px solid var(--border-focus);outline-offset:2px;box-shadow:var(--focus-ring)}
+.polish-date-jalali-label{cursor:pointer;border-radius:var(--r-sm)}
+.fld .jalali-date-trigger{width:100%}
+form.f .jalali-date-trigger{flex:1 1 150px}
+
+/* Theme presentation: collapsed by default, with an explicit accessible expander. */
+.themecard[hidden],.themechip[hidden]{display:none}
+.polish-theme-more{grid-column:1/-1;justify-self:stretch;width:100%;min-height:40px;margin-top:4px}
+.polish-theme-more:focus-visible{outline:2px solid var(--border-focus);outline-offset:2px;box-shadow:var(--focus-ring)}
+
+/* Quiet Luxury Paper UI: consume the existing E14.1 tokens and page identities. */
+section[id^="v-"] .card{box-shadow:var(--shadow-card)}
+section[id^="v-"] .card .card{border-color:var(--border-subtle);box-shadow:none}
+section[id^="v-"] .card .card .card{box-shadow:none}
+section[id^="v-"]>.stack>.card:first-child,
+section[id^="v-"]>.card:first-child{border-top-color:color-mix(in srgb,var(--page-accent,var(--accent)) 38%,var(--border-color))}
+section[id^="v-"] .sec-h{margin-bottom:10px}
+section[id^="v-"] .sec-t{font-weight:var(--fw-section);line-height:var(--lh-title)}
+section[id^="v-"] .sec-t .ic{color:var(--page-accent,var(--accent))}
+section[id^="v-"] .hint,
+section[id^="v-"] .sub2,
+section[id^="v-"] .compare,
+section[id^="v-"] .legend{font-weight:var(--fw-body)}
+section[id^="v-"] .t{font-weight:var(--fw-label)}
+section[id^="v-"] .btn{font-weight:var(--fw-button)}
+section[id^="v-"] .btn.ghost{font-weight:var(--fw-label)}
+section[id^="v-"] button:focus-visible,
+section[id^="v-"] a:focus-visible,
+section[id^="v-"] input:focus-visible,
+section[id^="v-"] select:focus-visible,
+section[id^="v-"] textarea:focus-visible{outline:2px solid var(--border-focus);outline-offset:2px}
+
+/* Motion: meaningful, short feedback; no repeated card entrance or delayed interaction. */
+#v-dash.stg .dashgrid>*{animation:none}
+.stackchart>div{animation-duration:var(--dur-dropdown);animation-delay:0ms}
+.stackchart>div:nth-child(n){animation-delay:0ms}
+.donutwrap svg{animation-duration:var(--dur-dropdown)}
+.task-done-anim{animation-duration:var(--dur-dropdown)}
+.task-done-anim .chk{animation-duration:var(--dur-micro)}
+body.theme-anim,body.theme-anim *{transition-duration:var(--dur-dropdown)!important}
+#v-today .tkcard:hover,
+#v-week .stack>.card:hover,
+#v-month .stack>.card:hover,
+#v-goals .stack>.card:hover,
+#v-habits .stack>.card:hover,
+#v-road .stack>.card:hover,
+#v-stats .stack>.card:hover,
+#v-history .stack>.card:hover,
+#v-library .stack>.card:hover,
+#v-finance .stack>.card:hover{transform:none}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .btn:active,.iconbtn:active,.tab:active,.headbtn:active,.tile.clickable:hover,.tabtile:hover,.themecard:hover{transform:none!important}
+}

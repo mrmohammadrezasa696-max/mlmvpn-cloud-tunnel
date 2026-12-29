@@ -91,11 +91,11 @@ function renderFinance(){
   const total=accs.reduce((a,x)=>a+(x.bal||0),0);
   $('#finTotalLbl').textContent=faMoney(total);
   $('#finAccounts').innerHTML=accs.map(a=>`<div class="accitem">
-    <div style="display:flex;align-items:center;gap:10px">
+    <div class="accitem-main">
       <span class="accico">${symIcon(a.icon||'creditCard')}</span>
-      <div style="flex:1;min-width:0"><div style="font-weight:700">${esc(a.name)}</div></div>
-      <b class="num" style="font-size:15px">${faMoney(a.bal||0)}</b>
-      <span class="chips" style="margin:0">
+      <div class="accitem-name"><div>${esc(a.name)}</div></div>
+      <b class="num accitem-balance">${faMoney(a.bal||0)}</b>
+      <span class="chips accitem-actions">
         <button class="iconbtn${a.primary?' fin-amber':''}" data-act="finAccPrimary" data-id="${esc(a.id)}" title="حساب اصلی">${ic('star')}</button>
         <button class="iconbtn" data-act="finAccEdit" data-id="${esc(a.id)}" title="ویرایش"><span class="ic">${IC.edit}</span></button>
         <button class="iconbtn" data-act="finAccDel" data-id="${esc(a.id)}" title="حذف"><span class="ic">${IC.trash}</span></button>

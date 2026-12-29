@@ -8,10 +8,11 @@ function taskCardHtml(t){
   const on=taskDoneOn(t,SEL);
   const spent=spentOf(t,SEL);
   const fullMode=S.todayMode!=='compact';
-  const expanded=fullMode||UI.expanded.has(t.id);
+  if(!UI.collapsed)UI.collapsed=new Set();
+  const expanded=UI.expanded.has(t.id)||(fullMode&&!UI.collapsed.has(t.id));
   const delayed=t.rep==='موقت'&&t.date&&t.date<SEL&&!t.done;
   const priCls=t.pri==='مهم'?'pri-hi':t.pri==='متوسط'?'pri-md':'pri-lo';
-  let h=`<div class="tkcard ${priCls}" data-tid="${esc(t.id)}">
+  let h=`<div class="tkcard ${priCls}${expanded?' expanded':''}" data-tid="${esc(t.id)}">
     <div class="tkhead">
       <div class="chk ${on?'on':''}" data-act="task" data-id="${esc(t.id)}" data-d="${esc(SEL)}">${ic('check')}</div>
       <div style="flex:1;min-width:0">
@@ -21,8 +22,8 @@ function taskCardHtml(t){
         ${t.link&&/^https?:\/\//i.test(t.link)?`<a class="chip" href="${esc(t.link)}" target="_blank" rel="noopener">لینک</a>`:''}
         ${delayed?'<span class="chip urgent">عقب‌افتاده</span>':''}
       </div>
-      <span class="hint num">${fullMode?'':''}${fa(t.min||0)} دقیقه · ${fa(xpForTask(t))} XP</span>
-      ${fullMode?'':`<button class="chevbtn${expanded?' open':''}" data-act="taskExpand" data-id="${esc(t.id)}">${ic('chevD')}</button>`}
+      <span class="hint num tkmeta">${fa(t.min||0)} دقیقه · ${fa(xpForTask(t))} XP</span>
+      <button type="button" class="chevbtn task-expand-btn${expanded?' open':''}" data-act="taskExpand" data-id="${esc(t.id)}" aria-expanded="${expanded?'true':'false'}" aria-label="${expanded?'جمع‌کردن جزئیات کار':'بازکردن جزئیات کار'}">${ic('chevD')}</button>
       <span class="ic sm drag-handle" data-id="${esc(t.id)}" title="برای جابه‌جایی بکشید" style="color:var(--muted)">${IC.grip}</span>
     </div>`;
   if(expanded){

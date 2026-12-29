@@ -3,8 +3,8 @@
 :root{
  --r-xs:6px;--r-sm:10px;--r-md:12px;--r-inner:14px;--r-lg:16px;--r-card:18px;--r-xl:20px;--r-full:999px;--r-btn:12px;--r-inp:12px;
  --blur:16px;--blur-sm:8px;
- --dur-micro:180ms;--dur-tab:240ms;--dur-modal:290ms;
- --dur-hover:170ms;--dur-dropdown:200ms;--dur-toast:240ms;--dur-drawer:290ms;--dur-modal-exit:180ms;
+ --dur-micro:160ms;--dur-tab:220ms;--dur-modal:240ms;
+ --dur-hover:180ms;--dur-dropdown:200ms;--dur-toast:220ms;--dur-drawer:260ms;--dur-modal-exit:180ms;
  --ease:cubic-bezier(.22,1,.36,1);--ease-out:cubic-bezier(.16,1,.3,1);--ease-in-out:cubic-bezier(.65,0,.35,1);
  --fs-title:17px;
 }

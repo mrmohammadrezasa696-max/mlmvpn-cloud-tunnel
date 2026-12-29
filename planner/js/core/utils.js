@@ -110,6 +110,7 @@ function jpClose(){
   const p=document.getElementById('jalaliPicker');
   if(p){p.hidden=true;p.setAttribute('aria-hidden','true');}
   if(jpState&&jpState.input&&jpState.input.setAttribute)jpState.input.setAttribute('aria-expanded','false');
+  if(jpState&&jpState.anchor&&jpState.anchor.setAttribute)jpState.anchor.setAttribute('aria-expanded','false');
   jpState=null;
 }
 function jpPosition(input,anchorEl){
@@ -122,7 +123,8 @@ function jpPosition(input,anchorEl){
   const pw=Math.min(p.offsetWidth||Math.min(320,vw-24),Math.max(1,vw-24)),ph=p.offsetHeight||360;
   let left=Math.max(12,Math.min(r.left,vw-pw-12));
   let top=r.bottom+8;
-  if(top+ph>vh-12)top=Math.max(12,r.top-ph-8);
+  if(top+ph>vh-12)top=r.top-ph-8;
+  top=Math.max(12,Math.min(top,Math.max(12,vh-ph-12)));
   p.style.left=left+'px';p.style.top=top+'px';
 }
 function openJalaliPicker(input,anchorEl,baseDate){
@@ -135,6 +137,7 @@ function openJalaliPicker(input,anchorEl,baseDate){
   jpRender();
   p.hidden=false;p.setAttribute('aria-hidden','false');
   input.setAttribute('aria-expanded','true');
+  if((anchorEl||input).setAttribute)(anchorEl||input).setAttribute('aria-expanded','true');
   jpPosition(input,anchorEl);
 }
 function jpDateInput(target,event){

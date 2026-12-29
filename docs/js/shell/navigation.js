@@ -5,7 +5,7 @@ const TABS=[
   {id:'history',n:'تاریخچه',ic:'history'},{id:'finance',n:'مالی',ic:'wallet'},{id:'journal',n:'دفترچه',ic:'notebook'},{id:'stats',n:'آمار',ic:'chart'},{id:'settings',n:'تنظیمات',ic:'sliders'},
 ];
 let CUR='dash';
-let UI={libType:'همه',histFilter:'همه روزها',histOpen:[],finOff:0,finTxFilter:'همه',finTxSearch:'',finTrendOff:0,debtFilter:'باز',journalType:'همه',journalCat:'همه‌ی دسته‌ها',journalTag:'همه',journalSearch:'',statsRange:'هفته',statsOff:0,statsCatOpen:[],roadOpen:null,weekOff:0,weekView:'table',weekListOpen:null,monthOff:0,monthTypes:null,monthDone:'all',habitMonthOff:0,habitFilter:'همه',goalType:'همه',goalStatus:'فعال',goalSort:'deadline',goalSortDir:1,openGoals:[],openSubs:[],openInit:false,habitModalIcon:'star',habitModalPerDay:'یک بار در روز',heatMode:'hours',calOpen:new Set(),weekDayDetail:null,expanded:new Set(),showTags:false,showCats:false,diaryFilter:'همه',diaryCat:'همه‌ی دسته‌ها',diarySearch:'',catOff:0,catModal:null};
+let UI={libType:'همه',histFilter:'همه روزها',histOpen:[],finOff:0,finTxFilter:'همه',finTxSearch:'',finTrendOff:0,debtFilter:'باز',journalType:'همه',journalCat:'همه‌ی دسته‌ها',journalTag:'همه',journalSearch:'',statsRange:'هفته',statsOff:0,statsCatOpen:[],roadOpen:null,weekOff:0,weekView:'table',weekListOpen:null,monthOff:0,monthTypes:null,monthDone:'all',habitMonthOff:0,habitFilter:'همه',goalType:'همه',goalStatus:'فعال',goalSort:'deadline',goalSortDir:1,openGoals:[],openSubs:[],openInit:false,habitModalIcon:'star',habitModalPerDay:'یک بار در روز',heatMode:'hours',calOpen:new Set(),weekDayDetail:null,expanded:new Set(),collapsed:new Set(),showTags:false,showCats:false,diaryFilter:'همه',diaryCat:'همه‌ی دسته‌ها',diarySearch:'',catOff:0,catModal:null};
 
 /* ═══ رندر ═══ */
 function toggleViews(){
