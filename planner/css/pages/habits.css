@@ -1,0 +1,13 @@
+/* ═══ E12 Habits page polish (scoped #v-habits) ═══ */
+#v-habits .sec-t{font-weight:700}
+#v-habits .iconbtn{width:40px;height:40px;border-radius:10px}
+#v-habits .fpill{border-radius:10px;min-height:38px}
+#v-habits [data-act="habitMonthPrev"],#v-habits [data-act="habitMonthNext"]{min-width:44px;min-height:44px}
+#v-habits .stat{box-shadow:var(--sh-card);border-radius:16px}
+#v-habits .habitico .ic{width:13px;height:13px}
+#v-habits .habitcard2{box-shadow:var(--sh-card);border-radius:16px}
+#v-habits #trendChart{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--soft)}
+#v-habits .empty{padding:22px 12px}
+/* habit modal icon palette (shared markup, scoped here) */
+#hmIcons button{min-height:42px;border-radius:10px}
+#hmIcons button .ic{width:19px;height:19px}
