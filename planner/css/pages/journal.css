@@ -1,2 +1,11 @@
 /* journal: inner entry form reads as a soft inset panel, not a card-in-card */
 #v-journal form.f.card{background:var(--soft);background-color:var(--soft);box-shadow:none;border-radius:18px}
+/* ── E12 Journal page polish (scoped #v-journal) ── */
+#v-journal .sec-t{font-weight:700}
+#v-journal #journalSearch{padding:12px;border-radius:12px;font-size:15px}
+#v-journal .fpill{border-radius:10px;min-height:38px}
+#v-journal form.f.card{border-radius:16px;padding:14px}
+#v-journal form.f.card input,#v-journal form.f.card select{min-height:42px;border-radius:10px}
+#v-journal .jitem{border-radius:14px;box-shadow:var(--sh-card)}
+#v-journal .chip{min-height:28px}
+#v-journal .empty{padding:22px 12px}
