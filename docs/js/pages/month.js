@@ -94,6 +94,7 @@ function renderMonth(){
   $('#monthJournalIcon').innerHTML=ic('book');
   const mr=jalaliMonthOffset(TODAY,UI.monthOff||0);
   $('#monthTitle').textContent=JMONTHS[mr.month-1]+' '+fa(mr.year);
+  const monthJump=$('#monthJumpDate');if(monthJump)monthJump.value=mr.first;
   const cur=jparts(parseISO(TODAY));
   const ys=$('#monthYearSel'),ms=$('#monthSel');
   if(ys){
@@ -172,6 +173,11 @@ document.addEventListener('change',e=>{
     const y=+($('#monthYearSel').value||cur.y);
     const m=+($('#monthSel').value||cur.m);
     UI.monthOff=(y-cur.y)*12+(m-cur.m);
+    renderMonth();
+  }
+  if(e.target.id==='monthJumpDate'&&e.target.value){
+    const cur=jparts(parseISO(TODAY)),picked=jparts(parseISO(e.target.value));
+    UI.monthOff=(picked.y-cur.y)*12+(picked.m-cur.m);
     renderMonth();
   }
   if(e.target.id==='weekJumpDate'&&e.target.value){

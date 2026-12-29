@@ -21,6 +21,7 @@ function renderWeek(){
   $('#weekDiaryIcon').innerHTML=ic('book');
   const ws=addDays(weekStart(TODAY),(UI.weekOff||0)*7);
   const we=addDays(ws,6);
+  const weekJump=$('#weekJumpDate');if(weekJump&&document.activeElement!==weekJump)weekJump.value=ws;
   $('#weekRangePill').innerHTML=`<span class="ic sm">${IC.cal}</span> <span class="num">${jd(ws)} تا ${jd(we)}</span>${UI.weekOff===0?' <span class="chip urgent">این هفته</span>':''}`;
   $('#weekViewTableBtn').className=UI.weekView==='table'?'btn sm':'btn ghost sm';
   $('#weekViewListBtn').className=UI.weekView==='list'?'btn sm':'btn ghost sm';

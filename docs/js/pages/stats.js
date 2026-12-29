@@ -12,9 +12,9 @@ function statsRangeCalc(mode,off){
     return{mode,from:start,to:addDays(endW,6),buckets,title:jd(start)+' تا '+jd(addDays(endW,6))+' · ۳ ماه اخیر'};
   }
   if(mode==='سال'){
-    const cur=jalaliMonthOffset(TODAY,off);
-    const y=jparts(parseISO(cur.first)).y;
-    const m1=jalaliMonthOffset(TODAY,(y-jparts(parseISO(TODAY)).y)*12+(1-jparts(parseISO(TODAY)).m)+off*12);
+    const current=jparts(parseISO(TODAY));
+    const y=current.y+(off||0);
+    const m1=jalaliMonthOffset(TODAY,(y-current.y)*12+(1-current.m));
     const buckets=[];
     for(let i=0;i<12;i++){const mm=jalaliMonthOffset(m1.first,i);buckets.push({from:mm.first,to:mm.last,label:JMONTHS[i]});}
     return{mode,from:buckets[0].from,to:buckets[11].to,buckets,title:fa(y)+(off===0?' · امسال':'')};
@@ -41,6 +41,7 @@ function renderStats(){
   $('#statsRangePills').innerHTML=modes.map(m=>`<button class="fpill ${(UI.statsRange||'هفته')===m?'on':''}" data-act="statsRange" data-f="${esc(m)}">${m}</button>`).join('');
   const rc=statsRangeCalc(UI.statsRange||'هفته',UI.statsOff||0);
   $('#statsRangeTitle').textContent=rc.title;
+  const statsJump=$('#statsJumpDate');if(statsJump)statsJump.value=rc.from;
   const toEff=dmin(rc.to,TODAY);
   const cats=effCats();
   const bucketData=rc.buckets.map(b=>{
@@ -61,7 +62,7 @@ function renderStats(){
     <div class="stat"><div class="big num" style="font-size:17px">${fmtHM(total)}</div><div class="lbl">کل</div></div>
     <div class="stat"><div class="big num" style="font-size:17px">${fmtHM(perDay)}</div><div class="lbl">میانگین روزانه</div></div>
     <div class="stat"><div class="big num ${diff>=0?'fin-inc':'fin-out'}" style="font-size:17px">${diff>=0?ic('trendUp','sm'):ic('trendDown','sm')} ${fa(Math.abs(diff))}٪</div><div class="lbl">نسبت به دوره‌ی قبل${prevToEff<prev.to?` (${fa(elapsedDays)} روز اول)`:''}</div></div>`;
-  $('#statsChart').innerHTML=total?`<div class="stackchart chart-board">${bucketData.map(b=>`<div class="chart-col" title="${b.label}: ${faDur(b.tot)}">${cats.map(c=>b.seg[c.id]?`<div class="seg chart-seg" data-tip="${b.label} · ${esc(c.n)}: ${faDur(b.seg[c.id])}" style="height:${(b.seg[c.id]/maxB*100).toFixed(1)}%;background:${c.c}" title="${b.label} · ${esc(c.n)}: ${faDur(b.seg[c.id])}"></div>`:'').join('')}</div>`).join('')}</div><div class="chart-labels">${bucketData.map(b=>`<div class="chart-label num">${b.label}</div>`).join('')}</div>`:`<div class="empty chart-empty">${ic('chart')}<div>برای این بازه داده‌ای ثبت نشده است</div><span class="hint">با ثبت اولین فعالیت، نمودار این دوره کامل می‌شود.</span></div>`;
+  $('#statsChart').innerHTML=total?`<div class="stackchart chart-board">${bucketData.map(b=>`<div class="chart-col" title="${b.label}: ${faDur(b.tot)}">${cats.map(c=>b.seg[c.id]?`<div class="seg chart-seg" data-tip="${b.label} · ${esc(c.n)}: ${faDur(b.seg[c.id])}" style="height:${(b.seg[c.id]/maxB*100).toFixed(1)}%;background:${c.c}" title="${b.label} · ${esc(c.n)}: ${faDur(b.seg[c.id])}"></div>`:'').join('')}</div>`).join('')}</div><div class="chart-labels">${bucketData.map((b,i)=>`<div class="chart-label num ${bucketData.length>14&&i%2?'chart-label-minor':''}" ${bucketData.length>14&&i%2?'aria-hidden="true"':''}>${b.label}</div>`).join('')}</div>`:`<div class="empty chart-empty">${ic('chart')}<div>برای این بازه داده‌ای ثبت نشده است</div><span class="hint">با ثبت اولین فعالیت، نمودار این دوره کامل می‌شود.</span></div>`;
   $('#statsLegend').innerHTML=cats.map(c=>{
     const m=catMinutes(c.id,rc.from,toEff);
     return `<span class="chip num"><span class="dotc" style="background:${c.c}"></span>${esc(c.n)} · ${fa(total?Math.round(m/total*100):0)}٪</span>`;
@@ -149,4 +150,12 @@ function renderStats(){
     </div>`;
   }).join('');
 }
+document.addEventListener('change',e=>{
+  if(e.target.id!=='statsJumpDate'||!e.target.value)return;
+  const mode=UI.statsRange||'هفته',cur=jparts(parseISO(TODAY)),picked=jparts(parseISO(e.target.value));
+  if(mode==='سال')UI.statsOff=picked.y-cur.y;
+  else if(mode==='ماه')UI.statsOff=(picked.y-cur.y)*12+(picked.m-cur.m);
+  else UI.statsOff=Math.round((parseISO(weekStart(e.target.value))-parseISO(weekStart(TODAY)))/6048e5);
+  renderStats();
+});
 /* پومودورو — نمای جدید */

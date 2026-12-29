@@ -9,6 +9,7 @@ function renderCatModal(){
   const c=catOf(cid);
   const mr=jalaliMonthOffset(TODAY,UI.catOff||0);
   $('#catModalTitle').textContent='ساعت‌های '+c.n;
+  const catJump=$('#catJumpDate');if(catJump)catJump.value=mr.first;
   let tot=0,act=0,mx=0;
   mr.days.forEach(d=>{const m=histEntry(d).min[cid]||0;tot+=m;if(m>0)act++;mx=Math.max(mx,m);});
   const avg=act?Math.round(tot/act):0;
@@ -22,7 +23,7 @@ function renderCatModal(){
     </div>
     <div style="display:flex;align-items:center;gap:10px;justify-content:center;margin:14px 0 8px">
       <button class="btn ghost sm" data-act="catPrev">${ic('chevR')}</button>
-      <b class="num">${JMONTHS[mr.month-1]} ${fa(mr.year)}</b>
+      <b class="num date-pick-label" data-act="datePick" data-date-input="catJumpDate" title="انتخاب ماه تقویم">${JMONTHS[mr.month-1]} ${fa(mr.year)}</b>
       <button class="btn ghost sm" data-act="catNext">${ic('chevL')}</button>
     </div>
     <div class="calgrid">
@@ -35,6 +36,13 @@ function renderCatModal(){
     </div>
     <div class="hint" style="margin-top:8px;text-align:center">${fa(act)} روز فعال در ${JMONTHS[mr.month-1]} تقویم — روی هر روز بزن تا ساعتش بیاد</div>`;
 }
+document.addEventListener('change',e=>{
+  if(e.target.id==='catJumpDate'&&e.target.value){
+    const cur=jparts(parseISO(TODAY)),picked=jparts(parseISO(e.target.value));
+    UI.catOff=(picked.y-cur.y)*12+(picked.m-cur.m);
+    renderCatModal();
+  }
+});
 
 /* ── بستن روز: انتقال کارهای باقی‌مانده ── */
 function openCloseDay(){

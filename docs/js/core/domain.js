@@ -129,7 +129,21 @@ const priChip=p=>p==='مهم'?'<span class="chip pri-hi">مهم</span>':p==='م�
 const repDot=r=>r==='روزانه'?'#a97c50':r==='هفتگی'?'#7a6ff0':'#e0526e';
 
 /* ── عادت‌ها ── */
-const effHabits=()=>[...ROUTINE,...(S.habitCustom||[])];
+/* Habits keep their original records in habitCustom.  A record with the same
+   id as a built-in habit is an override; a deleted record is a tombstone.
+   This lets the editor work without adding keys to the saved planner object. */
+const effHabits=()=>{
+  const rows=new Map();
+  ROUTINE.forEach(h=>rows.set(h.id,{...h}));
+  (Array.isArray(S.habitCustom)?S.habitCustom:[]).forEach(h=>{
+    if(!h||!h.id)return;
+    if(h.deleted){rows.delete(h.id);return;}
+    const next={...(rows.get(h.id)||{}),...h};
+    delete next.deleted;
+    rows.set(h.id,next);
+  });
+  return [...rows.values()];
+};
 
 /* ── فلش‌کارت ── */
 

@@ -60,6 +60,7 @@ function renderToday(){
   $('#todayModeBtn').textContent=S.todayMode==='full'?'حالت فشرده':'حالت کامل';
   $('#restDayBtn').classList.toggle('reston',!!(S.restDays&&S.restDays[SEL]));
   $('#dayPill').innerHTML=`<span class="ic sm">${IC.calCheck}</span> <span class="num">${jd(SEL)}</span>${SEL===TODAY?' <span class="chip urgent">امروز</span>':''}`;
+  const dayDate=$('#dayDateInput');if(dayDate)dayDate.value=SEL;
   $('#todayList').innerHTML=td.length?td.map(taskCardHtml).join(''):'<div class="empty">برای این روز کاری نیست — استراحت هم بخشی از پلنه</div>';
   const rems=S.reminders.filter(r=>!r.done);
   const old=rems.filter(r=>r.date&&r.date<SEL);

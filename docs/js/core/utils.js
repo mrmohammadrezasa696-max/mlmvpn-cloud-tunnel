@@ -76,7 +76,10 @@ function jpEnsure(){
   });
   document.addEventListener('pointerdown',e=>{
     const pp=document.getElementById('jalaliPicker');
-    if(pp&&!pp.hidden&&!(e.target.closest&&e.target.closest('#jalaliPicker'))&&!(e.target.closest&&e.target.closest('input[type="date"]')))jpClose();
+    const anchor=jpState&&jpState.anchor;
+    const path=e.composedPath?e.composedPath():[];
+    const inside=anchor&&(path.includes(anchor)||(anchor.contains&&anchor.contains(e.target)));
+    if(pp&&!pp.hidden&&!(e.target.closest&&e.target.closest('#jalaliPicker'))&&!jpDateInput(e.target,e)&&!inside)jpClose();
   },true);
   document.addEventListener('keydown',e=>{if(e.key==='Escape')jpClose();});
   return p;
@@ -103,25 +106,55 @@ function jpPick(dt){
   jpState.input.dispatchEvent(new Event('change',{bubbles:true}));
   jpClose();
 }
-function jpClose(){const p=document.getElementById('jalaliPicker');if(p)p.hidden=true;jpState=null;}
-function openJalaliPicker(input,anchorEl){
-  if(!input)return;
-  const p=jpEnsure();
-  let base=input.value?parseISO(input.value):new Date();
-  if(isNaN(base.getTime()))base=new Date();
-  const j=jparts(base);
-  jpState={input:input,first:jpAddDays(base,-(j.d-1))};
-  jpRender();
-  p.hidden=false;
+function jpClose(){
+  const p=document.getElementById('jalaliPicker');
+  if(p){p.hidden=true;p.setAttribute('aria-hidden','true');}
+  if(jpState&&jpState.input&&jpState.input.setAttribute)jpState.input.setAttribute('aria-expanded','false');
+  jpState=null;
+}
+function jpPosition(input,anchorEl){
+  const p=document.getElementById('jalaliPicker');if(!p)return;
+  const anchor=anchorEl||(jpState&&jpState.anchor)||input;
   let r=null;
-  try{r=(anchorEl&&anchorEl.getBoundingClientRect&&anchorEl.getBoundingClientRect().width)?anchorEl.getBoundingClientRect():input.getBoundingClientRect();}catch(e){}
+  try{r=(anchor&&anchor.getBoundingClientRect&&anchor.getBoundingClientRect().width)?anchor.getBoundingClientRect():input.getBoundingClientRect();}catch(e){}
   if(!r||!r.width)r={left:12,top:90,bottom:130,width:280};
-  const pw=Math.min(320,window.innerWidth-24);
-  let left=r.left;if(left+pw>window.innerWidth-12)left=Math.max(12,window.innerWidth-pw-12);
-  let top=r.bottom+8;if(top+360>window.innerHeight)top=Math.max(12,r.top-368);
+  const vw=Math.max(1,window.innerWidth||1024),vh=Math.max(1,window.innerHeight||720);
+  const pw=Math.min(p.offsetWidth||Math.min(320,vw-24),Math.max(1,vw-24)),ph=p.offsetHeight||360;
+  let left=Math.max(12,Math.min(r.left,vw-pw-12));
+  let top=r.bottom+8;
+  if(top+ph>vh-12)top=Math.max(12,r.top-ph-8);
   p.style.left=left+'px';p.style.top=top+'px';
 }
+function openJalaliPicker(input,anchorEl,baseDate){
+  if(!input||input.disabled)return;
+  const p=jpEnsure();
+  let base=baseDate instanceof Date?baseDate:(baseDate?parseISO(baseDate):(input.value?parseISO(input.value):new Date()));
+  if(isNaN(base.getTime()))base=new Date();
+  const j=jparts(base);
+  jpState={input:input,anchor:anchorEl||input,first:jpAddDays(base,-(j.d-1))};
+  jpRender();
+  p.hidden=false;p.setAttribute('aria-hidden','false');
+  input.setAttribute('aria-expanded','true');
+  jpPosition(input,anchorEl);
+}
+function jpDateInput(target,event){
+  if(target&&target.closest){const inp=target.closest('input[type="date"]');if(inp)return inp;}
+  const path=event&&event.composedPath?event.composedPath():[];
+  return path.find(node=>node&&node.tagName==='INPUT'&&node.type==='date')||null;
+}
 document.addEventListener('click',e=>{
-  const inp=e.target.closest&&e.target.closest('input[type="date"]');
-  if(inp&&!inp.disabled){e.preventDefault();openJalaliPicker(inp);}
+  const inp=jpDateInput(e.target,e);
+  if(inp&&!inp.disabled){
+    e.preventDefault();
+    const p=document.getElementById('jalaliPicker');
+    if(jpState&&jpState.input===inp&&p&&!p.hidden){jpClose();return;}
+    openJalaliPicker(inp);
+  }
 },true);
+document.addEventListener('keydown',e=>{
+  const inp=jpDateInput(e.target,e);
+  if(inp&&!inp.disabled&&['Enter',' ','ArrowDown'].includes(e.key)){
+    e.preventDefault();openJalaliPicker(inp);
+  }
+});
+window.addEventListener('resize',()=>{if(jpState){const p=document.getElementById('jalaliPicker');if(p&&!p.hidden)jpPosition(jpState.input,jpState.anchor);}});

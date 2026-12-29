@@ -82,6 +82,7 @@ function renderFinance(){
   const F=S.finance;
   const mr=jalaliMonthOffset(TODAY,UI.finOff||0);
   $('#finMonthLabel').textContent=JMONTHS[mr.month-1]+' '+fa(mr.year);
+  const finMonthJump=$('#finMonthJumpDate');if(finMonthJump)finMonthJump.value=mr.first;
   const cur=jparts(parseISO(TODAY));
   const ms=$('#finMonthSel'),ys=$('#finYearSel');
   if(ms&&document.activeElement!==ms)ms.innerHTML=JMONTHS.map((n,i)=>`<option value="${i+1}" ${i+1===mr.month?'selected':''}>${n}</option>`).join('');
@@ -183,6 +184,11 @@ function renderFinance(){
   }).join(''):'<div class="empty">قرضی در این فیلتر نیست</div>';
 }
 document.addEventListener('change',e=>{
+  if(e.target.id==='finMonthJumpDate'&&e.target.value){
+    const cur=jparts(parseISO(TODAY)),picked=jparts(parseISO(e.target.value));
+    UI.finOff=(picked.y-cur.y)*12+(picked.m-cur.m);
+    renderFinance();
+  }
   if(e.target.id==='finMonthSel'||e.target.id==='finYearSel'){
     const cur=jparts(parseISO(TODAY));
     const y=+($('#finYearSel').value||cur.y),m=+($('#finMonthSel').value||cur.m);

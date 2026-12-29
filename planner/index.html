@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="css/pages/finance.css">
 <link rel="stylesheet" href="css/pages/journal.css">
 <link rel="stylesheet" href="css/pages/settings.css">
+<link rel="stylesheet" href="css/05-clarity.css">
 
 </head>
 <body data-theme="cappuccino">
@@ -235,7 +236,7 @@
     <div class="card">
       <div class="daybar" style="margin-top:0">
         <button class="btn ghost sm" data-act="weekPrev" title="هفته قبل"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
-        <div class="daypill" id="weekRangePill"></div>
+        <div class="daypill" id="weekRangePill" data-act="datePick" data-date-input="weekJumpDate" title="انتخاب تاریخ برای پرش به هفته"></div>
         <button class="btn ghost sm" data-act="weekNext" title="هفته بعد"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
         <button class="btn ghost sm" data-act="weekThis">این هفته</button>
       </div>
@@ -297,7 +298,8 @@
     <div class="card">
       <div class="monthctrl">
         <button class="btn ghost sm" data-act="monthPrev" title="ماه قبل"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
-        <span id="monthTitle" style="font-weight:700"></span>
+        <span id="monthTitle" class="date-pick-label" style="font-weight:700" data-act="datePick" data-date-input="monthJumpDate" title="انتخاب ماه"></span>
+        <input type="date" id="monthJumpDate" style="display:none" tabindex="-1" aria-hidden="true">
         <button class="btn ghost sm" data-act="monthNext" title="ماه بعد"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
         <span style="margin-inline-start:auto;display:flex;gap:8px;align-items:center">
           <select id="monthSel"></select>
@@ -378,11 +380,12 @@
       <div class="hint habit-description" style="margin-top:6px">عادت‌های روزانه با استریک. می‌تونی روزهای گذشته رو هم تیک بزنی.</div>
       <div class="habit-filter-row">
         <div class="jfilters" id="habitFilters"></div>
-        <button class="iconbtn" data-act="habitGear" title="تنظیمات عادت‌ها"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg></span></button>
+        <button class="iconbtn" data-act="habitGear" title="تنظیمات عادت‌ها و دسته‌بندی‌ها"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg></span></button>
       </div>
       <div class="habit-month-nav">
         <button class="btn ghost sm" data-act="habitMonthPrev"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
-        <b id="habitMonthLabel" class="num"></b>
+        <b id="habitMonthLabel" class="num date-pick-label" data-act="datePick" data-date-input="habitMonthJumpDate" title="انتخاب ماه عادت‌ها"></b>
+        <input type="date" id="habitMonthJumpDate" style="display:none" tabindex="-1" aria-hidden="true">
         <button class="btn ghost sm" data-act="habitMonthNext"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
       </div>
       <div class="g4" id="habitStats"></div>
@@ -432,7 +435,8 @@
       </div>
       <div style="display:flex;align-items:center;gap:10px;justify-content:center;margin:12px 0 4px">
         <button class="btn ghost sm" data-act="statsPrev"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
-        <b id="statsRangeTitle" class="num" style="text-align:center"></b>
+        <b id="statsRangeTitle" class="num" style="text-align:center" data-act="datePick" data-date-input="statsJumpDate" title="انتخاب بازه‌ی آمار"></b>
+        <input type="date" id="statsJumpDate" style="display:none" tabindex="-1" aria-hidden="true">
         <button class="btn ghost sm" data-act="statsNext"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
       </div>
       <div class="g3" id="statsTiles"></div>
@@ -508,7 +512,7 @@
     </div>
     <div class="card">
       <div class="sec-h">
-        <span class="sec-t" style="margin:0;font-size:15px"><span id="finHeadIcon"></span> <span id="finMonthLabel" class="num"></span></span>
+        <span class="sec-t" style="margin:0;font-size:15px"><span id="finHeadIcon"></span> <span id="finMonthLabel" class="num" data-act="datePick" data-date-input="finMonthJumpDate" title="انتخاب ماه مالی"></span><input type="date" id="finMonthJumpDate" style="display:none" tabindex="-1" aria-hidden="true"></span>
         <span class="chips" style="margin:0">
           <button class="btn ghost sm" data-act="finMonthPrev"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
           <select id="finMonthSel" style="padding:6px 9px"></select>
@@ -522,17 +526,17 @@
       </div>
       <div class="stack" id="finAccounts" style="margin-top:10px"></div>
       <div class="g3" id="finTiles" style="margin-top:12px"></div>
-      <div class="g2" style="margin-top:12px">
-        <div style="border:1px solid var(--line);border-radius:16px;padding:14px">
+      <div class="g2 fin-chart-grid" style="margin-top:12px">
+        <div class="fin-chart-card" style="border:1px solid var(--line);border-radius:16px;padding:14px">
           <div class="sec-t" style="font-size:13.5px">درآمد بر اساس دسته</div>
           <div id="finDonutIn"></div>
         </div>
-        <div style="border:1px solid var(--line);border-radius:16px;padding:14px">
+        <div class="fin-chart-card" style="border:1px solid var(--line);border-radius:16px;padding:14px">
           <div class="sec-t" style="font-size:13.5px">خرج بر اساس دسته</div>
           <div id="finDonutOut"></div>
         </div>
       </div>
-      <div style="border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px">
+      <div class="fin-trend-card" style="border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px">
         <div class="sec-h">
           <span class="sec-t" style="margin:0;font-size:13.5px">روند ۶ ماه <span class="hint num" id="finTrendLabel"></span></span>
           <span class="chips" style="margin:0">
@@ -541,7 +545,7 @@
           </span>
         </div>
         <div id="finTrendChart" style="margin-top:8px"></div>
-        <div class="hint" style="text-align:center;margin-top:6px"><span class="dotc" style="background:#3ba770"></span> درآمد <span class="dotc" style="background:#e0526e"></span> خرج</div>
+        <div class="hint fin-trend-duplicate-legend" style="text-align:center;margin-top:6px"><span class="dotc" style="background:#3ba770"></span> درآمد <span class="dotc" style="background:#e0526e"></span> خرج</div>
       </div>
     </div>
     <div class="card">
@@ -638,10 +642,10 @@
       <div class="hint">فونت انتخاب‌شده فقط روی همین دستگاه ذخیره می‌شود و با یک کلیک به وزیرمتن برمی‌گردد.</div>
       <button class="btn ghost sm" data-act="openShortcuts" type="button" style="margin-top:10px">میانبرهای صفحه‌کلید</button>
     </div>
-    <div class="card">
+    <div class="card" id="settingsCategories">
       <div class="sec-h">
         <span class="sec-t" style="margin:0;font-size:15px"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9L9.6 3.9A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span> دسته‌بندی‌ها</span>
-        <button class="btn sm" data-act="setCatNew">＋ دسته جدید</button>
+        <span class="chips" style="margin:0"><button class="btn ghost sm" data-act="gotoGoals">اهداف</button><button class="btn sm" data-act="setCatNew">＋ دسته جدید</button></span>
       </div>
       <div class="stack" id="setCatsWrap" style="margin-top:12px;gap:8px"></div>
       <div class="rowline" style="margin-top:14px"><span>استریک روی کدام دسته؟</span>
@@ -809,7 +813,7 @@
 <!-- ═══ مودال عادت جدید ═══ -->
 <div class="overlay" id="habitModal">
   <form class="modalcard" id="habitModalForm">
-    <div class="mtitle"><span>عادت جدید</span><button class="del" type="button" data-act="closeModal" data-m="habitModal"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <div class="mtitle"><span id="hmHead">عادت جدید</span><button class="del" type="button" data-act="closeModal" data-m="habitModal"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
     <div class="fld"><label>نام</label><input id="hmName"></div>
     <div class="fld"><label>توضیح</label><input id="hmDesc"></div>
     <div class="fld">
@@ -831,8 +835,10 @@
     <div class="fld"><label>تکرار</label>
       <select id="hmFreq"><option>روزانه</option><option>هفتگی</option><option>ماهانه</option></select>
     </div>
+    <div class="fld" id="hmWeekdayField"><label>روز هفته (برای تکرار هفتگی)</label><select id="hmWeekday"><option value="0">شنبه</option><option value="1">یکشنبه</option><option value="2">دوشنبه</option><option value="3">سه‌شنبه</option><option value="4">چهارشنبه</option><option value="5">پنج‌شنبه</option><option value="6">جمعه</option></select></div>
     <div class="modal-actions">
       <button class="btn" type="submit"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg> ذخیره</button>
+      <button class="btn ghost" type="button" id="hmDelete" data-act="habitDelete" data-id="" hidden>حذف عادت</button>
       <button class="btn ghost" type="button" data-act="closeModal" data-m="habitModal">انصراف</button>
     </div>
   </form>
@@ -1008,6 +1014,7 @@
   <div class="modalcard">
     <div class="mtitle"><span id="catModalTitle"></span><button class="del" data-act="closeModal" data-m="catModal"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
     <div id="catModalBody"></div>
+    <input type="date" id="catJumpDate" style="display:none" tabindex="-1" aria-hidden="true">
   </div>
 </div>
 

@@ -1,0 +1,111 @@
+/* E16: clearer hierarchy, wider navigation and calmer chart layouts.
+   Loaded after page CSS so these refinements win predictably without changing
+   any existing component, action, or saved-data contract. */
+.wrap{max-width:1180px}
+.card{border-radius:16px;padding:18px;box-shadow:var(--shadow-card)}
+.stack{gap:14px}
+.sec-h{flex-wrap:wrap;row-gap:8px}
+.sec-t{color:var(--ink)}
+.hint{line-height:1.8}
+input[type="date"]{cursor:pointer}
+[data-act="datePick"]{cursor:pointer;border-radius:8px}
+[data-act="datePick"]:hover,[data-act="datePick"]:focus-visible{background:var(--surface-secondary);color:var(--ink);outline:none;box-shadow:var(--focus-ring)}
+.date-pick-label{display:inline-block;padding:2px 6px}
+
+/* Wider touch targets while retaining horizontal scrolling on small screens. */
+.tabsbar .tab{flex:1 0 124px;min-width:124px;min-height:44px;padding:10px 16px;font-size:13px}
+.tabsbar .tab:first-child{flex:0 0 48px;min-width:48px;padding-inline:8px}
+.tabsbar .tab .ic{width:17px;height:17px}
+.tabsbar .tab .ic svg{width:17px;height:17px}
+
+/* The popup must also sit above modal overlays (overlays use z-index 120). */
+.jalali-picker{z-index:1000;width:min(300px,calc(100vw - 24px));padding:12px;border-radius:14px}
+.jalali-picker[hidden]{display:none!important}
+.jp-head{margin-bottom:8px;gap:6px}
+.jp-title{font-size:14px;text-align:center}
+.jp-nav{width:38px;height:38px;min-height:38px;min-width:38px;padding:0}
+.jp-grid{gap:4px}
+.jp-dow{padding:3px 0;font-size:10px}
+.jp-day{height:36px;min-width:0;padding:0;border-radius:8px;font-size:13px}
+.jp-foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.jp-foot .btn{min-width:0;min-height:38px;padding:6px 4px;font-size:11px}
+
+/* Habits: the table stays full-width; insights share a quieter two-column row. */
+#v-habits>.stack{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start}
+#v-habits>.stack>.card{margin:0;min-width:0}
+#v-habits>.stack>.habit-main-card{grid-column:1/-1}
+#v-habits>.stack>.habit-trend-card{grid-column:span 7}
+#v-habits>.stack>.habit-summary{grid-column:span 5;display:flex;flex-direction:column;gap:16px}
+#v-habits .habit-name-click{display:flex;align-items:center;gap:6px;min-width:0;padding:3px 4px;margin:-3px -4px;border-radius:8px;cursor:pointer}
+#v-habits .habit-name-click>span:nth-child(2){min-width:0}
+#v-habits .habit-name-click:hover,#v-habits .habit-name-click:focus-visible{background:var(--surface-secondary);outline:none;box-shadow:var(--focus-ring)}
+#v-habits .habit-edit-hint{display:inline-flex;color:var(--muted);opacity:0;transition:opacity var(--dur-micro) var(--ease);margin-inline-start:auto}
+#v-habits .habit-name-click:hover .habit-edit-hint,#v-habits .habit-name-click:focus-visible .habit-edit-hint{opacity:1}
+#v-habits .habit-edit-surface{cursor:pointer;border-radius:8px}
+#v-habits .habit-edit-surface:hover{background:var(--surface-secondary)}
+#v-habits .habit-trend-card .sec-h{margin-bottom:12px}
+#v-habits #trendChart svg{max-height:220px}
+#v-habits .habit-summary>.card{padding:14px;border-radius:12px;background:var(--surface-main);box-shadow:none}
+#v-habits .habit-summary>.card+.card{border-inline-start:0;padding-inline-start:14px;border-top:1px solid var(--border-subtle);padding-top:14px}
+#v-habits #streakCards{grid-template-columns:1fr}
+#v-habits #streakCards .streak-item{padding:9px 10px}
+#v-habits .best-habit-row{padding:9px 4px;border-radius:8px}
+#v-habits .best-habit-row:hover{background:var(--surface-secondary)}
+
+/* Stats: fewer competing labels and two readable chart/card columns. */
+#v-stats #statsChart{margin-top:12px}
+#v-stats .stackchart{height:220px;padding:14px 12px 10px;background:linear-gradient(to top,var(--chart-grid) 1px,transparent 1px) 0 100%/100% 25% no-repeat,var(--surface-main)}
+#v-stats .chart-labels{gap:4px;margin-top:8px}
+#v-stats .chart-label{font-size:10px;line-height:1.5}
+#v-stats .chart-label.chart-label-minor{visibility:hidden}
+#v-stats #statsLegend{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;margin-top:12px}
+#v-stats #statsLegend .chip{min-width:0;min-height:30px;padding:4px 8px;font-size:11px}
+#v-stats #catYearWrap,#v-stats #overallCatCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#v-stats #catYearWrap>div,#v-stats #overallCatCards>div{min-width:0;border-radius:14px!important}
+#v-stats .catminis{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#v-stats .catmini{padding:8px 4px}
+#v-stats .catmini .v{font-size:14px}
+#v-stats .catmini .l{font-size:10px}
+
+/* Finance: one legend, scrollable dense trends, and aligned chart cards. */
+.fin-chart-grid{gap:12px}
+.fin-chart-card,.fin-trend-card{background:var(--surface-main);box-shadow:none}
+.fin-trend-duplicate-legend{display:none!important}
+#v-finance .fin-trend{justify-content:flex-start;overflow-x:auto;padding-bottom:4px;gap:8px}
+#v-finance .fin-trend-col{flex:1 0 58px;min-width:58px}
+#v-finance .fin-trend-bars{height:120px}
+#v-finance .fin-trend-val{font-size:9px;opacity:.8;white-space:nowrap}
+#v-finance .fin-trend-lbl{font-size:11px}
+#v-finance .donutwrap{flex:none}
+
+/* Dashboard heatmaps remain complete but no longer force the page sideways. */
+#v-dash [data-wid="streak"] .streakflex,#v-dash [data-wid="heat"] .hm{overflow-x:auto;padding-bottom:5px}
+#v-dash [data-wid="heat"] .hm{direction:ltr}
+#v-dash [data-wid="heat"] .legend,#v-dash [data-wid="streak"] .legend{flex-wrap:wrap;gap:6px 10px}
+#v-dash [data-wid="heat"] .sq{flex:none}
+
+#settingsCategories{scroll-margin-top:110px}
+#hmDelete[hidden],#hmWeekdayField[hidden]{display:none!important}
+
+@media(max-width:1000px){
+ #v-habits>.stack>.habit-trend-card,#v-habits>.stack>.habit-summary{grid-column:1/-1}
+ #v-habits .habit-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #v-habits .habit-summary>.card+.card{border-top:0;border-inline-start:1px solid var(--border-subtle);padding-top:14px}
+ #v-stats #catYearWrap,#v-stats #overallCatCards{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+ .card{padding:14px;border-radius:14px}
+ .tabsbar .tab{flex-basis:112px;min-width:112px;padding:9px 12px;font-size:12px}
+ .tabsbar .tab:first-child{flex-basis:44px;min-width:44px}
+ .jalali-picker{width:calc(100vw - 24px);padding:10px}
+ .jp-day{height:38px}
+ #v-habits .habit-summary{display:flex;flex-direction:column}
+ #v-habits .habit-summary>.card+.card{border-inline-start:0;border-top:1px solid var(--border-subtle)}
+ #v-stats .catminis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fin-chart-grid{grid-template-columns:1fr}
+ #v-finance .fin-trend-col{flex-basis:50px;min-width:50px}
+ #settingsCategories{scroll-margin-top:80px}
+}
+@media(prefers-reduced-motion:reduce){
+ #v-habits .habit-edit-hint{transition:none}
+}

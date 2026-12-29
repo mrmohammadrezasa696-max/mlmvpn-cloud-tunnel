@@ -87,6 +87,7 @@ function renderHabitsTable(){
   $('#habitFilters').innerHTML=['همه','روزانه','هفتگی'].map(x=>`<button class="fpill ${f===x?'on':''}" data-act="habitFilter" data-f="${esc(x)}">${x}</button>`).join('');
   const mr=jalaliMonthOffset(TODAY,UI.habitMonthOff||0);
   $('#habitMonthLabel').textContent=JMONTHS[mr.month-1]+' '+fa(mr.year);
+  const habitMonthJump=$('#habitMonthJumpDate');if(habitMonthJump)habitMonthJump.value=mr.first;
   const ws=weekStart(TODAY);
   const todaySched=hs.filter(h=>habitScheduled(h,TODAY));
   const todayDone=todaySched.filter(h=>habitDone(TODAY,h.id)).length;
@@ -121,7 +122,7 @@ function renderHabitsTable(){
     const doneC=days.filter(d=>habitDone(d,h.id)).length;
     const target=h.monthTarget||days.length||1;
     const pct=target?Math.round(doneC/target*100):0;
-    tb+=`<tr><td class="habit-name-cell"><span class="habitico">${symIcon(h.ic)||symIcon('star')}</span>${esc(h.n)}${h.freq&&h.freq!=='روزانه'?` <span class="chip">${h.freq}</span>`:''}</td>`;
+    tb+=`<tr><td class="habit-name-cell"><div class="habit-name-click" data-act="habitEdit" data-id="${esc(h.id)}" title="ویرایش عادت"><span class="habitico">${symIcon(h.ic)||symIcon('star')}</span><span>${esc(h.n)}</span>${h.freq&&h.freq!=='روزانه'?` <span class="chip">${h.freq}</span>`:''}<span class="habit-edit-hint">${ic('edit','sm')}</span></div></td>`;
     mr.days.forEach(d=>{
       if(!habitScheduled(h,d)){tb+='<td><div class="cell unscheduled" aria-hidden="true"><span class="cell-dot"></span></div></td>';return;}
       const on=habitDone(d,h.id);
@@ -144,25 +145,24 @@ function renderHabitsTable(){
   const avgY=(H-P-(avg/100)*(H-2*P)).toFixed(1);
   const xTicks=[0,6,14,22,29];
   $('#trendChart').innerHTML=`
-    <div class="hint trend-chart-head"><span>${JMONTHS[jparts(parseISO(addDays(TODAY,-29))).m-1]}</span><b class="num">میانگین ${fa(avg)}٪</b></div>
+    <div class="hint trend-chart-head"><span>۳۰ روز اخیر · ${JMONTHS[jparts(parseISO(addDays(TODAY,-29))).m-1]}</span><b class="num">میانگین ${fa(avg)}٪</b></div>
     <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;direction:ltr" role="img" aria-label="روند روزانه عادت‌ها">
       ${[0,.25,.5,.75,1].map(fr=>`<line x1="${P}" x2="${W-P}" y1="${H-P-fr*(H-2*P)}" y2="${H-P-fr*(H-2*P)}" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/><text x="${P-6}" y="${H-P-fr*(H-2*P)+4}" font-size="10" fill="var(--muted)" text-anchor="end">${fa(Math.round(fr*100))}٪</text>`).join('')}
       <line class="trend-average" x1="${P}" x2="${W-P}" y1="${avgY}" y2="${avgY}" stroke="var(--accent)" stroke-width="1" stroke-dasharray="4 4" opacity=".65"/>
       <polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="${coords.map(c=>c.join(',')).join(' ')}"/>
       ${coords.map((c,i)=>`<g data-act="trendDay" data-d="${pts[i].d}" data-p="${Math.round(pts[i].pct)}" style="cursor:pointer"><circle cx="${c[0]}" cy="${c[1]}" r="10" fill="transparent"/><circle cx="${c[0]}" cy="${c[1]}" r="4" fill="var(--card)" stroke="var(--accent)" stroke-width="2"><title>${jd(pts[i].d)} — ${fa(Math.round(pts[i].pct))}٪</title></circle></g>`).join('')}
       ${xTicks.map(i=>`<text x="${coords[i][0]}" y="${H-6}" font-size="10" fill="var(--muted)" text-anchor="middle">${fa(jparts(parseISO(pts[i].d)).d)}</text>`).join('')}
-      <text class="trend-average-label" x="${W-P}" y="${Math.max(12,Number(avgY)-7)}" font-size="10" fill="var(--accent)" text-anchor="end">میانگین ${fa(avg)}٪</text>
     </svg>
     <div class="hint">روی هر نقطه بزن تا اون روز رو ببینی.</div>`;
   const medals=['#f0b429','#c0c8d4','#d08a4e','#8fa6c2'];
   const best=hsAll.map(h=>({h,s:habitStatsRange(h.id,mr.first,mr.last)})).filter(x=>x.s.tot>0).sort((a,b)=>b.s.pct-a.s.pct).slice(0,4);
   $('#bestHabits').innerHTML=best.map((x,i)=>`<div class="best-habit-row" style="--medal:${medals[i]||'#8fa6c2'}">
-    <div class="best-habit-head"><span class="best-habit-ico">${symIcon(x.h.ic)||symIcon('star')}</span><span class="best-habit-name">${esc(x.h.n)}</span><span class="best-habit-meta hint num">${fa(x.s.done)}/${fa(x.s.tot)} · ${fa(x.s.pct)}٪</span></div>
+    <div class="best-habit-head habit-edit-surface" data-act="habitEdit" data-id="${esc(x.h.id)}" title="ویرایش عادت"><span class="best-habit-ico">${symIcon(x.h.ic)||symIcon('star')}</span><span class="best-habit-name">${esc(x.h.n)}</span><span class="best-habit-meta hint num">${fa(x.s.done)}/${fa(x.s.tot)} · ${fa(x.s.pct)}٪</span></div>
     <div class="pbar"><i style="width:${x.s.pct}%"></i></div>
   </div>`).join('')||'<div class="empty">داده‌ای نیست</div>';
   $('#streakCards').innerHTML=hsAll.map(h=>{
     const cur=habitStreak(h.id),bst=habitBest(h.id);
-    return `<div class="item streak-item"><span class="streak-flame">${ic('flame','sm')}</span>
+    return `<div class="item streak-item habit-edit-surface" data-act="habitEdit" data-id="${esc(h.id)}" title="ویرایش عادت"><span class="streak-flame">${ic('flame','sm')}</span>
       <span style="flex:1;font-weight:600">${esc(h.n)}</span>
       <span class="chip cat num">استریک فعلی ${fa(cur)}</span>
       <span class="chip num">بهترین ${fa(bst)}</span>
@@ -176,33 +176,83 @@ function renderHabitIconGrid(){
 function renderHabitPerDaySeg(){
   document.querySelectorAll('#hmPerDaySeg .fpill').forEach(b=>b.classList.toggle('sel',b.dataset.v===UI.habitModalPerDay));
 }
-function openHabitModal(){
-  UI.habitModalIcon='star';
-  UI.habitModalPerDay='یک بار در روز';
-  $('#hmName').value='';$('#hmDesc').value='';$('#hmTime').value='';
-  $('#hmTimeWrap').style.display='none';
-  $('#hmGroup').value='بدون گروه';
-  $('#hmFreq').value='روزانه';
+/* Keep edits in the existing habitCustom array.  Built-in habits get an
+   override record with the same id; custom habits are updated in place. */
+function storeHabitRecord(h){
+  if(!Array.isArray(S.habitCustom))S.habitCustom=[];
+  const i=S.habitCustom.findIndex(x=>x&&x.id===h.id);
+  const next={...(i>=0?S.habitCustom[i]:{}),...h};
+  delete next.deleted;
+  if(i>=0)S.habitCustom[i]=next;else S.habitCustom.push(next);
+  return next;
+}
+function openHabitModal(id){
+  const h=id?effHabits().find(x=>x.id===id):null;
+  if(id&&!h)return;
+  UI.habitEditId=h?h.id:null;
+  UI.habitModalIcon=h?(h.ic||''):'star';
+  UI.habitModalPerDay=h&&h.perDay?h.perDay:'یک بار در روز';
+  $('#hmHead').textContent=h?'ویرایش عادت':'عادت جدید';
+  $('#hmName').value=h?h.n:'';
+  $('#hmDesc').value=h?(h.desc||''):'';
+  $('#hmTime').value=h?(h.alertTime||''):'';
+  $('#hmTimeWrap').style.display=h&&h.alertTime?'inline':'none';
+  $('#hmGroup').value=h&&h.group?h.group:'بدون گروه';
+  $('#hmFreq').value=h&&h.freq?h.freq:'روزانه';
+  const wd=$('#hmWeekday');if(wd)wd.value=String(h&&h.weekday!=null?h.weekday:5);
+  const wf=$('#hmWeekdayField');if(wf)wf.hidden=$('#hmFreq').value!=='هفتگی';
+  const del=$('#hmDelete');if(del){del.hidden=!h;del.dataset.id=h?h.id:'';}
   renderHabitIconGrid();
   renderHabitPerDaySeg();
   $('#habitModal').classList.add('open');
   setTimeout(()=>$('#hmName').focus(),60);
 }
+async function deleteHabit(id){
+  const h=effHabits().find(x=>x.id===id);
+  if(!h)return;
+  if(!await askConfirm('عادت «'+h.n+'» حذف بشه؟ تاریخچه‌ی انجام‌شده‌ها پاک نمی‌شود.'))return;
+  if(!Array.isArray(S.habitCustom))S.habitCustom=[];
+  if(ROUTINE.some(x=>x.id===id)){
+    const i=S.habitCustom.findIndex(x=>x&&x.id===id);
+    const tombstone={...h,deleted:true};
+    if(i>=0)S.habitCustom[i]=tombstone;else S.habitCustom.push(tombstone);
+  }else{
+    S.habitCustom=S.habitCustom.filter(x=>!x||x.id!==id);
+  }
+  closeModalById('habitModal');
+  toast('عادت حذف شد');
+  save();
+}
 $('#habitModalForm').addEventListener('submit',e=>{
   e.preventDefault();
   const n=$('#hmName').value.trim();
   if(!n){toast('نام عادت رو بنویس');return;}
-  if(!S.habitCustom)S.habitCustom=[];
+  const old=UI.habitEditId?effHabits().find(x=>x.id===UI.habitEditId):null;
   const freq=$('#hmFreq').value;
-  S.habitCustom.push({
-    id:'h'+Date.now(),n,desc:$('#hmDesc').value.trim(),ic:UI.habitModalIcon||'star',
+  const weekday=$('#hmWeekday')?+$('#hmWeekday').value:5;
+  const next={
+    ...(old||{}),
+    id:old?old.id:'h'+Date.now(),n,desc:$('#hmDesc').value.trim(),ic:UI.habitModalIcon||(old&&old.ic!==undefined?old.ic:'star'),
     freq,group:$('#hmGroup').value,perDay:UI.habitModalPerDay||'یک بار در روز',
     alertTime:$('#hmTimeWrap').style.display!=='none'?$('#hmTime').value:'',
-    weekday:freq==='هفتگی'?5:null,rate:.6,monthTarget:null,
-  });
+    weekday:freq==='هفتگی'?weekday:null,rate:old&&old.rate!=null?old.rate:.6,
+    monthTarget:old&&old.monthTarget!==undefined?old.monthTarget:null,
+  };
+  storeHabitRecord(next);
+  UI.habitEditId=null;
   closeModalById('habitModal');
-  toast('عادت اضافه شد');
+  toast(old?'عادت به‌روزرسانی شد':'عادت اضافه شد');
   save();
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='hmFreq'){
+    const field=$('#hmWeekdayField');if(field)field.hidden=e.target.value!=='هفتگی';
+  }
+  if(e.target.id==='habitMonthJumpDate'&&e.target.value){
+    const cur=jparts(parseISO(TODAY)),picked=jparts(parseISO(e.target.value));
+    UI.habitMonthOff=(picked.y-cur.y)*12+(picked.m-cur.m);
+    renderHabits();
+  }
 });
 let HTARGET={id:null};
 function openHabitTarget(id){
@@ -219,12 +269,7 @@ $('#habitTargetForm').addEventListener('submit',e=>{
   if(!h)return;
   const v=$('#htDays').value;
   const val=v===''?null:Math.max(1,Math.min(31,parseInt(v)||1));
-  const base=ROUTINE.find(x=>x.id===h.id);
-  if(base){base.monthTarget=val;}
-  else{
-    const c=(S.habitCustom||[]).find(x=>x.id===h.id);
-    if(c)c.monthTarget=val;
-  }
+  storeHabitRecord({...h,monthTarget:val});
   closeModalById('habitTargetModal');
   toast(val?'هدف ماهانه ثبت شد':'هدف ماهانه خودکار شد');
   save();
@@ -237,7 +282,8 @@ function renderHabits(){
   const hsAll=effHabits();
   const f=UI.habitFilter||'همه';
   const hs=f==='همه'?hsAll:hsAll.filter(h=>(h.freq||'روزانه')===f);
-  const mr=jalaliMonthRange(TODAY);
+  const mr=jalaliMonthOffset(TODAY,UI.habitMonthOff||0);
+  const habitCardJump=$('#habitMonthJumpDate');if(habitCardJump)habitCardJump.value=mr.first;
   const lg=$('#habitLegend');if(lg)lg.textContent='مدل کارت‌ها: هر عادت یه کارت با استریک و پیشرفت امروز و این ماه';
   const tw=$('#habitTableWrap');
   if(tw){
@@ -254,7 +300,7 @@ function renderHabits(){
         weekDots+=`<span title="${jd(d)}" style="width:17px;height:17px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;background:${dn?'#3ba770':'var(--soft)'};color:${dn?'#fff':'var(--muted)'}">${dn?ic('check','sm'):''}</span>`;
       }
       return `<div class="habitcard2">
-        <div class="sec-h"><span class="habitico">${symIcon(h.ic)||symIcon('star')}</span><span style="font-weight:700">${esc(h.n)}</span>${h.freq&&h.freq!=='روزانه'?`<span class="chip">${h.freq}</span>`:''}<span class="chip soon num" style="margin-inline-start:auto">${ic('flame','sm')} ${fa(streak)}</span></div>
+        <div class="sec-h habit-edit-surface" data-act="habitEdit" data-id="${esc(h.id)}" title="ویرایش عادت"><span class="habitico">${symIcon(h.ic)||symIcon('star')}</span><span style="font-weight:700">${esc(h.n)}</span>${h.freq&&h.freq!=='روزانه'?`<span class="chip">${h.freq}</span>`:''}<span class="chip soon num" style="margin-inline-start:auto">${ic('flame','sm')} ${fa(streak)}</span></div>
         <div style="display:flex;gap:4px;margin-top:10px">${weekDots}</div>
         <div class="hint num" style="margin-top:8px">این ماه: ${fa(ms.done)}/${fa(ms.tot)} · ${fa(ms.pct)}٪</div>
         <div class="pbar" style="margin-top:5px"><i style="width:${ms.pct}%"></i></div>

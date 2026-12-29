@@ -32,7 +32,8 @@ document.addEventListener('click',async e=>{
     if(act==='todayMode'){S.todayMode=S.todayMode==='full'?'compact':'full';save();return;}
     if(act==='dayPrev'){SEL=addDays(SEL,-1);renderAll();return;}
     if(act==='dayNext'){SEL=addDays(SEL,1);renderAll();return;}
-    if(act==='dayPick'){const di=$('#dayDateInput');if(di)openJalaliPicker(di,el);return;}
+    if(act==='dayPick'){const di=$('#dayDateInput');if(di){di.value=SEL;openJalaliPicker(di,el);}return;}
+    if(act==='datePick'){const di=document.getElementById(el.dataset.dateInput||'');if(di)openJalaliPicker(di,el);return;}
     if(act==='quickAdd'){
       const inp=$('#quickTaskInput');const v=inp.value.trim();if(!v)return;
       const subs0=subList('study');
@@ -364,7 +365,13 @@ document.addEventListener('click',async e=>{
     if(act==='habitFilter'){UI.habitFilter=el.dataset.f;renderHabits();return;}
     if(act==='habitMonthPrev'){UI.habitMonthOff=(UI.habitMonthOff||0)-1;renderHabits();return;}
     if(act==='habitMonthNext'){UI.habitMonthOff=(UI.habitMonthOff||0)+1;renderHabits();return;}
-    if(act==='habitGear'){CUR='settings';renderAll();window.scrollTo({top:0,behavior:'smooth'});return;}
+    if(act==='habitGear'){
+      CUR='settings';renderAll();
+      setTimeout(()=>{const target=document.getElementById('settingsCategories');if(target&&typeof target.scrollIntoView==='function')target.scrollIntoView({behavior:'smooth',block:'start'});else window.scrollTo({top:0,behavior:'smooth'});},60);
+      return;
+    }
+    if(act==='habitEdit'){openHabitModal(el.dataset.id);return;}
+    if(act==='habitDelete'){deleteHabit(el.dataset.id);return;}
     if(act==='habitTargetOpen'){openHabitTarget(el.dataset.id);return;}
     if(act==='habitNewOpen'){openHabitModal();return;}
     if(act==='habitIconPick'){UI.habitModalIcon=el.dataset.ic;renderHabitIconGrid();return;}
