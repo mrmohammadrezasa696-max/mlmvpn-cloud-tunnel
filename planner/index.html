@@ -1188,6 +1188,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
     <div class="fld"><label>عنوان</label><input id="lmTitle" placeholder="اسم کتاب/پادکست/فیلم"></div>
     <div class="fld"><label>نویسنده / سازنده (اختیاری)</label><input id="lmCreator"></div>
     <div class="fld"><label>وضعیت</label><select id="lmStatus"><option>می‌خوام ببینم/بخونم</option><option>در حال انجام</option><option>تمام شد</option></select></div>
+    <div class="fld"><label>تاریخ اتمام (اختیاری)</label><input id="lmFin" type="date"></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
       <div class="fld"><label id="lmTotalLbl">کل صفحه‌ها (اختیاری)</label><input id="lmTotal" type="number" min="0" placeholder="مثلاً ۳۲۰"></div>
       <div class="fld"><label id="lmCurLbl">الان صفحه‌ی چندم (اختیاری)</label><input id="lmCur" type="number" min="0" placeholder="مثلاً ۱۱۰"></div>
@@ -3159,6 +3160,7 @@ function renderLibrary(){
         ${l.rating?`<span>${Array.from({length:5},(_,i)=>`<span style="color:${i<l.rating?'#f0b429':'#ddd3c0'}">★</span>`).join('')}</span>`:''}
         ${l.total?`<span class="chip num">${(l.type||'').includes('پادکست')?'قسمت':(l.type||'').includes('فیلم')?'دقیقه‌ی':'صفحه‌ی'} ${fa(l.cur||0)} از ${fa(l.total)}</span>`:''}
         ${eps.length?`<span class="chip num">${fa(epDone)}/${fa(eps.length)} قسمت</span>`:''}
+        ${l.fin?`<span class="chip num">🏁 اتمام: ${jd(l.fin)}</span>`:''}
       </div>
       ${l.total?`<div class="pbar" style="margin-top:8px"><i style="width:${prog}%"></i></div>`:''}
       ${l.note?`<div class="hint" style="margin-top:6px">${esc(l.note)}</div>`:''}
@@ -3180,6 +3182,7 @@ function openLibModal(id){
   $('#lmStatus').value=l?libNormStatus(l.status):'می‌خوام ببینم/بخونم';
   $('#lmTotal').value=l?(l.total||''):'';
   $('#lmCur').value=l?(l.cur||''):'';
+  $('#lmFin').value=l?(l.fin||''):'';
   LMEDIT.rate=l?(l.rating||0):0;
   $('#lmNote').value=l?(l.note||''):'';
   renderLmStars();
@@ -3194,7 +3197,7 @@ $('#libModalForm').addEventListener('submit',e=>{
   const data={
     t,type:$('#lmType').value,creator:$('#lmCreator').value.trim(),
     status:$('#lmStatus').value,total:parseInt($('#lmTotal').value)||null,
-    cur:parseInt($('#lmCur').value)||0,rating:LMEDIT.rate,note:$('#lmNote').value.trim(),
+    cur:parseInt($('#lmCur').value)||0,fin:$('#lmFin').value||null,rating:LMEDIT.rate,note:$('#lmNote').value.trim(),
   };
   if(LMEDIT.id){
     const l=S.library.find(x=>x.id===LMEDIT.id);
@@ -3210,7 +3213,7 @@ document.addEventListener('change',e=>{
   const sel=e.target.closest('[data-act-ch="libStatus2"]');
   if(!sel)return;
   const l=S.library.find(x=>x.id===sel.dataset.id);
-  if(l){l.status=sel.value;save();}
+  if(l){l.status=sel.value;if(sel.value==='تمام شد'&&!l.fin)l.fin=TODAY;save();}
 });
 
 function libFieldLabels(){
@@ -3965,7 +3968,7 @@ function renderPomo(){
   document.querySelectorAll('[data-pmode]').forEach(b=>b.classList.toggle('on',b.dataset.pmode===POMO.mode));
   const st=$('#pomoStart');if(st)st.textContent=POMO.running?'توقف':'شروع ▷';
   const pc=$('#pomoCatSel');
-  if(pc){const v=pc.value;pc.innerHTML='<option value="">ثبت برای کارها — بدون دسته —</option>'+effCats().map(c=>`<option value="${esc(c.id)}">${esc(c.n)}</option>`).join('');pc.value=v||'';}
+  if(pc){const v=pc.value;pc.innerHTML=effCats().map(c=>`<option value="${esc(c.id)}">${esc(c.n)}</option>`).join('');pc.value=(v&&effCats().some(c=>c.id===v))?v:(effCats().some(c=>c.id==='study')?'study':((effCats()[0]||{}).id||''));}
   const f1=$('#pomoStatFocus'),f2=$('#pomoStatShort'),f3=$('#pomoStatLong');
   if(f1)f1.textContent=fa(POMO_DUR.focus/60);
   if(f2)f2.textContent=fa(POMO_DUR.short/60);
