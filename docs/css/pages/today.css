@@ -1,0 +1,18 @@
+/* ═══ E12 Today page polish (scoped #v-today) ═══ */
+#v-today .sec-t{font-weight:700}
+#v-today .daybar .btn{min-width:44px;min-height:44px;font-size:20px;padding:0 12px}
+#v-today .daypill{font-size:15px;font-weight:700;padding:12px}
+#v-today .quickrow input{font-size:15px;padding:12px;border-radius:12px}
+#v-today .tkcard{box-shadow:var(--sh-card);transition:transform var(--dur-micro) var(--ease),box-shadow var(--dur-micro) var(--ease)}
+#v-today .tkcard:hover{transform:translateY(-2px);box-shadow:var(--sh-pop)}
+#v-today .tk-times input[type=time]{padding:8px 10px;font-size:13px;border-radius:10px}
+#v-today .chevbtn{min-width:40px;min-height:40px;display:grid;place-items:center;border-radius:10px}
+#v-today .chevbtn:hover{background:var(--card)}
+#v-today .item{border-radius:12px}
+#v-today .item:hover{background:var(--soft)}
+#v-today .habitchip{border-radius:10px}
+#v-today .habitchip.on{background:var(--accent);color:var(--accent-ink,#fff);border-color:var(--accent);font-weight:700}
+#v-today #remForm2 input{border-radius:10px}
+#v-today #stars{font-size:27px}
+#v-today .empty{padding:22px 12px}
+@media (prefers-reduced-motion:reduce){#v-today .tkcard:hover{transform:none}}
