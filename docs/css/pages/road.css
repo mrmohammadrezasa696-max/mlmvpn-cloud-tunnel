@@ -1,0 +1,12 @@
+/* ═══ E12 Road page polish (scoped #v-road) ═══ */
+#v-road .sec-t{font-weight:700}
+#v-road .phase2{border-radius:16px;box-shadow:var(--sh-card);transition:border-color var(--dur-micro) var(--ease)}
+#v-road .phase2:hover{border-color:var(--accent)}
+#v-road .iconbtn{width:40px;height:40px;border-radius:10px}
+#v-road .chevbtn{min-width:40px;min-height:40px;display:grid;place-items:center;border-radius:10px}
+#v-road .chevbtn:hover{background:var(--soft)}
+#v-road .chk{width:26px;height:26px}
+#v-road .subgoal{border-radius:10px;padding:9px 10px}
+#v-road .subgoal:hover{background:var(--soft)}
+#v-road [data-roadinput2]{padding:10px;border-radius:10px}
+#v-road .empty{padding:22px 12px}
