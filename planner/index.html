@@ -21,7 +21,7 @@
 <aside id="sidebar" aria-label="ناوبری اصلی">
   <div class="sb-head"><span class="logo" style="font-weight:700;font-size:17px"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="sb-brand">پلنر من</span></span></div>
   <nav id="sideNav" class="side-nav"></nav>
-  <div class="sb-foot"><button class="btn ghost sm sb-collapse-btn" data-act="sbCollapse" type="button">جمع‌کردن منو</button></div>
+  <div class="sb-foot"><button class="btn ghost sm sb-collapse-btn" data-act="sbCollapse" type="button">جمع‌کردن منو</button><button class="btn ghost sm sb-expand-btn" data-act="sbCollapse" type="button" title="بازکردن منو" aria-label="بازکردن منو">»</button></div>
 </aside>
 <div id="sbOverlay" data-act="sbClose"></div>
 <header class="top">
@@ -673,8 +673,9 @@
 <label class="hint">پس‌زمینه<input id="ctBg" type="color" value="#131120" style="display:block;margin-top:4px;width:54px;height:38px;padding:2px;cursor:pointer"></label><label class="hint">کارت<input id="ctCard" type="color" value="#1D1A2E" style="display:block;margin-top:4px;width:54px;height:38px;padding:2px;cursor:pointer"></label><label class="hint">متن اصلی<input id="ctInk" type="color" value="#F3F0FB" style="display:block;margin-top:4px;width:54px;height:38px;padding:2px;cursor:pointer"></label><label class="hint">متن فرعی<input id="ctMuted" type="color" value="#A79FC0" style="display:block;margin-top:4px;width:54px;height:38px;padding:2px;cursor:pointer"></label><label class="hint">اکسنت<input id="ctAccent" type="color" value="#8F7BFF" style="display:block;margin-top:4px;width:54px;height:38px;padding:2px;cursor:pointer"></label><label class="hint">اکسنت دوم<input id="ctAccent2" type="color" value="#B7A6FF" style="display:block;margin-top:4px;width:54px;height:38px;padding:2px;cursor:pointer"></label><label class="hint">سطح دوم<input id="ctSoft" type="color" value="#29243F" style="display:block;margin-top:4px;width:54px;height:38px;padding:2px;cursor:pointer"></label><label class="hint">حاشیه<input id="ctLine" type="color" value="#322C4E" style="display:block;margin-top:4px;width:54px;height:38px;padding:2px;cursor:pointer"></label>
       </div>
       <div id="ctWarn" class="hint" style="margin-top:8px;color:var(--ink)"></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-        <button class="btn sm" data-act="ctSave" type="button">ذخیره و فعال‌کردن</button>
+      <button class="btn" data-act="ctSave" type="button" style="width:100%;margin-top:12px;min-height:46px">ذخیره و فعال‌کردن تم</button>
+      <div class="hint" style="margin-top:6px">تغییر رنگ‌ها فقط پیش‌نمایش است؛ برای ماندن تغییرات روی «ذخیره» بزن.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
         <button class="btn ghost sm" data-act="ctPreview" type="button">پیش‌نمایش زنده</button>
         <button class="btn ghost sm" data-act="ctReset" type="button">لغو پیش‌نمایش</button>
       </div>
@@ -695,6 +696,7 @@
 <div id="pomoPanel">
   <div style="display:flex;align-items:center"><span style="font-weight:700">پومودورو</span><button class="del" id="pomoClose" style="margin-inline-start:auto">✕</button></div>
   <div id="pomoTime">25:00</div>
+  <div id="pomoModeLabel" class="hint" style="text-align:center;font-weight:700;margin-top:2px">تمرکز</div>
   <div class="hint" style="text-align:center" id="pomoCycleLabel">دور ۱ · ۰ جلسه امروز</div>
   <div class="cyc" id="pomoDots"></div>
   <div class="pmod">
@@ -706,6 +708,15 @@
   <div style="display:flex;gap:8px;margin-top:10px">
     <button class="btn sm" id="pomoStart" style="flex:1">شروع</button>
     <button class="btn ghost sm" id="pomoReset" style="flex:1">⟲</button>
+  </div>
+  <div style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px">
+    <div class="hint" style="margin-bottom:6px">تنظیم زمان‌ها (دقیقه)</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+      <label class="hint">تمرکز<input id="pomoSetFocus" type="number" min="1" max="180" style="width:100%;margin-top:4px"></label>
+      <label class="hint">استراحت کوتاه<input id="pomoSetShort" type="number" min="1" max="60" style="width:100%;margin-top:4px"></label>
+      <label class="hint">استراحت بلند<input id="pomoSetLong" type="number" min="1" max="120" style="width:100%;margin-top:4px"></label>
+    </div>
+    <button class="btn sm" id="pomoSaveSettings" type="button" style="width:100%;margin-top:8px;min-height:42px">ذخیره زمان‌ها</button>
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px;text-align:center"><div class="catmini"><div class="v num" id="pomoStatFocus">۲۵</div><div class="l">تمرکز</div></div><div class="catmini"><div class="v num" id="pomoStatShort">۵</div><div class="l">کوتاه</div></div><div class="catmini"><div class="v num" id="pomoStatLong">۱۵</div><div class="l">بلند</div></div></div>
 </div>
@@ -1074,8 +1085,9 @@
 <div class="overlay" id="themesModal">
   <div class="modalcard" style="width:min(620px,100%)">
     <div class="mtitle"><span>رنگ‌ها رو امتحان کن</span><button class="del" data-act="closeModal" data-m="themesModal">✕</button></div>
-    <div class="hint" style="margin-bottom:12px">روی هر رنگ بزن تا تم رو همون لحظه ببینی؛ فقط برای امتحانه و چیزی رو خراب نمی‌کنه.</div>
+    <div class="hint" style="margin-bottom:12px">روی هر رنگ بزن تا تم رو همون لحظه ببینی؛ برای نگه‌داشتنش دکمه پایین را بزن.</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px" id="themesGrid"></div>
+    <button class="btn" data-act="themeApply" type="button" style="width:100%;margin-top:14px;min-height:46px">همین تم را نگه دار و ذخیره کن</button>
   </div>
 </div>
 
