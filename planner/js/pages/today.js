@@ -50,16 +50,16 @@ function taskCardHtml(t){
 function renderToday(){
   $('#todayIcon').innerHTML=ic('calCheck');
   $('#todayListIcon').innerHTML=ic('list');
-  $('#remIcon').innerHTML=ic('list');
+  $('#remIcon').innerHTML=ic('bookmark');
   $('#alertIcon').innerHTML=ic('bell');
   $('#deadlineIcon').innerHTML=ic('target');
   $('#habitTodayIcon').innerHTML=ic('repeat');
-  $('#diaryBtnIcon').innerHTML=ic('book');
+  $('#diaryBtnIcon').innerHTML=ic('bookOpen');
   const td=tasksForDate(SEL);
   const doneCnt=td.filter(t=>taskDoneOn(t,SEL)).length;
   $('#todayModeBtn').textContent=S.todayMode==='full'?'حالت فشرده':'حالت کامل';
   $('#restDayBtn').classList.toggle('reston',!!(S.restDays&&S.restDays[SEL]));
-  $('#dayPill').innerHTML=`<span class="ic sm">${IC.cal}</span> <span class="num">${jd(SEL)}</span>${SEL===TODAY?' <span class="chip urgent">امروز</span>':''}`;
+  $('#dayPill').innerHTML=`<span class="ic sm">${IC.calCheck}</span> <span class="num">${jd(SEL)}</span>${SEL===TODAY?' <span class="chip urgent">امروز</span>':''}`;
   $('#todayList').innerHTML=td.length?td.map(taskCardHtml).join(''):'<div class="empty">برای این روز کاری نیست — استراحت هم بخشی از پلنه</div>';
   const rems=S.reminders.filter(r=>!r.done);
   const old=rems.filter(r=>r.date&&r.date<SEL);
