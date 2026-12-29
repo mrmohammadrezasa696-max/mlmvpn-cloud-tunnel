@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>یاسی‌پلن · پلنر من</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<style>@font-face{font-family:'Vazirmatn';src:url('fonts/Vazirmatn.woff2') format('woff2-variations');font-weight:100 900;font-style:normal;font-display:swap}</style>
 <style>
 body[data-theme="cappuccino"]{--bg:#f7f1e8;--card:#fffdf8;--ink:#43352a;--muted:#9c8a76;--line:#eadfd0;--accent:#a97c50;--accent2:#c49a6c;--soft:#f3e9db;}
 body[data-theme="paper"]{--bg:#ffffff;--card:#ffffff;--ink:#222222;--muted:#999999;--line:#eeeeee;--accent:#222222;--accent2:#555555;--soft:#f4f4f4;}
@@ -993,6 +993,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
         <button class="appbtn" data-act="setAppearance" data-v="auto"><div style="font-size:20px">📱</div><div style="margin-top:5px;font-weight:800">همراه گوشی</div></button>
       </div>
       <div class="hint" style="margin-top:10px">«همراه گوشی» یعنی هر وقت گوشی یا لپ‌تاپت تیره بود، پلنر هم تیره می‌شه. این انتخاب فقط برای همین دستگاهه.</div>
+      <div id="themeWrap" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin-top:12px"></div>
     </div>
     <div class="card">
       <div class="sec-h">
@@ -4165,7 +4166,7 @@ document.addEventListener('click',e=>{
       if(v!==null&&v.trim()){S.ttTimes[i]=v.trim();save();}
       return;
     }
-    if(act==='theme'){S.theme=el.dataset.id;save();return;}
+    if(act==='theme'){S.theme=el.dataset.id;save();applyTheme();renderSettings();return;}
     if(act==='themePrev'){applyThemeFor(el.dataset.id);renderThemesGrid(el.dataset.id);return;}
     if(act==='delSub'){
       const c=el.dataset.c,s=el.dataset.s;
