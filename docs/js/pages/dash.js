@@ -43,7 +43,7 @@ function renderDash(){
     <div class="pbar" style="margin:10px 0 4px"><i style="width:${L.p/L.need*100}%"></i></div>`;
   const tiles=[];
   tiles.push({label:'روز فعلی',val:fa(jparts(parseISO(TODAY)).d)});
-  tiles.push({label:'استریک '+catOf(sc).n,val:'<span style="color:#e8a13c">🔥</span> '+fa(catStreak(sc))});
+  tiles.push({label:'استریک '+catOf(sc).n,val:'<span class="ic sm" style="color:#e8a13c">'+ic('flame')+'</span> '+fa(catStreak(sc))});
   let totAll=0;
   effCats().forEach(c=>{
     let tot=0;for(let off=364;off>=0;off--)tot+=histEntry(addDays(TODAY,-off)).min[c.id]||0;
@@ -69,9 +69,10 @@ function renderDash(){
   }).join(''):'<div class="empty">ددلاین نزدیکی نداری</div>';
   const scName=catOf(sc).n;
   $('#streak28Title').textContent='استریک '+scName+' ( ۲۸ روز اخیر )';
-  let s28='';
-  for(let off=27;off>=0;off--){const d=addDays(TODAY,-off);const on=(histEntry(d).min[sc]||0)>0||dayXP(d)>0;s28+=`<div class="cell28 ${on?'on':''}" title="${jd(d)}"></div>`;}
+  let s28='';let onCount28=0;
+  for(let off=27;off>=0;off--){const d=addDays(TODAY,-off);const on=(histEntry(d).min[sc]||0)>0||dayXP(d)>0;if(on)onCount28++;s28+=`<div class="cell28 ${on?'on':''}${d===TODAY?' today':''}" title="${jd(d)}"></div>`;}
   $('#streak28').innerHTML=s28;
+  const sSum=$('#streak28Summary');if(sSum)sSum.textContent='روزهای فعال در ۲۸ روز اخیر: '+fa(onCount28)+' · استریک فعلی '+scName+': '+fa(catStreak(sc))+' روز';
   let hy='';
   for(let w=51;w>=0;w--){
     hy+='<div class="col">';
@@ -80,7 +81,7 @@ function renderDash(){
       let cl='';
       if(UI.heatMode==='hours'){const m=histEntry(d).totalMin;cl=m===0?'':m<60?'l1':m<150?'l2':m<280?'l3':'l4';}
       else{const x=dayXP(d);cl=x===0?'':x<30?'l1':x<70?'l2':x<120?'l3':'l4';}
-      hy+=`<div class="sq ${cl}" title="${jd(d)} — ${faDur(histEntry(d).totalMin)}"></div>`;
+      hy+=`<div class="sq ${cl}${d===TODAY?' today':''}" title="${jd(d)} — ${faDur(histEntry(d).totalMin)}"></div>`;
     }
     hy+='</div>';
   }
