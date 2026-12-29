@@ -98,6 +98,10 @@ document.addEventListener('click',e=>{
       toast('روز ریست شد');
       save();return;
     }
+    if(act==='dashCustomize'){openDashCustomize();return;}
+    if(act==='dashMove'){dashMoveWidget(el.dataset.id,el.dataset.dir);return;}
+    if(act==='dashToggle'){dashToggleWidget(el.dataset.id);return;}
+    if(act==='dashReset'){dashResetLayout();return;}
     if(act==='heatMode'){UI.heatMode=el.dataset.m;renderDash();return;}
     if(act==='task'||act==='taskDay'){
       const t=S.tasks.find(x=>x.id===el.dataset.id);
@@ -188,7 +192,8 @@ document.addEventListener('click',e=>{
       return;
     }
     if(act==='theme'){S.theme=el.dataset.id;save();applyTheme();renderSettings();return;}
-    if(act==='themePrev'){applyThemeFor(el.dataset.id);renderThemesGrid(el.dataset.id);return;}
+    if(act==='themePrev'){UI.themePrevId=el.dataset.id;applyThemeFor(el.dataset.id);renderThemesGrid(el.dataset.id);return;}
+    if(act==='themeApply'){var tid=UI.themePrevId||S.theme;S.theme=tid;UI.themeFrom=null;save();applyTheme();closeModalById('themesModal');renderSettings();toast('تم ذخیره شد');return;}
     if(act==='delSub'){
       const c=el.dataset.c,s=el.dataset.s;
       if(!confirm('زیرشاخه‌ی «'+s+'» حذف بشه؟'))return;
@@ -524,7 +529,7 @@ document.addEventListener('click',e=>{
       else UI.statsCatOpen.push(k);
       renderStats();return;
     }
-      if(act==='setAppearance'){S.appearance=el.dataset.v;save();return;}
+      if(act==='setAppearance'){setAppearance(el.dataset.v);renderSettings();return;}
     if(act==='setHabitModel'){
       if(!S.settings)S.settings={};
       S.settings.habitModel=el.dataset.v;
@@ -593,7 +598,7 @@ document.addEventListener('change',e=>{
   }
   if(e.target.id==='tkCat'){fillTaskFormSelects();}
   if(e.target.id==='eligibility'){}
-  if(e.target.id==='appearanceMode'){S.appearance=e.target.value;save();}
+  if(e.target.id==='appearanceMode'){setAppearance(e.target.value);}
   if(e.target.id==='streakCatSel'){S.streakCat=e.target.value;save();}
   if(e.target.id==='xpModeSel'){S.settings.xpMode=e.target.value;save();}
   if(e.target.id==='ntDeadline'){S.settings.deadlineRemind=e.target.checked;save();}
@@ -721,5 +726,5 @@ $('#pomoReset').addEventListener('click',()=>{
   POMO.left=POMO_DUR[POMO.mode];
   renderPomo();
 });
-window.matchMedia('(prefers-color-scheme: dark)').addEventListener&&window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>renderAll());
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener&&window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(S.appearance==='auto')setAppearance('auto');else renderAll();});
 

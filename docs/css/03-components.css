@@ -435,3 +435,12 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:.85}
 .fin-out{color:color-mix(in srgb,#d9534f 75%,var(--ink))}
 .fin-bal{color:color-mix(in srgb,#3d7bd9 81%,var(--ink))}
 .fin-amber{color:color-mix(in srgb,#e8a13c 38%,var(--ink))}
+
+/* E11.1 pomo focus/break distinction */
+#pomoPanel{border-top:4px solid var(--accent)}
+#pomoPanel.mode-break{border-top-color:#2f8458}
+#pomoPanel.mode-focus #pomoModeLabel{color:var(--ink)}
+#pomoPanel.mode-break #pomoModeLabel{color:color-mix(in srgb,#2e9e62 55%,var(--ink))}
+#pomoPanel.mode-break #pomoTime{color:color-mix(in srgb,#2e9e62 55%,var(--ink))}
+#pomoPanel.mode-focus .pmod [data-pmode].on{background:var(--accent);color:var(--accent-ink,#fff);border-color:var(--accent)}
+#pomoPanel.mode-break .pmod [data-pmode].on{background:#2f8458;color:#fff;border-color:#2f8458}

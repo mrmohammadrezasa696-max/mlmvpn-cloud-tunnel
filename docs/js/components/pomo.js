@@ -1,7 +1,10 @@
 /* E7 extraction (verbatim move from inline script; behavior unchanged) */
 /* ── پومودورو ── */
 let POMO={mode:'focus',left:25*60,running:false,timer:null};
-const POMO_DUR={focus:25*60,short:5*60,long:15*60};
+let POMO_DUR={focus:25*60,short:5*60,long:15*60};
+function pomoClampMin(v,def,mn,mx){var n=parseInt(v,10);if(isNaN(n))n=def;return Math.min(mx,Math.max(mn,n));}
+function pomoLoadDur(){var d=(typeof S!=='undefined'&&S&&S.pomoDur)||{};POMO_DUR={focus:pomoClampMin(d.focus,25,1,180)*60,short:pomoClampMin(d.short,5,1,60)*60,long:pomoClampMin(d.long,15,1,120)*60};}
+pomoLoadDur();POMO.left=POMO_DUR.focus;
 function pomoSessionsToday(){const l=S.log[TODAY];return l&&l.pomoSessions?l.pomoSessions:0;}
 function pomoFinish(){
   POMO.running=false;clearInterval(POMO.timer);POMO.timer=null;
@@ -19,6 +22,7 @@ function pomoFinish(){
 /* ═══ رویدادها ═══ */
 /* ── هفته (جدول/فهرست + انتقال ناتموم‌ها) ── */
 function renderPomo(){
+  pomoLoadDur();
   const m=Math.floor(POMO.left/60),s=POMO.left%60;
   const pt=$('#pomoTime');if(pt)pt.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
   const sess=pomoSessionsToday();
@@ -33,5 +37,15 @@ function renderPomo(){
   if(f1)f1.textContent=fa(POMO_DUR.focus/60);
   if(f2)f2.textContent=fa(POMO_DUR.short/60);
   if(f3)f3.textContent=fa(POMO_DUR.long/60);
+  var panel=$('#pomoPanel');
+  if(panel){panel.classList.toggle('mode-focus',POMO.mode==='focus');panel.classList.toggle('mode-break',POMO.mode!=='focus');}
+  var ml=$('#pomoModeLabel');if(ml)ml.textContent=POMO.mode==='focus'?'تمرکز':(POMO.mode==='short'?'استراحت کوتاه':'استراحت بلند');
+  [['#pomoSetFocus',POMO_DUR.focus/60],['#pomoSetShort',POMO_DUR.short/60],['#pomoSetLong',POMO_DUR.long/60]].forEach(function(pr){var inp=$(pr[0]);if(inp&&document.activeElement!==inp)inp.value=pr[1];});
 }
 $('#pomoClose')?.addEventListener('click',()=>{const p=$('#pomoPanel');if(p)p.classList.remove('open');});
+$('#pomoSaveSettings')?.addEventListener('click',()=>{
+  S.pomoDur={focus:pomoClampMin($('#pomoSetFocus')?.value,25,1,180),short:pomoClampMin($('#pomoSetShort')?.value,5,1,60),long:pomoClampMin($('#pomoSetLong')?.value,15,1,120)};
+  pomoLoadDur();
+  if(!POMO.running)POMO.left=POMO_DUR[POMO.mode];
+  save();renderPomo();toast('زمان‌های پومودورو ذخیره شد');
+});

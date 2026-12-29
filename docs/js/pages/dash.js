@@ -86,6 +86,61 @@ function renderDash(){
   }
   $('#heatYear').innerHTML=hy;
   document.querySelectorAll('[data-act="heatMode"]').forEach(b=>b.classList.toggle('on',b.dataset.m===UI.heatMode));
+  applyDashLayout();
+}
+
+
+/* ── E11 شخصی‌سازی داشبورد: ترتیب/مخفی‌کردن/بازیابی (ذخیره افزایشی S.dashOrder / S.dashHidden) ── */
+const DASH_WIDGETS=[
+  {id:'hero',n:'امروز در یک نگاه'},
+  {id:'remind',n:'یادم باشه'},
+  {id:'level',n:'سطح فعلی'},
+  {id:'urgent',n:'کارهای فوری'},
+  {id:'streak',n:'استریک ۲۸ روز اخیر'},
+  {id:'heat',n:'هیتمپ سالانه'},
+];
+function dashLayout(){
+  const ids=DASH_WIDGETS.map(w=>w.id);
+  let order=Array.isArray(S.dashOrder)?S.dashOrder.filter(id=>ids.includes(id)):[];
+  ids.forEach(id=>{if(!order.includes(id))order.push(id);});
+  S.dashOrder=order;
+  if(!Array.isArray(S.dashHidden))S.dashHidden=[];
+  S.dashHidden=S.dashHidden.filter(id=>ids.includes(id));
+}
+function applyDashLayout(){
+  dashLayout();
+  const stack=document.querySelector('#v-dash .stack');
+  if(!stack)return;
+  S.dashOrder.forEach(id=>{const el=stack.querySelector('[data-wid="'+id+'"]');if(el)stack.appendChild(el);});
+  S.dashOrder.forEach(id=>{const el=stack.querySelector('[data-wid="'+id+'"]');if(el)el.classList.toggle('dash-hidden',S.dashHidden.includes(id));});
+}
+function renderDashCustomList(){
+  const box=$('#dashCustomList');if(!box)return;
+  box.innerHTML=S.dashOrder.map((id,i)=>{
+    const w=DASH_WIDGETS.find(x=>x.id===id);const hid=S.dashHidden.includes(id);
+    return `<div class="dashcrow${hid?' is-hidden':''}"><span class="dashcrow-t">${w.n}${hid?' (مخفی)':''}</span><span class="dashcrow-b"><button type="button" class="btn ghost sm" data-act="dashMove" data-id="${id}" data-dir="-1" ${i===0?'disabled':''} title="انتقال به بالا">↑</button><button type="button" class="btn ghost sm" data-act="dashMove" data-id="${id}" data-dir="1" ${i===S.dashOrder.length-1?'disabled':''} title="انتقال به پایین">↓</button><button type="button" class="btn ghost sm" data-act="dashToggle" data-id="${id}">${hid?'نمایش':'مخفی'}</button></span></div>`;
+  }).join('');
+}
+function openDashCustomize(){
+  dashLayout();renderDashCustomList();
+  const m=$('#dashCustomModal');if(m)m.classList.add('open');
+}
+function dashMoveWidget(id,dir){
+  dashLayout();
+  const i=S.dashOrder.indexOf(id);const j=i+Number(dir);
+  if(j<0||j>=S.dashOrder.length)return;
+  const tmp=S.dashOrder[i];S.dashOrder[i]=S.dashOrder[j];S.dashOrder[j]=tmp;
+  save();applyDashLayout();renderDashCustomList();
+}
+function dashToggleWidget(id){
+  dashLayout();
+  const i=S.dashHidden.indexOf(id);
+  if(i>=0)S.dashHidden.splice(i,1);else S.dashHidden.push(id);
+  save();applyDashLayout();renderDashCustomList();
+}
+function dashResetLayout(){
+  S.dashOrder=DASH_WIDGETS.map(w=>w.id);S.dashHidden=[];
+  save();applyDashLayout();renderDashCustomList();
 }
 
 /* ── آیکون‌های خطی ── */

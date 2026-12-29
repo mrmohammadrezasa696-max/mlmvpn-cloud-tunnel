@@ -10,6 +10,16 @@ function applyThemeFor(tid,palOverride){
   document.body.classList.toggle('dark',!!(appDark||(t&&t.dark)));
 }
 function applyTheme(){applyThemeFor(S.theme||'cappuccino');applyFont();}
+function setAppearance(v){
+  S.appearance=v;
+  var osDark=false;try{osDark=!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);}catch(e){}
+  var wantDark=(v==='dark')||(v==='auto'&&osDark);
+  var cur=allThemes().find(function(t){return t.id===S.theme;});
+  var curDark=cur?isThemeDark(cur):false;
+  if(wantDark&&!curDark)S.theme='midnight-violet';
+  else if(!wantDark&&curDark)S.theme='monochrome-premium';
+  save();applyTheme();
+}
 function applyFont(){try{document.body.dataset.font=(S&&S.font)||'vazirmatn';}catch(e){}}
 function isThemeDark(t){return t.dark!==undefined&&t.dark!==null?!!t.dark:(t.pal?ctLum(t.pal.bg)<0.25:false);}
 function renderThemesGrid(curId){
@@ -18,7 +28,7 @@ function renderThemesGrid(curId){
   g.innerHTML=`<div class="themegrp" style="grid-column:1/-1">روشن</div>`+allThemes().filter(t=>!isThemeDark(t)).map(chip).join('')+`<div class="themegrp" style="grid-column:1/-1">تیره</div>`+allThemes().filter(isThemeDark).map(chip).join('');
 }
 function openThemesModal(){
-  UI.themeFrom=S.theme;
+  UI.themeFrom=S.theme;UI.themePrevId=S.theme;
   renderThemesGrid(S.theme);
   $('#themesModal').classList.add('open');
 }
