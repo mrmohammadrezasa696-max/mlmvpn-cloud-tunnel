@@ -53,7 +53,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px}
 .empty{color:var(--muted);font-size:13px;padding:16px;text-align:center;background:var(--soft);border-radius:14px;border:1px dashed var(--line)}
 .pbar{height:10px;background:var(--soft);border-radius:999px;overflow:hidden}
-.pbar i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .35s}
+.pbar i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width var(--dur-modal) var(--ease)}
 .hero{background:var(--accent);border-radius:24px;color:var(--accent-ink,#fff);padding:24px 24px 20px}
 .hero h1{font-size:23px}
 .hero .date{opacity:.92;font-size:13.5px}
@@ -119,7 +119,7 @@ table.rt td:first-child{text-align:right;font-weight:600;white-space:nowrap}
 .themechip{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:8px}
 .themechip.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--soft)}
 .themechip .sw{width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,.7)}
-#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--card);padding:9px 20px;border-radius:999px;font-size:13.5px;font-weight:600;opacity:0;transition:.3s;z-index:99}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--card);padding:9px 20px;border-radius:999px;font-size:13.5px;font-weight:600;opacity:0;transition:transform var(--dur-toast) var(--ease),opacity var(--dur-toast) var(--ease);z-index:99}
 #toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 #pomoFab{position:fixed;bottom:20px;right:16px;z-index:80;width:52px;height:52px;border-radius:50%;border:none;background:var(--accent);color:#fff;font-size:19px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.2)}
 #pomoPanel{position:fixed;bottom:84px;right:16px;z-index:80;width:292px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:none;box-shadow:0 14px 34px rgba(0,0,0,.16)}
@@ -340,24 +340,22 @@ html{scroll-behavior:smooth}
 ::-webkit-scrollbar{width:10px;height:8px}
 ::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px;border:2px solid var(--bg)}
 ::-webkit-scrollbar-track{background:transparent}
-.card{padding:20px;box-shadow:0 2px 14px rgba(16,24,40,.06);transition:box-shadow .2s}
+.card{padding:20px;box-shadow:0 2px 14px rgba(16,24,40,.06);transition:box-shadow var(--dur-micro) var(--ease)}
 .card:hover{box-shadow:0 6px 26px rgba(16,24,40,.09)}
 .stack{gap:16px}
 .sec-t{font-size:16px}
 .sec-t .ic{color:var(--accent)}
-.btn{transition:filter .15s,transform .12s,background .15s}
+.btn{transition:filter var(--dur-hover) var(--ease),transform var(--dur-hover) var(--ease),background-color var(--dur-hover) var(--ease)}
 .btn:hover{filter:brightness(1.06)}
 .btn:active{transform:scale(.97)}
 .btn.ghost{background:var(--card);border:1px solid var(--line)}
 .btn.ghost:hover{background:var(--soft);filter:none}
-input,select,textarea{transition:border-color .15s,box-shadow .15s}
+input,select,textarea{transition:border-color var(--dur-hover) var(--ease),box-shadow var(--dur-hover) var(--ease)}
 input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--soft)}
-.chk{transition:background .15s,border-color .15s}
-.bar{transition:height .35s ease}
-.hm>*{transition:opacity .18s,transform .12s}
-.view.on{animation:viewIn .28s ease}
+.chk{transition:background-color var(--dur-hover) var(--ease),border-color var(--dur-hover) var(--ease)}
+.bar{transition:height var(--dur-modal) var(--ease)}
+.hm>*{transition:opacity var(--dur-micro) var(--ease),transform var(--dur-hover) var(--ease)}
 @keyframes viewIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.overlay.open .modalcard{animation:modalIn .2s ease}
 @keyframes modalIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 .card{border-radius:var(--r-card);border:1px solid var(--line);background:linear-gradient(165deg,var(--card),var(--soft));background-color:var(--card);box-shadow:var(--sh-card);transition:transform var(--dur-micro) var(--ease),box-shadow var(--dur-micro) var(--ease),background-color var(--dur-tab) var(--ease)}
 .btn{border-radius:var(--r-btn);background:var(--accent);color:var(--accent-ink,#fff);box-shadow:var(--sh-btn);padding:9px 18px;transition:transform var(--dur-micro) var(--ease),box-shadow var(--dur-micro) var(--ease),filter var(--dur-micro) var(--ease)}
@@ -491,3 +489,108 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:.85}
 @media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
 .kbd{display:inline-block;min-width:26px;text-align:center;padding:2px 7px;border:1px solid var(--line);border-bottom-width:2px;border-radius:7px;background:var(--soft);font-size:12px;font-weight:700;font-family:inherit}
 .empty .ic{width:22px;height:22px;margin-bottom:6px;opacity:.7}
+
+/* ═══ E13.1 MOTION FOUNDATION: shared enter/exit patterns (transform+opacity only) ═══ */
+@keyframes backdropIn{from{opacity:0}to{opacity:1}}
+@keyframes popIn{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
+.overlay{transition:opacity var(--dur-modal-exit) var(--ease)}
+.overlay.open{animation:backdropIn var(--dur-modal) var(--ease-out)}
+.overlay.closing{opacity:0}
+.overlay.closing>*{pointer-events:none}
+.overlay.closing .modalcard{transform:scale(.97) translateY(6px);opacity:0;transition:transform var(--dur-modal-exit) var(--ease),opacity var(--dur-modal-exit) var(--ease)}
+#heroResults.show{animation:popIn var(--dur-dropdown) var(--ease-out)}
+.jalali-picker:not([hidden]){animation:popIn var(--dur-dropdown) var(--ease-out)}
+#pomoPanel.open{animation:popIn var(--dur-dropdown) var(--ease-out)}
+@keyframes popInCenter{from{opacity:0;transform:translateX(-50%) translateY(-4px) scale(.98)}to{opacity:1;transform:translateX(-50%)}}
+#tourCard{animation:popInCenter var(--dur-dropdown) var(--ease-out)}
+
+/* ═══ E13.2 GLOBAL INTERACTIONS: tailored hover/active feedback for every control (color+border+transform+opacity only, tokenized) ═══ */
+.chk{transition:background-color var(--dur-hover) var(--ease),border-color var(--dur-hover) var(--ease),transform var(--dur-hover) var(--ease)}
+.cell{transition:border-color var(--dur-hover) var(--ease),background-color var(--dur-hover) var(--ease),transform var(--dur-hover) var(--ease)}
+.cd{transition:border-color var(--dur-hover) var(--ease),background-color var(--dur-hover) var(--ease),transform var(--dur-hover) var(--ease)}
+.cd2{transition:border-color var(--dur-hover) var(--ease),transform var(--dur-hover) var(--ease)}
+.habitchip{transition:background-color var(--dur-hover) var(--ease),border-color var(--dur-hover) var(--ease),color var(--dur-hover) var(--ease),transform var(--dur-hover) var(--ease)}
+.fpill{transition:background-color var(--dur-hover) var(--ease),border-color var(--dur-hover) var(--ease),color var(--dur-hover) var(--ease),transform var(--dur-hover) var(--ease),filter var(--dur-hover) var(--ease)}
+.themechip{transition:border-color var(--dur-hover) var(--ease),transform var(--dur-hover) var(--ease),box-shadow var(--dur-hover) var(--ease),background-color var(--dur-hover) var(--ease)}
+.appbtn{transition:background-color var(--dur-hover) var(--ease),border-color var(--dur-hover) var(--ease),transform var(--dur-hover) var(--ease)}
+button.daypill{transition:background-color var(--dur-hover) var(--ease),border-color var(--dur-hover) var(--ease),transform var(--dur-hover) var(--ease)}
+.quickbtn{transition:filter var(--dur-hover) var(--ease),transform var(--dur-hover) var(--ease)}
+.del{transition:color var(--dur-hover) var(--ease),transform var(--dur-hover) var(--ease),background-color var(--dur-hover) var(--ease)}
+.catdelbtn{transition:filter var(--dur-hover) var(--ease),transform var(--dur-hover) var(--ease)}
+.chevbtn{transition:transform var(--dur-hover) var(--ease),background-color var(--dur-hover) var(--ease),color var(--dur-hover) var(--ease)}
+.jentry{transition:border-color var(--dur-hover) var(--ease),box-shadow var(--dur-hover) var(--ease),background-color var(--dur-hover) var(--ease)}
+.wkchip{transition:border-color var(--dur-hover) var(--ease),background-color var(--dur-hover) var(--ease),transform var(--dur-hover) var(--ease)}
+button.sw{transition:transform var(--dur-hover) var(--ease),box-shadow var(--dur-hover) var(--ease)}
+.jp-day{transition:background-color var(--dur-hover) var(--ease),border-color var(--dur-hover) var(--ease),transform var(--dur-hover) var(--ease)}
+.bars .bar{transition:height var(--dur-modal) var(--ease),filter var(--dur-hover) var(--ease),transform var(--dur-hover) var(--ease)}
+.libitem{transition:border-color var(--dur-hover) var(--ease),box-shadow var(--dur-hover) var(--ease)}
+.histrow{transition:border-color var(--dur-hover) var(--ease),box-shadow var(--dur-hover) var(--ease),background-color var(--dur-hover) var(--ease)}
+#hmIcons button{transition:background-color var(--dur-hover) var(--ease),border-color var(--dur-hover) var(--ease),transform var(--dur-hover) var(--ease),filter var(--dur-hover) var(--ease)}
+#heroResults button{transition:background-color var(--dur-hover) var(--ease)}
+@media (hover:hover){
+.chk:hover{border-color:var(--accent)}
+.chk.on:hover{border-color:#2f8458}
+.cell[data-act]:hover{border-color:var(--accent);transform:scale(1.12)}
+.cell.on[data-act]:hover{border-color:#2f8458}
+.cd:hover{border-color:var(--accent);background:var(--soft)}
+.cd2[data-act]:hover{border-color:var(--accent)}
+.habitchip:hover{border-color:var(--accent);color:var(--ink);background:var(--card)}
+.fpill:hover{border-color:var(--accent);color:var(--ink)}
+.fpill.on:hover,.fpill.sel:hover{filter:brightness(1.07);color:var(--accent-ink,#fff)}
+.themechip:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:var(--sh-card)}
+.themechip.on:hover{transform:none;box-shadow:0 0 0 2px var(--soft)}
+.appbtn:hover{background:var(--soft);border-color:var(--accent)}
+.appbtn.sel:hover{filter:brightness(1.05);background:var(--accent)}
+button.daypill:hover{border-color:var(--accent);background:var(--card)}
+.quickbtn:hover{filter:brightness(1.08)}
+.catdelbtn:hover{filter:brightness(1.12);transform:scale(1.06)}
+.jentry:hover{border-color:var(--accent);box-shadow:var(--sh-card)}
+.wkchip:hover{border-color:var(--accent);background:var(--soft)}
+button.sw:hover{transform:scale(1.08)}
+.jp-day.sel:hover{filter:brightness(1.07)}
+.bars .bar:hover{filter:brightness(1.15)}
+#hmIcons button:hover{border-color:var(--accent);background:var(--soft)}
+#hmIcons button.sel:hover{filter:brightness(1.07)}
+#heroResults button:hover{background:var(--soft)}
+.chevbtn:hover{background:var(--soft)}
+}
+.chk:active{transform:scale(.9)}
+.cell[data-act]:active{transform:scale(.92)}
+.cd:active{transform:scale(.985)}
+.cd2[data-act]:active{transform:scale(.94)}
+.habitchip:active{transform:scale(.96)}
+.themechip:active{transform:scale(.98)}
+.appbtn:active{transform:scale(.97)}
+button.daypill:active{transform:scale(.97)}
+.quickbtn:active{transform:scale(.92)}
+.del:active{transform:scale(.9);background:var(--soft)}
+.catdelbtn:active{transform:scale(.94)}
+.chevbtn:active{transform:scale(.9)}
+.jentry:active{background:var(--card)}
+.wkchip:active{transform:scale(.97)}
+button.sw:active{transform:scale(.94)}
+.jp-day:active{transform:scale(.94)}
+.bars .bar:active{transform:scaleY(.95);transform-origin:bottom}
+.slot2:active{transform:scale(.96)}
+#hmIcons button:active{transform:scale(.93)}
+#heroResults button:active{background:var(--soft)}
+.libitem:active,.histrow:active,.histmonth:active,.txrow:active{background-color:var(--soft)}
+.del:disabled,.chevbtn:disabled,.catdelbtn:disabled,.themechip:disabled,.habitchip:disabled{opacity:.5;pointer-events:none}
+@media (prefers-reduced-motion:reduce){
+.chk:active,.cell[data-act]:active,.cd:active,.cd2[data-act]:active,.habitchip:active,.themechip:active,.appbtn:active,button.daypill:active,.quickbtn:active,.del:active,.catdelbtn:active,.chevbtn:active,.wkchip:active,button.sw:active,.jp-day:active,.bars .bar:active,.slot2:active,#hmIcons button:active{transform:none!important}
+.themechip:hover,.cell[data-act]:hover,.catdelbtn:hover,button.sw:hover{transform:none!important}
+}
+
+/* ═══ E13.3 GLASSMORPHISM SYSTEM: floating/temporary layers only (content cards + sidebar stay matte paper) ═══ */
+#toast{background:var(--glass-toast);color:var(--ink);border:1px solid var(--glass-line);box-shadow:var(--glass-sh);backdrop-filter:blur(var(--blur-sm)) saturate(1.2);-webkit-backdrop-filter:blur(var(--blur-sm)) saturate(1.2)}
+.modalcard{background:var(--glass-bg-strong);backdrop-filter:blur(var(--blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--blur)) saturate(var(--glass-sat));border:1px solid var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-sh)}
+.overlay{background:var(--glass-backdrop)}
+.drawer{background:var(--glass-bg-strong);backdrop-filter:blur(var(--blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--blur)) saturate(var(--glass-sat));border-inline-end:1px solid var(--glass-line)}
+#heroResults{background:var(--glass-bg-strong);border:1px solid var(--glass-line);box-shadow:var(--glass-sh);backdrop-filter:blur(var(--blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--blur)) saturate(var(--glass-sat))}
+.jalali-picker{background:var(--glass-bg-strong);backdrop-filter:blur(var(--blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--blur)) saturate(var(--glass-sat));border:1px solid var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-sh)}
+#pomoPanel{background:var(--glass-bg-strong);backdrop-filter:blur(var(--blur)) saturate(var(--glass-sat));-webkit-backdrop-filter:blur(var(--blur)) saturate(var(--glass-sat));border:1px solid var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-sh)}
+#tourCard{background:rgba(32,46,66,.86);backdrop-filter:blur(var(--blur)) saturate(1.2);-webkit-backdrop-filter:blur(var(--blur)) saturate(1.2);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 18px 44px rgba(0,0,0,.45)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+.modalcard,.jalali-picker,#pomoPanel,#heroResults,#toast,.drawer{background:var(--glass-solid)}
+#tourCard{background:#22344d}
+}

@@ -14,13 +14,13 @@ header.top{position:sticky;top:0;z-index:60;background:var(--bg);border-bottom:1
 .tabtile.sel{border-color:var(--accent);background:var(--accent);color:var(--accent-ink,#fff)}
 header.top{background:var(--card);box-shadow:0 1px 14px rgba(16,24,40,.07)}
 .tabsbar{gap:4px}
-.tab{border-color:transparent;background:transparent;transition:background .15s,color .15s;display:inline-flex;align-items:center;gap:6px}
+.tab{border-color:transparent;background:transparent;transition:background-color var(--dur-hover) var(--ease),color var(--dur-hover) var(--ease),border-color var(--dur-hover) var(--ease);display:inline-flex;align-items:center;gap:6px}
 .tab:hover{background:var(--soft);color:var(--ink)}
 .tab.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .tab .ic{display:inline-flex}
 .tab .ic svg{width:15px;height:15px}
 .tabsbar{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px}
-.headbtn{transition:background .15s,transform .12s}
+.headbtn{transition:background-color var(--dur-hover) var(--ease),transform var(--dur-hover) var(--ease)}
 .headbtn:hover{background:var(--soft)}
 .headbtn:active{transform:scale(.97)}
 header.top{background:var(--glass);backdrop-filter:blur(var(--blur)) saturate(1.3);-webkit-backdrop-filter:blur(var(--blur)) saturate(1.3);border-bottom:1px solid var(--glass-brd);box-shadow:0 12px 32px -18px var(--shc)}
@@ -94,3 +94,10 @@ header .herosearch .btn.sm{width:44px;height:44px;min-width:44px}
 .tabsbar::-webkit-scrollbar-thumb{background:var(--accent2);border-radius:99px}
 .tabsbar::-webkit-scrollbar-track{background:transparent}
 .tab{border-radius:10px;padding:8px 16px}
+
+/* ═══ E13.3 shell glass: floating header/tabsbar only (sidebar stays matte paper) ═══ */
+.top{background:var(--glass-bg);border:1px solid var(--glass-line)}
+.tabsbar{background:var(--glass-bg-strong);border-color:var(--glass-line);backdrop-filter:blur(var(--blur-sm)) saturate(1.2);-webkit-backdrop-filter:blur(var(--blur-sm)) saturate(1.2)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+.top,.tabsbar{background:var(--glass-solid)}
+}

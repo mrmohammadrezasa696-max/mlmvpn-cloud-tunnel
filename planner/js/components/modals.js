@@ -118,7 +118,8 @@ function openTaskModal(id){
   $('#taskModal').classList.add('open');
   setTimeout(()=>$('#tmTitle').focus(),60);
 }
-function closeModalById(mid){const m=document.getElementById(mid);if(m)m.classList.remove('open');}
+function closeModalById(mid){const m=document.getElementById(mid);if(!m||!m.classList.contains('open')||m.classList.contains('closing'))return;const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;let dur=180;try{const v=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--dur-modal-exit'));if(v>0)dur=v;}catch(e){}const gen=(m._closeGen=(m._closeGen||0)+1);m.classList.add('closing');setTimeout(()=>{if(m._closeGen===gen){m.classList.remove('open');m.classList.remove('closing');}},rm?0:dur);}
+document.addEventListener('click',e=>{const ov=e.target&&e.target.closest?e.target.closest('.overlay.closing'):null;if(ov){ov._closeGen=(ov._closeGen||0)+1;ov.classList.remove('closing');}},true);
 
 /* ── دفترچه‌ی من (عکس ۱۲) ── */
 function fillTaskFormSelects(){
