@@ -1,0 +1,20 @@
+/* ═══ E12 Goals page polish (scoped #v-goals) ═══ */
+#v-goals .sec-t{font-weight:700}
+#v-goals .iconbtn{width:40px;height:40px;border-radius:10px}
+#v-goals #goalStatusSel{padding:9px 12px;min-height:40px;border-radius:10px}
+#v-goals .fpill{border-radius:10px;min-height:38px}
+#v-goals .goalcard{border-radius:16px;box-shadow:var(--sh-card);transition:box-shadow var(--dur-micro) var(--ease),border-color var(--dur-micro) var(--ease)}
+#v-goals .goalcard:hover{box-shadow:var(--sh-pop);border-color:var(--accent)}
+#v-goals .goalmeta{font-size:12px}
+#v-goals .pbar{height:12px}
+#v-goals .pbar i{border-radius:6px}
+#v-goals .subrow{transition:background var(--dur-micro) var(--ease),border-color var(--dur-micro) var(--ease)}
+#v-goals .subrow:hover{background:var(--card);border-color:var(--accent)}
+#v-goals .subrow .done{opacity:.75}
+#v-goals .chk{width:26px;height:26px}
+#v-goals .chevbtn{min-width:40px;min-height:40px;display:grid;place-items:center;border-radius:10px}
+#v-goals .chevbtn:hover{background:var(--soft)}
+#v-goals .quickrow2 input{padding:11px;border-radius:10px}
+#v-goals .quickrow2 .btn{min-height:40px}
+#v-goals .empty{padding:22px 12px}
+@media (prefers-reduced-motion:reduce){#v-goals .goalcard:hover{transform:none}}
