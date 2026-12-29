@@ -1899,7 +1899,7 @@ function toggleViews(){
   const secs=toggleViews._s||(toggleViews._s=window.__secs&&window.__secs.length?window.__secs:(()=>{let a=[...document.querySelectorAll('section[id^="v-"]')];if(a.length<15){const seen=new Set(a.map(x=>x.id));(typeof TABS!=='undefined'?TABS:[]).forEach(t=>{const el=document.getElementById('v-'+t.id);if(el&&!seen.has(el.id)){a.push(el);seen.add(el.id);}});}window.__secs=a;return a;})());
   const wrap=document.querySelector('.wrap');
   secs.forEach(v=>{try{const on=v.id==='v-'+CUR;try{v.classList.toggle('on',on);}catch(e){}try{v.style.setProperty('display',on?'block':'none','important');}catch(e){v.style.display=on?'block':'none';}v.hidden=!on;if(wrap){if(on){if(v.parentNode!==wrap)wrap.appendChild(v);}else if(v.parentNode){v.parentNode.removeChild(v);}}}catch(e){}});
-  const vd=document.getElementById('viewDiag');if(vd)vd.textContent=' | '+CUR+' | secs:'+secs.length+' attached:'+document.querySelectorAll('section[id^="v-"]').length;
+  try{const vd=document.getElementById('viewDiag');if(vd){const allS=document.querySelectorAll('section[id^="v-"]');let visN=0;allS.forEach(v=>{if(getComputedStyle(v).display!=='none'&&!v.hidden)visN++;});vd.textContent=' | '+CUR+' | secs:'+secs.length+' attached:'+allS.length+' visible:'+visN;}}catch(e){}
 }
 function renderAll(){
   toggleViews();
