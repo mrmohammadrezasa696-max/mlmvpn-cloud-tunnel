@@ -266,8 +266,6 @@ body[data-theme="ocean"]{--bg:#0d1828;--card:#1a2b45;--ink:#e8f0fa;--muted:#8fa6
 .cal .cd .tt2.done{color:#b79ced;text-decoration:line-through}
 .monthctrl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .monthctrl select{padding:6px 9px}
-.periodhero{background:linear-gradient(135deg,#3a2b4d,#6b3a5e);border-radius:16px;padding:16px;display:flex;align-items:center;gap:14px;color:#f3e8f5}
-.periodhero .dropwrap{width:44px;height:44px;border-radius:50%;background:#c94f78;display:grid;place-items:center;color:#fff;flex:none}
 .goalmeta{font-size:11.5px;margin:6px 0 4px;color:var(--accent);font-weight:700}
 .subrow{display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;margin-top:8px;background:var(--soft);font-size:13.5px}
 .subrow.nested{margin-inline-start:22px}
@@ -346,11 +344,6 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 .tabtile{display:flex;flex-direction:column;align-items:center;gap:7px;border:1px solid var(--line);background:var(--soft);border-radius:16px;padding:16px 6px;cursor:pointer;color:var(--ink);font-family:inherit;font-size:13px;font-weight:800}
 .tabtile.sel{border-color:var(--accent);background:var(--accent);color:var(--accent-ink,#fff)}
 #tourCard{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:min(430px,calc(100vw - 24px));z-index:120;background:#22344d;color:#eaf2fb;border:1px solid #3a5578;border-radius:20px;padding:18px 20px;box-shadow:0 18px 44px rgba(0,0,0,.45);display:none}
-.faqitem{border-bottom:1px dashed var(--line)}
-.faqitem:last-child{border-bottom:none}
-.faqq{display:flex;align-items:center;gap:8px;width:100%;background:none;border:none;color:var(--ink);font-family:inherit;font-size:14px;font-weight:800;padding:13px 2px;cursor:pointer;text-align:right}
-.faqa{display:none;font-size:13px;color:var(--muted);padding:0 2px 14px;line-height:1.9}
-.faqitem.open .faqa{display:block}
 .habitcard2{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px 16px}
 
 /* ── فاز ۵: بازبینی کامل ── */
@@ -362,11 +355,8 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 .catdelbtn{width:28px;height:28px;border-radius:50%;background:#c0392b;color:#fff;border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .catdelbtn .ic{color:#fff}
 .iconbtn.charton{background:var(--accent);color:var(--accent-ink,#fff);border-radius:9px}
-.ordacc-h{display:flex;align-items:center;gap:8px;width:100%;background:none;border:none;color:var(--ink);font-family:inherit;font-size:14px;font-weight:900;padding:4px 0;cursor:pointer;text-align:right}
 .addonrow{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);background:var(--soft);border-radius:14px;padding:10px 12px;margin-top:8px}
 .addonrow.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card))}
-.ordbar{position:sticky;bottom:10px;z-index:40;background:#22344d;color:#eaf2fb;border:1px solid #3a5578;border-radius:18px;padding:12px 16px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
-.ordtxt{background:#0d1b2e;color:#cfe3f5;border:1px solid #2c4258;border-radius:12px;padding:12px;font-size:12px;white-space:pre-wrap;direction:rtl;text-align:right;max-height:220px;overflow:auto}
 .segwrap{display:flex;gap:6px;flex-wrap:wrap}
 .segbtn{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:11px;padding:8px 14px;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer}
 .segbtn.sel{background:var(--accent);color:var(--accent-ink,#fff);border-color:transparent}
@@ -540,7 +530,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 
     <div class="card">
       <div class="sec-h">
-        <span class="sec-t" style="margin:0;font-size:15px"><span id="alertIcon"></span> یادآورها <span class="hint">سر ساعت روی گوشی خبرت می‌کنه</span></span>
+        <span class="sec-t" style="margin:0;font-size:15px"><span id="alertIcon"></span> یادآورها <span class="hint">ساعت یادآوری فقط روی همین برنامه ثبت می‌شه</span></span>
         <button class="btn ghost sm" data-act="openAlert">＋ یادآور جدید</button>
       </div>
       <div id="alertList" style="margin-top:8px"></div>
@@ -702,7 +692,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
       <span class="dotc" style="background:#a97c50"></span> کار روزانه
     </div>
 
-    <div class="card" id="periodCard"></div>
 
     <div class="card">
       <div class="sec-t" style="font-size:15px"><span id="monthJournalIcon"></span> جمع‌بندی ماه</div>
@@ -1020,11 +1009,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
         <button class="appbtn" data-act="setHabitModel" data-v="جدول ماه" style="text-align:right"><div style="font-weight:900">▦ جدول ماه</div><div class="hint" style="margin-top:4px">بدون روزهای ماه؛ کار این‌جا هر خونه یه تیک</div></button>
         <button class="appbtn" data-act="setHabitModel" data-v="کارت‌ها" style="text-align:right"><div style="font-weight:900">▤ کارت‌ها</div><div class="hint" style="margin-top:4px">هر عادت یه کارت با اپیزود و استریک</div></button>
       </div>
-      <div class="hint" style="margin-top:10px">انتخابت روی همه‌ی دستگاه‌هات اعمال می‌شه. داده‌ها همونه؛ هر وقت خواستی برگرد.</div>
+      <div class="hint" style="margin-top:10px">این انتخاب فقط روی همین مرورگر و دستگاه ذخیره می‌شه و روی دستگاه‌های دیگه اعمال نمی‌شه.</div>
     </div>
     <div class="card">
-      <div class="sec-t" style="font-size:15px">🔔 نوتیفیکیشن و یادآورها</div>
-      <div class="hint" style="margin-top:6px">یادآورها وقتی به گوشیت میان که با حساب یاسی‌پلن وارد شده باشی.</div>
+      <div class="sec-t" style="font-size:15px">🔔 یادآورها و ددلاین‌ها</div>
+      <div class="hint" style="margin-top:6px">یادآورها و ددلاین‌ها فقط داخل همین پلنر و روی همین دستگاه ثبت می‌شن؛ اعلان سیستمی یا پوش ارسال نمی‌شه و نیازی به حساب کاربری نیست.</div>
       <div class="rowline" style="margin-top:10px"><span>ددلاین‌ها رو هم یادم بنداز (یه روز قبل و خود روز)</span><input type="checkbox" id="ntDeadline" style="width:19px;height:19px"></div>
       <div class="rowline" style="margin-top:8px"><span>ساعتش</span><span style="display:flex;gap:6px;align-items:center"><select id="ntHour" style="width:74px"></select> : <select id="ntMin" style="width:74px"></select></span></div>
     </div>
@@ -1047,12 +1036,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
     </div>
     <div class="card" style="border-color:#e5b4b4">
       <div class="sec-t" style="font-size:15px;color:#e0526e">⚠ منطقه خطر</div>
-      <div class="hint" style="margin:8px 0 10px">اگه پلنرت روی این دستگاه درست نشون نمی‌ده: داده‌ی این دستگاه پاک می‌شه و از سرور دوباره گرفته می‌شه. چیزی از حسابت پاک نمی‌شه.</div>
-      <button class="btn sm" id="resetDeviceBtn" type="button" style="background:#c0392b;color:#fff">↻ گرفتن دوباره از سرور</button>
-    </div>
-    <div class="card" id="faqCard" style="margin-top:14px;text-align:right">
-      <div class="sec-t" style="font-size:15px">🌱 پرتکرارترین سوالات درباره پلن شخصی‌سازی‌شده یاسی پلن</div>
-      <div id="faqList" style="margin-top:6px"></div>
+      <div class="hint" style="margin:8px 0 10px">با این دکمه همه‌ی اطلاعات ذخیره‌شده در همین مرورگر (کارها، عادت‌ها، اهداف، مالی، دفترچه و کتابخانه) پاک می‌شه و پلنر به حالت اولیه برمی‌گرده. این کار برگشت‌پذیر نیست؛ قبل از انجام، از بخش پشتیبان‌گیری خروجی JSON بگیر.</div>
+      <button class="btn sm" id="resetDeviceBtn" type="button" style="background:#c0392b;color:#fff">↻ بازنشانی اطلاعات این دستگاه</button>
     </div>
     <div class="hint num" style="text-align:center">نسخه ۱٫۰</div>
       </div>
@@ -1160,7 +1145,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
       <label>ساعت یادآور (اختیاری)</label>
       <button class="btn ghost sm" type="button" data-act="hmTimeToggle">◷ انتخاب ساعت</button>
       <span id="hmTimeWrap" style="display:none;margin-inline-start:8px"><input id="hmTime" type="time"></span>
-      <div class="hint" style="margin-top:4px">همین ساعت روی گوشی خبرت می‌کنه</div>
+      <div class="hint" style="margin-top:4px">همین ساعت روی این تسک ذخیره می‌شه</div>
     </div>
     <div class="fld"><label>آیکون</label><div class="icongrid" id="hmIcons"></div></div>
     <div class="fld"><label>دسته</label>
@@ -1182,18 +1167,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
   </form>
 </div>
 
-<!-- ═══ مودال ثبت دوره ═══ -->
-<div class="overlay" id="periodModal">
-  <form class="modalcard" id="periodModalForm" style="width:min(420px,100%)">
-    <div class="mtitle"><span>ثبت دوره</span><button class="del" type="button" data-act="closeModal" data-m="periodModal">✕</button></div>
-    <div class="fld"><label>شروع آخرین دوره</label><input id="pdDate" type="date"></div>
-    <div class="fld"><label>طول چرخه (روز)</label><input id="pdCycle" type="number" min="20" max="45"></div>
-    <div style="display:flex;gap:8px">
-      <button class="btn" type="submit">ذخیره ✓</button>
-      <button class="btn ghost" type="button" data-act="closeModal" data-m="periodModal">انصراف</button>
-    </div>
-  </form>
-</div>
 
 <!-- ═══ مودال تأیید عمومی ═══ -->
 <div class="overlay" id="confirmModal" style="align-items:center">
@@ -1374,7 +1347,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
       <label>ساعت یادآور (اختیاری)</label>
       <button class="btn ghost sm" type="button" data-act="tmAlertToggle">◷ انتخاب ساعت</button>
       <span id="tmTimeWrap" style="display:none;margin-inline-start:8px"><input id="tmTime" type="time"></span>
-      <div class="hint" style="margin-top:4px">همین ساعت روی گوشی خبرت می‌کنه</div>
+      <div class="hint" style="margin-top:4px">همین ساعت روی این تسک ذخیره می‌شه</div>
     </div>
     <div class="fld"><label>XP</label><input id="tmXp" type="number" min="0" value="15"></div>
     <div style="display:flex;gap:8px;justify-content:flex-start">
@@ -1555,14 +1528,6 @@ const SEED={
     {id:'g3',t:'دوازده جلسه باشگاه',type:'ماهانه',cat:'sport',count:0,target:12,unit:'جلسه'},
     {id:'g4',t:'تموم کردن کتاب «عادت‌های اتمی»',type:'ماهانه',cat:'read',count:0,target:1,unit:''},
   ],
-  cards:[
-    {id:'c1',k:'آناتومی',q:'اقدامات عضله ذوزنقه (Trapezius)؟',a:'بالاکشیدن، پایین‌کشیدن و چرخاندن کتف؛ عصب: accessory (XI)',lv:'قرمز',last:TODAY},
-    {id:'c2',k:'آناتومی',q:'شاخه‌های آرک آئورت؟',a:'براکیوسفالیک راست، کاروتید مشترک چپ، سابکلاوین چپ',lv:'زرد',last:addDays(TODAY,-3)},
-    {id:'c3',k:'آناتومی',q:'شریان پولمونر چه ویژگی‌ای داره؟',a:'از بطن راست به شش‌ها؛ تنها شریانی که خون کم‌اکسیژن حمل می‌کنه',lv:'قرمز',last:addDays(TODAY,-2)},
-    {id:'c4',k:'فیزیولوژی',q:'ضربان‌ساز اصلی قلب کجاست؟',a:'گره سینوسی‌دهلیزی (SA) در دیواره دهلیز راست',lv:'سبز',last:addDays(TODAY,-10)},
-    {id:'c5',k:'بیوشیمی',q:'حاصل گلیکولیز چیه؟',a:'هر مولکول گلوکز → ۲ پیروات + ۲ ATP خالص؛ در سیتوپلاسم',lv:'زرد',last:addDays(TODAY,-6)},
-    {id:'c6',k:'میکروب‌شناسی',q:'باسیل گرم‌مثبت در رنگ‌آمیزی گرم چه رنگی می‌شه و چرا؟',a:'بنفش؛ دیواره‌ی ضخیم پپتیدوگلیکان رنگ کریستال ویولت رو نگه می‌داره',lv:'سبز',last:addDays(TODAY,-4)},
-  ],
   journal:[
     {id:'j1',date:addDays(TODAY,-1),type:'روزانه',tx:'امروز تمرکزم خیلی بهتر بود؛ تکنیک پومودورو واقعاً جواب می‌ده.',stars:4,sleep:'7:45',tags:['#تمرکز'],cats:['دانشگاه','کلاس‌ها']},
     {id:'j2',date:addDays(TODAY,-3),type:'روزانه',tx:'ایده: هفته‌ای یک روز فقط برای مرور بذارم.',stars:5,sleep:'6:45',tags:['#قافیه'],cats:['دانشگاه']},
@@ -1603,7 +1568,6 @@ const SEED={
     budgets:[],
     trend:[0,7800000,7800000,7800000,7400000],
   },
-  period:{last:addDays(TODAY,-6),cycle:28,remind:true},
   log:{},notes:{},habitsLog:{},restDays:{},todayMode:'full',habitCustom:[],weekJournal:{},monthJournal:{},goalWeeks:{},
   catsExtra:[],subsExtra:{},deletedSubs:{},streakCat:'study',
   settings:{deadlineRemind:true,hour:9,min:0,xpMode:'item'},
@@ -1625,6 +1589,9 @@ try{
     const y1=addDays(TODAY,-1);
     if(!S.log[y1]){S.log[y1]={awards:{'task:d1':30,'task:wk0-0':20},minutesByCat:{},taskSpent:{},taskCredit:{'wk0-0':0}};SEED_LOG_XP=50;}
   }
+  if('period' in S)delete S.period;
+  if('cards' in S)delete S.cards;
+  try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
 }catch(e){}
 
 function effCats(){
@@ -1814,9 +1781,9 @@ function renderAll(){
   const safe=f=>{try{f();}catch(e){console.error(e);}};
   safe(applyTheme);
   safe(renderTabs);safe(renderHeader);
-  safe(renderDash);safe(renderToday);safe(renderFlash);safe(renderWeek);safe(renderMonth);safe(renderGoals);
+  safe(renderDash);safe(renderToday);safe(renderWeek);safe(renderMonth);safe(renderGoals);
   safe(renderHabits);safe(renderRoad);safe(renderStats);safe(renderJournal);safe(renderHistory);
-  safe(renderFinance);safe(renderLibrary);safe(renderTable);safe(renderSettings);safe(renderPomo);safe(renderOrder);
+  safe(renderFinance);safe(renderLibrary);safe(renderTable);safe(renderSettings);safe(renderPomo);
 }
 function renderTabs(){
   $('#tabsBar').innerHTML=TABS.map(t=>`<button class="tab ${t.id===CUR?'on':''}" data-act="tab" data-id="${t.id}">${t.n}</button>`).join('');
@@ -2344,31 +2311,6 @@ function fillTaskFormSelects(){
   const pc=$('#pomoCatSel');if(pc){const v=pc.value||'study';pc.innerHTML=effCats().map(c=>`<option value="${c.id}">${c.n}</option>`).join('');pc.value=v;}
 }
 
-function renderFlash(){
-  const due=S.cards.filter(isDue);
-  const later=S.cards.filter(c=>!isDue(c));
-  $('#fcDueBar').innerHTML=`<b style="color:var(--ink)">${fa(due.length)} کارت</b> برای مرور امروز · ${fa(later.length)} کارت برای روزهای بعد — روی کارت بزن تا جواب بیاد`;
-  const cardHtml=c=>{
-    const nd=nextDate(c);
-    return `<div class="fc" data-fc="${c.id}">
-      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
-        <span class="chip ${c.lv==='قرمز'?'pri-hi':c.lv==='زرد'?'pri-md':'ok'}">${c.lv}</span>
-        <span class="chip cat">${c.k}</span>${isDue(c)?'<span class="chip urgent">موعد امروز</span>':''}
-        <button class="del" data-act="delCard" data-id="${c.id}">✕</button></div>
-      <div class="q">${c.q}</div>
-      <div class="a" style="display:none">${c.a}</div>
-      <div class="rate" style="display:none">
-        <button style="background:#e0526e" data-act="rate" data-id="${c.id}" data-lv="قرمز">قرمز · ۱ روز</button>
-        <button style="background:#e8a13c" data-act="rate" data-id="${c.id}" data-lv="زرد">زرد · ۳ روز</button>
-        <button style="background:#3ba770" data-act="rate" data-id="${c.id}" data-lv="سبز">سبز · ۷ روز</button>
-      </div>
-      <div class="hint" style="margin-top:8px">مرور بعدی: ${jd(nd)}</div></div>`;
-  };
-  $('#fcGrid').innerHTML=(due.map(cardHtml).join('')+later.map(cardHtml).join(''))||'<div class="empty">کارتی نیست — یه کارت اضافه کن</div>';
-  $('#cardCourse').innerHTML=COURSES.map(c=>`<option>${c}</option>`).join('');
-  const open=S.tasks.filter(t=>t.rep==='موقت'&&!t.done);
-  $('#taskListMini').innerHTML=open.length?'<div class="sec-t" style="font-size:14px">کارهای موقت باز</div>'+open.map(t=>`<div class="item"><div class="chk" data-act="task" data-id="${t.id}" data-d="${TODAY}">✔</div><div><div class="t">${t.t}</div><div class="sub2">${jd(t.date)}</div></div><div class="chips"><span class="chip cat">${t.sub||catOf(t.cat).n}</span></div></div>`).join(''):'';
-}
 
 function renderWeek(){
   const ws=weekStart(TODAY);
@@ -2450,37 +2392,8 @@ function renderMonth(){
     <div class="rowline"><span>روزهای فعال</span><b class="num">${fa(activeDays(mr.first,mr.last,d=>histEntry(d).totalMin>0))} / ${fa(mr.days.length)}</b></div>`;
   const monthly=S.goals.filter(g=>g.type==='ماهانه');
   $('#monthGoalsList').innerHTML=monthly.length?monthly.map(g=>`<div class="item"><div><div class="t">${g.t}</div><div class="sub2 num">${fa(g.count||0)} از ${fa(g.target||1)} ${g.unit||''}</div></div><div class="chips"><button class="btn ghost sm" data-act="goalCount" data-id="${g.id}" data-delta="-1">−</button><button class="btn sm" data-act="goalCount" data-id="${g.id}" data-delta="1">＋۱</button></div></div>`).join(''):'<div class="empty">هدفی برای این ماه نداری</div>';
-  renderPeriod(mr);
   const mj=S.monthJournal[mr.first]||'';
   if(document.activeElement!==$('#monthJournalText'))$('#monthJournalText').value=mj;
-}
-function renderPeriod(mr){
-  const p=S.period||{last:addDays(TODAY,-6),cycle:28,remind:true};
-  const next=addDays(p.last,+(p.cycle||28));
-  const daysLeft=Math.round((parseISO(next)-parseISO(TODAY))/864e5);
-  const prevs=[0,1,2].map(i=>addDays(p.last,-i*(+(p.cycle||28))));
-  $('#periodCard').innerHTML=`
-    <div class="sec-h"><span class="sec-t" style="margin:0;font-size:15px">سلامت بانوان</span><span class="hint">پریود ترکر</span></div>
-    <div style="margin-top:10px">
-      <div class="hint">دوره‌ی بعدی (تخمینی)</div>
-      <div style="font-size:19px;font-weight:900">${jd(next)} <span class="chip ${daysLeft<=3?'urgent':'soon'}">${daysLeft>=0?fa(daysLeft)+' روز دیگه':'گذشته'}</span></div>
-      <div class="rowline"><span>طول چرخه</span><b class="num">${fa(p.cycle)} روز</b></div>
-      ${prevs.map((d,i)=>`<div class="rowline"><span>${i===0?'آخرین دوره':''}</span><span class="num">${jd(d)}</span></div>`).join('')}
-      <div class="rowline"><span>یادآور قبل از دوره‌ی بعدی</span><input type="checkbox" id="periodRemind" ${p.remind?'checked':''}></div>
-      <form class="f" id="periodForm" style="border:none;padding:0;margin-top:8px">
-        <label class="hint">شروع آخرین دوره <input id="periodLast" type="date" value="${p.last}"></label>
-        <label class="hint">طول چرخه <input id="periodCycle" type="number" min="20" max="45" value="${p.cycle}" style="width:74px"></label>
-        <button class="btn sm" type="submit">ذخیره</button>
-      </form>
-    </div>`;
-  const pf=$('#periodForm');
-  if(pf)pf.onsubmit=e=>{
-    e.preventDefault();
-    S.period={last:$('#periodLast').value||TODAY,cycle:+$('#periodCycle').value||28,remind:$('#periodRemind').checked};
-    toast('ثبت شد');save();
-  };
-  const pr=$('#periodRemind');
-  if(pr)pr.onchange=()=>{if(!S.period)S.period={last:addDays(TODAY,-6),cycle:28,remind:true};S.period.remind=pr.checked;save();};
 }
 
 function goalCard(g){
@@ -3195,78 +3108,10 @@ function renderMonth(){
       <div class="chips"><button class="btn ghost sm" data-act="goalCount" data-id="${g.id}" data-delta="-1">−</button><button class="btn sm" data-act="goalCount" data-id="${g.id}" data-delta="1">＋۱</button></div>
     </div>`;
   }).join(''):'<div class="empty">هدفی برای این ماه نداری</div>';
-  renderPeriod(mr);
   const mj=S.monthJournal[mr.first]||'';
   if(document.activeElement!==$('#monthJournalText'))$('#monthJournalText').value=mj;
 }
-function renderPeriod(mr){
-  if(!S.period)S.period={last:addDays(TODAY,-6),cycle:28,remind:false,remindDays:0,hiddenStarts:[]};
-  const p=S.period;
-  const cycle=+(p.cycle||28);
-  const next=addDays(p.last,cycle);
-  const daysLeft=Math.round((parseISO(next)-parseISO(TODAY))/864e5);
-  const hidden=p.hiddenStarts||[];
-  const prevs=[0,1,2,3].map(i=>addDays(p.last,-i*cycle)).filter(d=>!hidden.includes(d));
-  const rd=p.remindDays!=null?p.remindDays:(p.remind?1:0);
-  const dropSvg='<svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><path d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 1 1-13 0C5.5 9.7 12 2.7 12 2.7z"/></svg>';
-  $('#periodCard').innerHTML=`
-    <div class="sec-h">
-      <span class="sec-t" style="margin:0;font-size:15px"><span style="color:#e5839f">${ic('flame')}</span> سلامت بانوان</span>
-      <button class="btn sm" data-act="periodAdd" style="background:#c94f78;color:#fff">＋ ثبت دوره</button>
-    </div>
-    <div class="periodhero" style="margin-top:12px">
-      <div class="dropwrap">${dropSvg}</div>
-      <div style="flex:1">
-        <div style="font-size:12px;opacity:.85">دوره‌ی بعدی (تخمینی)</div>
-        <div style="font-size:19px;font-weight:900" class="num">${jd(next)}</div>
-        <div style="font-size:12.5px">${daysLeft>=0?fa(daysLeft)+' روز دیگه':'گذشته'}</div>
-      </div>
-      <div style="text-align:center;background:rgba(255,255,255,.12);border-radius:14px;padding:10px 14px">
-        <div style="font-size:19px;font-weight:900" class="num">${fa(cycle)}</div>
-        <div style="font-size:11px">روز چرخه</div>
-      </div>
-    </div>
-    <div style="margin-top:10px">
-      ${prevs.map(d=>`<div class="item">
-        <span style="color:#e5839f">${ic('flame','sm')}</span>
-        <span class="num" style="font-weight:700">${jd(d)}</span>
-        <div class="chips">
-          <button class="iconbtn" data-act="periodEdit" data-d="${d}" title="ویرایش">✎</button>
-          <button class="iconbtn" data-act="periodDeletePast" data-d="${d}" title="حذف از لیست">✕</button>
-        </div>
-      </div>`).join('')}
-    </div>
-    <div class="rowline" style="margin-top:8px">
-      <span>${ic('bell','sm')} یادآور قبل از دوره‌ی بعدی</span>
-      <select id="periodRemindSel">
-        <option value="0" ${rd===0?'selected':''}>خاموش</option>
-        <option value="1" ${rd===1?'selected':''}>۱ روز قبل</option>
-        <option value="3" ${rd===3?'selected':''}>۳ روز قبل</option>
-      </select>
-    </div>
-    <div class="hint">برای ثبت دوره‌ی جدید روی «ثبت دوره» بزن؛ دوره‌های قبلی خودکار از روی چرخه حساب می‌شن.</div>`;
-}
-function openPeriodModal(dateStr){
-  $('#pdDate').value=dateStr||(S.period?S.period.last:TODAY);
-  $('#pdCycle').value=S.period?(S.period.cycle||28):28;
-  $('#periodModal').classList.add('open');
-}
-$('#periodModalForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  if(!S.period)S.period={remind:false,remindDays:0,hiddenStarts:[]};
-  S.period.last=$('#pdDate').value||TODAY;
-  S.period.cycle=+$('#pdCycle').value||28;
-  closeModalById('periodModal');
-  toast('دوره ثبت شد');
-  save();
-});
 document.addEventListener('change',e=>{
-  if(e.target.id==='periodRemindSel'){
-    if(!S.period)S.period={last:addDays(TODAY,-6),cycle:28,remind:false,remindDays:0,hiddenStarts:[]};
-    S.period.remindDays=+e.target.value;
-    S.period.remind=S.period.remindDays>0;
-    save();
-  }
   if(e.target.id==='monthSel'||e.target.id==='monthYearSel'){
     const cur=jparts(parseISO(TODAY));
     const y=+($('#monthYearSel').value||cur.y);
@@ -4582,7 +4427,6 @@ document.addEventListener('click',e=>{
     if(act==='gotoTab'){CUR=el.dataset.id;const hb=$('#heroResults');if(hb){hb.classList.remove('show');}renderAll();window.scrollTo({top:0,behavior:'smooth'});return;}
     if(act==='headThemes'){openThemesModal();return;}
     if(act==='headGuide'){startTour();return;}
-    if(act==='orderBtn'){CUR='order';renderAll();window.scrollTo({top:0,behavior:'smooth'});return;}
     if(act==='heroSearchBtn'){doHeroSearch($('#heroSearch').value);return;}
     if(act==='openCat'){openCatModal(el.dataset.id);return;}
     if(act==='catPrev'){UI.catOff=(UI.catOff||0)-1;renderCatModal();return;}
@@ -4690,12 +4534,6 @@ document.addEventListener('click',e=>{
       if(!cur&&d===TODAY)toast('+۱۰ XP');
       save();return;
     }
-    if(act==='rate'){
-      const c=S.cards.find(x=>x.id===el.dataset.id);
-      if(c){c.lv=el.dataset.lv;c.last=TODAY;award(TODAY,'card:'+c.id,5);toast('+۵ XP · مرور بعدی: '+jd(nextDate(c)));save();}
-      return;
-    }
-    if(act==='delCard'){S.cards=S.cards.filter(x=>x.id!==el.dataset.id);save();return;}
     if(act==='goalCount'){
       const g=S.goals.find(x=>x.id===el.dataset.id);
       if(g){g.count=Math.max(0,Math.min(g.target||1,(g.count||0)+(+el.dataset.delta)));if(g.count>=(g.target||1))toast('هدف ماهانه کامل شد');save();}
@@ -4768,19 +4606,6 @@ document.addEventListener('click',e=>{
     }
     if(act==='theme'){S.theme=el.dataset.id;save();return;}
     if(act==='themePrev'){applyThemeFor(el.dataset.id);renderThemesGrid(el.dataset.id);return;}
-    if(act==='ordSeg'){ordInit();UI.order[el.dataset.k]=el.dataset.v;renderOrder();return;}
-    if(act==='ordTheme'){ordInit();UI.order.theme=el.dataset.id;renderOrder();return;}
-    if(act==='ordSec'){ordInit();const id=el.dataset.id;if(UI.order.secsOff[id])delete UI.order.secsOff[id];else UI.order.secsOff[id]=1;renderOrder();return;}
-    if(act==='ordGrp'){ordInit();const g=el.dataset.g;if(UI.order.grpOpen[g])delete UI.order.grpOpen[g];else UI.order.grpOpen[g]=1;renderOrder();return;}
-    if(act==='ordAddon'){ordInit();const n=el.dataset.n;let it=null;ORDER_ADDONS.forEach(g=>g.items.forEach(x=>{if(x[0]===n)it=x;}));if(it&&ordAddonSoon(it)){toast('این افزونه هنوز آماده نشده');return;}if(UI.order.addons[n])delete UI.order.addons[n];else{UI.order.addons[n]=1;if(n==='ورزش')delete UI.order.addons['تمرین باشگاه بدنسازی (ست، تکرار، وزنه)'];if(n==='تمرین باشگاه بدنسازی (ست، تکرار، وزنه)')delete UI.order.addons['ورزش'];}renderOrder();return;}
-    if(act==='ordCatAdd'){ordInit();UI.order.cats.push({n:'',chart:true,subs:['']});renderOrder();return;}
-    if(act==='ordCatDel'){ordInit();UI.order.cats.splice(+el.dataset.i,1);renderOrder();return;}
-    if(act==='ordSubAdd'){ordInit();UI.order.cats[+el.dataset.i].subs.push('');renderOrder();return;}
-    if(act==='ordSubDel'){ordInit();UI.order.cats[+el.dataset.i].subs.splice(+el.dataset.j,1);renderOrder();return;}
-    if(act==='ordCatChart'){ordInit();const cc=UI.order.cats[+el.dataset.i];cc.chart=!cc.chart;renderOrder();return;}
-    if(act==='ordAgree'){ordInit();UI.order.agree=!UI.order.agree;renderOrder();return;}
-    if(act==='ordCopy'){ordCopyText(UI.order.placedText||ordBuildText());return;}
-    if(act==='ordSubmit'){ordInit();const O=UI.order;const mobEl=document.getElementById('ordMobile');const mob=(mobEl?mobEl.value:O.mobile||'').trim();if(!mob){toast('شماره موبایل رو وارد کن');return;}if(!O.agree){toast('قوانین رو بپذیر تا سفارشت ثبت بشه');return;}O.placedText=ordBuildText();O.placed=true;ordCopyText(O.placedText);renderOrder();window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});return;}
     if(act==='delSub'){
       const c=el.dataset.c,s=el.dataset.s;
       if(!confirm('زیرشاخه‌ی «'+s+'» حذف بشه؟'))return;
@@ -4943,14 +4768,6 @@ document.addEventListener('click',e=>{
     if(act==='hmPerDay'){UI.habitModalPerDay=el.dataset.v;renderHabitPerDaySeg();return;}
     if(act==='hmTimeToggle'){const w=$('#hmTimeWrap');w.style.display=w.style.display==='none'?'inline':'none';return;}
     if(act==='trendDay'){toast(jd(el.dataset.d)+' — '+fa(el.dataset.p)+'٪');return;}
-    if(act==='periodAdd'){openPeriodModal(TODAY);return;}
-    if(act==='periodEdit'){openPeriodModal(el.dataset.d);return;}
-    if(act==='periodDeletePast'){
-      if(!S.period)S.period={last:addDays(TODAY,-6),cycle:28,remind:false,remindDays:0,hiddenStarts:[]};
-      if(!S.period.hiddenStarts)S.period.hiddenStarts=[];
-      S.period.hiddenStarts.push(el.dataset.d);
-      save();return;
-    }
 
     if(act==='libTypeFilter'){UI.libType=el.dataset.f;renderLibrary();return;}
     if(act==='libAddOpen'){openLibModal(null);return;}
@@ -5166,13 +4983,6 @@ document.addEventListener('click',e=>{
       return;
     }
     if(act==='tourSkip'){endTour();return;}
-    if(act==='faqToggle'){
-      if(!UI.faqOpen)UI.faqOpen=[];
-      const i=+el.dataset.i;
-      if(UI.faqOpen.includes(i))UI.faqOpen=UI.faqOpen.filter(x=>x!==i);
-      else UI.faqOpen.push(i);
-      renderFaq();return;
-    }
   }
 const pm=e.target.closest('[data-pmode]');
   if(pm){
@@ -5216,13 +5026,6 @@ $('#remForm2').addEventListener('submit',e=>{
   S.reminders.push({id:'r'+Date.now(),t,date:$('#remDate2').value||null,done:false});
   $('#remText2').value='';$('#remDate2').value='';
   toast('یادم باشه ثبت شد');save();
-});
-$('#cardForm')?.addEventListener('submit',e=>{
-  e.preventDefault();
-  const q=$('#cardQ').value.trim();if(!q)return;
-  S.cards.push({id:'c'+Date.now(),k:$('#cardCourse').value,q,a:$('#cardA').value.trim(),lv:'قرمز',last:null});
-  $('#cardQ').value='';$('#cardA').value='';
-  toast('کارت اضافه شد');save();
 });
 $('#goalForm')?.addEventListener('submit',e=>{
   e.preventDefault();
@@ -5312,7 +5115,7 @@ $('#importFile').addEventListener('change',e=>{
   rd.readAsText(f);
 });
 $('#resetDeviceBtn').addEventListener('click',()=>{
-  if(confirm('داده‌های این دستگاه پاک بشه و پلنر از اول ساخته بشه؟')){
+  if(confirm('همه‌ی اطلاعات این دستگاه حذف می‌شه و قابل برگشت نیست. اگر خروجی JSON نگرفتی، کنسل کن و اول پشتیبان بگیر. مطمئنی؟')){
     localStorage.removeItem(KEY);location.reload();
   }
 });
@@ -5338,7 +5141,6 @@ $('#pomoReset').addEventListener('click',()=>{
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener&&window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>renderAll());
 
 /* ── تنظیمات + تم‌ها + همه‌ی تب‌ها + تور راهنما + FAQ + حذف تب فلش‌کارت ── */
-function renderFlash(){}
 function effCats(){
   const ovs=S.catOverrides||{};
   const cats=BASE_CATS.map(c=>{
@@ -5427,31 +5229,8 @@ function renderSettings(){
   const nm=$('#ntMin');if(nm&&!nm.options.length){for(let i=0;i<60;i++){const o=document.createElement('option');o.value=i;o.textContent=fa(String(i).padStart(2,'0'));nm.appendChild(o);}}if(nm&&document.activeElement!==nm)nm.value=S.settings.min;
   const xm=$('#xpModeSel');if(xm&&document.activeElement!==xm)xm.value=['item','simple','full'].includes(S.settings.xpMode)?S.settings.xpMode:'item';
   const bs=$('#backupState');if(bs)bs.textContent=S.backupAt?('آخرین پشتیبان: '+jd(S.backupAt)):'هنوز بکاپی نگرفتی';
-  renderFaq();
 }
 /* FAQ */
-const FAQ_ITEMS=[
-  ['آیا این پلن خارج از ایران هم کار می‌کنه؟','بله، شما می‌تونین از داخل و خارج ایران از این پلن استفاده کنین؛ چون همه‌چی روی مرورگر و دستگاه خودت ذخیره می‌شه.'],
-  ['می‌خوام این پلن رو روی گوشی، تبلت و لپ‌تاپ داشته باشم؟','بله، روی همه‌ی دستگاه‌ها با مرورگر باز می‌شه. برای جابه‌جایی داده بین دستگاه‌ها از تنظیمات، خروجی JSON بگیر و توی دستگاه بعدی بازگردانی کن.'],
-  ['این پلنر اپلیکیشنه، سایت یا فایل PDF و گوگل شیت؟','یه فایل HTML تک‌فایله که مستقیم توی مرورگر اجرا می‌شه؛ نه نصبی لازم داره، نه اکانت، نه اینترنت.'],
-  ['آیا برای استفاده از پلن به فیلترشکن نیاز دارم؟','نه. همه‌چی آفلاینه و روی دستگاه خودته.'],
-  ['تقویم این پلن فارسیه؟','بله، تقویم اصلی شمسیه و تاریخ میلادی هر روز هم کنارش نشون داده می‌شه.'],
-  ['این پلن پایه شامل چه بخش‌هایی می‌شه؟','داشبورد، امروز، هفته، ماه، اهداف، عادت‌ها، کتابخانه، نقشه راه، برنامه‌ی هفتگی، دفترچه، تاریخچه، مالی، آمار و تنظیمات.'],
-  ['قیمت این پلن پایه و افزونه‌ها چقدره؟','قیمت پلن پایه ۱,۸۰۰,۰۰۰ تومانه و هر افزونه ۱۱۰,۰۰۰ تومانه؛ پرداخت یک‌باره‌ست و برای همیشه مال توئه.'],
-  ['اگر بعد از دریافت پلن بخوام تغییری بدم، امکانش هست؟','بله، همه‌چیز قابل شخصی‌سازیه؛ دسته‌ها، عادت‌ها، تم‌ها و ساعت‌ها رو هر وقت خواستی عوض کن.'],
-  ['داده‌هام کجا ذخیره می‌شه و اگه پاک بشه چی؟','فقط روی مرورگر همین دستگاه (localStorage). برای امنیت، از بخش پشتیبان‌گیری مرتب خروجی JSON بگیر.'],
-  ['می‌تونم دسته‌بندی‌های خودم رو اضافه کنم؟','بله، از تنظیمات می‌تونی دسته‌ی تازه بسازی، زیرمجموعه تعریف کنی، رنگ و آیکونش رو انتخاب کنی یا دسته‌های فعلی رو ویرایش و حذف کنی.'],
-  ['یادآورها چطور کار می‌کنن؟','برای هر کار و عادت می‌تونی ساعت یادآور بذاری؛ ددلاین هدف‌ها هم یه روز قبل و خود روز یادآوری می‌شن.'],
-  ['چطور شروع کنم؟','از تب «امروز» شروع کن: کارهات رو بنویس، تیک بزن و شب «روز رو ببند» رو بزن تا آمار و استریکت گم نشه.'],
-];
-function renderFaq(){
-  const w=$('#faqList');if(!w)return;
-  if(!UI.faqOpen)UI.faqOpen=[0];
-  w.innerHTML=FAQ_ITEMS.map((f,i)=>`<div class="faqitem ${UI.faqOpen.includes(i)?'open':''}">
-    <button class="faqq" data-act="faqToggle" data-i="${i}"><span class="num hint" style="font-size:11px">${fa(i+1)}.</span><span style="flex:1">${f[0]}</span><span>${UI.faqOpen.includes(i)?'▴':'＋'}</span></button>
-    <div class="faqa">${f[1]}</div>
-  </div>`).join('');
-}
 /* مودال دسته‌بندی تنظیمات */
 let CMEDIT={kind:'new',id:null,cat:null,sub:null,color:'#3ba770',icon:'🎓'};
 function renderCmColors(){
@@ -5562,241 +5341,6 @@ function openAllTabsModal(){
   const s=$('#allTabsSearch');if(s)s.value='';
   renderAllTabsGrid();
   $('#allTabsModal').classList.add('open');
-}
-/* ═══ سفارش پلنر ═══ */
-const ORDER_SECS=[
-  {g:'امروز',items:[
-    {id:'today',n:'امروز',d:'صفحه‌ی اصلی پلنر: کارهای روز، ثبت ساعت هر کار و تیک عادت‌ها',alw:1},
-    {id:'week',n:'هفته',d:'برنامه‌ریزی هفتگی کارها'},
-    {id:'month',n:'ماه',d:'تقویم ماهانه با خلاصه‌ی هر روز'},
-    {id:'table',n:'برنامه هفتگی',d:'جدول ثابت ساعت‌های هفته'}]},
-  {g:'اهداف و روتین',items:[
-    {id:'goals',n:'اهداف',d:'هدف‌های بلندمدت با مرحله و ددلاین'},
-    {id:'habits',n:'عادت‌ها',d:'تیک زدن روتین‌های روزانه'},
-    {id:'road',n:'مسیر',d:'فازبندی یه مسیر بلند'}]},
-  {g:'آمار و دفترچه',items:[
-    {id:'stats',n:'آمار پیشرفته',d:'نمودار ساعت هر دسته و تفکیکش'},
-    {id:'journal',n:'دفترچه',d:'یادداشت روزانه، ژورنال هفته و جمع‌بندی ماه، همه یک‌جا'},
-    {id:'history',n:'تاریخچه',d:'مرور روزهای گذشته'}]},
-  {g:'سلامت',items:[{id:'period',n:'پریود ترکر',d:'برای ثبت دوران قاعدگی خانم‌ها'}]},
-  {g:'زندگی',items:[
-    {id:'finance',n:'مالی',d:'درآمد و خرج، حساب، بودجه، قرض'},
-    {id:'library',n:'کتابخانه',d:'کتاب، پادکست، فیلم و سریال'}]},
-];
-const ORDER_ADDONS=[
-  {g:'بدن و سلامت',items:[
-    ['کالری شماری','برای ثبت کالری وعده‌های هر روز'],
-    ['ردیاب آب','برای ثبت لیوان‌های آبی که هر روز می‌خوری'],
-    ['ورزش','برای ثبت ورزش هر روز، دقیقه‌هاش و کالری‌ای که سوزوندی — یا این، یا «تمرین باشگاه بدنسازی (ست، تکرار، وزنه)»','pair'],
-    ['تمرین باشگاه بدنسازی (ست، تکرار، وزنه)','مخصوص باشگاهی‌ها برای ثبت حرکت‌ها، ست، تکرار و وزنه‌ی هر جلسه — یا این، یا «ورزش»','pair'],
-    ['وزن و سایز','برای ثبت وزن و سایزهای بدنت و دیدن نمودار تغییراتشون'],
-    ['الگوی خواب','برای ثبت ساعت خواب هر شب و دیدن نظم خوابت'],
-    ['قرص','برای برنامه‌ی قرص‌ها، ساعت هر نوبت و تیک زدن وقتی خوردی']]},
-  {g:'درس و یادگیری',badge:'جدید',items:[
-    ['دانشگاه','برای مدیریت پروژه‌ها و امتحانات دانشگاهت','','محبوب بین دانشجوها'],
-    ['افزونه‌ی دوره‌های آموزشی','برای مدیریت دوره‌های مختلفی که می‌بینی'],
-    ['جعبه لایتنر کارتی','برای مرور لغات و مباحث درس‌ها'],
-    ['جعبه لایتنر مرور','واسه اینکه مرورهای فاصله‌دارت رو ثبت کنی'],
-    ['هدف هفتگی مطالعه و صفحه‌های مطالعه','برای ثبت صفحه‌هایی که هر روز می‌خونی و هدف هفتگی ساعت و صفحه‌ی مطالعه'],
-    ['تایم بلاکینگ','برنامه‌ی ساعت‌به‌ساعت روزت رو بلوک‌بندی کن','','محبوب آدم‌های پرمشغله'],
-    ['اپلای','برای پیگیری اپلای دانشگاه‌ها: مدارک، ددلاین، بورسیه، استاد و وضعیت هر درخواست'],
-    ['آزمون دستیاری','مخصوص پزشک‌هایی که برای امتحان تخصص آماده می‌شن',800000,'تخصصی'],
-    ['زبان','برای یادگیری زبان یا آمادگی آزمون‌هایی مثل آیلتس: لغت، مهارت‌ها، تمرین روزانه و پیشرفت',1000000,'تخصصی · جدید'],
-    ['کنکور','برای داوطلب‌های کنکور: برنامه‌ی درس‌ها، ساعت مطالعه، آزمون‌ها و درصدها',1000000,'تخصصی · جدید']]},
-  {g:'کار و پروژه',items:[
-    ['کارها و واگذاری','برای جدا کردن کارهای خودت از کارهایی که به بقیه سپردی و پیگیریشون'],
-    ['مدیریت پروژه‌ی ساده','برای مشاهده‌ی وضعیت‌های انجام هر پروژه'],
-    ['قراردادها','مخصوص فریلنسرها برای مدیریت قراردادها، پرداختی‌ها و وضعیت کار با هر کارفرما'],
-    ['شیفت','مخصوص پزشکان و پرستاران برای مدیریت شیفت‌های ماهانه'],
-    ['نوبت‌دهی','برای کارهای خدماتی مثل ناخن یا مژه یا مریض‌های مطب و مدیریت نوبت‌ها'],
-    ['شاگردها','مخصوص معلمان زبان، ساز و … که شاگرد خصوصی دارند برای مدیریت جلسات و هزینه‌ی پرداخت‌شده'],
-    ['کلاینت‌ها','مخصوص مشاورهای روانشناس، یا مشاوران کسب‌وکار یا مشاورین تحصیلی برای ثبت جلسه‌های هر کلاینت روی تقویم و پرداخت‌هاش'],
-    ['وکالت','مخصوص وکیل‌ها برای مدیریت تمام موکل‌ها',800000,'تخصصی'],
-    ['تولید محتوا','مخصوص تولیدکننده‌های محتوا برای مدیریت ایده‌ها، مراحل تولید، تقویم انتشار و نتیجه‌ی هر محتوا',1000000,'تخصصی · به‌زودی'],
-    ['نسخه‌ها و بیمه','مخصوص داروخانه‌ها برای ثبت نسخه‌هایی که به هر بیمه تحویل دادی، واریزهای بیمه، کسورات و مانده‌ی هر بیمه',0,'تخصصی · به‌زودی']]},
-  {g:'مالی پیشرفته',items:[
-    ['پس‌انداز','برای خرید یک وسیله‌ی بزرگ‌تر پس‌انداز کن'],
-    ['اقساط','قسط کلی، قسط ماهانه و تاریخ پرداخت رو مدیریت کن'],
-    ['چک‌ها','چک‌های داده‌شده و دریافت‌شده و تاریخ‌هاش رو مدیریت کن'],
-    ['خواسته‌ها و نیازها','فرق هست بین چیزی که واقعاً می‌خوای بخری و چیزی که فقط هوسش رو کردی'],
-    ['فروش دوره‌ی آموزشی','مخصوص مدرسانی که دوره‌ی آموزشی می‌فروشند، برای تعداد و میزان فروش کل'],
-    ['ترید','برای تریدرها: ژورنال معاملات، دلیل ورود، سود و زیان و نتیجه‌ی هر معامله',0,'تخصصی · به‌زودی']]},
-  {g:'خانه و سبک زندگی',items:[
-    ['خانه‌داری','برنامه‌ی نظافت و کارهای خونه، با لیست خرید هفتگی'],
-    ['آشپزخانه','منوی غذای هفته (صبحانه، ناهار، شام)، و یخچال و فریزر با تاریخ خرید و انقضا؛ هر چی داره خراب می‌شه میاد بالا'],
-    ['ماشین','هزینه‌های ماشین، بیمه، بنزین و تعویض روغن؛ نزدیک تمدید بیمه یا سرویس، توی پلنر علامت می‌خوره'],
-    ['سرویس‌های دوره‌ای','سرویس‌های ماشین، موتور و وسایل خونه، مثل تعویض روغن یا سرویس کولر؛ نزدیک موعدشون یادآوری می‌گیری'],
-    ['سفرها','سفرهای پیش رو و گذشته، با لیست وسایل و یادداشت هر سفر'],
-    ['حیوان خانگی (Pet)','کارهای روزانه، هفتگی و ماهانه‌ی گربه یا سگ، وزنش و یادداشت‌های دامپزشکی مثل واکسن‌ها']]},
-  {g:'ذهن و معنویت',items:[
-    ['مود ترکر','برای ثبت حس و حال هر روزت و دیدنش روی تقویم ماه'],
-    ['شکرگزاری','برای نوشتن چیزهایی که هر روز بابتشون شکرگزاری'],
-    ['تخلیه ذهن','ایده‌ها، فکرهای مزاحم و کارهای ناگهانی رو بنویس، بعد دسته‌بندی و مدیریتشون کن'],
-    ['خاطرات','تقویم خاطره‌ها: برای هر روز یه یادداشت و چند عکس'],
-    ['ویژن برد','برای چیدن آرزوها و خواسته‌هات با عکس، کنار هدف‌های پلنرت'],
-    ['نماز','ثبت نمازهای خونده‌شده و نمازهایی که سر وقت خوندی، روز به روز'],
-    ['دعا و نیایش','برای نگه داشتن دعاهایی که هر ماه می‌خونی، با متن و لینکشون'],
-    ['حفظ قرآن','از جزء و سوره تا آیه: پیشرفت حفظ و مرور هر سوره برای تثبیت محفوظات']]},
-];
-const ORDER_FAQ=[
-  ['آیا پلن خارج از ایران هم کار می‌کنه؟','بله، شما می‌تونین از داخل و خارج ایران از پلن استفاده کنین.'],
-  ['می‌تونم پلن رو روی گوشی، تبلت و لپ‌تاپم داشته باشم؟','بله، پلن روی دستگاه‌های مختلف قابل استفاده‌ست و اطلاعاتتون بین دستگاه‌ها سینک می‌شه؛ یعنی هر تغییری که ایجاد کنین، روی دستگاه‌های دیگه هم قابل مشاهده‌ست.'],
-  ['پلن اپلیکیشنه، سایته یا فایل PDF و گوگل شیت؟','پلن یاسی پلن یک سیستم اختصاصی و تحت وبه که از طریق سایت تخصصی خودمون در اختیارتون قرار می‌گیره. بعد از ثبت سفارش، نام کاربری و رمز عبورتون رو دریافت می‌کنین و می‌تونین از پلنتون استفاده کنین.'],
-  ['آیا برای استفاده از پلن به فیلترشکن نیاز دارم؟','خیر، نیازی به فیلترشکن ندارین. پلن روی اینترنت ملی هم قابل دسترسه و حتی در صورت قطع اینترنت بین‌الملل، دسترسی‌تون بهش قطع نمی‌شه.'],
-  ['تقویم پلن فارسیه؟','بله، پلن دارای تقویم شمسیه تا بتونین برنامه‌ریزی‌هاتون رو مطابق تقویم فارسی انجام بدین.'],
-  ['پلن پایه شامل چه بخش‌هاییه؟','پلن پایه شامل این بخش‌هاست:\n• برنامه‌ریزی روزانه، هفتگی و ماهانه\n• هدف‌گذاری و پیگیری پیشرفت اهداف\n• مدیریت عادت‌ها\n• کتابخانه و مدیریت فیلم و سریال\n• مدیریت مالی\n• ژورنال‌نویسی\n\nعلاوه بر این بخش‌ها، می‌تونین متناسب با نیازتون تب‌های اختصاصی دیگه‌ای هم به پلنتون اضافه کنین.'],
-  ['قیمت پلن پایه و افزونه‌ها چقدره؟','قیمت پلن پایه ۱ میلیون و ۸۰۰ هزار تومنه. هر افزونه (هر تب اضافه) ۱۱۰ هزار تومان به مبلغ پلن اضافه می‌کنه و توی فرم سفارش، قیمت با هر انتخاب همون لحظه حساب می‌شه. بخش‌های تخصصی قیمت خودشون رو دارن: «آزمون دستیاری» و «وکالت» هرکدوم ۸۰۰ هزار تومن، «زبان» و «کنکور» هرکدوم ۱ میلیون تومن.'],
-  ['اگر بعد از دریافت پلن بخوام تغییرش بدم، امکانش هست؟','بله! بعد از دریافت پلن هم می‌تونین درخواست شخصی‌سازی و ویرایش بدین. هزینه‌ی ویرایش هر تب ۱۱۰ هزار تومانه. تغییر رنگ پلن و حذف یه تب رایگانه.'],
-  ['آیا اطلاعات شخصی من امن می‌مونه؟','اطلاعات پلنتون روی سرورهای اختصاصی ذخیره می‌شه و از طریق حساب کاربری خودتون بهش دسترسی دارین. ما برای حفظ امنیت اطلاعاتتون اهمیت قائلیم.'],
-];
-const ordEsc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const ordMoney=n=>n.toLocaleString('fa-IR');
-function ordInit(){if(UI.order)return;UI.order={name:'',motto:'',lang:'فارسی',cal:'شمسی',theme:'cappuccino',cats:[{n:'',chart:true,subs:['']}],secsOff:{table:1,road:1,history:1,period:1,finance:1,library:1},addons:{},grpOpen:{0:1},mobile:'',tg:'',ref:'',agree:false,placed:false,placedText:''};}
-function ordAddonPrice(it){return typeof it[2]==='number'?it[2]:110000;}
-function ordAddonSoon(it){return !!(it[3]&&it[3].includes('به‌زودی'));}
-function ordAddonCount(){ordInit();let n=0;ORDER_ADDONS.forEach(g=>g.items.forEach(it=>{if(UI.order.addons[it[0]]&&!ordAddonSoon(it))n++;}));return n;}
-function ordTotal(){ordInit();let t=1800000;ORDER_ADDONS.forEach(g=>g.items.forEach(it=>{if(UI.order.addons[it[0]]&&!ordAddonSoon(it))t+=ordAddonPrice(it);}));return t;}
-function ordSecsFlat(){const out=[];ORDER_SECS.forEach(g=>g.items.forEach(it=>out.push(it)));return out;}
-function renderOrder(){
-  ordInit();const O=UI.order;const wrap=$('#orderWrap');if(!wrap)return;
-  {const gv=id=>{const e=document.getElementById(id);return e?e.value:null;};
-   if(gv('ordName')!==null){O.name=gv('ordName');O.motto=gv('ordMotto');O.mobile=gv('ordMobile');O.tg=gv('ordTg');O.ref=gv('ordRef');
-     document.querySelectorAll('.ordcatrow').forEach((row,i)=>{if(O.cats[i]){const n=row.querySelector('.ordcatn');if(n)O.cats[i].n=n.value;const sb=[...row.querySelectorAll('.ordsubn')].map(x=>x.value);if(sb.length)O.cats[i].subs=sb;}});}}
-  const total=ordTotal();const addonCount=ordAddonCount();
-  const stn=n=>`<span class="num" style="background:var(--accent);color:var(--accent-ink,#fff);border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;margin-inline-end:6px">${fa(n)}</span>`;
-  const soc=`<a class="btn ghost sm" href="https://t.me/costumizedplanners" target="_blank" rel="noopener">نمونه‌ی بخش‌های اضافه <b>@costumizedplanners</b></a> <a class="btn ghost sm" href="https://t.me/yasi_plann" target="_blank" rel="noopener">پشتیبانی <b>@yasi_plann</b></a> <a class="btn ghost sm" href="https://t.me/yasiplannadmin" target="_blank" rel="noopener">پشتیبانی <b>@yasiplannadmin</b></a> <a class="btn ghost sm" href="https://www.instagram.com/yasiplann/" target="_blank" rel="noopener">اینستاگرام <b>@yasiplann</b></a>`;
-  const seg=(k,opts)=>`<div class="segwrap">${opts.map(o=>`<button class="segbtn ${O[k]===o?'sel':''}" data-act="ordSeg" data-k="${k}" data-v="${o}">${o}</button>`).join('')}</div>`;
-  const themeChips=THEMES.map(t=>`<button class="themechip ${O.theme===t.id?'on':''}" data-act="ordTheme" data-id="${t.id}"><span class="sw" style="background:linear-gradient(135deg,${t.c} 50%,${t.c2||t.c} 50%)"></span>${t.n}${t.pop?'<span class="popbdg">پرطرفدار</span>':''}</button>`).join('');
-  const catRows=O.cats.map((c,i)=>`
-    <div class="ordcatrow" style="border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:9px">
-      <div style="display:flex;gap:7px;align-items:center">
-        <input class="ordcatn" style="flex:1" placeholder="نام دسته (مثلاً: درس)" value="${ordEsc(c.n)}" onchange="UI.order.cats[${i}].n=this.value">
-        <button class="iconbtn ${c.chart?'charton':''}" data-act="ordCatChart" data-i="${i}" title="نمودار ساعت">📊</button>
-        <button class="iconbtn" data-act="ordSubAdd" data-i="${i}" title="افزودن زیرشاخه">＋</button>
-        ${O.cats.length>1?`<button class="iconbtn catdelbtn" data-act="ordCatDel" data-i="${i}" title="حذف دسته"><span class="ic">${IC.trash}</span></button>`:''}
-      </div>
-      <div class="hint" style="margin-top:4px">ساعت روی زیرشاخه‌ها ثبت می‌شه و جمعشون زیر دسته‌ی اصلی میاد.</div>
-      ${c.subs.map((sb,j)=>`<div style="display:flex;gap:7px;align-items:center;margin:6px 0 0 0;padding-inline-start:22px"><input class="ordsubn" style="flex:1" placeholder="زیرشاخه" value="${ordEsc(sb)}" onchange="UI.order.cats[${i}].subs[${j}]=this.value">${c.subs.length>1?`<button class="iconbtn" data-act="ordSubDel" data-i="${i}" data-j="${j}" title="حذف زیرشاخه" style="color:#e0526e">✕</button>`:''}</div>`).join('')}
-    </div>`).join('');
-  const secGroups=ORDER_SECS.map(g=>`
-    <div style="margin-top:12px"><div style="font-weight:900;font-size:13px;margin-bottom:2px">${g.g}</div>
-    ${g.items.map(it=>{const off=O.secsOff[it.id]&&!it.alw;return `<div class="addonrow ${off?'':'sel'}" ${it.alw?'':`data-act="ordSec" data-id="${it.id}" style="cursor:pointer"`}>
-      <span style="font-size:17px">${off?'☐':'☑'}</span>
-      <span style="flex:1"><b>${it.n}</b>${it.alw?' <span class="popbdg">همیشه</span>':''}<div class="hint">${it.d}</div></span></div>`;}).join('')}
-    </div>`).join('');
-  const addonGroups=ORDER_ADDONS.map((g,gi)=>{const open=O.grpOpen[gi];const picked=g.items.filter(it=>O.addons[it[0]]).length;return `
-    <div style="margin-top:10px;border:1px solid var(--line);border-radius:14px;overflow:hidden">
-      <div class="ordacc-h" data-act="ordGrp" data-g="${gi}" style="cursor:pointer;display:flex;gap:8px;align-items:center;padding:11px 13px;background:var(--soft)">
-        <b style="flex:1">${g.g}</b>${g.badge?`<span class="popbdg">${g.badge}</span>`:''}${picked?`<span class="chip num">${fa(picked)} انتخاب شده</span>`:''}<span>${open?'▴':'⌄'}</span>
-      </div>
-      ${open?`<div style="padding:2px 12px 12px">${g.items.map(it=>{const soon=ordAddonSoon(it);const on=!!O.addons[it[0]];const pr=ordAddonPrice(it);return `<div class="addonrow ${on?'sel':''}" data-act="ordAddon" data-n="${ordEsc(it[0])}" style="cursor:pointer;${soon?'opacity:.55':''}">
-        <span style="font-size:17px">${on?'☑':'☐'}</span>
-        <span style="flex:1"><b>${it[0]}</b>${it[3]?` <span class="popbdg">${it[3]}</span>`:''}${pr>0&&typeof it[2]==='number'?` <span class="hint num">· ${ordMoney(pr)} تومان</span>`:''}<div class="hint">${it[1]}</div></span></div>`;}).join('')}</div>`:''}
-    </div>`;}).join('');
-  wrap.innerHTML=`
-<div class="card">
-  <div class="sec-t" style="font-size:17px">سفارش پلنر خودت</div>
-  <p class="hint" style="color:var(--ink);font-size:13px;line-height:1.9;margin-top:4px">فرم سفارش همین‌جاست. پرش کن و «ارسال سفارش» رو بزن؛ متن سفارشت کپی می‌شه و فقط کافیه توی تلگرام برامون بفرستی.</p>
-  <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px">${soc}</div>
-</div>
-<div class="card">
-  <div class="sec-t" style="font-size:16px">فرم سفارش پلنر یاسی‌پلن</div>
-  <div class="sec-t" style="margin-top:16px">${stn(1)}مشخصات پلنر</div>
-  <div class="hint">اسم پلنر و جمله‌ای که بالای صفحه می‌شینن، و زبان پلنر.</div>
-  <div class="fld"><label>اسم پلنر</label><input id="ordName" placeholder="زیر جمله‌ی انگیزشی میاد" value="${ordEsc(O.name)}" onchange="UI.order.name=this.value"></div>
-  <div class="fld"><label>جمله‌ی انگیزشی</label><input id="ordMotto" placeholder="اختیاری · بالای صفحه با خط درشت میاد" value="${ordEsc(O.motto)}" onchange="UI.order.motto=this.value"></div>
-  <div class="fld"><label>زبان پلنر</label>${seg('lang',['فارسی','انگلیسی'])}</div>
-  <div class="fld"><label>تقویم</label>${seg('cal',['شمسی','میلادی','هر دو'])}</div>
-  <div class="sec-t" style="margin-top:20px">${stn(2)}رنگ پلنر</div>
-  <div class="hint">رنگ کلی پلنر. همه‌ی این رنگ‌ها رو می‌تونی توی <a href="https://yasiplann.ir/demo/" target="_blank" rel="noopener">دمو</a> روی پلنر امتحان کنی.</div>
-  <div class="fld"><label>تم رنگی</label><div style="display:flex;flex-wrap:wrap;gap:7px">${themeChips}</div></div>
-  <div class="sec-t" style="margin-top:20px">${stn(3)}دسته‌بندی‌ها <span class="hint">اختیاری</span></div>
-  <div class="hint" style="line-height:1.9">اینجا ابعاد مختلف زندگیت رو وارد می‌کنی.<br>مثل کار، مطالعه، ورزش؛ برای هر کدوم می‌تونی وقت ثبت کنی.<br>اگه پرش نکنی هم اشکالی نداره؛ بعداً توی پلنرت می‌تونی اضافه‌شون کنی.<br>دکمه‌ی 📊 یعنی برای اون دسته نمودار ساعت داشته باشی. اگه دسته‌ای زیرشاخه داره (مثلاً «درس» که چند درس زیرشه)، دکمه‌ی ＋ همون ردیف رو بزن.</div>
-  ${catRows}
-  <button class="btn ghost sm" data-act="ordCatAdd" style="margin-top:9px">＋ دسته‌ی جدید</button>
-  <div class="sec-t" style="margin-top:20px">${stn(4)}بخش‌های پلنر</div>
-  <div class="hint" style="line-height:1.9">بخش‌ها حوزه به حوزه چیده شدن؛ روی هر حوزه بزن تا باز بشه. هر کدوم رو نمی‌خوای بردار تا پلنرت سبک‌تر و ساده‌تر بشه. هر بخش رو می‌تونی توی <a href="https://yasiplann.ir/demo/" target="_blank" rel="noopener">نسخه‌ی دمو</a> امتحان کنی.</div>
-  <div class="addonrow sel"><span style="font-size:17px">☑</span><span style="flex:1"><b>این‌ها همیشه هست</b><div class="hint">داشبورد · امتیاز و سطح · استریک (روزهای پشت‌سرهم) · یادآورهای روزانه · تنظیمات · گرفتن پشتیبان از اطلاعات</div></span></div>
-  ${secGroups}
-  <div class="sec-t" style="margin-top:20px">${stn(5)}افزونه‌ها</div>
-  <div class="hint" style="line-height:1.9">اگه پلنرت چیزی بیشتر از بخش‌های پایه لازم داره، از افزونه‌های زیر تیک بزن.<br>روی هر حوزه بزن تا باز بشه. هر افزونه ۱۱۰٬۰۰۰ تومانه و همون لحظه پایین صفحه، توی «هزینه»، به قیمت اضافه می‌شه. بخش‌های «تخصصی» قیمت خودشون رو دارن که روی کارتشون نوشته شده. اونایی که «به‌زودی» دارن هنوز آماده نشدن.</div>
-  ${addonGroups}
-  <div class="hint" style="margin-top:10px;line-height:1.9">نمونه‌ی خیلی از این افزونه‌ها رو توی کانال نمونه‌ها می‌تونی ببینی. <a href="https://t.me/costumizedplanners" target="_blank" rel="noopener"><b>دیدن نمونه‌ها در کانال @costumizedplanners</b></a></div>
-  <ul class="hint" style="line-height:2;margin:6px 16px 0 0">
-    <li>هر افزونه: <b>۱۱۰٬۰۰۰ تومان</b>، جدا جدا حساب می‌شه</li>
-    <li>بخش‌های «تخصصی»: قیمت خودشون رو دارن و روی کارتشون نوشته شده؛ «به‌زودی» یعنی هنوز آماده نشده</li>
-    <li>مثلاً سه افزونه: ۳۳۰٬۰۰۰ تومان.</li>
-    <li>قیمت افزونه‌هایی که تیک می‌زنی، پایین صفحه توی «هزینه» حساب می‌شه.</li>
-  </ul>
-  <div class="fld" style="margin-top:14px"><label>شماره موبایل</label><input id="ordMobile" inputmode="tel" placeholder="۰۹۱۲…" value="${ordEsc(O.mobile)}" onchange="UI.order.mobile=this.value"><div class="hint" style="margin-top:3px">حساب پلنرت روی همین شماره ساخته می‌شه و باهاش وارد می‌شی. حتماً درست بنویس.</div></div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-    <div class="fld"><label>آیدی تلگرام</label><input id="ordTg" placeholder="اختیاری" value="${ordEsc(O.tg)}" onchange="UI.order.tg=this.value"></div>
-    <div class="fld"><label>کد معرف</label><input id="ordRef" placeholder="اختیاری" value="${ordEsc(O.ref)}" onchange="UI.order.ref=this.value"></div>
-  </div>
-  <div class="sec-t" style="margin-top:20px">${stn(6)}هزینه</div>
-  <div class="hint">قیمت پلنرت با همین انتخاب‌ها، همون لحظه حساب می‌شه.</div>
-  <div style="margin-top:10px;border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--soft)">
-    <div class="hint"><b style="color:var(--ink)">فقط یک‌بار خرید</b> — بدون اشتراک ماهانه؛ پلنر برای همیشه مال خودته</div>
-    <div class="num" style="font-size:26px;font-weight:900;margin:6px 0">${ordMoney(total)} <span style="font-size:13px;color:var(--muted);font-weight:700">تومان</span></div>
-    <div class="rowline num"><span>قیمت پایه (شامل همه‌ی بخش‌های قسمت ۴)</span><b>${ordMoney(1800000)}</b></div>
-    <div class="rowline num"><span>افزونه‌ها (${fa(addonCount)} تا)</span><b>${ordMoney(total-1800000)}</b></div>
-    <div class="hint" style="margin-top:6px">قیمت پایه شامل همه‌ی بخش‌های قسمت ۴ است و یک‌بار پرداخت می‌شه. هر افزونه‌ای که تیک بزنی، همین‌جا به قیمت اضافه می‌شه.</div>
-  </div>
-  <div class="addonrow ${O.agree?'sel':''}" data-act="ordAgree" style="cursor:pointer">
-    <span style="font-size:17px">${O.agree?'☑':'☐'}</span>
-    <span style="flex:1">قوانین یاسی‌پلن را خواندم و می‌پذیرم. <a href="https://yasiplann.ir/terms/" target="_blank" rel="noopener">خواندن قوانین</a></span>
-  </div>
-  <div class="hint" style="margin-top:10px">پر کردنش چند دقیقه بیشتر نیست. بعدش <b>دکمه‌ی ثبت سفارش</b> پایین صفحه رو بزن و متن رو برامون بفرست.</div>
-  ${O.placed?`<div style="margin-top:14px;border:1px solid var(--line);border-radius:16px;padding:13px">
-    <div style="font-weight:900">سفارشت آماده‌ست</div>
-    <div class="hint" style="margin:5px 0">«ثبت سفارش» رو بزن تا مستقیم به دستمون برسه و کد پیگیری بگیری. یا توی تلگرام بفرست؛ متن سفارشت کپی شده، فقط کافیه پیست کنی.</div>
-    <pre class="ordtxt">${ordEsc(O.placedText)}</pre>
-    <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:9px">
-      <a class="btn sm" href="https://t.me/yasi_plann" target="_blank" rel="noopener">فرستادن به <b>@yasi_plann</b></a>
-      <a class="btn sm" href="https://t.me/yasiplannadmin" target="_blank" rel="noopener">فرستادن به <b>@yasiplannadmin</b></a>
-      <button class="btn ghost sm" data-act="ordCopy">کپی دوباره‌ی متن سفارش</button>
-    </div>
-    <div class="hint" style="margin-top:6px">به هر کدوم بفرستی، جواب می‌گیری.</div>
-  </div>`:''}
-</div>
-<div class="ordbar" style="display:flex;align-items:center;gap:10px;margin-top:4px">
-  <span style="flex:1;font-weight:800">${O.placed?'سفارشت آماده‌ست ✓':'برگه‌ی سفارش'} <span class="num" style="opacity:.85">${ordMoney(total)} تومان</span></span>
-  <button class="btn" data-act="ordSubmit">${O.placed?'ثبت دوباره‌ی سفارش':'ثبت سفارش'}</button>
-</div>
-<div class="card" style="margin-top:14px">
-  <div class="sec-t" style="font-size:16px">پراتکرارترین سؤالات درباره پلن شخصی‌سازی‌شده یاسی پلن 🌱</div>
-  ${ORDER_FAQ.map((f,i)=>`<div style="margin-top:13px"><div style="font-weight:800">${fa(i+1)}. ${f[0]}</div><div class="hint" style="color:var(--ink);font-size:13px;line-height:1.95;margin-top:3px;white-space:pre-line">${f[1]}</div></div>`).join('')}
-  <div class="sec-t" style="margin-top:20px;font-size:15px">ما رو کجا پیدا کنی</div>
-  <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:7px">${soc}</div>
-</div>`;
-}
-function ordBuildText(){
-  ordInit();const O=UI.order;
-  const gv=id=>{const e=document.getElementById(id);return e?e.value.trim():'';};
-  O.name=gv('ordName')||O.name;O.motto=gv('ordMotto')||O.motto;O.mobile=gv('ordMobile')||O.mobile;O.tg=gv('ordTg')||O.tg;O.ref=gv('ordRef')||O.ref;
-  const catNames=[];document.querySelectorAll('.ordcatrow').forEach((row,i)=>{const nm=(row.querySelector('.ordcatn')?row.querySelector('.ordcatn').value:'').trim();if(!nm)return;const subs=[...row.querySelectorAll('.ordsubn')].map(x=>x.value.trim()).filter(Boolean);catNames.push('• '+nm+(O.cats[i]&&!O.cats[i].chart?' (بدون نمودار ساعت)':'')+(subs.length?'\n  زیرشاخه‌ها: '+subs.join('، '):''));});
-  const secsOn=[],secsOff=[];
-  ordSecsFlat().forEach(it=>{if(it.alw||!O.secsOff[it.id])secsOn.push(it.n);else secsOff.push(it.n);});
-  const adds=[];ORDER_ADDONS.forEach(g=>g.items.forEach(it=>{if(O.addons[it[0]]&&!ordAddonSoon(it))adds.push(it[0]);}));
-  const total=ordTotal();
-  const L=[];
-  L.push('سفارش پلنر یاسی‌پلن','','■ مشخصات','اسم پلنر: '+(O.name||'(خالی)'));
-  if(O.motto)L.push('جمله‌ی انگیزشی: '+O.motto);
-  L.push('زبان: '+O.lang+' · تقویم: '+O.cal);
-  const th=THEMES.find(t=>t.id===O.theme);L.push('تم رنگی: '+(th?th.n:''));
-  L.push('','■ دسته‌بندی‌ها');if(catNames.length)L.push(...catNames);else L.push('(خالی)');
-  L.push('','■ بخش‌های انتخاب‌شده',secsOn.join(' · '));
-  L.push('','■ بخش‌هایی که نمی‌خوام',secsOff.length?secsOff.join(' · '):'(هیچ‌کدام)');
-  L.push('','■ افزونه‌ها',adds.length?adds.map(a=>'• '+a).join('\n'):'(هیچ‌کدام)');
-  L.push('','■ تماس','شماره موبایل: '+O.mobile);if(O.tg)L.push('آیدی تلگرام: '+O.tg);if(O.ref)L.push('کد معرف: '+O.ref);
-  L.push('','■ هزینه','پایه: '+ordMoney(1800000)+' تومان','افزونه‌ها: '+ordMoney(total-1800000)+' تومان','جمع: '+ordMoney(total)+' تومان');
-  return L.join('\n');
-}
-function ordCopyFallback(txt){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();}
-function ordCopyText(txt){
-  const done=()=>toast('متن سفارشت کپی شد؛ توی تلگرام برامون بفرست');
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>{ordCopyFallback(txt);done();});}
-  else{ordCopyFallback(txt);done();}
 }
 
 /* تور راهنما */
