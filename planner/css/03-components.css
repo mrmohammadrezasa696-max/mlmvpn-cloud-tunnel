@@ -382,7 +382,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .fpill{transition:background var(--dur-micro) var(--ease),color var(--dur-micro) var(--ease),border-color var(--dur-micro) var(--ease),transform var(--dur-micro) var(--ease)}
 .fpill.on{background:var(--accent);color:var(--accent-ink,#fff);border-color:transparent}
 .fpill:active{transform:scale(.96)}
-.pbar i,.prog i{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.pbar i,.prog i{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3,var(--accent2)))}
 @media(max-width:900px){.g3{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}}
 @media(max-width:640px){
  .g3{grid-template-columns:1fr}
