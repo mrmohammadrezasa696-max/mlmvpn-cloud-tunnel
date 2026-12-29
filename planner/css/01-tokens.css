@@ -18,3 +18,12 @@ body{
   var(--bg);
  background-attachment:fixed;
 }
+
+/* E5: spacing / typography / modal tokens (single source; themes supply color tokens) */
+:root{
+ --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;
+ --fw-400:400;--fw-500:500;--fw-600:600;--fw-700:700;
+ --fs-body:15px;--fs-small:13px;--fs-page:21px;--lh-body:1.75;
+ --fontfam:'Vazirmatn','Segoe UI',Tahoma,sans-serif;
+ --r-modal:24px;
+}

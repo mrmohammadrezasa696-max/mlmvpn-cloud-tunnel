@@ -416,3 +416,15 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
  #v-finance .fin3{grid-template-columns:1fr}
  #v-settings .rowline{flex-wrap:wrap;gap:6px}
 }
+
+/* ═══ E5: component states (disabled/placeholder/danger/skeleton) ═══ */
+.btn.danger{background:linear-gradient(155deg,#d9534f,#e2665f);color:#fff}
+.btn:disabled{opacity:.55;transform:none!important;pointer-events:none;filter:saturate(.55)}
+.iconbtn:disabled{opacity:.45;pointer-events:none}
+.fpill:disabled{opacity:.5;pointer-events:none}
+input:disabled,select:disabled,textarea:disabled{opacity:.6;background:var(--soft)}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.85}
+.empty{padding:22px 14px;text-align:center;color:var(--muted);font-weight:500;line-height:1.9}
+.skeleton{background:linear-gradient(90deg,var(--soft),var(--card),var(--soft));background-size:200% 100%;animation:skl 1.4s ease-in-out infinite;border-radius:12px;min-height:64px}
+@keyframes skl{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.skeleton{animation:none}}
