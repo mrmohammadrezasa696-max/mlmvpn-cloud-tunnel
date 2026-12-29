@@ -479,3 +479,9 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:.85}
 .jp-day.empty{background:transparent;border-color:transparent;pointer-events:none}
 .jp-foot{display:flex;gap:8px;margin-top:12px}
 .jp-foot .btn{flex:1;min-height:40px}
+/* E12.3 svg sizing inside text-glyph containers */
+.chk .ic{width:14px;height:14px}
+.del .ic{width:14px;height:14px;vertical-align:-2px}
+#stars .ic{width:24px;height:24px}
+.libico .ic{width:20px;height:20px}
+.habitico .ic{width:18px;height:18px}

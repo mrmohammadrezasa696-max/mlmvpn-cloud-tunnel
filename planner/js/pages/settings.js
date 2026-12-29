@@ -14,12 +14,12 @@ function effCats(){
 }
 const CAT_COLORS=['#a97c50','#4c9ee0','#7a6ff0','#3ba770','#e8a13c','#e0526e','#67b7a5','#d65d9e','#8a7f8d','#f0b429'];
 const CAT_ICONS=[
-  {n:'school',g:'🎓'},{n:'briefcase',g:'💼'},{n:'language',g:'🗣️'},{n:'sport',g:'🏃'},
-  {n:'book',g:'📚'},{n:'home',g:'🏠'},{n:'heart',g:'❤️'},{n:'star',g:'⭐'},
-  {n:'music',g:'🎵'},{n:'food',g:'🍔'},{n:'travel',g:'✈️'},{n:'money',g:'💰'},
-  {n:'health',g:'💊'},{n:'code',g:'💻'},{n:'art',g:'🎨'},{n:'game',g:'🎮'},
-  {n:'car',g:'🚗'},{n:'gift',g:'🎁'},{n:'bulb',g:'💡'},{n:'target',g:'🎯'},
-  {n:'calendar',g:'📅'},{n:'clock',g:'⏰'},{n:'leaf',g:'🌿'},{n:'flame',g:'🔥'},
+  {n:'school',k:'gradCap'},{n:'briefcase',k:'briefcase'},{n:'language',k:'message'},{n:'sport',k:'activity'},
+  {n:'book',k:'bookOpen'},{n:'home',k:'home'},{n:'heart',k:'heart'},{n:'star',k:'star'},
+  {n:'music',k:'music'},{n:'food',k:'utensils'},{n:'travel',k:'plane'},{n:'money',k:'coins'},
+  {n:'health',k:'pill'},{n:'code',k:'laptop'},{n:'art',k:'palette'},{n:'game',k:'gamepad'},
+  {n:'car',k:'car'},{n:'gift',k:'gift'},{n:'bulb',k:'bulb'},{n:'target',k:'target'},
+  {n:'calendar',k:'calDays'},{n:'clock',k:'clock'},{n:'leaf',k:'leaf'},{n:'flame',k:'flame'},
 ];
 function ensureSubsExtra(cid){if(!S.subsExtra)S.subsExtra={};if(!S.subsExtra[cid])S.subsExtra[cid]=[];}
 function removeSubEverywhere(cid,sub){
@@ -56,7 +56,7 @@ function renderSettings(){
   const wrap=$('#setCatsWrap');
   if(wrap){
     const iconBtns=(editAct,delAct,attrs)=>{const cid=(attrs.match(/data-id="([^"]+)"/)||[])[1]||'';const on=!S.chartCats||S.chartCats.includes(cid);return `<span class="chips" style="margin:0">
-      <button class="iconbtn ${on?'charton':''}" data-act="setCatChart" data-id="${cid}" title="نمایش نمودار ساعت در آمار و داشبورد">📊</button>
+      <button class="iconbtn ${on?'charton':''}" data-act="setCatChart" data-id="${cid}" title="نمایش نمودار ساعت در آمار و داشبورد">${ic('chart')}</button>
       <button class="iconbtn" data-act="${editAct}" ${attrs} title="ویرایش"><span class="ic">${IC.edit}</span></button>
       <button class="iconbtn catdelbtn" data-act="${delAct}" ${attrs} title="حذف"><span class="ic">${IC.trash}</span></button>
     </span>`;};
@@ -65,7 +65,7 @@ function renderSettings(){
       html+=`<div class="setcatrow">
         <span class="ic sm" style="color:var(--muted)">⠿</span>
         <span style="width:15px;height:15px;border-radius:5px;background:${c.c};flex:none"></span>
-        <div style="flex:1;min-width:0"><div style="font-weight:600">${c.icon?c.icon+' ':''}${esc(c.n)} ${c.subs.length?'<span class="chip" style="font-size:10px">گروه</span>':''} <span class="chip num" style="font-size:10px">${esc(c.id)}</span></div><div class="hint" style="font-size:11px">زیرمجموعه‌های ${esc(c.n)} · <span class="num">${fa(c.subs.length)}</span> مورد</div></div>
+        <div style="flex:1;min-width:0"><div style="font-weight:600">${c.icon?symIcon(c.icon):''}${esc(c.n)} ${c.subs.length?'<span class="chip" style="font-size:10px">گروه</span>':''} <span class="chip num" style="font-size:10px">${esc(c.id)}</span></div><div class="hint" style="font-size:11px">زیرمجموعه‌های ${esc(c.n)} · <span class="num">${fa(c.subs.length)}</span> مورد</div></div>
         ${iconBtns('setCatEdit','setCatDel','data-id="'+c.id+'"')}
       </div>`;
       c.subs.forEach(s=>{
@@ -92,23 +92,23 @@ function renderSettings(){
 }
 /* FAQ */
 /* مودال دسته‌بندی تنظیمات */
-let CMEDIT={kind:'new',id:null,cat:null,sub:null,color:'#3ba770',icon:'🎓'};
+let CMEDIT={kind:'new',id:null,cat:null,sub:null,color:'#3ba770',icon:'gradCap'};
 function renderCmColors(){
   $('#cmColors').innerHTML=CAT_COLORS.map(k=>`<button type="button" class="sw ${CMEDIT.color===k?'sel':''}" data-act="cmColorPick" data-c="${esc(k)}" style="background:${k}"></button>`).join('');
   const hx=$('#cmHex');if(hx)hx.value=CMEDIT.color;
   const pk=$('#cmColorPick');if(pk)pk.value=CMEDIT.color;
 }
 function renderCmIcons(){
-  $('#cmIcons').innerHTML=CAT_ICONS.map(o=>`<button type="button" class="${CMEDIT.icon===o.g?'sel':''}" data-act="cmIconPick" data-ic="${o.g}" title="${o.n}">${o.g}</button>`).join('');
-  const nm=$('#cmIconName');if(nm)nm.value=(CAT_ICONS.find(o=>o.g===CMEDIT.icon)||{}).n||'';
+  $('#cmIcons').innerHTML=CAT_ICONS.map(o=>`<button type="button" class="${CMEDIT.icon===o.k?'sel':''}" data-act="cmIconPick" data-ic="${esc(o.k)}" title="${esc(o.n)}">${symIcon(o.k)}</button>`).join('');
+  const nm=$('#cmIconName');if(nm)nm.value=(CAT_ICONS.find(o=>o.k===CMEDIT.icon)||{}).n||'';
 }
 function openCatModalEdit(ctx){
-  CMEDIT={kind:ctx.kind,id:ctx.id||null,cat:ctx.cat||null,sub:ctx.sub||null,color:'#3ba770',icon:'🎓'};
+  CMEDIT={kind:ctx.kind,id:ctx.id||null,cat:ctx.cat||null,sub:ctx.sub||null,color:'#3ba770',icon:'gradCap'};
   let title='دسته‌بندی جدید',name='',slug='',parentSel='';
   if(ctx.kind==='cat'){
     const c=effCats().find(x=>x.id===ctx.id);
     if(!c)return;
-    title='ویرایش دسته';name=c.n;slug=c.id;CMEDIT.color=c.c;CMEDIT.icon=c.icon||'🎓';
+    title='ویرایش دسته';name=c.n;slug=c.id;CMEDIT.color=c.c;CMEDIT.icon=iconKeyOf(c.icon)||'gradCap';
   }
   if(ctx.kind==='sub'){
     const pc=effCats().find(x=>x.id===ctx.cat);
@@ -165,7 +165,7 @@ document.addEventListener('input',e=>{
   if(e.target.id==='cmColorPick'){CMEDIT.color=e.target.value;renderCmColors();}
   if(e.target.id==='cmIconName'){
     const f=CAT_ICONS.find(o=>o.n===e.target.value.trim());
-    if(f){CMEDIT.icon=f.g;renderCmIcons();}
+    if(f){CMEDIT.icon=f.k;renderCmIcons();}
   }
   if(e.target.id==='allTabsSearch'){UI.allTabsQ=e.target.value;renderAllTabsGrid();}
 });
@@ -188,7 +188,7 @@ document.addEventListener('change',e=>{
     if(ctRatio(p.ink,p.card)<4.5)msgs.push('کنتراست متن اصلی روی کارت کمتر از ۴٫۵ است');
     if(ctRatio(p.muted,p.card)<4.5)msgs.push('کنتراست متن فرعی روی کارت کمتر از ۴٫۵ است');
     if(ctRatio(ctAccentInk(p.accent,p.ink),p.accent)<4.5)msgs.push('کنتراست متن روی دکمه‌ی اصلی کمتر از ۴٫۵ است');
-    w.textContent=msgs.length?('⚠ '+msgs.join(' · ')):'';
+    w.textContent=msgs.length?msgs.join(' · '):'';
   }
   document.addEventListener('input',function(e){if(e.target.id&&e.target.id.indexOf('ct')===0)warn();});
   document.addEventListener('click',function(e){

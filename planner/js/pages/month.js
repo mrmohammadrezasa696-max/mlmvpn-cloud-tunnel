@@ -3,8 +3,8 @@ function tasksOnCal(d){
   const lines=[];
   const ts=tasksForDate(d);
   ts.forEach(t=>lines.push(t.t));
-  if(S.reminders.some(r=>r.date===d&&!r.done))lines.unshift('🔔 یادم باشه');
-  if(S.goals.some(g=>g.deadline===d))lines.unshift('🎯 ددلاین هدف');
+  if(S.reminders.some(r=>r.date===d&&!r.done))lines.unshift('یادم باشه');
+  if(S.goals.some(g=>g.deadline===d))lines.unshift('ددلاین هدف');
   return lines;
 }
 
@@ -31,19 +31,19 @@ function histDetailHtml(d){
   ttEnsure();
   const ttItems=[];(S.ttRows||[]).forEach((rr,si)=>{const v=S.timetable[wi+':'+si];if(v)ttItems.push({v,time:rr.time});});
   const rrow=(t,done,chip)=>`<div style="display:flex;align-items:center;gap:9px;padding:7px 2px;border-bottom:1px dashed var(--line)">
-    <span style="width:20px;height:20px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:11px;${done?'background:#2e9e62;color:#fff':'border:1.5px solid var(--muted);color:var(--muted)'}">${done?'✔':'○'}</span>
+    <span style="width:20px;height:20px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:11px;${done?'background:#2e9e62;color:#fff':'border:1.5px solid var(--muted);color:var(--muted)'}">${done?ic('check','sm'):''}</span>
     <span style="flex:1;${done?'':'color:var(--muted)'}">${esc(t)}</span>${chip?`<span class="chip">${esc(chip)}</span>`:''}</div>`;
   return `<div style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px">
     <div style="display:flex;align-items:center;gap:8px">
       <b>${jwd(d)} <span class="num">${jd(d)}</span></b>
-      <button class="btn ghost sm" data-act="histDayGo" data-d="${esc(d)}" style="margin-inline-start:auto">مشاهده در امروز ←</button>
+      <button class="btn ghost sm" data-act="histDayGo" data-d="${esc(d)}" style="margin-inline-start:auto">مشاهده در امروز ${ic('arrowLeft','sm')}</button>
     </div>
     <div class="tiles" style="grid-template-columns:repeat(3,1fr);margin-top:10px">${tiles}</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
       <div class="tile" style="text-align:center;padding:10px 4px"><div class="hint" style="font-size:11px">خواب</div><div class="num" style="font-weight:700;font-size:17px">${esc(sleep)}</div></div>
       <div class="tile" style="text-align:center;padding:10px 4px"><div class="hint" style="font-size:11px">XP</div><div class="num" style="font-weight:700;font-size:17px;color:#e8a13c">${fa(e.xp||0)}</div></div>
     </div>
-    <div style="margin-top:10px" class="num">ارزیابی: ${Array.from({length:5},(_,i)=>`<span style="color:${i<stars?'#f0b429':'#ddd3c0'}">★</span>`).join('')}</div>
+    <div style="margin-top:10px" class="num">ارزیابی: ${Array.from({length:5},(_,i)=>`<span style="color:${i<stars?'#f0b429':'#ddd3c0'}">${ic('star','sm')}</span>`).join('')}</div>
     <div class="sec-t" style="font-size:13px;margin-top:14px">تسک‌های روتین</div>
     ${routines.length?routines.map(t=>rrow(t.t,taskDoneOn(t,d),t.sub||catOf(t.cat).n)).join(''):'<div class="hint">روتینی برای این روز نیست</div>'}
     ${[...ghostIds].map(g=>rrow('(تسک حذف شده: '+g+')',true,'')).join('')}
@@ -75,12 +75,12 @@ function monthCellLines(d){
     const ws=weekStart(d);
     S.tasks.filter(t=>weekMatches(t,ws)&&weeklyDays(t).includes(wIdxOf(d))).forEach(t=>lines.push({t:t.t,done:weeklyDone(t,ws),kind:'week'}));
     S.tasks.filter(t=>t.rep==='موقت'&&t.date===d).forEach(t=>lines.push({t:t.t,done:!!t.done,kind:'temp'}));
-    S.reminders.filter(r=>r.date===d).forEach(r=>lines.push({t:'🔔 '+r.t,done:!!r.done,kind:'rem'}));
+    S.reminders.filter(r=>r.date===d).forEach(r=>lines.push({t:r.t,done:!!r.done,kind:'rem'}));
   }
   if(types.goal){
     S.goals.filter(g=>g.deadline===d&&!g.archived).forEach(g=>{
       const sg=(g.subs||[]).find(s=>!s.done)||{t:g.t};
-      lines.push({t:'🎯 '+sg.t,done:false,kind:'goal'});
+      lines.push({t:sg.t,done:false,kind:'goal'});
     });
   }
   const f=UI.monthDone||'all';
@@ -106,7 +106,7 @@ function renderMonth(){
   const tf=$('#monthTypeFilters');
   if(tf){
     const allOn=UI.monthTypes.routine&&UI.monthTypes.task&&UI.monthTypes.goal;
-    const pill=(key,label)=>`<button class="fpill ${UI.monthTypes[key]?'on':''}" data-act="monthTypeToggle" data-t="${key}">${UI.monthTypes[key]?'◉':'○'} ${label}</button>`;
+    const pill=(key,label)=>`<button class="fpill ${UI.monthTypes[key]?'on':''}" data-act="monthTypeToggle" data-t="${key}">${UI.monthTypes[key]?ic('check','sm'):ic('circle','sm')} ${label}</button>`;
     tf.innerHTML=`<button class="fpill ${allOn?'on':''}" data-act="monthTypeAll">همه</button>`+pill('routine','روتین')+pill('task','کارها')+pill('goal','اهداف');
   }
   const df=$('#monthDoneFilters');
@@ -123,7 +123,7 @@ function renderMonth(){
     const show=lines.slice(0,5);
     html+=`<div class="cd ${d===TODAY?'td':''} ${inMonth?'':'filler'}" data-act="calDayGo" data-d="${esc(d)}" style="cursor:pointer">
       <div class="n num">${fa(jparts(parseISO(d)).d)}<span style="font-size:9px;color:var(--muted);margin-inline-start:3px">${fa(parseISO(d).getDate())}</span></div>
-      ${show.map(l=>`<span class="tt2 ${l.done?'done':''}">${l.done?'✓ ':''}${esc(l.t)}</span>`).join('')}
+      ${show.map(l=>`<span class="tt2 ${l.done?'done':''}">${esc(l.t)}</span>`).join('')}
       ${lines.length>5?`<span class="tt2" style="color:var(--accent);font-weight:600">+${fa(lines.length-5)} مورد دیگر</span>`:''}
     </div>`;
   }

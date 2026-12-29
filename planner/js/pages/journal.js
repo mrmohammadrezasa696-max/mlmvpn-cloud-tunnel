@@ -35,9 +35,9 @@ function renderDiary(){
       <div class="jhead">
         <span class="chip cat">${e.type}</span>
         <span class="num" style="font-weight:600">${jd(e.date)}</span>
-        ${e.stars?Array.from({length:5},(_,i)=>`<span style="color:${i<e.stars?'#f0b429':'#ddd3c0'}">★</span>`).join(''):''}
+        ${e.stars?Array.from({length:5},(_,i)=>`<span style="color:${i<e.stars?'#f0b429':'#ddd3c0'}">${ic('star','sm')}</span>`).join(''):''}
         ${e.sleep?`<span class="chip num">خواب: ${fa(e.sleep)}</span>`:''}
-        <span class="hint" style="margin-inline-start:auto">‹</span>
+        <span class="hint" style="margin-inline-start:auto">${ic('chevL','sm')}</span>
       </div>
       <div style="margin-top:8px;font-size:13.5px">${e.tx?esc(e.tx):'<span class="hint">—</span>'}</div>
       ${(e.tags&&e.tags.length)||(e.cats&&e.cats.length)?`<div class="notecat">${(e.cats||[]).map(c=>`<span class="chip">${esc(c)}</span>`).join('')}${(e.tags||[]).map(t=>`<span class="chip cat">${esc(t)}</span>`).join('')}</div>`:''}
@@ -80,9 +80,9 @@ function renderJournal(){
       <div class="jhead">
         <span class="chip cat">${e.type}</span>
         <span class="num" style="font-weight:600">${jd(e.date)}</span>
-        ${e.stars?Array.from({length:5},(_,i)=>`<span style="color:${i<e.stars?'#f0b429':'#ddd3c0'}">★</span>`).join(''):''}
+        ${e.stars?Array.from({length:5},(_,i)=>`<span style="color:${i<e.stars?'#f0b429':'#ddd3c0'}">${ic('star','sm')}</span>`).join(''):''}
         ${e.sleep?`<span class="chip num">خواب: ${fa(e.sleep)}</span>`:''}
-        <span class="hint" style="margin-inline-start:auto">‹</span>
+        <span class="hint" style="margin-inline-start:auto">${ic('chevL','sm')}</span>
       </div>
       <div style="margin-top:8px;font-size:13.5px">${e.tx?esc(e.tx):'<span class="hint">—</span>'}</div>
       ${(e.tags&&e.tags.length)||(e.cats&&e.cats.length)?`<div class="notecat">${(e.cats||[]).map(c=>`<span class="chip">${esc(c)}</span>`).join('')}${(e.tags||[]).map(t=>`<span class="chip cat">${esc(t)}</span>`).join('')}</div>`:''}

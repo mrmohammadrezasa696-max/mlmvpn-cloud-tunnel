@@ -30,7 +30,7 @@ function renderPomo(){
   const cl=$('#pomoCycleLabel');if(cl)cl.textContent='دور '+fa(cyc)+' · '+fa(sess)+' جلسه امروز';
   const pd=$('#pomoDots');if(pd)pd.innerHTML=Array.from({length:6},(_,i)=>`<i class="${i<cyc?'on':''}"></i>`).join('');
   document.querySelectorAll('[data-pmode]').forEach(b=>b.classList.toggle('on',b.dataset.pmode===POMO.mode));
-  const st=$('#pomoStart');if(st)st.textContent=POMO.running?'توقف':'شروع ▷';
+  const st=$('#pomoStart');if(st)st.innerHTML=POMO.running?'توقف':ic('play','sm')+' شروع';
   const pc=$('#pomoCatSel');
   if(pc){const v=pc.value;pc.innerHTML=effCats().map(c=>`<option value="${esc(c.id)}">${esc(c.n)}</option>`).join('');pc.value=(v&&effCats().some(c=>c.id===v))?v:(effCats().some(c=>c.id==='study')?'study':((effCats()[0]||{}).id||''));}
   const f1=$('#pomoStatFocus'),f2=$('#pomoStatShort'),f3=$('#pomoStatLong');

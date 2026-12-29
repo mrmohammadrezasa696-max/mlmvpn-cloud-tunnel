@@ -39,7 +39,7 @@ function renderWeek(){
       html+=`<div class="dayacc">
         <div class="dayacch" data-act="weekDayToggle" data-d="${esc(d)}">
           <span>${jwd(d)} <span class="num">${fa(jparts(parseISO(d)).d)} ${JMONTHS[jparts(parseISO(d)).m-1]}</span></span>
-          <span class="hint num" style="margin-inline-start:auto">روتین‌ها ${fa(dailyDone)} از ${fa(daily.length)}${temp.length||rems.length?' · موقت '+(temp.length+rems.length):''} ${open?'▴':'▾'}</span>
+          <span class="hint num" style="margin-inline-start:auto">روتین‌ها ${fa(dailyDone)} از ${fa(daily.length)}${temp.length||rems.length?' · موقت '+(temp.length+rems.length):''} ${open?ic('chevU','sm'):ic('chevD','sm')}</span>
         </div>`;
       if(open){
         html+='<div class="dayaccb">';
@@ -54,7 +54,7 @@ function renderWeek(){
           html+='<div class="hint" style="font-weight:600;margin:10px 0 4px">یادم باشه</div>';
           html+=rems.map(r=>`<div class="item" style="padding:6px 8px;cursor:pointer" data-act="weekGoDay" data-d="${esc(d)}"><span class="dotc" style="background:#e8a13c"></span><span>${esc(r.t)}</span><span class="chips"><span class="chip soon">موقت</span></span></div>`).join('');
         }
-        html+=`<div style="text-align:left;margin-top:8px"><button class="btn ghost sm" data-act="weekGoDay" data-d="${esc(d)}">برو به این روز ›</button></div>`;
+        html+=`<div style="text-align:left;margin-top:8px"><button class="btn ghost sm" data-act="weekGoDay" data-d="${esc(d)}">برو به این روز ${ic('chevR','sm')}</button></div>`;
         html+='</div>';
       }
       html+='</div>';
@@ -85,7 +85,7 @@ function renderWeek(){
     const on=weeklyDone(t,ws);
     const dayOpts=`<option value="-1" ${!ds.length?'selected':''}>آزاد</option>`+JDAYS.map((n,idx)=>`<option value="${idx}" ${ds.length===1&&ds[0]===idx?'selected':''}>${n}</option>`).join('');
     return `<div class="item">
-      <div class="chk ${on?'on':''}" data-act="taskDay" data-id="${esc(t.id)}" data-d="${esc(dFor)}">✔</div>
+      <div class="chk ${on?'on':''}" data-act="taskDay" data-id="${esc(t.id)}" data-d="${esc(dFor)}">${ic('check')}</div>
       <div style="flex:1;cursor:pointer" data-act="wkEdit" data-id="${esc(t.id)}"><div class="t ${on?'done':''}">${esc(t.t)}</div><div class="sub2 num">${fa(t.min||0)} دقیقه${t.goalId?' · متصل به هدف':''}</div></div>
       <div class="chips"><span class="chip cat">${esc(t.sub||catOf(t.cat).n)}</span>
       <select data-act-ch="assignDay" data-id="${esc(t.id)}" style="padding:3px 7px;font-size:12px">${dayOpts}</select></div>
@@ -96,7 +96,7 @@ function renderWeek(){
   $('#monthGoalsWeek').innerHTML=monthly.length?monthly.map(g=>{
     const on=!!(S.goalWeeks[g.id]&&S.goalWeeks[g.id][ws]);
     return `<div class="item"><div style="flex:1"><div class="t">${esc(g.t)}</div><div class="sub2 num">${fa(g.count||0)} از ${fa(g.target||1)} ${esc(g.unit||'')}</div></div>
-    <button class="${on?'btn sm':'btn ghost sm'}" data-act="goalWeekToggle" data-id="${esc(g.id)}">${on?'این هفته ✓':'+ این هفته'}</button></div>`;
+    <button class="${on?'btn sm':'btn ghost sm'}" data-act="goalWeekToggle" data-id="${esc(g.id)}">${on?'این هفته':'+ این هفته'}</button></div>`;
   }).join(''):'<div class="empty">هدف ماهانه‌ای نداری</div>';
   const daily=S.tasks.filter(t=>t.rep==='روزانه');
   let dDone=0,dTot=0;

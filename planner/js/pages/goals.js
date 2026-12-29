@@ -33,8 +33,8 @@ function goalCard(g){
   let h=`<div class="goalcard" style="border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--card)">
     <div class="goalhead">
       <span class="ic sm" style="color:var(--muted)">${IC.grip}</span>
-      <div class="chk ${isComplete(g)?'on':''}" data-act="goalCheckAll" data-id="${esc(g.id)}">✔</div>
-      <button class="chevbtn" data-act="goalCollapse" data-id="${esc(g.id)}">${open?'▾':'‹'}</button>
+      <div class="chk ${isComplete(g)?'on':''}" data-act="goalCheckAll" data-id="${esc(g.id)}">${ic('check')}</div>
+      <button class="chevbtn" data-act="goalCollapse" data-id="${esc(g.id)}">${open?ic('chevD'):ic('chevL')}</button>
       <span style="font-weight:700;font-size:15px">${esc(g.t)}</span>
       ${typeChip}
       ${g.type==='ماهانه'?`<span class="hint num">${(g.start?jd(g.start):'')} ${g.deadline?'· '+jd(g.deadline):''}</span>`:`<span class="hint num">${fa(totC)} زیرهدف</span>`}
@@ -61,21 +61,21 @@ function goalCard(g){
         const key=g.id+':'+si;
         const subOpen=UI.openSubs.includes(key);
         let sh=`<div class="subrow">
-          <div class="chk ${dn?'on':''}" data-act="subgoal" data-gid="${esc(g.id)}" data-i="${si}">✔</div>
-          ${s.subs?`<button class="chevbtn" data-act="subExpand" data-gid="${esc(g.id)}" data-i="${si}">${subOpen?'▾':'‹'}</button>`:''}
+          <div class="chk ${dn?'on':''}" data-act="subgoal" data-gid="${esc(g.id)}" data-i="${si}">${ic('check')}</div>
+          ${s.subs?`<button class="chevbtn" data-act="subExpand" data-gid="${esc(g.id)}" data-i="${si}">${subOpen?ic('chevD'):ic('chevL')}</button>`:''}
           <div style="flex:1;min-width:0">
             <span class="${dn?'done':''}">${esc(s.t)}</span>
             ${s.deadline&&!dn?(()=>{const dd=Math.round((parseISO(s.deadline)-parseISO(TODAY))/864e5);return `<span class="chip ${dd<=7?'urgent':'soon'}" style="margin-inline-start:6px">${fa(dd)} روز مونده · ${jd(s.deadline)}</span>`;})():''}
-            ${dn&&s.date?`<span class="hint" style="margin-inline-start:8px">✓ انجام شد · ${jd(s.date)}</span>`:''}
+            ${dn&&s.date?`<span class="hint" style="margin-inline-start:8px">انجام شد · ${jd(s.date)}</span>`:''}
             ${s.subs?`<div class="hint num">${fa(s.subs.filter(x=>x.done).length)}/${fa(s.subs.length)} مرحله (${fa(s.subs.length?Math.round(s.subs.filter(x=>x.done).length/s.subs.length*100):0)}٪)</div>`:''}
           </div>
           <button class="iconbtn" data-act="delGSub" data-gid="${esc(g.id)}" data-i="${si}" title="حذف مرحله"><span class="ic">${IC.trash}</span></button>
         </div>`;
         if(s.subs&&subOpen){
           sh+=s.subs.map((st,sti)=>`<div class="subrow nested">
-            <div class="chk ${st.done?'on':''}" data-act="subStep" data-gid="${esc(g.id)}" data-i="${si}" data-si="${sti}">✔</div>
+            <div class="chk ${st.done?'on':''}" data-act="subStep" data-gid="${esc(g.id)}" data-i="${si}" data-si="${sti}">${ic('check')}</div>
             <span class="${st.done?'done':''}" style="flex:1">${esc(st.t)}</span>
-            ${st.done&&st.date?`<span class="hint">✓ انجام شد · ${jd(st.date)}</span>`:''}
+            ${st.done&&st.date?`<span class="hint">انجام شد · ${jd(st.date)}</span>`:''}
             <button class="iconbtn" data-act="delGStep" data-gid="${esc(g.id)}" data-i="${si}" data-si="${sti}" title="حذف"><span class="ic">${IC.trash}</span></button>
           </div>`).join('');
           sh+=`<div class="quickrow2" style="margin-inline-start:22px">
