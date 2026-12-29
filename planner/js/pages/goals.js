@@ -23,10 +23,10 @@ function goalCard(g){
   const open=UI.openGoals.includes(g.id);
   const pct=goalPct(g);
   const doneC=goalDoneCount(g),totC=goalTotalCount(g);
-  const typeChip=g.type==='بلندمدت'?'<span class="chip cat">بلندمدت</span>':g.type==='کوتاه‌مدت'?'<span class="chip ok">کوتاه‌مدت</span>':'<span class="chip" style="background:#7a6ff0;color:#fff">ماهانه</span>';
+  const typeChip=g.type==='بلندمدت'?'<span class="chip cat">بلندمدت</span>':g.type==='کوتاه‌مدت'?'<span class="chip ok">کوتاه‌مدت</span>':'<span class="chip" style="background:var(--soft);color:var(--ink);border:1px solid var(--accent)">ماهانه</span>';
   let metaParts=[];
-  if(g.start)metaParts.push('▶ از '+jd(g.start));
-  if(g.deadline){const days=Math.round((parseISO(g.deadline)-parseISO(TODAY))/864e5);metaParts.push('⏰ '+(days>=0?fa(days)+' روز مونده':'گذشته')+' · '+jd(g.deadline));}
+  if(g.start)metaParts.push('شروع: '+jd(g.start));
+  if(g.deadline){const days=Math.round((parseISO(g.deadline)-parseISO(TODAY))/864e5);metaParts.push((days>=0?fa(days)+' روز مونده':'گذشته')+' · '+jd(g.deadline));}
   if(g.cat)metaParts.push(esc(catOf(g.cat).n));
   if(g.targetText)metaParts.push(esc(g.targetText));
   const meta=metaParts.length?`<div class="goalmeta">${metaParts.join(' · ')}</div>`:'';
@@ -65,7 +65,7 @@ function goalCard(g){
           ${s.subs?`<button class="chevbtn" data-act="subExpand" data-gid="${esc(g.id)}" data-i="${si}">${subOpen?'▾':'‹'}</button>`:''}
           <div style="flex:1;min-width:0">
             <span class="${dn?'done':''}">${esc(s.t)}</span>
-            ${s.deadline&&!dn?(()=>{const dd=Math.round((parseISO(s.deadline)-parseISO(TODAY))/864e5);return `<span class="chip ${dd<=7?'urgent':'soon'}" style="margin-inline-start:6px">⏰ ${fa(dd)} روز مونده · ${jd(s.deadline)}</span>`;})():''}
+            ${s.deadline&&!dn?(()=>{const dd=Math.round((parseISO(s.deadline)-parseISO(TODAY))/864e5);return `<span class="chip ${dd<=7?'urgent':'soon'}" style="margin-inline-start:6px">${fa(dd)} روز مونده · ${jd(s.deadline)}</span>`;})():''}
             ${dn&&s.date?`<span class="hint" style="margin-inline-start:8px">✓ انجام شد · ${jd(s.date)}</span>`:''}
             ${s.subs?`<div class="hint num">${fa(s.subs.filter(x=>x.done).length)}/${fa(s.subs.length)} مرحله (${fa(s.subs.length?Math.round(s.subs.filter(x=>x.done).length/s.subs.length*100):0)}٪)</div>`:''}
           </div>
