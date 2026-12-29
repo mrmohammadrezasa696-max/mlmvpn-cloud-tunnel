@@ -64,3 +64,22 @@ header.top{background:var(--glass);backdrop-filter:blur(var(--blur)) saturate(1.
 }
 
 .side-nav .tab.on{background:var(--accent);color:var(--accent-ink,#fff);border-color:var(--accent-ink,#fff);font-weight:700;box-shadow:var(--sh-btn)}
+
+/* E12-pre: main header box (search inside) + horizontal menu under it; right sidebar retired */
+header.top{top:10px;margin:10px 10px 0;border:1px solid var(--glass-brd);border-radius:20px}
+.topin{padding-bottom:10px}
+header .herosearch{max-width:none;margin:10px 0 0;background:var(--glass2);border:1px solid var(--glass-brd);box-shadow:var(--sh-card)}
+header .herosearch:focus-within{border-color:var(--accent)}
+header #heroResults{max-width:none;margin:8px 0 0}
+.tab.on .ic,.tabtile.sel .ic,.themecard.sel .ic{color:inherit}
+@media(min-width:1024px){
+ .tabsbar{display:flex!important}
+ #sidebar{display:none!important}
+ body{padding-inline-start:0!important}
+ body.sb-collapsed #pomoPanel,body.sb-collapsed #pomoFab,#pomoPanel,#pomoFab{right:16px}
+}
+@media(max-width:1023px){
+ #sidebar{display:none!important}
+ body.sb-open #sbOverlay{display:none!important}
+}
+#sbBurger{display:none!important}

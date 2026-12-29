@@ -28,3 +28,21 @@
 #dashCustomModal .dashcrow.is-hidden{opacity:.6}
 #dashCustomModal .dashcrow-b{display:flex;gap:6px}
 #dashCustomModal .dashcrow-b .btn{min-width:44px;min-height:40px}
+
+/* E12-pre: streak + heatmap bigger/complete, level bolder */
+#v-dash [data-wid="streak"] .streakflex{gap:6px}
+#v-dash [data-wid="streak"] .cell28{height:42px;border-radius:10px;background:var(--soft)}
+#v-dash [data-wid="streak"] .cell28.on{background:var(--accent);border-color:var(--accent)}
+#v-dash [data-wid="streak"] .cell28.today{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
+#v-dash [data-wid="heat"] .hm .col{gap:5px}
+#v-dash [data-wid="heat"] .sq{width:17px;height:17px;border-radius:5px}
+#v-dash .sq.l1{background:color-mix(in srgb,var(--accent) 30%,var(--card));opacity:1}
+#v-dash .sq.l2{background:color-mix(in srgb,var(--accent) 55%,var(--card));opacity:1}
+#v-dash .sq.l3{background:color-mix(in srgb,var(--accent) 78%,var(--card));opacity:1}
+#v-dash .sq.l4{background:var(--accent);opacity:1}
+#v-dash .hm .sq.today{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
+#v-dash [data-wid="level"] .sec-t{font-size:18px}
+#levelCard .sec-h>span:first-child{font-size:17px}
+#v-dash [data-wid="level"] .pbar{height:12px}
+#v-dash [data-wid="level"] .tile .tv{font-size:17px}
+@media (prefers-reduced-motion:reduce){#v-dash [data-wid="level"] .pbar i{transition:none}}
