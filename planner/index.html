@@ -4958,7 +4958,6 @@ function openThemesModal(){
   $('#themesModal').classList.add('open');
 }
 /* همه‌ی تب‌ها */
-const TAB_ICONS={dash:'🏠',today:'📅',week:'🗓️',month:'📆',goals:'🎯',habits:'🔁',road:'🧭',stats:'📊',journal:'📓',history:'🕘',finance:'💰',library:'📚',table:'🗂️',order:'🛍️',settings:'⚙️'};
 function renderTabs(){
   $('#tabsBar').innerHTML=`<button class="tab" data-act="allTabsOpen" title="همه‌ی تب‌ها">⊞</button>`+TABS.map(t=>`<button class="tab ${t.id===CUR?'on':''}" data-act="tab" data-id="${esc(t.id)}">${IC[t.ic]?ic(t.ic):''}${t.n}</button>`).join('');
 }
