@@ -35,6 +35,8 @@ header.top{position:sticky;top:0;z-index:60;background:var(--bg);border-bottom:1
 .tab.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .view{display:none!important;margin-top:18px}
 .view.on{display:block!important}
+section[id^="v-"]{display:none!important}
+section[id^="v-"].on{display:block!important}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
@@ -391,7 +393,7 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
     <div class="toprow">
       <div class="logo">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
-        نسخه‌ی نمایشی <span style="color:var(--muted);font-size:12px;font-weight:600">· چیزی ذخیره نمی‌شه</span>
+        نسخه‌ی نمایشی <span style="color:var(--muted);font-size:12px;font-weight:600">· چیزی ذخیره نمی‌شه</span> <span id="viewDiag" class="hint num" style="font-size:10px;opacity:.75"></span>
       </div>
       <div style="margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap">
         <button class="headbtn orderbtn" data-act="orderBtn"><span class="ic sm" style="color:#0d2036"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h15l-1.5 9h-12z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span> سفارش پلنر · ۱٬۸۰۰٬۰۰۰ تومان · یک‌بار</button>        <button class="headbtn" data-act="headGuide"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></span> راهنما</button>        <button class="headbtn" data-act="headThemes"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r=".6" fill="currentColor"/><circle cx="12" cy="7.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="10" r=".6" fill="currentColor"/><path d="M12 21a3 3 0 0 0 3-3h2a4 4 0 0 0 4-4"/></svg></span> رنگ‌ها</button>
@@ -1894,9 +1896,10 @@ let UI={libType:'همه',histFilter:'همه روزها',histOpen:[],finOff:0,fin
 /* ═══ رندر ═══ */
 function toggleViews(){
   window.__vr=1;
-  const secs=toggleViews._s||(toggleViews._s=[...document.querySelectorAll('section[id^="v-"]')]);
+  const secs=toggleViews._s||(toggleViews._s=(()=>{let a=[...document.querySelectorAll('section[id^="v-"]')];if(a.length<15){const seen=new Set(a.map(x=>x.id));(typeof TABS!=='undefined'?TABS:[]).forEach(t=>{const el=document.getElementById('v-'+t.id);if(el&&!seen.has(el.id)){a.push(el);seen.add(el.id);}});}return a;})());
   const wrap=document.querySelector('.wrap');
   secs.forEach(v=>{const on=v.id==='v-'+CUR;try{v.classList.toggle('on',on);}catch(e){}try{v.style.setProperty('display',on?'block':'none','important');}catch(e){v.style.display=on?'block':'none';}v.hidden=!on;if(wrap){if(on){if(v.parentNode!==wrap)wrap.appendChild(v);}else if(v.parentNode){v.parentNode.removeChild(v);}}});
+  const vd=document.getElementById('viewDiag');if(vd)vd.textContent=' | '+CUR+' | sections:'+document.querySelectorAll('section[id^="v-"]').length;
 }
 function renderAll(){
   toggleViews();
