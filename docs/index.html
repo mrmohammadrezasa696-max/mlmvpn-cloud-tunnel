@@ -393,7 +393,7 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
     <div class="toprow">
       <div class="logo">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
-        نسخه‌ی نمایشی <span style="color:var(--muted);font-size:12px;font-weight:600">· چیزی ذخیره نمی‌شه</span> <span id="viewDiag" class="hint num" style="font-size:10px;opacity:.75"></span>
+        نسخه‌ی نمایشی <span style="color:var(--muted);font-size:12px;font-weight:600">· چیزی ذخیره نمی‌شه</span> 
       </div>
       <div style="margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap">
         <button class="headbtn orderbtn" data-act="orderBtn"><span class="ic sm" style="color:#0d2036"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h15l-1.5 9h-12z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span> سفارش پلنر · ۱٬۸۰۰٬۰۰۰ تومان · یک‌بار</button>        <button class="headbtn" data-act="headGuide"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></span> راهنما</button>        <button class="headbtn" data-act="headThemes"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r=".6" fill="currentColor"/><circle cx="12" cy="7.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="10" r=".6" fill="currentColor"/><path d="M12 21a3 3 0 0 0 3-3h2a4 4 0 0 0 4-4"/></svg></span> رنگ‌ها</button>
@@ -405,7 +405,6 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 
 
 <div class="wrap">
-<div id="viewWarn" style="display:none;background:#c0392b;color:#fff;padding:9px 12px;border-radius:12px;font-weight:800;font-size:13px;margin:12px 0;text-align:center"></div>
 <div class="demohero">
   <div class="by">By Yasiplann</div>
   <h1>پلنر تخصصی</h1>
@@ -1454,7 +1453,7 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 </div>
 
 
-<script>document.addEventListener('DOMContentLoaded',function(){try{var secs=window.__secs;if(!secs||!secs.length){secs=[...document.querySelectorAll('section[id^="v-"]')];window.__secs=secs;}function actId(){try{return 'v-'+CUR;}catch(e){return 'v-dash';}}function guard(){var act=actId();var w=document.querySelector('.wrap');secs.forEach(function(v){try{var on=v.id===act;try{v.classList.toggle('on',on);}catch(e){}try{v.style.setProperty('display',on?'block':'none','important');}catch(e){}v.hidden=!on;if(w){if(on){if(v.parentNode!==w)w.appendChild(v);}else if(v.parentNode)v.parentNode.removeChild(v);}}catch(e){}});try{var allS=document.querySelectorAll('section[id^="v-"]');var visN=0;allS.forEach(function(v){if(getComputedStyle(v).display!=='none'&&!v.hidden)visN++;});var vd=document.getElementById('viewDiag');if(vd)vd.textContent=' | '+act.slice(2)+' | secs:'+secs.length+' attached:'+allS.length+' visible:'+visN;var vw=document.getElementById('viewWarn');if(vw){var bad=allS.length!==1||visN!==1;vw.style.display=bad?'block':'none';if(bad)vw.textContent='⚠ sections attached:'+allS.length+' visible:'+visN+' (باید ۱ باشد)';}}catch(e){}}window.__guardViews=guard;guard();new MutationObserver(guard).observe(document.querySelector('.wrap')||document.body,{childList:true});setInterval(guard,600);}catch(e){}});</script>
+<script>document.addEventListener('DOMContentLoaded',function(){try{var secs=window.__secs;if(!secs||!secs.length){secs=[...document.querySelectorAll('section[id^="v-"]')];window.__secs=secs;}function actId(){try{return 'v-'+CUR;}catch(e){return 'v-dash';}}function guard(){var act=actId();var w=document.querySelector('.wrap');secs.forEach(function(v){try{var on=v.id===act;try{v.classList.toggle('on',on);}catch(e){}try{v.style.setProperty('display',on?'block':'none','important');}catch(e){}v.hidden=!on;if(w){if(on){if(v.parentNode!==w)w.appendChild(v);}else if(v.parentNode)v.parentNode.removeChild(v);}}catch(e){}});}window.__guardViews=guard;guard();new MutationObserver(guard).observe(document.querySelector('.wrap')||document.body,{childList:true});}catch(e){}});</script>
 <script>
 const $=s=>{const el=document.querySelector(s);if(el)return el;try{const secs=toggleViews._s||[];for(let i=0;i<secs.length;i++){const f=secs[i].querySelector(s);if(f)return f;}}catch(e){}return null;};
 const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
@@ -1788,7 +1787,6 @@ function toggleViews(){
   const secs=toggleViews._s||(toggleViews._s=window.__secs&&window.__secs.length?window.__secs:(()=>{let a=[...document.querySelectorAll('section[id^="v-"]')];if(a.length<15){const seen=new Set(a.map(x=>x.id));(typeof TABS!=='undefined'?TABS:[]).forEach(t=>{const el=document.getElementById('v-'+t.id);if(el&&!seen.has(el.id)){a.push(el);seen.add(el.id);}});}window.__secs=a;return a;})());
   const wrap=document.querySelector('.wrap');
   secs.forEach(v=>{try{const on=v.id==='v-'+CUR;try{v.classList.toggle('on',on);}catch(e){}try{v.style.setProperty('display',on?'block':'none','important');}catch(e){v.style.display=on?'block':'none';}v.hidden=!on;if(wrap){if(on){if(v.parentNode!==wrap)wrap.appendChild(v);}else if(v.parentNode){v.parentNode.removeChild(v);}}}catch(e){}});
-  try{const vd=document.getElementById('viewDiag');const allS=document.querySelectorAll('section[id^="v-"]');let visN=0;allS.forEach(v=>{if(getComputedStyle(v).display!=='none'&&!v.hidden)visN++;});if(vd)vd.textContent=' | '+CUR+' | secs:'+secs.length+' attached:'+allS.length+' visible:'+visN;const vw=document.getElementById('viewWarn');if(vw){const bad=allS.length!==1||visN!==1;vw.style.display=bad?'block':'none';if(bad)vw.textContent='⚠ sections attached:'+allS.length+' visible:'+visN+' (باید ۱ باشد)';}}catch(e){}
 }
 function renderAll(){
   toggleViews();
