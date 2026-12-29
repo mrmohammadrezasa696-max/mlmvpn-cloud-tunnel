@@ -79,7 +79,7 @@ function renderStats(){
     const totalY=mins.reduce((a,b)=>a+b,0);
     const streak=catStreak(c.id);
     return `<div style="border:1px solid var(--line);border-radius:16px;padding:12px 14px">
-      <div class="sec-h"><span style="font-weight:900"><span class="dotc" style="background:${c.c}"></span> ${esc(c.n)}</span>
+      <div class="sec-h"><span style="font-weight:700"><span class="dotc" style="background:${c.c}"></span> ${esc(c.n)}</span>
       <span class="hint num" style="margin:0">${faDur(totalY)}</span>
       ${streak?`<span class="chip soon num">🔥 ${fa(streak)}</span>`:''}<span class="chip ok">امروز</span></div>
       <div style="display:flex;gap:2px;margin-top:8px;overflow-x:auto;padding-bottom:2px">
@@ -125,7 +125,7 @@ function renderStats(){
     const openSubs=UI.statsCatOpen.includes('sub:'+c.id);
     let extra='';
     if(openCal){
-      extra+=`<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px">${JDAYS.map(n=>`<div style="text-align:center;font-size:10px;color:var(--muted);font-weight:800">${n}</div>`).join('')}${Array.from({length:wIdxOf(mr2.first)},()=>'<div></div>').join('')}${mr2.days.map(d=>{
+      extra+=`<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px">${JDAYS.map(n=>`<div style="text-align:center;font-size:10px;color:var(--muted);font-weight:600">${n}</div>`).join('')}${Array.from({length:wIdxOf(mr2.first)},()=>'<div></div>').join('')}${mr2.days.map(d=>{
         const mm=histEntry(d).min[c.id]||0;
         return `<div class="num" title="${jd(d)} · ${faDur(mm)}" style="text-align:center;font-size:11px;padding:5px 0;border-radius:8px;background:${mm?c.c+'33':'var(--soft)'};${d===TODAY?'outline:1.5px solid var(--accent)':''}">${fa(jparts(parseISO(d)).d)}</div>`;
       }).join('')}</div>`;

@@ -55,9 +55,9 @@
       <div class="dashgrid" style="margin-top:14px">
         <div class="ringwrap" id="dashRing"></div>
         <div class="dashboxes">
-          <div class="dashbox"><div class="sub2">امروز</div><div style="font-weight:900;font-size:16px" id="dashBoxToday"></div></div>
-          <div class="dashbox"><div class="sub2">یادم باشه</div><div style="font-weight:900;font-size:16px" id="dashBoxRemind"></div></div>
-          <div class="dashbox wide"><div class="sub2">این هفته</div><div style="font-weight:900;font-size:16px" id="dashBoxWeek"></div></div>
+          <div class="dashbox"><div class="sub2">امروز</div><div style="font-weight:700;font-size:16px" id="dashBoxToday"></div></div>
+          <div class="dashbox"><div class="sub2">یادم باشه</div><div style="font-weight:700;font-size:16px" id="dashBoxRemind"></div></div>
+          <div class="dashbox wide"><div class="sub2">این هفته</div><div style="font-weight:700;font-size:16px" id="dashBoxWeek"></div></div>
         </div>
       </div>
       <span class="compare" id="dashCompare"></span>
@@ -169,17 +169,17 @@
 
     <div class="g2">
       <div class="card">
-        <div style="font-weight:800;font-size:13.5px">ساعت خواب شب قبل</div>
+        <div style="font-weight:600;font-size:13.5px">ساعت خواب شب قبل</div>
         <input id="sleepH" placeholder="--:--" style="width:130px;margin-top:8px">
       </div>
       <div class="card">
-        <div style="font-weight:800;font-size:13.5px">ارزیابی روز</div>
+        <div style="font-weight:600;font-size:13.5px">ارزیابی روز</div>
         <div class="stars" id="stars" style="margin-top:8px"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
       </div>
     </div>
 
     <div class="card">
-      <div style="font-weight:800;font-size:13.5px">یادداشت روزانه</div>
+      <div style="font-weight:600;font-size:13.5px">یادداشت روزانه</div>
       <textarea class="ta" id="dayNote" placeholder="هر چی می‌خوای بنویسی..." style="margin-top:8px"></textarea>
       <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
         <button class="btn ghost sm" data-act="toggleTagsPanel"># تگ</button>
@@ -276,7 +276,7 @@
     <div class="card">
       <div class="monthctrl">
         <button class="btn ghost sm" data-act="monthPrev" title="ماه قبل">›</button>
-        <span id="monthTitle" style="font-weight:900"></span>
+        <span id="monthTitle" style="font-weight:700"></span>
         <button class="btn ghost sm" data-act="monthNext" title="ماه بعد">‹</button>
         <span style="margin-inline-start:auto;display:flex;gap:8px;align-items:center">
           <select id="monthSel"></select>
@@ -601,12 +601,20 @@
     <div class="card">
       <div class="sec-t" style="font-size:15px">🎨 ظاهر</div>
       <div style="display:flex;gap:10px;margin-top:12px">
-        <button class="appbtn" data-act="setAppearance" data-v="light"><div style="font-size:20px">☀️</div><div style="margin-top:5px;font-weight:800">روشن</div></button>
-        <button class="appbtn" data-act="setAppearance" data-v="dark"><div style="font-size:20px">🌙</div><div style="margin-top:5px;font-weight:800">تیره</div></button>
-        <button class="appbtn" data-act="setAppearance" data-v="auto"><div style="font-size:20px">📱</div><div style="margin-top:5px;font-weight:800">همراه گوشی</div></button>
+        <button class="appbtn" data-act="setAppearance" data-v="light"><div style="font-size:20px">☀️</div><div style="margin-top:5px;font-weight:600">روشن</div></button>
+        <button class="appbtn" data-act="setAppearance" data-v="dark"><div style="font-size:20px">🌙</div><div style="margin-top:5px;font-weight:600">تیره</div></button>
+        <button class="appbtn" data-act="setAppearance" data-v="auto"><div style="font-size:20px">📱</div><div style="margin-top:5px;font-weight:600">همراه گوشی</div></button>
       </div>
       <div class="hint" style="margin-top:10px">«همراه گوشی» یعنی هر وقت گوشی یا لپ‌تاپت تیره بود، پلنر هم تیره می‌شه. این انتخاب فقط برای همین دستگاهه.</div>
       <div id="themeWrap" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin-top:12px"></div>
+      <div class="hint" style="margin-top:16px;font-weight:500;color:var(--ink)">فونت رابط کاربری</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <button class="btn ghost sm fontbtn" data-act="setFont" data-v="vazirmatn" type="button" style="font-family:'Vazirmatn'">وزیرمتن (پیش‌فرض)</button>
+        <button class="btn ghost sm fontbtn" data-act="setFont" data-v="estedad" type="button" style="font-family:'Estedad'">استعداد</button>
+        <button class="btn ghost sm fontbtn" data-act="setFont" data-v="sahel" type="button" style="font-family:'Sahel'">ساحل</button>
+        <button class="btn ghost sm fontbtn" data-act="setFont" data-v="shabnam" type="button" style="font-family:'Shabnam'">شبنم</button>
+      </div>
+      <div class="hint">فونت انتخاب‌شده فقط روی همین دستگاه ذخیره می‌شود و با یک کلیک به وزیرمتن برمی‌گردد.</div>
     </div>
     <div class="card">
       <div class="sec-h">
@@ -621,8 +629,8 @@
     <div class="card">
       <div class="sec-t" style="font-size:15px">🔁 مدل عادت‌ها</div>
       <div style="display:flex;gap:10px;margin-top:12px" id="habitModelWrap">
-        <button class="appbtn" data-act="setHabitModel" data-v="جدول ماه" style="text-align:right"><div style="font-weight:900">▦ جدول ماه</div><div class="hint" style="margin-top:4px">بدون روزهای ماه؛ کار این‌جا هر خونه یه تیک</div></button>
-        <button class="appbtn" data-act="setHabitModel" data-v="کارت‌ها" style="text-align:right"><div style="font-weight:900">▤ کارت‌ها</div><div class="hint" style="margin-top:4px">هر عادت یه کارت با اپیزود و استریک</div></button>
+        <button class="appbtn" data-act="setHabitModel" data-v="جدول ماه" style="text-align:right"><div style="font-weight:700">▦ جدول ماه</div><div class="hint" style="margin-top:4px">بدون روزهای ماه؛ کار این‌جا هر خونه یه تیک</div></button>
+        <button class="appbtn" data-act="setHabitModel" data-v="کارت‌ها" style="text-align:right"><div style="font-weight:700">▤ کارت‌ها</div><div class="hint" style="margin-top:4px">هر عادت یه کارت با اپیزود و استریک</div></button>
       </div>
       <div class="hint" style="margin-top:10px">این انتخاب فقط روی همین مرورگر و دستگاه ذخیره می‌شه و روی دستگاه‌های دیگه اعمال نمی‌شه.</div>
     </div>
@@ -677,7 +685,7 @@
 
 <button id="pomoFab" title="پومودورو">◷</button>
 <div id="pomoPanel">
-  <div style="display:flex;align-items:center"><span style="font-weight:900">پومودورو</span><button class="del" id="pomoClose" style="margin-inline-start:auto">✕</button></div>
+  <div style="display:flex;align-items:center"><span style="font-weight:700">پومودورو</span><button class="del" id="pomoClose" style="margin-inline-start:auto">✕</button></div>
   <div id="pomoTime">25:00</div>
   <div class="hint" style="text-align:center" id="pomoCycleLabel">دور ۱ · ۰ جلسه امروز</div>
   <div class="cyc" id="pomoDots"></div>
@@ -801,7 +809,7 @@
 <!-- ═══ مودال تأیید عمومی ═══ -->
 <div class="overlay" id="confirmModal" style="align-items:center">
   <div class="modalcard" style="width:min(420px,100%)">
-    <div id="confirmText" style="font-weight:800;font-size:15px;margin-bottom:18px"></div>
+    <div id="confirmText" style="font-weight:600;font-size:15px;margin-bottom:18px"></div>
     <div style="display:flex;gap:8px">
       <button class="btn" data-act="confirmYes">آره ✓</button>
       <button class="btn ghost" data-act="closeModal" data-m="confirmModal">انصراف</button>
@@ -1063,7 +1071,7 @@
 <!-- ═══ تور راهنما ═══ -->
 <div id="tourCard">
   <div style="display:flex;align-items:flex-start;gap:8px">
-    <div id="tourTitle" style="font-weight:900;font-size:16px"></div>
+    <div id="tourTitle" style="font-weight:700;font-size:16px"></div>
     <button class="del" data-act="tourSkip" style="margin-inline-start:auto">✕</button>
   </div>
   <div id="tourText" style="font-size:13.5px;line-height:1.9;margin-top:8px;color:#c9d8ea"></div>

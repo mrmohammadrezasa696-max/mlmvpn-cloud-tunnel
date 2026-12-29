@@ -20,7 +20,7 @@ function renderLibrary(){
       <div class="sec-h">
         <span class="libico">${libTypeIcon(l.type)}</span>
         <div style="flex:1;min-width:0">
-          <div style="font-weight:900">${esc(l.t)}</div>
+          <div style="font-weight:700">${esc(l.t)}</div>
           ${l.creator?`<div class="hint">${esc(l.creator)}</div>`:''}
         </div>
         <span class="chips" style="margin:0">

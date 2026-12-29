@@ -34,7 +34,7 @@ function renderDiary(){
     ${groups[k].map(e=>`<div class="jentry" data-act="diaryEntry">
       <div class="jhead">
         <span class="chip cat">${e.type}</span>
-        <span class="num" style="font-weight:800">${jd(e.date)}</span>
+        <span class="num" style="font-weight:600">${jd(e.date)}</span>
         ${e.stars?Array.from({length:5},(_,i)=>`<span style="color:${i<e.stars?'#f0b429':'#ddd3c0'}">★</span>`).join(''):''}
         ${e.sleep?`<span class="chip num">خواب: ${fa(e.sleep)}</span>`:''}
         <span class="hint" style="margin-inline-start:auto">‹</span>
@@ -79,7 +79,7 @@ function renderJournal(){
     ${groups[k].map(e=>`<div class="jentry" data-act="diaryEntry" data-d="${esc(e.date)}">
       <div class="jhead">
         <span class="chip cat">${e.type}</span>
-        <span class="num" style="font-weight:800">${jd(e.date)}</span>
+        <span class="num" style="font-weight:600">${jd(e.date)}</span>
         ${e.stars?Array.from({length:5},(_,i)=>`<span style="color:${i<e.stars?'#f0b429':'#ddd3c0'}">★</span>`).join(''):''}
         ${e.sleep?`<span class="chip num">خواب: ${fa(e.sleep)}</span>`:''}
         <span class="hint" style="margin-inline-start:auto">‹</span>

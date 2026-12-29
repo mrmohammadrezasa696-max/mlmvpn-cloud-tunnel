@@ -43,15 +43,15 @@ function renderWeek(){
         </div>`;
       if(open){
         html+='<div class="dayaccb">';
-        html+='<div class="hint" style="font-weight:800;margin-bottom:4px">روتین‌ها</div>';
+        html+='<div class="hint" style="font-weight:600;margin-bottom:4px">روتین‌ها</div>';
         html+=daily.map(t=>`<div class="item" style="padding:6px 8px"><span class="dotc" style="background:${t.pri==='مهم'?'#e0526e':t.pri==='متوسط'?'#e8a13c':'#6ea8dd'}"></span><span class="${taskDoneOn(t,d)?'done':''}">${esc(t.t)}</span><span class="chips"><span class="chip">روزانه</span></span></div>`).join('');
         const dayTasks=[...wk.map(t=>({t,kind:'هفتگی'})),...temp.map(t=>({t,kind:'موقت'}))];
         if(dayTasks.length){
-          html+='<div class="hint" style="font-weight:800;margin:10px 0 4px">کارهای این روز</div>';
+          html+='<div class="hint" style="font-weight:600;margin:10px 0 4px">کارهای این روز</div>';
           html+=dayTasks.map(x=>`<div class="item" style="padding:6px 8px;cursor:pointer" data-act="wkEdit" data-id="${esc(x.t.id)}"><span class="dotc" style="background:${x.kind==='هفتگی'?'#7a6ff0':'#e0526e'}"></span><span class="${taskDoneOn(x.t,d)?'done':''}">${esc(x.t.t)}</span><span class="chips"><span class="chip">${x.kind}</span></span></div>`).join('');
         }
         if(rems.length){
-          html+='<div class="hint" style="font-weight:800;margin:10px 0 4px">یادم باشه</div>';
+          html+='<div class="hint" style="font-weight:600;margin:10px 0 4px">یادم باشه</div>';
           html+=rems.map(r=>`<div class="item" style="padding:6px 8px;cursor:pointer" data-act="weekGoDay" data-d="${esc(d)}"><span class="dotc" style="background:#e8a13c"></span><span>${esc(r.t)}</span><span class="chips"><span class="chip soon">موقت</span></span></div>`).join('');
         }
         html+=`<div style="text-align:left;margin-top:8px"><button class="btn ghost sm" data-act="weekGoDay" data-d="${esc(d)}">برو به این روز ›</button></div>`;

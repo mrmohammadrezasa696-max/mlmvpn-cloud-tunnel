@@ -127,7 +127,7 @@ function renderHabitsTable(){
       const fut=d>TODAY;
       tb+=`<td><div class="cell ${on?'on':''} ${d===TODAY?'today':''} ${fut?'fut':''}" ${fut?'':`data-act="habitCell" data-d="${esc(d)}" data-id="${esc(h.id)}"`}>${on?'✔':''}</div></td>`;
     });
-    tb+=`<td><div data-act="habitTargetOpen" data-id="${esc(h.id)}" style="cursor:pointer;min-width:76px" title="هدف ماهانه"><div style="font-weight:900" class="num">${fa(pct)}٪</div><div class="hint num">${fa(doneC)}/${fa(target)}</div><div class="pbar" style="height:5px;margin-top:3px"><i style="width:${Math.min(100,pct)}%"></i></div></div></td></tr>`;
+    tb+=`<td><div data-act="habitTargetOpen" data-id="${esc(h.id)}" style="cursor:pointer;min-width:76px" title="هدف ماهانه"><div style="font-weight:700" class="num">${fa(pct)}٪</div><div class="hint num">${fa(doneC)}/${fa(target)}</div><div class="pbar" style="height:5px;margin-top:3px"><i style="width:${Math.min(100,pct)}%"></i></div></div></td></tr>`;
   });
   $('#habitTableWrap').innerHTML=hs.length?`<table class="ht">${th}${tb}</table>`:'<div class="empty">عادتی در این فیلتر نیست</div>';
   const pts=[];
@@ -153,13 +153,13 @@ function renderHabitsTable(){
   const medals=['#f0b429','#c0c8d4','#d08a4e','#8fa6c2'];
   const best=hsAll.map(h=>({h,s:habitStatsRange(h.id,mr.first,mr.last)})).filter(x=>x.s.tot>0).sort((a,b)=>b.s.pct-a.s.pct).slice(0,4);
   $('#bestHabits').innerHTML=best.map((x,i)=>`<div style="padding:8px 2px">
-    <div class="sec-h"><span class="dotc" style="background:${medals[i]||'#8fa6c2'};width:12px;height:12px"></span><span style="font-weight:800">${esc(x.h.n)}</span><span class="hint num" style="margin:0">${fa(x.s.done)}/${fa(x.s.tot)} · ${fa(x.s.pct)}٪</span></div>
+    <div class="sec-h"><span class="dotc" style="background:${medals[i]||'#8fa6c2'};width:12px;height:12px"></span><span style="font-weight:600">${esc(x.h.n)}</span><span class="hint num" style="margin:0">${fa(x.s.done)}/${fa(x.s.tot)} · ${fa(x.s.pct)}٪</span></div>
     <div class="pbar" style="height:5px;margin-top:5px"><i style="width:${x.s.pct}%"></i></div>
   </div>`).join('')||'<div class="empty">داده‌ای نیست</div>';
   $('#streakCards').innerHTML=hsAll.map(h=>{
     const cur=habitStreak(h.id),bst=habitBest(h.id);
     return `<div class="item"><span style="color:#e8a13c">${ic('flame','sm')}</span>
-      <span style="flex:1;font-weight:800">${esc(h.n)}</span>
+      <span style="flex:1;font-weight:600">${esc(h.n)}</span>
       <span class="chip cat num">استریک فعلی ${fa(cur)}</span>
       <span class="chip num">بهترین ${fa(bst)}</span>
     </div>`;
@@ -250,7 +250,7 @@ function renderHabits(){
         weekDots+=`<span title="${jd(d)}" style="width:17px;height:17px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;background:${dn?'#3ba770':'var(--soft)'};color:${dn?'#fff':'var(--muted)'}">${dn?'✔':''}</span>`;
       }
       return `<div class="habitcard2">
-        <div class="sec-h"><span class="habitico">${h.ic||'•'}</span><span style="font-weight:900">${esc(h.n)}</span>${h.freq&&h.freq!=='روزانه'?`<span class="chip">${h.freq}</span>`:''}<span class="chip soon num" style="margin-inline-start:auto">🔥 ${fa(streak)}</span></div>
+        <div class="sec-h"><span class="habitico">${h.ic||'•'}</span><span style="font-weight:700">${esc(h.n)}</span>${h.freq&&h.freq!=='روزانه'?`<span class="chip">${h.freq}</span>`:''}<span class="chip soon num" style="margin-inline-start:auto">🔥 ${fa(streak)}</span></div>
         <div style="display:flex;gap:4px;margin-top:10px">${weekDots}</div>
         <div class="hint num" style="margin-top:8px">این ماه: ${fa(ms.done)}/${fa(ms.tot)} · ${fa(ms.pct)}٪</div>
         <div class="pbar" style="margin-top:5px"><i style="width:${ms.pct}%"></i></div>

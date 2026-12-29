@@ -1,4 +1,4 @@
-@font-face{font-family:'Vazirmatn';src:url('fonts/Vazirmatn.woff2') format('woff2-variations');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Vazirmatn';src:url('../fonts/Vazirmatn.woff2') format('woff2-variations');font-weight:100 900;font-style:normal;font-display:swap}
 /* ═══════════ VISUAL REDESIGN · DESIGN SYSTEM (2026-12-28) ═══════════ */
 :root{
  --r-card:22px;--r-btn:13px;--r-inp:12px;
@@ -27,3 +27,18 @@ body{
  --fontfam:'Vazirmatn','Segoe UI',Tahoma,sans-serif;
  --r-modal:24px;
 }
+
+/* E9: alternative Persian fonts (SIL OFL 1.1, local files, on-demand via body[data-font]) */
+@font-face{font-family:'Estedad';src:url('../fonts/Estedad-FD-VF.woff2') format('woff2-variations');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Sahel';src:url('../fonts/Sahel-FD-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Sahel';src:url('../fonts/Sahel-FD-SemiBold.woff2') format('woff2');font-weight:500 600;font-style:normal;font-display:swap}
+@font-face{font-family:'Sahel';src:url('../fonts/Sahel-FD-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Sahel';src:url('../fonts/Sahel-FD-Black.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Shabnam';src:url('../fonts/Shabnam-FD-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Shabnam';src:url('../fonts/Shabnam-FD-Medium.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Shabnam';src:url('../fonts/Shabnam-FD-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+body[data-font="estedad"]{--fontfam:'Estedad','Vazirmatn','Segoe UI',Tahoma,sans-serif}
+body[data-font="sahel"]{--fontfam:'Sahel','Vazirmatn','Segoe UI',Tahoma,sans-serif}
+body[data-font="shabnam"]{--fontfam:'Shabnam','Vazirmatn','Segoe UI',Tahoma,sans-serif}
+body[data-font="vazirmatn"] .fontbtn[data-v="vazirmatn"],body[data-font="estedad"] .fontbtn[data-v="estedad"],body[data-font="sahel"] .fontbtn[data-v="sahel"],body[data-font="shabnam"] .fontbtn[data-v="shabnam"]{background:linear-gradient(155deg,var(--accent),var(--accent2));color:var(--accent-ink,#fff);border-color:transparent}
+.fontbtn{font-weight:500}

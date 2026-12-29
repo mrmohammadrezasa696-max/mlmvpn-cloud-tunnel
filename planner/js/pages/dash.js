@@ -21,7 +21,7 @@ function renderDash(){
       <circle cx="60" cy="60" r="52" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}"/>
     </svg>
     <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
-      <div style="font-weight:900;font-size:19px" class="num">${fa(doneTd)}/${fa(td.length)}</div>
+      <div style="font-weight:700;font-size:19px" class="num">${fa(doneTd)}/${fa(td.length)}</div>
       <div class="hint">کار</div>
     </div>`;
   $('#dashBoxToday').innerHTML=`<span class="ic sm">${IC.clock}</span> ${faDur(minsToday)}`;
@@ -39,7 +39,7 @@ function renderDash(){
   </div>`).join(''):'<div class="empty">یادآوری نداری — آرومی</div>';
   const L=lvl();const sc=S.streakCat||'study';
   $('#levelCard').innerHTML=`
-    <div class="sec-h"><span style="font-weight:900">سطح ${fa(L.n)} · ${L.name}</span><span class="hint num" style="margin:0">${faNum(L.p)} / ${faNum(L.need)} XP</span></div>
+    <div class="sec-h"><span style="font-weight:700">سطح ${fa(L.n)} · ${L.name}</span><span class="hint num" style="margin:0">${faNum(L.p)} / ${faNum(L.need)} XP</span></div>
     <div class="pbar" style="margin:10px 0 4px"><i style="width:${L.p/L.need*100}%"></i></div>`;
   const tiles=[];
   tiles.push({label:'روز فعلی',val:fa(jparts(parseISO(TODAY)).d)});
@@ -63,7 +63,7 @@ function renderDash(){
     const cls=days<=2?'hot':days<=7?'warm':'';
     return `<div class="urgrow ${cls}" data-act="gotoGoals">
       <span><span class="ic sm">${IC.clock}</span></span>
-      <div style="flex:1"><div class="hint">${esc(u.t)}</div><div style="font-weight:900">${esc(u.sub)}</div></div>
+      <div style="flex:1"><div class="hint">${esc(u.t)}</div><div style="font-weight:700">${esc(u.sub)}</div></div>
       <span class="num" style="font-size:12.5px;color:var(--muted)">${days<0?'گذشت':days===0?'امروز':fa(days)+' روز مونده'} · ${jd(u.date)}</span>
     </div>`;
   }).join(''):'<div class="empty">ددلاین نزدیکی نداری</div>';

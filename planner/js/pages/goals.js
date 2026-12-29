@@ -35,7 +35,7 @@ function goalCard(g){
       <span class="ic sm" style="color:var(--muted)">${IC.grip}</span>
       <div class="chk ${isComplete(g)?'on':''}" data-act="goalCheckAll" data-id="${esc(g.id)}">✔</div>
       <button class="chevbtn" data-act="goalCollapse" data-id="${esc(g.id)}">${open?'▾':'‹'}</button>
-      <span style="font-weight:900;font-size:15px">${esc(g.t)}</span>
+      <span style="font-weight:700;font-size:15px">${esc(g.t)}</span>
       ${typeChip}
       ${g.type==='ماهانه'?`<span class="hint num">${(g.start?jd(g.start):'')} ${g.deadline?'· '+jd(g.deadline):''}</span>`:`<span class="hint num">${fa(totC)} زیرهدف</span>`}
       ${g.archived?'<span class="chip">آرشیو شده</span>':''}

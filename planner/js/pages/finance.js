@@ -92,7 +92,7 @@ function renderFinance(){
   $('#finAccounts').innerHTML=accs.map(a=>`<div class="accitem">
     <div style="display:flex;align-items:center;gap:10px">
       <span class="accico">${a.icon||'💳'}</span>
-      <div style="flex:1;min-width:0"><div style="font-weight:900">${esc(a.name)}</div></div>
+      <div style="flex:1;min-width:0"><div style="font-weight:700">${esc(a.name)}</div></div>
       <b class="num" style="font-size:15px">${faMoney(a.bal||0)}</b>
       <span class="chips" style="margin:0">
         <button class="iconbtn" data-act="finAccPrimary" data-id="${esc(a.id)}" title="حساب اصلی" style="color:${a.primary?'#f0b429':'inherit'}">★</button>
@@ -124,7 +124,7 @@ function renderFinance(){
   $('#finBudgetList').innerHTML=budgets.length?budgets.map((b,i)=>{
     const spent=mtx.filter(t=>t.ty==='out'&&t.cat===b.cat).reduce((a,t)=>a+t.amt,0);
     const pct=b.cap?Math.min(100,Math.round(spent/b.cap*100)):0;
-    return `<div style="padding:7px 2px;border-bottom:1px dashed var(--line)"><div class="sec-h"><span style="font-weight:800">${esc(b.cat)}</span><span class="hint num" style="margin:0">${faNum(spent)} از ${faNum(b.cap)} · ${fa(pct)}٪</span><button class="del" data-act="finBudgetDel" data-i="${i}">✕</button></div><div class="pbar" style="height:6px;margin-top:5px"><i style="width:${pct}%;background:${pct>=100?'#d9534f':pct>=75?'#e8a13c':'#3ba770'}"></i></div></div>`;
+    return `<div style="padding:7px 2px;border-bottom:1px dashed var(--line)"><div class="sec-h"><span style="font-weight:600">${esc(b.cat)}</span><span class="hint num" style="margin:0">${faNum(spent)} از ${faNum(b.cap)} · ${fa(pct)}٪</span><button class="del" data-act="finBudgetDel" data-i="${i}">✕</button></div><div class="pbar" style="height:6px;margin-top:5px"><i style="width:${pct}%;background:${pct>=100?'#d9534f':pct>=75?'#e8a13c':'#3ba770'}"></i></div></div>`;
   }).join(''):'<div class="empty"><div style="font-size:22px;margin-bottom:6px">◎</div>هنوز بودجه‌ای تعریف نشده<br><span class="hint">برای هر دسته یه سقف خرج ماهانه بذار تا کنترل دستت باشه</span></div>';
   const tf=UI.finTxFilter||'همه';
   const tq=(UI.finTxSearch||'').trim();
@@ -137,10 +137,10 @@ function renderFinance(){
   $('#finTxList').innerHTML=Object.keys(byDay).length?Object.keys(byDay).map(d=>{
     const net=byDay[d].reduce((a,t)=>a+(t.ty==='in'?t.amt:-t.amt),0);
     const label=d===TODAY?'امروز':d===addDays(TODAY,-1)?'دیروز':jwd(d)+' '+jd(d);
-    return `<div><div class="sec-h"><span style="font-weight:900;font-size:13px">${label}</span><span class="hint num" style="margin:0;color:${net>=0?'#2e9e62':'#d9534f'}">${net>=0?'+':''}${faNum(net)}</span></div>
+    return `<div><div class="sec-h"><span style="font-weight:700;font-size:13px">${label}</span><span class="hint num" style="margin:0;color:${net>=0?'#2e9e62':'#d9534f'}">${net>=0?'+':''}${faNum(net)}</span></div>
     <div class="stack" style="gap:8px;margin-top:8px">${byDay[d].map(t=>`<div class="txrow">
       <span class="txico" style="background:${t.ty==='in'?'#2e9e62':'#d9534f'}">${t.ty==='in'?'↗':'↙'}</span>
-      <div style="flex:1;min-width:0"><div style="font-weight:800">${esc(t.cat)}<span class="hint" style="font-weight:400"> · ${esc(t.t)}</span></div><div class="sub2 num">${jd(t.date)} · ${esc(finAccName(t.account))}</div></div>
+      <div style="flex:1;min-width:0"><div style="font-weight:600">${esc(t.cat)}<span class="hint" style="font-weight:400"> · ${esc(t.t)}</span></div><div class="sub2 num">${jd(t.date)} · ${esc(finAccName(t.account))}</div></div>
       <b class="num" style="color:${t.ty==='in'?'#2e9e62':'#d9534f'}">${t.ty==='in'?'+':'−'}${faNum(t.amt)}</b>
       <span class="chips" style="margin:0"><button class="iconbtn" data-act="finTxEdit" data-id="${esc(t.id)}" title="ویرایش"><span class="ic">${IC.edit}</span></button><button class="iconbtn" data-act="finDelTx" data-id="${esc(t.id)}" title="حذف"><span class="ic">${IC.trash}</span></button></span>
     </div>`).join('')}</div></div>`;
@@ -169,7 +169,7 @@ function renderFinance(){
       <div style="display:flex;gap:10px;align-items:flex-start">
         <div class="chk ${settled?'on':''}" data-act="finDebtSettle" data-id="${esc(d.id)}" title="تسویه سریع">✔</div>
         <div style="flex:1;min-width:0">
-          <div class="sec-h"><span style="font-weight:900">${esc(d.who)}</span><span class="chip ${d.type==='بدهی'?'soon':'ok'}">${d.type==='بدهی'?'بدهی':'طلب'}</span><span class="chips" style="margin:0"><button class="iconbtn" data-act="finDebtEdit" data-id="${esc(d.id)}" title="ویرایش"><span class="ic">${IC.edit}</span></button><button class="iconbtn" data-act="finDebtDel" data-id="${esc(d.id)}" title="حذف"><span class="ic">${IC.trash}</span></button></span></div>
+          <div class="sec-h"><span style="font-weight:700">${esc(d.who)}</span><span class="chip ${d.type==='بدهی'?'soon':'ok'}">${d.type==='بدهی'?'بدهی':'طلب'}</span><span class="chips" style="margin:0"><button class="iconbtn" data-act="finDebtEdit" data-id="${esc(d.id)}" title="ویرایش"><span class="ic">${IC.edit}</span></button><button class="iconbtn" data-act="finDebtDel" data-id="${esc(d.id)}" title="حذف"><span class="ic">${IC.trash}</span></button></span></div>
           ${d.t?`<div style="font-size:13px;margin-top:2px">${esc(d.t)}</div>`:''}
           <div class="hint num" style="margin-top:2px">${jd(d.date||TODAY)}${due} · ${esc(finAccName(d.account))}</div>
           <div class="pbar" style="height:6px;margin-top:8px"><i style="width:${pct}%;background:${d.type==='بدهی'?'#e8a13c':'#2e9e62'}"></i></div>

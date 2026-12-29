@@ -9,7 +9,8 @@ function applyThemeFor(tid,palOverride){
   const appDark=S.appearance==='dark'||(S.appearance==='auto'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
   document.body.classList.toggle('dark',!!(appDark||(t&&t.dark)));
 }
-function applyTheme(){applyThemeFor(S.theme||'cappuccino');}
+function applyTheme(){applyThemeFor(S.theme||'cappuccino');applyFont();}
+function applyFont(){try{document.body.dataset.font=(S&&S.font)||'vazirmatn';}catch(e){}}
 function renderThemesGrid(curId){
   const g=$('#themesGrid');if(!g)return;
   const chip=t=>`<button class="themecard ${curId===t.id?'sel':''}" data-act="themePrev" data-id="${esc(t.id)}"><span class="tsw2" style="background:linear-gradient(135deg,${t.c} 50%,${t.c2||t.c} 50%)"></span><span style="flex:1">${t.n}</span>${t.pop?'<span class="popbdg">پرطرفدار</span>':''}</button>`;

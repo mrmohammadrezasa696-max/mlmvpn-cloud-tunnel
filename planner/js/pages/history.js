@@ -33,7 +33,7 @@ function renderHistory(){
     const open=isCur||UI.histOpen.includes(mo.key);
     if(!isCur){
       html+=`<div class="histmonth" data-act="histMonthToggle" data-k="${mo.key}">
-        <div class="sec-h"><span style="font-weight:900">${JMONTHS[mo.m-1]} <span class="num">${fa(mo.y)}</span></span><span class="hint num" style="margin:0">${fa(mo.days.length)} روز · ${fa(actDays)} فعال · ${faDur(mins)} · XP ${fa(xp)} ${open?'▴':'⌄'}</span></div>
+        <div class="sec-h"><span style="font-weight:700">${JMONTHS[mo.m-1]} <span class="num">${fa(mo.y)}</span></span><span class="hint num" style="margin:0">${fa(mo.days.length)} روز · ${fa(actDays)} فعال · ${faDur(mins)} · XP ${fa(xp)} ${open?'▴':'⌄'}</span></div>
       </div>`;
     }
     if(open){
@@ -47,7 +47,7 @@ function renderHistory(){
         const jp=jparts(parseISO(d));
         return `<div class="histrow" data-act="histDayToggle" data-d="${esc(d)}">
           <div class="sec-h">
-            <span style="font-weight:900">${jwd(d)} <span class="num">${fa(jp.d)} ${JMONTHS[jp.m-1]} ${fa(jp.y)}</span></span>
+            <span style="font-weight:700">${jwd(d)} <span class="num">${fa(jp.d)} ${JMONTHS[jp.m-1]} ${fa(jp.y)}</span></span>
             <span class="hint num" style="margin:0">${stars?Array.from({length:5},(_,i)=>`<span style="color:${i<stars?'#f0b429':'#ddd3c0'}">★</span>`).join(''):''}${sleep?' · ☾ '+fa(sleep):''}${e.totalMin?' · ◷ '+faDur(e.totalMin):''}${e.xp?' · XP '+fa(e.xp):''}</span>
           </div>
           ${rest?'<span class="chip soon" style="margin-top:6px">Free Day</span>':''}

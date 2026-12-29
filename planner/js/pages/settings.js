@@ -65,7 +65,7 @@ function renderSettings(){
       html+=`<div class="setcatrow">
         <span class="ic sm" style="color:var(--muted)">⠿</span>
         <span style="width:15px;height:15px;border-radius:5px;background:${c.c};flex:none"></span>
-        <div style="flex:1;min-width:0"><div style="font-weight:800">${c.icon?c.icon+' ':''}${esc(c.n)} ${c.subs.length?'<span class="chip" style="font-size:10px">گروه</span>':''} <span class="chip num" style="font-size:10px">${esc(c.id)}</span></div><div class="hint" style="font-size:11px">زیرمجموعه‌های ${esc(c.n)} · <span class="num">${fa(c.subs.length)}</span> مورد</div></div>
+        <div style="flex:1;min-width:0"><div style="font-weight:600">${c.icon?c.icon+' ':''}${esc(c.n)} ${c.subs.length?'<span class="chip" style="font-size:10px">گروه</span>':''} <span class="chip num" style="font-size:10px">${esc(c.id)}</span></div><div class="hint" style="font-size:11px">زیرمجموعه‌های ${esc(c.n)} · <span class="num">${fa(c.subs.length)}</span> مورد</div></div>
         ${iconBtns('setCatEdit','setCatDel','data-id="'+c.id+'"')}
       </div>`;
       c.subs.forEach(s=>{
@@ -217,5 +217,14 @@ document.addEventListener('change',e=>{
       if(editId===id)editId=null;
       save();applyTheme();toast('تم شخصی حذف شد');
     }
+  });
+})();
+
+/* E9: font picker */
+(function(){
+  document.addEventListener('click',function(e){
+    var el=e.target.closest&&e.target.closest('[data-act="setFont"]'); if(!el)return;
+    S.font=el.dataset.v||'vazirmatn'; save(); applyFont();
+    toast('فونت رابط کاربری تغییر کرد');
   });
 })();

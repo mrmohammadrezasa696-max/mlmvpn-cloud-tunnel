@@ -20,7 +20,7 @@ function histDetailHtml(d){
   const sleep=nt&&nt.sleep?nt.sleep:(e.sleep?fa(Math.floor(e.sleep))+':'+fa(String(Math.round((e.sleep%1)*60)).padStart(2,'0')):'—');
   const note=nt?(nt.tx||''):(e.note||'');
   const cats=effCats().filter(c=>!S.chartCats||S.chartCats.includes(c.id));
-  const tiles=cats.map(c=>{const m=e.min[c.id]||0;return `<div class="tile" style="text-align:center;padding:10px 4px"><div class="hint" style="font-size:11px">${esc(c.n)}</div><div class="num" style="font-weight:900;font-size:16px;color:${m?'#2e9e62':'var(--muted)'}">${m?faDur(m):'۰'}</div></div>`;}).join('');
+  const tiles=cats.map(c=>{const m=e.min[c.id]||0;return `<div class="tile" style="text-align:center;padding:10px 4px"><div class="hint" style="font-size:11px">${esc(c.n)}</div><div class="num" style="font-weight:700;font-size:16px;color:${m?'#2e9e62':'var(--muted)'}">${m?faDur(m):'۰'}</div></div>`;}).join('');
   const log=S.log[d]||{};
   const known=new Set(S.tasks.map(t=>t.id));
   const ghostIds=new Set();
@@ -40,8 +40,8 @@ function histDetailHtml(d){
     </div>
     <div class="tiles" style="grid-template-columns:repeat(3,1fr);margin-top:10px">${tiles}</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
-      <div class="tile" style="text-align:center;padding:10px 4px"><div class="hint" style="font-size:11px">خواب</div><div class="num" style="font-weight:900;font-size:17px">${esc(sleep)}</div></div>
-      <div class="tile" style="text-align:center;padding:10px 4px"><div class="hint" style="font-size:11px">XP</div><div class="num" style="font-weight:900;font-size:17px;color:#e8a13c">${fa(e.xp||0)}</div></div>
+      <div class="tile" style="text-align:center;padding:10px 4px"><div class="hint" style="font-size:11px">خواب</div><div class="num" style="font-weight:700;font-size:17px">${esc(sleep)}</div></div>
+      <div class="tile" style="text-align:center;padding:10px 4px"><div class="hint" style="font-size:11px">XP</div><div class="num" style="font-weight:700;font-size:17px;color:#e8a13c">${fa(e.xp||0)}</div></div>
     </div>
     <div style="margin-top:10px" class="num">ارزیابی: ${Array.from({length:5},(_,i)=>`<span style="color:${i<stars?'#f0b429':'#ddd3c0'}">★</span>`).join('')}</div>
     <div class="sec-t" style="font-size:13px;margin-top:14px">تسک‌های روتین</div>
@@ -115,7 +115,7 @@ function renderMonth(){
   }
   const lead=wIdxOf(mr.first);
   const totalCells=Math.ceil((lead+mr.days.length)/7)*7;
-  let html=JDAYS.map(n=>`<div style="text-align:center;font-size:11px;color:var(--muted);font-weight:800">${n}</div>`).join('');
+  let html=JDAYS.map(n=>`<div style="text-align:center;font-size:11px;color:var(--muted);font-weight:600">${n}</div>`).join('');
   for(let ci=0;ci<totalCells;ci++){
     const d=addDays(mr.first,ci-lead);
     const inMonth=jparts(parseISO(d)).m===mr.month&&jparts(parseISO(d)).y===mr.year;
@@ -124,7 +124,7 @@ function renderMonth(){
     html+=`<div class="cd ${d===TODAY?'td':''} ${inMonth?'':'filler'}" data-act="calDayGo" data-d="${esc(d)}" style="cursor:pointer">
       <div class="n num">${fa(jparts(parseISO(d)).d)}<span style="font-size:9px;color:var(--muted);margin-inline-start:3px">${fa(parseISO(d).getDate())}</span></div>
       ${show.map(l=>`<span class="tt2 ${l.done?'done':''}">${l.done?'✓ ':''}${esc(l.t)}</span>`).join('')}
-      ${lines.length>5?`<span class="tt2" style="color:var(--accent);font-weight:800">+${fa(lines.length-5)} مورد دیگر</span>`:''}
+      ${lines.length>5?`<span class="tt2" style="color:var(--accent);font-weight:600">+${fa(lines.length-5)} مورد دیگر</span>`:''}
     </div>`;
   }
   $('#calendar2').innerHTML=html;

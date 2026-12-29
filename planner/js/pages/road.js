@@ -10,7 +10,7 @@ function renderRoad(){
     return `<div class="phase2">
       <div class="sec-h">
         <span class="ic sm" style="color:var(--muted)">${IC.grip||'⋮⋮'}</span>
-        <span style="font-weight:900">${esc(ph.t)}</span>
+        <span style="font-weight:700">${esc(ph.t)}</span>
         ${ph.range?`<span class="chip num">${esc(ph.range)}</span>`:''}
         <span class="hint num" style="margin:0">${fa(done)}/${fa(items.length)} · ${fa(pct)}٪</span>
         <span style="margin-inline-start:auto;display:flex;gap:6px">
