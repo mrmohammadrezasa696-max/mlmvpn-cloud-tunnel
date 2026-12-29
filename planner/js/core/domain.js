@@ -99,16 +99,16 @@ function taskDoneOn(t,d){
   if(t.rep==='موقت')return t.done&&(!t.doneDate||t.doneDate===d);
   return isAwarded(d,'task:'+t.id);
 }
-function toggleTask(t,d){
+function toggleTask(t,d,quiet){
   const l=ensureLog(d);
   const key='task:'+t.id;
   const spent=(l.taskSpent&&l.taskSpent[t.id])||0;
   if(t.rep==='موقت'){
     if(t.done){const cr=(l.taskCredit&&l.taskCredit[t.id])||0;addMinutes(d,t.cat,-cr);if(l.taskCredit)l.taskCredit[t.id]=0;t.done=false;t.doneDate=null;award(d,key,0);}
-    else{t.done=true;t.doneDate=d;const credit=Math.max(0,(t.min||0)-spent);addMinutes(d,t.cat,credit);l.taskCredit[t.id]=credit;award(d,key,xpForTask(t));toast('+'+fa(xpForTask(t))+' XP');}
+    else{t.done=true;t.doneDate=d;const credit=Math.max(0,(t.min||0)-spent);addMinutes(d,t.cat,credit);l.taskCredit[t.id]=credit;award(d,key,xpForTask(t));if(!quiet)toast('+'+fa(xpForTask(t))+' XP');}
   }else{
     if(isAwarded(d,key)){const cr=(l.taskCredit&&l.taskCredit[t.id])||0;addMinutes(d,t.cat,-cr);if(l.taskCredit)l.taskCredit[t.id]=0;award(d,key,0);}
-    else{const credit=Math.max(0,(t.min||0)-spent);addMinutes(d,t.cat,credit);l.taskCredit[t.id]=credit;award(d,key,xpForTask(t));toast('+'+fa(xpForTask(t))+' XP');}
+    else{const credit=Math.max(0,(t.min||0)-spent);addMinutes(d,t.cat,credit);l.taskCredit[t.id]=credit;award(d,key,xpForTask(t));if(!quiet)toast('+'+fa(xpForTask(t))+' XP');}
   }
   save();
 }

@@ -1,8 +1,8 @@
 /* E7 extraction (verbatim move from inline script; behavior unchanged) */
 const TABS=[
-  {id:'dash',n:'داشبورد',ic:'grip'},{id:'today',n:'امروز',ic:'cal'},{id:'week',n:'هفته',ic:'calRange'},{id:'month',n:'ماه',ic:'cal'},
-  {id:'goals',n:'اهداف',ic:'target'},{id:'habits',n:'عادت‌ها',ic:'repeat'},{id:'library',n:'کتابخانه',ic:'book'},{id:'road',n:'مسیر',ic:'flag'},{id:'table',n:'برنامه هفتگی',ic:'table'},
-  {id:'history',n:'تاریخچه',ic:'clock'},{id:'finance',n:'مالی',ic:'wallet'},{id:'journal',n:'دفترچه',ic:'notebook'},{id:'stats',n:'آمار',ic:'chart'},{id:'settings',n:'تنظیمات',ic:'sliders'},
+  {id:'dash',n:'داشبورد',ic:'dashboard'},{id:'today',n:'امروز',ic:'calCheck'},{id:'week',n:'هفته',ic:'calRange'},{id:'month',n:'ماه',ic:'calDays'},
+  {id:'goals',n:'اهداف',ic:'target'},{id:'habits',n:'عادت‌ها',ic:'repeat'},{id:'library',n:'کتابخانه',ic:'bookOpen'},{id:'road',n:'مسیر',ic:'route'},{id:'table',n:'برنامه هفتگی',ic:'table'},
+  {id:'history',n:'تاریخچه',ic:'history'},{id:'finance',n:'مالی',ic:'wallet'},{id:'journal',n:'دفترچه',ic:'notebook'},{id:'stats',n:'آمار',ic:'chart'},{id:'settings',n:'تنظیمات',ic:'sliders'},
 ];
 let CUR='dash';
 let UI={libType:'همه',histFilter:'همه روزها',histOpen:[],finOff:0,finTxFilter:'همه',finTxSearch:'',finTrendOff:0,debtFilter:'باز',journalType:'همه',journalCat:'همه‌ی دسته‌ها',journalTag:'همه',journalSearch:'',statsRange:'هفته',statsOff:0,statsCatOpen:[],roadOpen:null,weekOff:0,weekView:'table',weekListOpen:null,monthOff:0,monthTypes:null,monthDone:'all',habitMonthOff:0,habitFilter:'همه',goalType:'همه',goalStatus:'فعال',goalSort:'deadline',goalSortDir:1,openGoals:[],openSubs:[],openInit:false,habitModalIcon:'★',habitModalPerDay:'یک بار در روز',heatMode:'hours',calOpen:new Set(),weekDayDetail:null,expanded:new Set(),showTags:false,showCats:false,diaryFilter:'همه',diaryCat:'همه‌ی دسته‌ها',diarySearch:'',catOff:0,catModal:null};
@@ -46,3 +46,14 @@ function openAllTabsModal(){
 }
 
 /* تور راهنما */
+
+/* E14: drag-to-scroll on tabs bar (grab and slide to reveal hidden tabs) */
+(function(){
+  const bar=document.getElementById('tabsBar');if(!bar)return;
+  let down=null;
+  bar.addEventListener('pointerdown',e=>{down={x:e.clientX,sl:bar.scrollLeft};bar._dragged=false;});
+  bar.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-down.x;if(Math.abs(dx)>6){bar._dragged=true;bar.scrollLeft=down.sl-dx;}});
+  bar.addEventListener('pointerup',()=>{setTimeout(()=>{down=null;},60);});
+  bar.addEventListener('pointercancel',()=>{down=null;bar._dragged=false;});
+  bar.addEventListener('click',e=>{if(bar._dragged){e.preventDefault();e.stopPropagation();bar._dragged=false;}},true);
+})();
