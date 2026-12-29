@@ -22,7 +22,7 @@ function taskCardHtml(t){
         ${delayed?'<span class="chip urgent">عقب‌افتاده</span>':''}
       </div>
       <span class="hint num">${fullMode?'':''}${fa(t.min||0)} دقیقه · ${fa(xpForTask(t))} XP</span>
-      ${fullMode?'':`<button class="chevbtn" data-act="taskExpand" data-id="${esc(t.id)}">${expanded?ic('chevU'):ic('chevD')}</button>`}
+      ${fullMode?'':`<button class="chevbtn${expanded?' open':''}" data-act="taskExpand" data-id="${esc(t.id)}">${ic('chevD')}</button>`}
       <span class="ic sm drag-handle" data-id="${esc(t.id)}" title="برای جابه‌جایی بکشید" style="color:var(--muted)">${IC.grip}</span>
     </div>`;
   if(expanded){

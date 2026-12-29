@@ -118,7 +118,7 @@ function openTaskModal(id){
   $('#taskModal').classList.add('open');
   setTimeout(()=>$('#tmTitle').focus(),60);
 }
-function closeModalById(mid){const m=document.getElementById(mid);if(!m||!m.classList.contains('open')||m.classList.contains('closing'))return;const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;let dur=180;try{const v=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--dur-modal-exit'));if(v>0)dur=v;}catch(e){}const gen=(m._closeGen=(m._closeGen||0)+1);m.classList.add('closing');setTimeout(()=>{if(m._closeGen===gen){m.classList.remove('open');m.classList.remove('closing');}},rm?0:dur);}
+function closeModalById(mid){if(mid==='askModal'&&typeof _askSettle==='function')_askSettle(_askValue);const m=document.getElementById(mid);if(!m||!m.classList.contains('open')||m.classList.contains('closing'))return;const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;let dur=180;try{const v=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--dur-modal-exit'));if(v>0)dur=v;}catch(e){}const gen=(m._closeGen=(m._closeGen||0)+1);m.classList.add('closing');setTimeout(()=>{if(m._closeGen===gen){m.classList.remove('open');m.classList.remove('closing');}},rm?0:dur);}
 document.addEventListener('click',e=>{const ov=e.target&&e.target.closest?e.target.closest('.overlay.closing'):null;if(ov){ov._closeGen=(ov._closeGen||0)+1;ov.classList.remove('closing');}},true);
 
 /* ── دفترچه‌ی من (عکس ۱۲) ── */
@@ -140,3 +140,36 @@ function openConfirm(msg,fn){
   $('#confirmText').textContent=msg;
   $('#confirmModal').classList.add('open');
 }
+
+/* E13.5: promise-based confirm/prompt on the Paper UI ask modal (replaces native dialogs; identical return semantics) */
+var _askResolve=null,_askValue=false,_askIsPrompt=false;
+function _askSettle(v){if(!_askResolve)return;const r=_askResolve;_askResolve=null;r(v);}
+function askConfirm(msg){
+  if(_askResolve)_askSettle(false);
+  return new Promise(res=>{
+    _askResolve=res;_askValue=false;_askIsPrompt=false;
+    $('#askText').textContent=msg;$('#askInput').hidden=true;$('#askOk').textContent='تأیید';
+    $('#askModal').classList.add('open');
+    setTimeout(()=>{try{$('#askOk').focus();}catch(e){}},60);
+  });
+}
+function askPrompt(msg,def){
+  if(_askResolve)_askSettle(null);
+  return new Promise(res=>{
+    _askResolve=res;_askValue=null;_askIsPrompt=true;
+    $('#askText').textContent=msg;
+    const inp=$('#askInput');inp.hidden=false;inp.value=(def===undefined||def===null)?'':String(def);
+    $('#askOk').textContent='ثبت';
+    $('#askModal').classList.add('open');
+    setTimeout(()=>{try{inp.focus();inp.select();}catch(e){}},60);
+  });
+}
+document.addEventListener('click',e=>{
+  if(!e.target||!e.target.closest||!e.target.closest('#askModal'))return;
+  if(e.target.closest('#askOk')){_askValue=_askIsPrompt?$('#askInput').value:true;closeModalById('askModal');}
+  else if(e.target.closest('#askCancel')){_askValue=_askIsPrompt?null:false;closeModalById('askModal');}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&_askResolve&&_askIsPrompt){const m=document.getElementById('askModal');if(m&&m.classList.contains('open')&&document.activeElement===$('#askInput')){e.preventDefault();_askValue=$('#askInput').value;closeModalById('askModal');}}
+},true);
+

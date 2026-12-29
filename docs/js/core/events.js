@@ -9,7 +9,7 @@ function animateTaskDone(el,t,d){
   if(!row.querySelector('.task-done-badge')){const b=document.createElement('span');b.className='task-done-badge';b.textContent='انجام شد';(row.querySelector('.tkhead')||row).appendChild(b);}
   setTimeout(()=>{toggleTask(t,d,true);toast('انجام شد');},620);
 }
-document.addEventListener('click',e=>{
+document.addEventListener('click',async e=>{
   const el=e.target.closest('[data-act]');
   if(el){
     const act=el.dataset.act;
@@ -101,7 +101,7 @@ document.addEventListener('click',e=>{
       save();return;
     }
     if(act==='resetDay'){
-      if(!confirm('چک‌این امروز (خواب، ستاره، یادداشت، عادت‌ها) ریست بشه؟'))return;
+      if(!await askConfirm('چک‌این امروز (خواب، ستاره، یادداشت، عادت‌ها) ریست بشه؟'))return;
       delete S.notes[SEL];
       effHabits().forEach(h=>{delete S.habitsLog[SEL+'|'+h.id];});
       if(S.restDays)delete S.restDays[SEL];
@@ -118,7 +118,7 @@ document.addEventListener('click',e=>{
       if(t)animateTaskDone(el,t,el.dataset.d||TODAY);
       return;
     }
-    if(act==='delTask'){if(confirm('این کار حذف بشه؟')){S.tasks=S.tasks.filter(x=>x.id!==el.dataset.id);save();}return;}
+    if(act==='delTask'){if(await askConfirm('این کار حذف بشه؟')){S.tasks=S.tasks.filter(x=>x.id!==el.dataset.id);save();}return;}
     if(act==='rem'){const r=S.reminders.find(x=>x.id===el.dataset.id);if(r){r.done=true;award(TODAY,'rem:'+r.id,5);toast('+۵ XP');save();}return;}
     if(act==='delRem'){S.reminders=S.reminders.filter(x=>x.id!==el.dataset.id);save();return;}
     if(act==='delAlert'){S.alerts=(S.alerts||[]).filter(x=>x.id!==el.dataset.id);save();return;}
@@ -129,7 +129,10 @@ document.addEventListener('click',e=>{
       S.habitsLog[k]=!cur;
       if(cur)delete S.habitsLog[k];
       if(!cur&&d===TODAY)toast('+۱۰ XP');
-      save();return;
+      save();
+      const ne=document.querySelector('[data-act="'+act+'"][data-id="'+id+'"]'+(el.dataset.d?'[data-d="'+d+'"]':''));
+      if(ne){ne.classList.remove('pop');void ne.offsetWidth;ne.classList.add('pop');}
+      return;
     }
     if(act==='goalCount'){
       const g=S.goals.find(x=>x.id===el.dataset.id);
@@ -143,17 +146,19 @@ document.addEventListener('click',e=>{
         const s=g.subs[+el.dataset.i];
         s.done=!s.done;s.date=s.done?TODAY:null;
         save();
+        const ne2=document.querySelector('[data-act="subgoal"][data-gid="'+el.dataset.gid+'"][data-i="'+el.dataset.i+'"]');
+        if(ne2){ne2.classList.remove('pop');void ne2.offsetWidth;ne2.classList.add('pop');}
       }
       return;
     }
-    if(act==='delGoal'){if(confirm('این هدف حذف بشه؟')){S.goals=S.goals.filter(x=>x.id!==el.dataset.id);save();}return;}
+    if(act==='delGoal'){if(await askConfirm('این هدف حذف بشه؟')){S.goals=S.goals.filter(x=>x.id!==el.dataset.id);save();}return;}
     if(act==='roadItem'){
       if(e.target.closest('.del'))return;
       const it=S.roadmap[+el.dataset.p].items[+el.dataset.i];
       it.done=!it.done;save();return;
     }
     if(act==='delRoadItem'){e.stopPropagation();S.roadmap[+el.dataset.p].items.splice(+el.dataset.i,1);save();return;}
-    if(act==='delPhase'){if(confirm('این فاز حذف بشه؟')){S.roadmap.splice(+el.dataset.i,1);save();}return;}
+    if(act==='delPhase'){if(await askConfirm('این فاز حذف بشه؟')){S.roadmap.splice(+el.dataset.i,1);save();}return;}
     if(act==='calMore'){
       const d=el.dataset.d;
       if(UI.calOpen.has(d))UI.calOpen.delete(d);else UI.calOpen.add(d);
@@ -176,7 +181,7 @@ document.addEventListener('click',e=>{
       const d=S.finance.debts.find(x=>x.id===el.dataset.id);
       if(!d)return;
       const rem=d.amt-d.paid;
-      const v=prompt('مبلغ پرداختی (تومان) — مانده: '+faNum(rem),String(rem));
+      const v=await askPrompt('مبلغ پرداختی (تومان) — مانده: '+faNum(rem),String(rem));
       if(v===null)return;
       const amt=Math.min(rem,Math.max(0,parseInt(v.replace(/[^\d]/g,''))||0));
       if(amt<=0){toast('مبلغ معتبری نیست');return;}
@@ -197,7 +202,7 @@ document.addEventListener('click',e=>{
     if(act==='ttTime'){
       if(!S.ttTimes)S.ttTimes={};
       const i=+el.dataset.i;
-      const v=prompt('بازه‌ی ساعت (مثلاً ۸ تا ۱۰):',S.ttTimes[i]||TT_SLOTS[i]);
+      const v=await askPrompt('بازه‌ی ساعت (مثلاً ۸ تا ۱۰):',S.ttTimes[i]||TT_SLOTS[i]);
       if(v!==null&&v.trim()){S.ttTimes[i]=v.trim();save();}
       return;
     }
@@ -206,7 +211,7 @@ document.addEventListener('click',e=>{
     if(act==='themeApply'){var tid=UI.themePrevId||S.theme;S.theme=tid;UI.themeFrom=null;save();applyTheme();closeModalById('themesModal');renderSettings();toast('تم ذخیره شد');return;}
     if(act==='delSub'){
       const c=el.dataset.c,s=el.dataset.s;
-      if(!confirm('زیرشاخه‌ی «'+s+'» حذف بشه؟'))return;
+      if(!await askConfirm('زیرشاخه‌ی «'+s+'» حذف بشه؟'))return;
       if(!S.deletedSubs)S.deletedSubs={};
       if(!S.deletedSubs[c])S.deletedSubs[c]=[];
       if(!S.deletedSubs[c].includes(s))S.deletedSubs[c].push(s);
@@ -271,8 +276,8 @@ document.addEventListener('click',e=>{
       return;
     }
     if(act==='calDayGo'){SEL=el.dataset.d;CUR='today';renderAll();window.scrollTo({top:0,behavior:'smooth'});return;}
-    if(act==='monthPrev'){UI.monthOff=(UI.monthOff||0)-1;renderMonth();return;}
-    if(act==='monthNext'){UI.monthOff=(UI.monthOff||0)+1;renderMonth();return;}
+    if(act==='monthPrev'){UI.monthOff=(UI.monthOff||0)-1;const mv=$('#v-month');if(mv){mv.classList.remove('mdir-next');mv.classList.add('mdir-prev');}renderMonth();setTimeout(()=>{const m2=$('#v-month');if(m2)m2.classList.remove('mdir-prev');},400);return;}
+    if(act==='monthNext'){UI.monthOff=(UI.monthOff||0)+1;const mv=$('#v-month');if(mv){mv.classList.remove('mdir-prev');mv.classList.add('mdir-next');}renderMonth();setTimeout(()=>{const m2=$('#v-month');if(m2)m2.classList.remove('mdir-next');},400);return;}
     if(act==='monthTypeToggle'){
       if(!UI.monthTypes)UI.monthTypes={routine:true,task:true,goal:true};
       const k=el.dataset.t;
@@ -328,12 +333,12 @@ document.addEventListener('click',e=>{
     }
     if(act==='delGSub'){
       const g=S.goals.find(x=>x.id===el.dataset.gid);
-      if(g&&confirm('این مرحله حذف بشه؟')){g.subs.splice(+el.dataset.i,1);save();}
+      if(g&&await askConfirm('این مرحله حذف بشه؟')){g.subs.splice(+el.dataset.i,1);save();}
       return;
     }
     if(act==='delGStep'){
       const g=S.goals.find(x=>x.id===el.dataset.gid);
-      if(g&&confirm('این مرحله حذف بشه؟')){
+      if(g&&await askConfirm('این مرحله حذف بشه؟')){
         const p=g.subs[+el.dataset.i];
         if(p&&p.subs){p.subs.splice(+el.dataset.si,1);p.done=p.subs.length?p.subs.every(x=>x.done):p.done;save();}
       }
@@ -374,7 +379,7 @@ document.addEventListener('click',e=>{
     if(act==='libEpAdd'){
       const l=S.library.find(x=>x.id===el.dataset.id);
       if(!l)return;
-      const v=prompt('اسم قسمت جدید:');
+      const v=await askPrompt('اسم قسمت جدید:');
       if(v&&v.trim()){l.episodes=l.episodes||[];l.episodes.push({t:v.trim(),done:false});save();}
       return;
     }
@@ -386,7 +391,7 @@ document.addEventListener('click',e=>{
     }
     if(act==='libEpDel'){
       const l=S.library.find(x=>x.id===el.dataset.id);
-      if(l&&confirm('این قسمت حذف بشه؟')){l.episodes.splice(+el.dataset.i,1);save();}
+      if(l&&await askConfirm('این قسمت حذف بشه؟')){l.episodes.splice(+el.dataset.i,1);save();}
       return;
     }
     if(act==='phaseNewOpen'){openPhaseModal(null);return;}
@@ -400,7 +405,7 @@ document.addEventListener('click',e=>{
     }
     if(act==='wkTableAddRow'){
       ttEnsure();
-      const v=prompt('ساعت (مثلاً 08:00-09:30):','00:00-00:00');
+      const v=await askPrompt('ساعت (مثلاً 08:00-09:30):','00:00-00:00');
       if(v===null)return;
       S.ttRows.push({time:v.trim()||'00:00-00:00'});
       save();return;
@@ -408,14 +413,14 @@ document.addEventListener('click',e=>{
     if(act==='wkTableTime'){
       ttEnsure();
       const i=+el.dataset.i;
-      const v=prompt('ساعت (مثلاً 08:00-09:30):',S.ttRows[i].time);
+      const v=await askPrompt('ساعت (مثلاً 08:00-09:30):',S.ttRows[i].time);
       if(v!==null&&v.trim()){S.ttRows[i].time=v.trim();save();}
       return;
     }
     if(act==='ttDelRow'){
       ttEnsure();const i=+el.dataset.i;
       if(S.ttRows.length<=1){toast('حداقل یک ردیف باید بمونه');return;}
-      if(!confirm('ردیف «'+S.ttRows[i].time+'» حذف بشه؟'))return;
+      if(!await askConfirm('ردیف «'+S.ttRows[i].time+'» حذف بشه؟'))return;
       S.ttRows.splice(i,1);
       const nt2={};Object.keys(S.timetable).forEach(k=>{const pp=k.split(':');const dd=+pp[0],ss=+pp[1];if(ss===i)return;nt2[dd+':'+(ss>i?ss-1:ss)]=S.timetable[k];});
       S.timetable=nt2;save();return;
@@ -424,7 +429,7 @@ document.addEventListener('click',e=>{
       ttEnsure();
       const k=el.dataset.d+':'+el.dataset.s;
       const cur=S.timetable[k]||'';
-      const v=prompt('درس این خانه:',cur);
+      const v=await askPrompt('درس این خانه:',cur);
       if(v===null)return;
       if(v.trim())S.timetable[k]=v.trim();else delete S.timetable[k];
       save();return;
@@ -447,7 +452,7 @@ document.addEventListener('click',e=>{
     if(act==='finTxEdit'){openTxModal(null,el.dataset.id);return;}
     if(act==='finDelTx'){
       const t=S.finance.tx.find(x=>x.id===el.dataset.id);
-      if(t&&confirm('این تراکنش حذف بشه؟')){finApplyTx(t,-1);S.finance.tx=S.finance.tx.filter(x=>x.id!==t.id);save();}
+      if(t&&await askConfirm('این تراکنش حذف بشه؟')){finApplyTx(t,-1);S.finance.tx=S.finance.tx.filter(x=>x.id!==t.id);save();}
       return;
     }
     if(act==='finTransferOpen'){openTransferModal();return;}
@@ -460,7 +465,7 @@ document.addEventListener('click',e=>{
     if(act==='finAccDel'){
       const accs=finAccounts();
       if(accs.length<=1){toast('حداقل یه حساب لازم داری');return;}
-      if(!confirm('این حساب حذف بشه؟'))return;
+      if(!await askConfirm('این حساب حذف بشه؟'))return;
       const id=el.dataset.id;
       S.finance.tx.forEach(t=>{if(t.account===id)t.account=accs.find(a=>a.id!==id).id;});
       S.finance.accounts=accs.filter(a=>a.id!==id);
@@ -476,7 +481,7 @@ document.addEventListener('click',e=>{
       renderFmCats();return;
     }
     if(act==='finCatAdd'){
-      const v=prompt('نام دسته‌ی تازه:');
+      const v=await askPrompt('نام دسته‌ی تازه:');
       if(v&&v.trim()){
         const c=v.trim();
         if(!S.finance.extraCats)S.finance.extraCats=[];
@@ -488,13 +493,13 @@ document.addEventListener('click',e=>{
     }
     if(act==='finBudgetOpen'){openBudgetModal();return;}
     if(act==='finBudgetDel'){
-      if(confirm('این بودجه حذف بشه؟')){S.finance.budgets.splice(+el.dataset.i,1);save();}
+      if(await askConfirm('این بودجه حذف بشه؟')){S.finance.budgets.splice(+el.dataset.i,1);save();}
       return;
     }
     if(act==='finDebtOpen'){openDebtModal(el.dataset.ty,null);return;}
     if(act==='finDebtEdit'){openDebtModal(null,el.dataset.id);return;}
     if(act==='finDebtDel'){
-      if(confirm('این قرض حذف بشه؟')){S.finance.debts=S.finance.debts.filter(x=>x.id!==el.dataset.id);save();}
+      if(await askConfirm('این قرض حذف بشه؟')){S.finance.debts=S.finance.debts.filter(x=>x.id!==el.dataset.id);save();}
       return;
     }
     if(act==='finDebtSettle'){
@@ -502,7 +507,7 @@ document.addEventListener('click',e=>{
       if(!d)return;
       const rem=Math.max(0,d.amt-(d.paid||0));
       if(rem>0){
-        if(!confirm('تسویه‌ی کامل («'+d.who+'») ثبت بشه؟'))return;
+        if(!await askConfirm('تسویه‌ی کامل («'+d.who+'») ثبت بشه؟'))return;
         finDebtAdjust(d,rem);
         d.paid=d.amt;
       }else{
@@ -515,7 +520,7 @@ document.addEventListener('click',e=>{
       const d=S.finance.debts.find(x=>x.id===el.dataset.id);
       if(!d)return;
       const rem=Math.max(0,d.amt-(d.paid||0));
-      const v=prompt('مبلغ پرداختی (تومان) — مانده: '+faNum(rem),String(rem));
+      const v=await askPrompt('مبلغ پرداختی (تومان) — مانده: '+faNum(rem),String(rem));
       if(v===null)return;
       const amt=Math.min(rem,parseAmt(v));
       if(amt<=0){toast('مبلغ معتبری نیست');return;}
@@ -553,7 +558,7 @@ document.addEventListener('click',e=>{
       const id=el.dataset.id;
       const c=effCats().find(x=>x.id===id);
       if(!c)return;
-      if(!confirm('دسته‌ی «'+c.n+'» حذف بشه؟'))return;
+      if(!await askConfirm('دسته‌ی «'+c.n+'» حذف بشه؟'))return;
       const isCustom=(S.catsExtra||[]).some(x=>x.id===id);
       if(isCustom){
         S.catsExtra=S.catsExtra.filter(x=>x.id!==id);
@@ -712,8 +717,8 @@ $('#importFile').addEventListener('change',e=>{
   };
   rd.readAsText(f);
 });
-$('#resetDeviceBtn').addEventListener('click',()=>{
-  if(confirm('همه‌ی اطلاعات این دستگاه حذف می‌شه و قابل برگشت نیست. اگر خروجی JSON نگرفتی، کنسل کن و اول پشتیبان بگیر. مطمئنی؟')){
+$('#resetDeviceBtn').addEventListener('click',async ()=>{
+  if(await askConfirm('همه‌ی اطلاعات این دستگاه حذف می‌شه و قابل برگشت نیست. اگر خروجی JSON نگرفتی، کنسل کن و اول پشتیبان بگیر. مطمئنی؟')){
     localStorage.removeItem(KEY);location.reload();
   }
 });
@@ -753,3 +758,38 @@ document.addEventListener('click',e=>{
   const el=e.target.closest?e.target.closest('[data-act="openShortcuts"]'):null;
   if(el){const m=document.querySelector('#shortcutsModal');if(m)m.classList.add('open');}
 });
+
+/* E13.4 a11y: keyboard activation for div/span clickables + light modal focus trap */
+(function(){
+  const SEL='[data-act]';
+  function enhance(root){
+    if(!root.querySelectorAll)return;
+    root.querySelectorAll(SEL).forEach(el=>{
+      const tag=el.tagName;
+      if((tag==='DIV'||tag==='SPAN'||tag==='LI')&&!el.hasAttribute('tabindex')){el.setAttribute('tabindex','0');el.setAttribute('role','button');}
+    });
+  }
+  function scan(){try{enhance(document);}catch(e){}}
+  let queued=false;
+  const mo=new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;scan();});});
+  try{mo.observe(document.body,{childList:true,subtree:true});scan();}catch(e){}
+  document.addEventListener('keydown',e=>{
+    if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.closest){
+      const el=e.target.closest('[data-act]');
+      if(el&&e.target===el&&(el.tagName==='DIV'||el.tagName==='SPAN'||el.tagName==='LI')){
+        e.preventDefault();el.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+      }
+      return;
+    }
+    if(e.key==='Tab'){
+      const ov=document.querySelector('.overlay.open:not(.closing)');
+      if(!ov)return;
+      const f=[...ov.querySelectorAll('button,input,select,textarea,a[href],[tabindex]')].filter(x=>!x.disabled&&x.type!=='hidden');
+      if(!f.length){e.preventDefault();return;}
+      const first=f[0],last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+      else if(!ov.contains(document.activeElement)){e.preventDefault();first.focus();}
+    }
+  });
+})();
