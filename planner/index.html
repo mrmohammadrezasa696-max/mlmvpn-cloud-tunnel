@@ -488,8 +488,8 @@
 <section class="view" id="v-finance" style="display:none" hidden>
   <div class="stack">
     <div class="fin3">
-      <button class="btn" data-act="finTxOpen" data-ty="in" style="background:#2e9e62;color:#fff">＋ ثبت درآمد</button>
-      <button class="btn" data-act="finTxOpen" data-ty="out" style="background:#d9534f;color:#fff">− ثبت خرج</button>
+      <button class="btn green" data-act="finTxOpen" data-ty="in">＋ ثبت درآمد</button>
+      <button class="btn danger" data-act="finTxOpen" data-ty="out">− ثبت خرج</button>
       <button class="btn" data-act="finTransferOpen" style="background:var(--ink);color:#fff">⇄ انتقال</button>
     </div>
     <div class="card">
@@ -551,8 +551,8 @@
       <div class="sec-h">
         <span class="sec-t" style="margin:0;font-size:15px"><span id="debtHeadIcon"></span> قرض‌ها</span>
         <span class="chips" style="margin:0">
-          <button class="btn sm" data-act="finDebtOpen" data-ty="طلب" style="background:#2e9e62;color:#fff">＋ قرض دادم</button>
-          <button class="btn sm" data-act="finDebtOpen" data-ty="بدهی" style="background:#e8a13c;color:#fff">− قرض گرفتم</button>
+          <button class="btn green sm" data-act="finDebtOpen" data-ty="طلب">＋ قرض دادم</button>
+          <button class="btn yellow sm" data-act="finDebtOpen" data-ty="بدهی">− قرض گرفتم</button>
         </span>
       </div>
       <div class="g3" id="debtTiles" style="margin-top:12px"></div>
@@ -671,7 +671,7 @@
         <label class="hint">نام تم<input id="ctName" type="text" placeholder="مثلاً تم من" style="display:block;margin-top:4px;min-width:150px"></label>
 <label class="hint">پس‌زمینه<input id="ctBg" type="color" value="#131120" style="display:block;margin-top:4px;width:54px;height:38px;padding:2px;cursor:pointer"></label><label class="hint">کارت<input id="ctCard" type="color" value="#1D1A2E" style="display:block;margin-top:4px;width:54px;height:38px;padding:2px;cursor:pointer"></label><label class="hint">متن اصلی<input id="ctInk" type="color" value="#F3F0FB" style="display:block;margin-top:4px;width:54px;height:38px;padding:2px;cursor:pointer"></label><label class="hint">متن فرعی<input id="ctMuted" type="color" value="#A79FC0" style="display:block;margin-top:4px;width:54px;height:38px;padding:2px;cursor:pointer"></label><label class="hint">اکسنت<input id="ctAccent" type="color" value="#8F7BFF" style="display:block;margin-top:4px;width:54px;height:38px;padding:2px;cursor:pointer"></label><label class="hint">اکسنت دوم<input id="ctAccent2" type="color" value="#B7A6FF" style="display:block;margin-top:4px;width:54px;height:38px;padding:2px;cursor:pointer"></label><label class="hint">سطح دوم<input id="ctSoft" type="color" value="#29243F" style="display:block;margin-top:4px;width:54px;height:38px;padding:2px;cursor:pointer"></label><label class="hint">حاشیه<input id="ctLine" type="color" value="#322C4E" style="display:block;margin-top:4px;width:54px;height:38px;padding:2px;cursor:pointer"></label>
       </div>
-      <div id="ctWarn" class="hint" style="margin-top:8px;color:#e8a13c"></div>
+      <div id="ctWarn" class="hint" style="margin-top:8px;color:var(--ink)"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
         <button class="btn sm" data-act="ctSave" type="button">ذخیره و فعال‌کردن</button>
         <button class="btn ghost sm" data-act="ctPreview" type="button">پیش‌نمایش زنده</button>
@@ -680,7 +680,7 @@
       <div id="ctList" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"></div>
     </div>
     <div class="card" style="border-color:#e5b4b4">
-      <div class="sec-t" style="font-size:15px;color:#e0526e">⚠ منطقه خطر</div>
+      <div class="sec-t fin-out" style="font-size:15px">⚠ منطقه خطر</div>
       <div class="hint" style="margin:8px 0 10px">با این دکمه همه‌ی اطلاعات ذخیره‌شده در همین مرورگر (کارها، عادت‌ها، اهداف، مالی، دفترچه و کتابخانه) پاک می‌شه و پلنر به حالت اولیه برمی‌گرده. این کار برگشت‌پذیر نیست؛ قبل از انجام، از بخش پشتیبان‌گیری خروجی JSON بگیر.</div>
       <button class="btn sm" id="resetDeviceBtn" type="button" style="background:#c0392b;color:#fff">↻ بازنشانی اطلاعات این دستگاه</button>
     </div>

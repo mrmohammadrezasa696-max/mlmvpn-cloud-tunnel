@@ -60,7 +60,7 @@ function renderStats(){
   $('#statsTiles').innerHTML=`
     <div class="stat"><div class="big num" style="font-size:17px">${fmtHM(total)}</div><div class="lbl">کل</div></div>
     <div class="stat"><div class="big num" style="font-size:17px">${fmtHM(perDay)}</div><div class="lbl">میانگین روزانه</div></div>
-    <div class="stat"><div class="big num" style="font-size:17px;color:${diff>=0?'#2e9e62':'#d9534f'}">${diff>=0?'▲':'▼'} ${fa(Math.abs(diff))}٪</div><div class="lbl">نسبت به دوره‌ی قبل${prevToEff<prev.to?` (${fa(elapsedDays)} روز اول)`:''}</div></div>`;
+    <div class="stat"><div class="big num ${diff>=0?'fin-inc':'fin-out'}" style="font-size:17px">${diff>=0?'▲':'▼'} ${fa(Math.abs(diff))}٪</div><div class="lbl">نسبت به دوره‌ی قبل${prevToEff<prev.to?` (${fa(elapsedDays)} روز اول)`:''}</div></div>`;
   $('#statsChart').innerHTML=`<div class="stackchart">${bucketData.map(b=>`<div style="flex:1;height:100%;display:flex;flex-direction:column-reverse;justify-content:flex-start;min-width:0" title="${b.label}: ${faDur(b.tot)}">${cats.map(c=>b.seg[c.id]?`<div class="seg" style="height:${(b.seg[c.id]/maxB*100).toFixed(1)}%;background:${c.c}" title="${b.label} · ${esc(c.n)}: ${faDur(b.seg[c.id])}"></div>`:'').join('')}</div>`).join('')}</div><div style="display:flex;gap:8px;margin-top:6px">${bucketData.map(b=>`<div style="flex:1;text-align:center;font-size:9.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap" class="num">${b.label}</div>`).join('')}</div>`;
   $('#statsLegend').innerHTML=cats.map(c=>{
     const m=catMinutes(c.id,rc.from,toEff);
@@ -108,9 +108,9 @@ function renderStats(){
   const avgSleep=sleepN?sleepSum/sleepN:0;
   const sleepTxt=avgSleep?fa(Math.floor(avgSleep))+':'+fa(String(Math.round((avgSleep%1)*60)).padStart(2,'0')):'—';
   $('#overallTiles').innerHTML=`
-    <div class="stat"><div class="big num" style="color:#2e9e62;font-size:18px">${fa(active365)}</div><div class="lbl">روزهای فعال</div><div class="sub num">از ${fa(365)} روز</div></div>
+    <div class="stat"><div class="big num fin-inc" style="font-size:18px">${fa(active365)}</div><div class="lbl">روزهای فعال</div><div class="sub num">از ${fa(365)} روز</div></div>
     <div class="stat"><div class="big num" style="font-size:18px">${fmtHM(sumMin)}</div><div class="lbl">ساعت کل کار</div></div>
-    <div class="stat"><div class="big num" style="color:#e8a13c;font-size:18px">${fa(sumXP)}</div><div class="lbl">XP کل</div></div>
+    <div class="stat"><div class="big num fin-amber" style="font-size:18px">${fa(sumXP)}</div><div class="lbl">XP کل</div></div>
     <div class="stat"><div class="big num" style="font-size:18px">${sleepTxt}</div><div class="lbl">میانگین خواب</div></div>`;
   const ws2=weekStart(TODAY);
   const mr2=jalaliMonthRange(TODAY);

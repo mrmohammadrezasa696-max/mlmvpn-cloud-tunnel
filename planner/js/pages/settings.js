@@ -200,8 +200,8 @@ document.addEventListener('change',e=>{
       var p=ctCompletePal(readPal()),name=val('ctName').trim()||'تم شخصی';
       S.customThemes=S.customThemes||[];
       if(editId){var t=S.customThemes.find(function(x){return x.id===editId;});if(t){t.n=name;t.pal=p;t.c=p.accent;t.c2=p.accent2;}toast('تم به‌روزرسانی شد');}
-      else{editId='custom-'+Date.now().toString(36);S.customThemes.push({id:editId,n:name,c:p.accent,c2:p.accent2,pal:p});toast('تم شخصی ذخیره و فعال شد');}
-      S.theme=editId;save();applyTheme();
+      else{var nid='custom-'+Date.now().toString(36);S.customThemes.push({id:nid,n:name,c:p.accent,c2:p.accent2,pal:p});editId=null;toast('تم شخصی ذخیره و فعال شد');}
+      S.theme=editId||nid;save();applyTheme();
     }
     else if(act==='ctUse'){S.theme=el.dataset.id;save();applyTheme();}
     else if(act==='ctEdit'){

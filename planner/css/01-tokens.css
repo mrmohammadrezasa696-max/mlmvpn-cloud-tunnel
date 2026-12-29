@@ -40,5 +40,5 @@ body{
 body[data-font="estedad"]{--fontfam:'Estedad','Vazirmatn','Segoe UI',Tahoma,sans-serif}
 body[data-font="sahel"]{--fontfam:'Sahel','Vazirmatn','Segoe UI',Tahoma,sans-serif}
 body[data-font="shabnam"]{--fontfam:'Shabnam','Vazirmatn','Segoe UI',Tahoma,sans-serif}
-body[data-font="vazirmatn"] .fontbtn[data-v="vazirmatn"],body[data-font="estedad"] .fontbtn[data-v="estedad"],body[data-font="sahel"] .fontbtn[data-v="sahel"],body[data-font="shabnam"] .fontbtn[data-v="shabnam"]{background:linear-gradient(155deg,var(--accent),var(--accent2));color:var(--accent-ink,#fff);border-color:transparent}
+body[data-font="vazirmatn"] .fontbtn[data-v="vazirmatn"],body[data-font="estedad"] .fontbtn[data-v="estedad"],body[data-font="sahel"] .fontbtn[data-v="sahel"],body[data-font="shabnam"] .fontbtn[data-v="shabnam"]{background:var(--accent);color:var(--accent-ink,#fff);border-color:transparent}
 .fontbtn{font-weight:500}

@@ -95,7 +95,7 @@ function renderFinance(){
       <div style="flex:1;min-width:0"><div style="font-weight:700">${esc(a.name)}</div></div>
       <b class="num" style="font-size:15px">${faMoney(a.bal||0)}</b>
       <span class="chips" style="margin:0">
-        <button class="iconbtn" data-act="finAccPrimary" data-id="${esc(a.id)}" title="حساب اصلی" style="color:${a.primary?'#f0b429':'inherit'}">★</button>
+        <button class="iconbtn${a.primary?' fin-amber':''}" data-act="finAccPrimary" data-id="${esc(a.id)}" title="حساب اصلی">★</button>
         <button class="iconbtn" data-act="finAccEdit" data-id="${esc(a.id)}" title="ویرایش"><span class="ic">${IC.edit}</span></button>
         <button class="iconbtn" data-act="finAccDel" data-id="${esc(a.id)}" title="حذف"><span class="ic">${IC.trash}</span></button>
       </span>
@@ -105,9 +105,9 @@ function renderFinance(){
   const inc=mtx.filter(t=>t.ty==='in').reduce((a,t)=>a+t.amt,0);
   const exp=mtx.filter(t=>t.ty==='out').reduce((a,t)=>a+t.amt,0);
   $('#finTiles').innerHTML=`
-    <div class="stat"><div class="big num" style="color:#2e9e62">${faNum(inc)}</div><div class="lbl">درآمد این ماه</div></div>
-    <div class="stat"><div class="big num" style="color:#d9534f">${faNum(exp)}</div><div class="lbl">خرج این ماه</div></div>
-    <div class="stat"><div class="big num" style="color:#3d7bd9">${faNum(inc-exp)}</div><div class="lbl">مانده این ماه</div></div>`;
+    <div class="stat"><div class="big num fin-inc">${faNum(inc)}</div><div class="lbl">درآمد این ماه</div></div>
+    <div class="stat"><div class="big num fin-out">${faNum(exp)}</div><div class="lbl">خرج این ماه</div></div>
+    <div class="stat"><div class="big num fin-bal">${faNum(inc-exp)}</div><div class="lbl">مانده این ماه</div></div>`;
   $('#finDonutIn').innerHTML=finDonutHTML(mtx,'in');
   $('#finDonutOut').innerHTML=finDonutHTML(mtx,'out');
   const endOff=(UI.finOff||0)+(UI.finTrendOff||0);
@@ -141,7 +141,7 @@ function renderFinance(){
     <div class="stack" style="gap:8px;margin-top:8px">${byDay[d].map(t=>`<div class="txrow">
       <span class="txico" style="background:${t.ty==='in'?'#2e9e62':'#d9534f'}">${t.ty==='in'?'↗':'↙'}</span>
       <div style="flex:1;min-width:0"><div style="font-weight:600">${esc(t.cat)}<span class="hint" style="font-weight:400"> · ${esc(t.t)}</span></div><div class="sub2 num">${jd(t.date)} · ${esc(finAccName(t.account))}</div></div>
-      <b class="num" style="color:${t.ty==='in'?'#2e9e62':'#d9534f'}">${t.ty==='in'?'+':'−'}${faNum(t.amt)}</b>
+      <b class="num ${t.ty==='in'?'fin-inc':'fin-out'}">${t.ty==='in'?'+':'−'}${faNum(t.amt)}</b>
       <span class="chips" style="margin:0"><button class="iconbtn" data-act="finTxEdit" data-id="${esc(t.id)}" title="ویرایش"><span class="ic">${IC.edit}</span></button><button class="iconbtn" data-act="finDelTx" data-id="${esc(t.id)}" title="حذف"><span class="ic">${IC.trash}</span></button></span>
     </div>`).join('')}</div></div>`;
   }).join(''):'<div class="empty">تراکنشی در این ماه نیست</div>';
@@ -150,9 +150,9 @@ function renderFinance(){
   const claimTot=debts.filter(d=>d.type==='طلب').reduce((a,d)=>a+remOf(d),0);
   const debtTot=debts.filter(d=>d.type==='بدهی').reduce((a,d)=>a+remOf(d),0);
   $('#debtTiles').innerHTML=`
-    <div class="stat"><div class="big num" style="color:#2e9e62">${faNum(claimTot)}</div><div class="lbl">طلب من (دارم)</div></div>
-    <div class="stat"><div class="big num" style="color:#e8a13c">${faNum(debtTot)}</div><div class="lbl">بدهی من (باید بدم)</div></div>
-    <div class="stat"><div class="big num" style="color:${claimTot-debtTot>=0?'#2e9e62':'#d9534f'}">${faNum(claimTot-debtTot)}</div><div class="lbl">خالص</div></div>`;
+    <div class="stat"><div class="big num fin-inc">${faNum(claimTot)}</div><div class="lbl">طلب من (دارم)</div></div>
+    <div class="stat"><div class="big num fin-amber">${faNum(debtTot)}</div><div class="lbl">بدهی من (باید بدم)</div></div>
+    <div class="stat"><div class="big num ${claimTot-debtTot>=0?'fin-inc':'fin-out'}">${faNum(claimTot-debtTot)}</div><div class="lbl">خالص</div></div>`;
   const df=UI.debtFilter||'باز';
   $('#debtFilterPills').innerHTML=['باز','تسویه شده','همه'].map(x=>`<button class="fpill ${df===x?'on':''}" data-act="debtFilter" data-f="${esc(x)}">${x}</button>`).join('');
   const dlist=debts.filter(d=>df==='همه'?true:df==='باز'?remOf(d)>0:remOf(d)===0);

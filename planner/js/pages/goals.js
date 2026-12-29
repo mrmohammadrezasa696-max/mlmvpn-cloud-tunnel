@@ -66,7 +66,7 @@ function goalCard(g){
           <div style="flex:1;min-width:0">
             <span class="${dn?'done':''}">${esc(s.t)}</span>
             ${s.deadline&&!dn?(()=>{const dd=Math.round((parseISO(s.deadline)-parseISO(TODAY))/864e5);return `<span class="chip ${dd<=7?'urgent':'soon'}" style="margin-inline-start:6px">⏰ ${fa(dd)} روز مونده · ${jd(s.deadline)}</span>`;})():''}
-            ${dn&&s.date?`<span class="hint" style="margin-inline-start:8px;color:#3ba770">✓ انجام شد · ${jd(s.date)}</span>`:''}
+            ${dn&&s.date?`<span class="hint" style="margin-inline-start:8px">✓ انجام شد · ${jd(s.date)}</span>`:''}
             ${s.subs?`<div class="hint num">${fa(s.subs.filter(x=>x.done).length)}/${fa(s.subs.length)} مرحله (${fa(s.subs.length?Math.round(s.subs.filter(x=>x.done).length/s.subs.length*100):0)}٪)</div>`:''}
           </div>
           <button class="iconbtn" data-act="delGSub" data-gid="${esc(g.id)}" data-i="${si}" title="حذف مرحله"><span class="ic">${IC.trash}</span></button>
@@ -75,7 +75,7 @@ function goalCard(g){
           sh+=s.subs.map((st,sti)=>`<div class="subrow nested">
             <div class="chk ${st.done?'on':''}" data-act="subStep" data-gid="${esc(g.id)}" data-i="${si}" data-si="${sti}">✔</div>
             <span class="${st.done?'done':''}" style="flex:1">${esc(st.t)}</span>
-            ${st.done&&st.date?`<span class="hint" style="color:#3ba770">✓ انجام شد · ${jd(st.date)}</span>`:''}
+            ${st.done&&st.date?`<span class="hint">✓ انجام شد · ${jd(st.date)}</span>`:''}
             <button class="iconbtn" data-act="delGStep" data-gid="${esc(g.id)}" data-i="${si}" data-si="${sti}" title="حذف"><span class="ic">${IC.trash}</span></button>
           </div>`).join('');
           sh+=`<div class="quickrow2" style="margin-inline-start:22px">
