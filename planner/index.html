@@ -1767,7 +1767,7 @@ function applyThemeFor(tid){
   const t=(typeof THEMES!=='undefined')?THEMES.find(x=>x.id===tid):null;
   const b=document.body;
   b.dataset.theme=tid||'cappuccino';
-  ['bg','card','ink','muted','line','accent','accent2','soft','accent-ink'].forEach(k=>b.style.removeProperty('--'+k));
+  ['bg','card','ink','muted','line','accent','accent2','soft','accent-ink','glass','glass2','glass-brd','shc'].forEach(k=>b.style.removeProperty('--'+k));
   if(t&&t.pal)Object.entries(t.pal).forEach(([k,v])=>b.style.setProperty('--'+k,v));
   const appDark=S.appearance==='dark'||(S.appearance==='auto'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
   document.body.classList.toggle('dark',!!(appDark||(t&&t.dark)));
@@ -2377,6 +2377,10 @@ const THEMES=[
   {id:'silver',n:'سرمه‌ای و نقره‌ای',c:'#c0c8d8',c2:'#26375a',dark:1,pal:{bg:'#0f1626',card:'#162036',ink:'#e8eef8',muted:'#8fa3c4',line:'#26375a',accent:'#c0c8d8',accent2:'#7d93bd',soft:'#1e2c4a','accent-ink':'#101725'}},
   {id:'navyorg',n:'نارنجی و سرمه‌ای',c:'#f07f2e',c2:'#131a2e',dark:1,pal:{bg:'#131a2e',card:'#1a2440',ink:'#f2ecdf',muted:'#93a3c9',line:'#2b3a66',accent:'#f07f2e',accent2:'#ffb26b',soft:'#232f52','accent-ink':'#241304'}},
   {id:'ultra2',n:'فرابنفش ۲',c:'#9a5cff',c2:'#261a4d',dark:1,pal:{bg:'#150e26',card:'#1e153d',ink:'#f0e9ff',muted:'#a58fd4',line:'#342458',accent:'#9a5cff',accent2:'#c39aff',soft:'#261a4d','accent-ink':'#170b33'}},
+  {id:'lavender-dream',n:'لاوندر دریم',c:'#8577d9',c2:'#b3a6ec',pop:1,pal:{bg:'#f2effc',card:'#fdfcff',ink:'#3b335c',muted:'#8f88b5',line:'#e1dbf6',accent:'#8577d9',accent2:'#b3a6ec',soft:'#ebe7fb','accent-ink':'#ffffff',glass:'rgba(255,255,255,.55)',glass2:'rgba(255,255,255,.8)','glass-brd':'rgba(255,255,255,.85)',shc:'rgba(99,84,180,.28)'}},
+  {id:'rose-mist',n:'رز میست',c:'#e2739b',c2:'#f3aec4',pal:{bg:'#fdf1f3',card:'#fffafa',ink:'#5f3542',muted:'#bd8f9d',line:'#f5dbe1',accent:'#e2739b',accent2:'#f3aec4',soft:'#fbe7ec','accent-ink':'#ffffff',glass:'rgba(255,250,251,.55)',glass2:'rgba(255,251,252,.8)','glass-brd':'rgba(255,255,255,.85)',shc:'rgba(199,105,140,.26)'}},
+  {id:'sage-garden',n:'سیج گاردن',c:'#5f9e6e',c2:'#93c29b',pal:{bg:'#eef4ee',card:'#fcfefc',ink:'#2f4636',muted:'#86a08c',line:'#d7e7d6',accent:'#5f9e6e',accent2:'#93c29b',soft:'#e0efe0','accent-ink':'#ffffff',glass:'rgba(252,254,252,.55)',glass2:'rgba(253,255,253,.8)','glass-brd':'rgba(255,255,255,.85)',shc:'rgba(74,124,88,.26)'}},
+  {id:'midnight-orchid',n:'میدنایت ارکید',c:'#a78bfa',c2:'#c4b5fd',dark:1,pal:{bg:'#130c26',card:'#1f1538',ink:'#f0eafc',muted:'#a79cc9',line:'#342458',accent:'#a78bfa',accent2:'#c4b5fd',soft:'#241a45','accent-ink':'#241243',glass:'rgba(38,26,74,.55)',glass2:'rgba(34,22,68,.85)','glass-brd':'rgba(196,181,253,.3)',shc:'rgba(0,0,0,.55)'}},
 ];
 
 /* ── پومودورو ── */
