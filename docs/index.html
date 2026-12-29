@@ -644,7 +644,6 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
   </div>
 </section>
 
-</section>
 
 <!-- ═══ ماه ═══ -->
 <!-- ═══ ماه ═══ -->
@@ -698,7 +697,6 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
   </div>
 </section>
 
-</section>
 
 <!-- ═══ اهداف ═══ -->
 <!-- ═══ اهداف ═══ -->
@@ -723,7 +721,6 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
   </div>
 </section>
 
-</section>
 
 <!-- ═══ عادت‌ها ═══ -->
 <!-- ═══ عادت‌ها ═══ -->
@@ -759,7 +756,6 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
   </div>
 </section>
 
-</section>
 
 <!-- ═══ مسیر ═══ -->
 <!-- ═══ نقشه راه ═══ -->
@@ -777,15 +773,6 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 </section>
 
 
-  <div class="stack">
-    <div class="sec-t">نقشه راه <span class="hint">کارهای کلی و فازهای مسیر یادگیری</span></div>
-    <div class="stack" id="roadmapWrap"></div>
-    <form class="f card" id="phaseForm" style="margin-top:0">
-      <input id="phaseTitle" placeholder="فاز جدید (مثلاً: فاز ۴ · ...)" style="flex:1;min-width:180px">
-      <button class="btn sm" type="submit">افزودن فاز</button>
-    </form>
-  </div>
-</section>
 
 <!-- ═══ آمار ═══ -->
 <!-- ═══ آمار پیشرفته ═══ -->
@@ -821,23 +808,6 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 </section>
 
 
-  <div class="stack">
-    <div class="card">
-      <div class="sec-h"><span class="sec-t" style="margin:0;font-size:15px" id="weekChartTitle">ساعت هر دسته</span><span class="hint">این هفته · ستون رو بزن تا ریزش بیاد</span></div>
-      <div id="statsWeekChart"></div>
-      <div id="weekChartDetail" class="hint" style="margin-top:8px"></div>
-    </div>
-    <div class="card">
-      <div class="sec-t" style="font-size:15px">سال هر دسته <span class="hint">۱۲ ماه اخیر · هر خونه یه روزه؛ روی روز بزن تا ساعتش بیاد</span></div>
-      <div id="catYearWrap" class="stack"></div>
-    </div>
-    <div class="card">
-      <div class="sec-t" style="font-size:15px">آمار کلی</div>
-      <div id="overallStats"></div>
-    </div>
-    <div class="g2" id="statCardsCat"></div>
-  </div>
-</section>
 
 <!-- ═══ دفترچه ═══ -->
 <!-- ═══ دفترچه‌ی من (تب) ═══ -->
@@ -852,23 +822,18 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
       <div class="jfilters" id="journalTypeFilters"></div>
       <div class="jfilters" id="journalCatFilters" style="margin-top:2px"></div>
       <div class="jfilters" id="journalTagFilters" style="margin-top:2px"></div>
+    <form class="f card" id="journalForm" style="margin-top:10px">
+      <input id="jDate" type="date">
+      <select id="jType"><option>روزانه</option><option>هفتگی</option><option>ماهانه</option></select>
+      <input id="jText" placeholder="متن نوشته..." style="flex:1;min-width:180px">
+      <button class="btn sm" type="submit">ثبت نوشته</button>
+    </form>
       <div id="journalList"></div>
     </div>
   </div>
 </section>
 
 
-  <div class="stack">
-    <div class="sec-t">دفترچه‌ی من <span class="hint">— یادداشت روزانه، ژورنال هفته و جمع‌بندی ماه، همه این‌جا</span></div>
-    <form class="f card" id="journalForm" style="margin-top:0">
-      <input id="jDate" type="date">
-      <select id="jType"><option>روزانه</option><option>هفتگی</option><option>ماهانه</option></select>
-      <input id="jText" placeholder="متن نوشته..." style="flex:1;min-width:180px">
-      <button class="btn sm" type="submit">ثبت نوشته</button>
-    </form>
-    <div id="journalWrap"></div>
-  </div>
-</section>
 
 <!-- ═══ تاریخچه ═══ -->
 <!-- ═══ تاریخچه ═══ -->
@@ -887,11 +852,6 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 </section>
 
 
-  <div class="card">
-    <div class="sec-t" style="font-size:16px">تاریخچه</div>
-    <div id="historyWrap"></div>
-  </div>
-</section>
 
 <!-- ═══ مالی ═══ -->
 <!-- ═══ مالی ═══ -->
@@ -973,58 +933,6 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 </section>
 
 
-  <div class="stack">
-    <div class="card">
-      <div class="sec-h"><span class="sec-t" style="margin:0;font-size:15px" id="finTitle">حساب‌ها</span><span class="hint" id="finTotal"></span></div>
-      <div id="finAccounts" style="margin-top:8px"></div>
-      <div id="finMonthCards" style="margin-top:10px"></div>
-    </div>
-    <div class="g2">
-      <div class="card"><div class="sec-t" style="font-size:15px">درآمد بر اساس دسته</div><div id="finIncomeBars"></div></div>
-      <div class="card"><div class="sec-t" style="font-size:15px">خرج بر اساس دسته</div><div id="finExpenseBars"></div></div>
-    </div>
-    <div class="card">
-      <div class="sec-t" style="font-size:15px">روند ۶ ماه <span class="hint" id="finTrendLabel"></span></div>
-      <div id="finTrend"></div>
-      <div class="hint" style="margin-top:6px">درآمد <span class="dotc" style="background:#3ba770"></span> · خرج <span class="dotc" style="background:#e0526e"></span></div>
-    </div>
-    <div class="g2">
-      <div class="card">
-        <div class="sec-t" style="font-size:15px">بودجه دسته‌ها</div>
-        <div id="budgetList"></div>
-        <form class="f" id="budgetForm">
-          <select id="bCat"><option>خوراک</option><option>اجاره</option><option>حمل‌ونقل</option><option>آموزش</option><option>تفریح</option><option>ورزش</option></select>
-          <input id="bCap" type="number" min="10000" step="10000" placeholder="سقف ماهانه (تومان)" style="flex:1;min-width:140px">
-          <button class="btn sm" type="submit">＋</button>
-        </form>
-      </div>
-      <div class="card">
-        <div class="sec-t" style="font-size:15px">قرض‌ها</div>
-        <div id="debtSummary"></div>
-        <div id="debtList" style="margin-top:8px"></div>
-        <form class="f" id="debtForm">
-          <input id="dTitle" placeholder="بابت چی؟" style="flex:1;min-width:110px">
-          <input id="dWho" placeholder="با کی؟" style="flex:1;min-width:90px">
-          <select id="dType"><option value="بدهی">بدهی من (گرفتم)</option><option value="طلب">طلب من (دادم)</option></select>
-          <input id="dAmt" type="number" min="10000" step="10000" placeholder="مبلغ (تومان)" style="width:130px">
-          <button class="btn sm" type="submit">＋</button>
-        </form>
-      </div>
-    </div>
-    <div class="card">
-      <div class="sec-t" style="font-size:15px">تراکنش‌های این ماه</div>
-      <div id="txList"></div>
-      <form class="f" id="txForm">
-        <input id="txTitle" placeholder="عنوان تراکنش" style="flex:1;min-width:140px">
-        <select id="txType"><option value="out">خرج</option><option value="in">درآمد</option></select>
-        <select id="txCat"><option>خوراک</option><option>اجاره</option><option>حمل‌ونقل</option><option>آموزش</option><option>تفریح</option><option>ورزش</option><option>حقوق</option><option>پروژه</option></select>
-        <input id="txAmt" type="number" min="1000" step="1000" placeholder="مبلغ (تومان)" style="width:140px">
-        <input id="txDate" type="date">
-        <button class="btn sm" type="submit">ثبت</button>
-      </form>
-    </div>
-  </div>
-</section>
 
 <!-- ═══ کتابخانه ═══ -->
 <!-- ═══ کتابخانه من ═══ -->
@@ -1044,19 +952,6 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 </section>
 
 
-  <div class="stack">
-    <div class="sec-h"><span class="sec-t" style="margin:0">کتابخانه من</span><span class="hint" id="libStats"></span></div>
-    <div class="hint">کتاب‌ها، پادکست‌ها و فیلم‌هایی که می‌خوای ببینی یا دیدی — با یادداشت و امتیاز.</div>
-    <div class="fc-grid" id="libGrid"></div>
-    <form class="f card" id="libForm" style="margin-top:0">
-      <input id="lTitle" placeholder="نام کتاب / پادکست / فیلم" style="flex:1;min-width:170px">
-      <select id="lType"><option value="کتاب">کتاب</option><option value="پادکست">پادکست</option><option value="فیلم">فیلم</option><option value="سریال">سریال</option></select>
-      <select id="lStatus"><option>در حال انجام</option><option>می‌خوام</option><option>تمام شد</option></select>
-      <input id="lNote" placeholder="یادداشت (اختیاری)" style="flex:1;min-width:140px">
-      <button class="btn sm" type="submit">افزودن</button>
-    </form>
-  </div>
-</section>
 
 <!-- ═══ برنامه هفتگی (جدول ثابت) ═══ -->
 <!-- ═══ برنامه هفتگی (جدول ثابت) ═══ -->
@@ -1074,12 +969,6 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 </section>
 
 
-  <div class="card">
-    <div class="sec-t" style="font-size:16px">برنامه هفتگی</div>
-    <div class="hint" style="margin-bottom:10px">روی هر خانه بزن تا درس انتخاب کنی. روی ساعت بزن تا تغییرش بدی.</div>
-    <div class="scrollx"><div id="ttWrap"></div></div>
-  </div>
-</section>
 
 <!-- ═══ تنظیمات ═══ -->
 <!-- ═══ تنظیمات ═══ -->
@@ -1148,7 +1037,6 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
     </div>
     <div class="hint num" style="text-align:center">نسخه ۱٫۰</div>
       </div>
-</section>
 </section>
 
 </div>
@@ -5332,50 +5220,12 @@ $('#habitForm')?.addEventListener('submit',e=>{
   $('#habitName').value='';$('#habitIcon').value='';
   toast('عادت اضافه شد');save();
 });
-$('#phaseForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const t=$('#phaseTitle').value.trim();if(!t)return;
-  S.roadmap.push({t,desc:'',items:[]});
-  $('#phaseTitle').value='';
-  save();
-});
 $('#journalForm').addEventListener('submit',e=>{
   e.preventDefault();
   const tx=$('#jText').value.trim();if(!tx)return;
   S.journal.push({id:'j'+Date.now(),date:$('#jDate').value||TODAY,type:$('#jType').value,tx});
   $('#jText').value='';
   toast('نوشته ثبت شد');save();
-});
-$('#budgetForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const cap=+$('#bCap').value||0;if(cap<=0)return;
-  if(!S.finance.budgets)S.finance.budgets=[];
-  S.finance.budgets.push({cat:$('#bCat').value,cap});
-  $('#bCap').value='';
-  save();
-});
-$('#debtForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const amt=+$('#dAmt').value||0;if(amt<=0)return;
-  S.finance.debts.push({id:'db'+Date.now(),t:$('#dTitle').value.trim(),who:$('#dWho').value.trim()||'—',type:$('#dType').value,amt,paid:0,deadline:null,account:'حساب اصلی'});
-  $('#dTitle').value='';$('#dWho').value='';$('#dAmt').value='';
-  toast('ثبت شد');save();
-});
-$('#txForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const amt=+$('#txAmt').value||0;if(amt<=0)return;
-  const t={id:'x'+Date.now(),t:$('#txTitle').value.trim()||'تراکنش',cat:$('#txCat').value,ty:$('#txType').value,amt,date:$('#txDate').value||TODAY};
-  S.finance.tx.push(t);
-  S.finance.accounts.main+=t.ty==='in'?amt:-amt;
-  $('#txTitle').value='';$('#txAmt').value='';
-  toast('تراکنش ثبت شد');save();
-});
-$('#libForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const t=$('#lTitle').value.trim();if(!t)return;
-  S.library.push({id:'l'+Date.now(),t,type:$('#lType').value,status:$('#lStatus').value,note:$('#lNote').value.trim(),rating:0});
-  $('#lTitle').value='';$('#lNote').value='';
-  toast('به کتابخانه اضافه شد');save();
 });
 $('#catForm')?.addEventListener('submit',e=>{
   e.preventDefault();
