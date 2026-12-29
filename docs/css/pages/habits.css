@@ -16,3 +16,117 @@
 #v-habits #trendChart{overflow:visible}
 #v-habits #trendChart svg text{font-family:var(--fontfam)}
 #v-habits #trendChart svg polyline{stroke-linecap:round;stroke-linejoin:round}
+
+/* ═══ E15 REFERENCE MATCH: Habits page, table, trend and existing modals ═══ */
+#v-habits .habit-main-card,#v-habits .habit-trend-card{padding:20px;border-radius:16px;box-shadow:var(--shadow-card)}
+#v-habits .habit-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#v-habits .habit-title-row .sec-t{margin:0}
+#v-habits .habit-new{min-height:36px;padding:6px 14px;border-radius:10px;gap:6px}
+#v-habits .habit-description{text-align:right;margin-bottom:0}
+#v-habits .habit-filter-row{display:flex;align-items:center;justify-content:flex-start;gap:8px;margin:14px 0 10px}
+#v-habits .habit-filter-row .jfilters{margin:0;gap:8px}
+#v-habits .habit-filter-row .iconbtn{width:36px;height:36px;border-radius:10px}
+#v-habits .habit-filter-row .fpill{min-height:36px;padding:6px 14px;border-radius:9px;background:var(--surface-main);color:var(--muted);font-size:12px}
+#v-habits .habit-filter-row .fpill.on{background:var(--accent);color:var(--accent-ink,#fff);border-color:var(--accent);box-shadow:none}
+#v-habits .habit-month-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0 14px}
+#v-habits .habit-month-nav .btn{width:36px;min-width:36px;height:36px;min-height:36px;padding:0;border-radius:9px}
+#v-habits #habitMonthLabel{min-width:100px;text-align:center;font-size:14px}
+#v-habits #habitStats{gap:12px}
+#v-habits #habitStats .stat{min-height:80px;padding:12px 14px;border-radius:12px;box-shadow:none;background:var(--surface-main)}
+#v-habits #habitStats .ringstat{direction:ltr;justify-content:flex-start;gap:16px}
+#v-habits #habitStats .ringstat>div{direction:rtl;text-align:right}
+#v-habits #habitStats .miniring{width:48px;height:48px}
+#v-habits #habitStats .miniring .rv{font-size:10px}
+#v-habits #habitStats .big{font-size:14px!important;line-height:1.5}
+#v-habits #habitStats .lbl{font-size:12px}
+#v-habits #habitStats .sub{font-size:10px}
+#v-habits #habitLegend{font-size:11px;margin-top:10px}
+#v-habits #habitLegend .dotc{width:12px;height:12px;border-radius:4px;vertical-align:middle;margin:0 3px}
+#v-habits .habit-table-scroll{border:1px solid var(--border-color);border-radius:12px;overflow-x:auto;background:var(--surface-main)}
+#v-habits #habitTableWrap{min-width:max-content}
+#v-habits table.ht{width:100%;border-collapse:collapse;font-size:12px}
+#v-habits table.ht th,#v-habits table.ht td{padding:7px 3px;border-bottom:1px solid var(--border-subtle)}
+#v-habits table.ht th{background:var(--surface-main);color:var(--muted);font-size:10px;line-height:1.5}
+#v-habits table.ht th.weekhead{background:color-mix(in srgb,var(--accent) 8%,var(--card));color:var(--ink);font-weight:600}
+#v-habits table.ht th.weekhead-alt{background:var(--surface-secondary)}
+#v-habits table.ht th.dayhead{font-weight:400;color:var(--muted)}
+#v-habits table.ht th.habit-name-head,#v-habits table.ht th.habit-target-head{background:var(--surface-main);white-space:nowrap}
+#v-habits table.ht td:first-child{min-width:150px;text-align:right;white-space:normal;font-weight:600;line-height:1.7}
+#v-habits table.ht td.habit-target-cell{min-width:150px;width:150px;padding-inline:10px}
+#v-habits table.ht .cell{width:28px;height:28px;margin:0 auto;border-radius:7px;border:1px solid var(--border-color);background:var(--surface-main);color:var(--accent-ink,#fff)}
+#v-habits table.ht .cell.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink,#fff)}
+#v-habits table.ht .cell.today{outline:2px solid var(--accent);outline-offset:1px}
+#v-habits table.ht .cell.fut{opacity:1;border-style:dashed;background:transparent}
+#v-habits table.ht .cell.unscheduled{visibility:visible;border:0;background:transparent;cursor:default;opacity:1}
+#v-habits .cell-dot{display:block;width:4px;height:4px;border-radius:50%;background:var(--border-strong)}
+#v-habits .habitico{width:22px;height:22px;border-radius:7px;background:var(--surface-secondary);color:var(--accent);margin-inline-end:8px}
+#v-habits .habitico .ic{width:16px;height:16px}
+#v-habits .habit-target{cursor:pointer;min-width:130px}
+#v-habits .habit-target-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
+#v-habits .target-pct{display:inline-flex;align-items:center;gap:3px;font-weight:700;font-size:12px;color:var(--ink)}
+#v-habits .target-pct .ic{width:13px;height:13px;color:var(--warning-text)}
+#v-habits .target-count{display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:26px;padding:2px 6px;border:1px solid var(--border-color);border-radius:8px;background:var(--surface-main);font-size:10px}
+#v-habits .habit-target .pbar{height:6px;background:var(--surface-secondary)}
+#v-habits .habit-target .pbar i{background:var(--accent)}
+#v-habits .habit-trend-card .sec-h{margin-bottom:10px}
+#v-habits .habit-trend-card .sec-t{margin:0}
+#v-habits #trendChart{border:0;border-radius:0;padding:0;background:transparent;overflow:visible}
+#v-habits #trendChart .trend-chart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:11px}
+#v-habits #trendChart svg{display:block;max-height:240px}
+#v-habits #trendChart svg text{font-family:var(--fontfam)}
+#v-habits #trendChart .trend-average-label{font-weight:600}
+#v-habits .habit-summary{background:var(--surface-secondary);border:1px solid var(--border-color);border-radius:16px;padding:18px;gap:20px;box-shadow:var(--shadow-card)}
+#v-habits .habit-summary>.card{padding:0;border:0;background:transparent;box-shadow:none;border-radius:0}
+#v-habits .habit-summary>.card+.card{border-inline-start:1px solid var(--border-subtle);padding-inline-start:20px}
+#v-habits .habit-summary .sec-t{margin-bottom:12px;font-size:14px}
+#v-habits .best-habit-row{padding:8px 0}
+#v-habits .best-habit-head{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+#v-habits .best-habit-ico{display:inline-grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;background:color-mix(in srgb,var(--medal) 18%,var(--card));color:var(--medal)}
+#v-habits .best-habit-ico .ic{width:18px;height:18px}
+#v-habits .best-habit-name{font-weight:600;font-size:12px}
+#v-habits .best-habit-meta{margin-inline-start:auto;font-size:10px;white-space:nowrap}
+#v-habits .best-habit-row .pbar{height:6px;background:color-mix(in srgb,var(--accent) 10%,var(--card))}
+#v-habits .best-habit-row .pbar i{background:var(--accent)}
+#v-habits #streakCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#v-habits #streakCards .streak-item{display:flex;align-items:center;gap:5px;padding:7px 8px;border:1px solid var(--border-color);border-radius:10px;background:var(--surface-main);font-size:10px}
+#v-habits #streakCards .streak-item+.streak-item{border-top:1px solid var(--border-color)}
+#v-habits .streak-flame{color:var(--warning-text)}
+#v-habits #streakCards .chip{padding:2px 5px;font-size:9px;background:var(--surface-secondary);color:var(--muted)}
+#v-habits #streakCards .chip.cat{background:var(--surface-secondary);color:var(--muted)}
+
+/* Existing habit modals: reference dimensions and spacing, without changing fields/actions. */
+#habitTargetModal .modalcard{width:min(450px,100%);padding:20px;border-radius:16px;background:var(--surface-main);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:var(--shadow-pop)}
+#habitModal .modalcard{width:min(600px,100%);max-height:calc(100dvh - 40px);overflow-y:auto;padding:20px 24px;border-radius:16px;background:var(--surface-main);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:var(--shadow-pop)}
+#habitTargetModal .mtitle,#habitModal .mtitle{gap:8px;margin-bottom:14px}
+#habitTargetModal .mtitle .del,#habitModal .mtitle .del{width:32px;height:32px;min-width:32px;display:grid;place-items:center;border:1px solid var(--border-color);border-radius:9px;background:var(--surface-main);color:var(--muted)}
+.modal-title-icon{display:inline-grid;place-items:center;width:36px;height:36px;flex:none;border-radius:10px;background:var(--surface-secondary);color:var(--accent)}
+.modal-title-icon svg{width:20px;height:20px}
+#habitTargetModal #htName{text-align:right;margin:0 0 12px}
+#habitTargetModal .fld label,#habitModal .fld label{color:var(--ink);font-size:12px;margin-bottom:6px}
+#habitTargetModal input,#habitModal input,#habitModal select{background:var(--surface-secondary);border-color:var(--border-color);box-shadow:none;border-radius:10px}
+#habitTargetModal #htDays{min-height:44px;text-align:center}
+#habitTargetModal .hint,#habitModal .hint{font-size:11px}
+#habitTargetModal .modal-actions,#habitModal .modal-actions{display:flex;gap:8px;margin-top:14px}
+#habitTargetModal .modal-actions .btn,#habitModal .modal-actions .btn{flex:1;min-height:40px;border-radius:10px;gap:6px}
+#habitModal .fld{margin-bottom:12px}
+#habitModal [data-act="hmTimeToggle"]{min-height:36px;padding:6px 12px;border:0;background:var(--surface-secondary);border-radius:10px}
+#hmIcons{grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;max-height:142px;overflow-y:auto;padding:4px}
+#hmIcons button{min-width:0;min-height:32px;height:32px;padding:0;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted)}
+#hmIcons button .ic{width:18px;height:18px}
+#hmIcons button.sel{border-color:var(--accent);background:var(--surface-main);color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 16%,transparent)}
+#hmPerDaySeg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#hmPerDaySeg .fpill{width:100%;min-height:40px;border-radius:10px}
+#hmPerDaySeg .fpill.sel{background:var(--accent);color:var(--accent-ink,#fff);border-color:var(--accent)}
+#habitModal .modal-actions{margin-top:16px}
+@media(max-width:640px){
+ #v-habits .habit-main-card,#v-habits .habit-trend-card{padding:16px;border-radius:14px}
+ #v-habits .habit-title-row{align-items:flex-start}
+ #v-habits .habit-filter-row{flex-wrap:wrap}
+ #v-habits #habitStats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #v-habits #habitStats .ringstat{gap:10px}
+ #v-habits .habit-summary{padding:14px}
+ #v-habits .habit-summary>.card+.card{border-inline-start:0;padding-inline-start:0;border-top:1px solid var(--border-subtle);padding-top:16px}
+ #v-habits #streakCards{grid-template-columns:1fr}
+ #habitTargetModal .modalcard,#habitModal .modalcard{width:100%;max-width:100%;max-height:92dvh;padding:16px;border-radius:22px 22px 0 0}
+ #hmIcons{grid-template-columns:repeat(8,minmax(0,1fr))}
+}

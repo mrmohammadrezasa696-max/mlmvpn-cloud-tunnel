@@ -78,6 +78,7 @@ function miniRing(pct){
 }
 function renderHabitsTable(){
   $('#habitsHeadIcon').innerHTML=ic('repeat');
+  $('#habitTrendIcon').innerHTML=ic('trendUp');
   $('#bestHabitIcon').innerHTML=ic('trophy');
   $('#streakHabitIcon').innerHTML=ic('flame');
   const hsAll=effHabits();
@@ -109,10 +110,10 @@ function renderHabitsTable(){
   const daysLeft=mr.days.filter(d=>d>TODAY).length;
   $('#habitLegend').innerHTML=`<span class="dotc" style="background:#3ba770"></span> انجام‌شده <b class="num">${fa(monthDone)}</b> · <span class="dotc" style="background:var(--accent)"></span> مانده <b class="num">${fa(monthPossible-monthDone)}</b> · <b class="num">${fa(daysLeft)}</b> روز تا آخر ماه`;
   const weeksN=Math.ceil(mr.days.length/7);
-  let th='<tr><th rowspan="2" style="text-align:right">عادت</th>';
-  for(let w=0;w<weeksN;w++)th+=`<th colspan="7">هفته‌ی ${fa(w+1)}</th>`;
-  th+='<th rowspan="2">هدف و پیشرفت</th></tr><tr>';
-  mr.days.forEach(d=>{th+=`<th class="num">${fa(jparts(parseISO(d)).d)}</th>`;});
+  let th='<tr><th class="habit-name-head" rowspan="2" style="text-align:right">عادت</th>';
+  for(let w=0;w<weeksN;w++)th+=`<th class="weekhead ${w%2?'weekhead-alt':''}" colspan="7">هفته‌ی ${fa(w+1)}</th>`;
+  th+='<th class="habit-target-head" rowspan="2">هدف و پیشرفت</th></tr><tr>';
+  mr.days.forEach((d,i)=>{th+=`<th class="num dayhead weekhead ${Math.floor(i/7)%2?'weekhead-alt':''}">${fa(jparts(parseISO(d)).d)}</th>`;});
   th+='</tr>';
   let tb='';
   hs.forEach(h=>{
@@ -120,14 +121,14 @@ function renderHabitsTable(){
     const doneC=days.filter(d=>habitDone(d,h.id)).length;
     const target=h.monthTarget||days.length||1;
     const pct=target?Math.round(doneC/target*100):0;
-    tb+=`<tr><td><span class="habitico">${symIcon(h.ic)||symIcon('star')}</span>${esc(h.n)}${h.freq&&h.freq!=='روزانه'?` <span class="chip">${h.freq}</span>`:''}</td>`;
+    tb+=`<tr><td class="habit-name-cell"><span class="habitico">${symIcon(h.ic)||symIcon('star')}</span>${esc(h.n)}${h.freq&&h.freq!=='روزانه'?` <span class="chip">${h.freq}</span>`:''}</td>`;
     mr.days.forEach(d=>{
-      if(!habitScheduled(h,d)){tb+='<td><div class="cell" style="visibility:hidden"></div></td>';return;}
+      if(!habitScheduled(h,d)){tb+='<td><div class="cell unscheduled" aria-hidden="true"><span class="cell-dot"></span></div></td>';return;}
       const on=habitDone(d,h.id);
       const fut=d>TODAY;
       tb+=`<td><div class="cell ${on?'on':''} ${d===TODAY?'today':''} ${fut?'fut':''}" ${fut?'':`data-act="habitCell" data-d="${esc(d)}" data-id="${esc(h.id)}"`}>${on?ic('check','sm'):''}</div></td>`;
     });
-    tb+=`<td><div data-act="habitTargetOpen" data-id="${esc(h.id)}" style="cursor:pointer;min-width:76px" title="هدف ماهانه"><div style="font-weight:700" class="num">${fa(pct)}٪</div><div class="hint num">${fa(doneC)}/${fa(target)}</div><div class="pbar" style="height:5px;margin-top:3px"><i style="width:${Math.min(100,pct)}%"></i></div></div></td></tr>`;
+    tb+=`<td class="habit-target-cell"><div class="habit-target" data-act="habitTargetOpen" data-id="${esc(h.id)}" title="هدف ماهانه"><div class="habit-target-meta"><span class="target-pct num">${fa(pct)}٪ ${ic('flame','sm')}</span><span class="target-count hint num">${fa(doneC)}/${fa(target)}</span></div><div class="pbar"><i style="width:${Math.min(100,pct)}%"></i></div></div></td></tr>`;
   });
   $('#habitTableWrap').innerHTML=hs.length?`<table class="ht">${th}${tb}</table>`:'<div class="empty">عادتی در این فیلتر نیست</div>';
   const pts=[];
@@ -137,37 +138,40 @@ function renderHabitsTable(){
     const dn=sched.filter(h=>habitDone(d,h.id)).length;
     pts.push({d,pct:sched.length?dn/sched.length*100:0});
   }
-  const W=560,H=150,P=30;
+  const W=700,H=180,P=34;
   const coords=pts.map((x,i)=>[(P+i*(W-2*P)/29).toFixed(1),(H-P-(x.pct/100)*(H-2*P)).toFixed(1)]);
   const avg=Math.round(pts.reduce((a,x)=>a+x.pct,0)/pts.length);
+  const avgY=(H-P-(avg/100)*(H-2*P)).toFixed(1);
+  const xTicks=[0,6,14,22,29];
   $('#trendChart').innerHTML=`
-    <div class="hint" style="margin-bottom:6px">${JMONTHS[jparts(parseISO(addDays(TODAY,-29))).m-1]} — میانگین <b class="num">${fa(avg)}٪</b></div>
-    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;direction:ltr">
-      ${[0,.28,.56,.84,1].map(fr=>`<line x1="${P}" x2="${W-P}" y1="${H-P-fr*(H-2*P)}" y2="${H-P-fr*(H-2*P)}" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/><text x="${P-4}" y="${H-P-fr*(H-2*P)+4}" font-size="10" fill="var(--muted)" text-anchor="end">${fa(Math.round(fr*100))}٪</text>`).join('')}
+    <div class="hint trend-chart-head"><span>${JMONTHS[jparts(parseISO(addDays(TODAY,-29))).m-1]}</span><b class="num">میانگین ${fa(avg)}٪</b></div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;direction:ltr" role="img" aria-label="روند روزانه عادت‌ها">
+      ${[0,.25,.5,.75,1].map(fr=>`<line x1="${P}" x2="${W-P}" y1="${H-P-fr*(H-2*P)}" y2="${H-P-fr*(H-2*P)}" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/><text x="${P-6}" y="${H-P-fr*(H-2*P)+4}" font-size="10" fill="var(--muted)" text-anchor="end">${fa(Math.round(fr*100))}٪</text>`).join('')}
+      <line class="trend-average" x1="${P}" x2="${W-P}" y1="${avgY}" y2="${avgY}" stroke="var(--accent)" stroke-width="1" stroke-dasharray="4 4" opacity=".65"/>
       <polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="${coords.map(c=>c.join(',')).join(' ')}"/>
-      ${coords.map((c,i)=>`<g data-act="trendDay" data-d="${pts[i].d}" data-p="${Math.round(pts[i].pct)}" style="cursor:pointer"><circle cx="${c[0]}" cy="${c[1]}" r="7" fill="transparent"/><circle cx="${c[0]}" cy="${c[1]}" r="3" fill="var(--accent)"><title>${jd(pts[i].d)} — ${fa(Math.round(pts[i].pct))}٪</title></circle></g>`).join('')}
-      <text x="${P}" y="${H-6}" font-size="10" fill="var(--muted)">${fa(jparts(parseISO(addDays(TODAY,-29))).d)} ${JMONTHS[jparts(parseISO(addDays(TODAY,-29))).m-1]}</text>
-      <text x="${W-P}" y="${H-6}" font-size="10" fill="var(--muted)" text-anchor="end">${fa(jparts(parseISO(TODAY)).d)}</text>
+      ${coords.map((c,i)=>`<g data-act="trendDay" data-d="${pts[i].d}" data-p="${Math.round(pts[i].pct)}" style="cursor:pointer"><circle cx="${c[0]}" cy="${c[1]}" r="10" fill="transparent"/><circle cx="${c[0]}" cy="${c[1]}" r="4" fill="var(--card)" stroke="var(--accent)" stroke-width="2"><title>${jd(pts[i].d)} — ${fa(Math.round(pts[i].pct))}٪</title></circle></g>`).join('')}
+      ${xTicks.map(i=>`<text x="${coords[i][0]}" y="${H-6}" font-size="10" fill="var(--muted)" text-anchor="middle">${fa(jparts(parseISO(pts[i].d)).d)}</text>`).join('')}
+      <text class="trend-average-label" x="${W-P}" y="${Math.max(12,Number(avgY)-7)}" font-size="10" fill="var(--accent)" text-anchor="end">میانگین ${fa(avg)}٪</text>
     </svg>
     <div class="hint">روی هر نقطه بزن تا اون روز رو ببینی.</div>`;
   const medals=['#f0b429','#c0c8d4','#d08a4e','#8fa6c2'];
   const best=hsAll.map(h=>({h,s:habitStatsRange(h.id,mr.first,mr.last)})).filter(x=>x.s.tot>0).sort((a,b)=>b.s.pct-a.s.pct).slice(0,4);
-  $('#bestHabits').innerHTML=best.map((x,i)=>`<div style="padding:8px 2px">
-    <div class="sec-h"><span class="dotc" style="background:${medals[i]||'#8fa6c2'};width:12px;height:12px"></span><span style="font-weight:600">${esc(x.h.n)}</span><span class="hint num" style="margin:0">${fa(x.s.done)}/${fa(x.s.tot)} · ${fa(x.s.pct)}٪</span></div>
-    <div class="pbar" style="height:5px;margin-top:5px"><i style="width:${x.s.pct}%"></i></div>
+  $('#bestHabits').innerHTML=best.map((x,i)=>`<div class="best-habit-row" style="--medal:${medals[i]||'#8fa6c2'}">
+    <div class="best-habit-head"><span class="best-habit-ico">${symIcon(x.h.ic)||symIcon('star')}</span><span class="best-habit-name">${esc(x.h.n)}</span><span class="best-habit-meta hint num">${fa(x.s.done)}/${fa(x.s.tot)} · ${fa(x.s.pct)}٪</span></div>
+    <div class="pbar"><i style="width:${x.s.pct}%"></i></div>
   </div>`).join('')||'<div class="empty">داده‌ای نیست</div>';
   $('#streakCards').innerHTML=hsAll.map(h=>{
     const cur=habitStreak(h.id),bst=habitBest(h.id);
-    return `<div class="item"><span style="color:#e8a13c">${ic('flame','sm')}</span>
+    return `<div class="item streak-item"><span class="streak-flame">${ic('flame','sm')}</span>
       <span style="flex:1;font-weight:600">${esc(h.n)}</span>
       <span class="chip cat num">استریک فعلی ${fa(cur)}</span>
       <span class="chip num">بهترین ${fa(bst)}</span>
     </div>`;
   }).join('')||'<div class="empty">عادتی نیست</div>';
 }
-const HABIT_ICONS=['star','heart','diamond','circle','triangle','square','sun','moon','flag','music','smile','flower','zap','sparkle','hexagon','gem','crown','plus','trophy','plane','target','leaf','flame','bookOpen'];
+const HABIT_ICONS=['star','heart','diamond','circle','triangle','square','sun','moon','flag','music','smile','flower','zap','sparkle','hexagon','gem','crown','plus','trophy','plane','target','leaf','flame','bookOpen','bell','clock','chart','home','car','gift','bulb','smartphone','folder','save','palette','headphones'];
 function renderHabitIconGrid(){
-  $('#hmIcons').innerHTML=HABIT_ICONS.map(ch=>`<button type="button" class="${UI.habitModalIcon===ch?'sel':''}" data-act="habitIconPick" data-ic="${ch}">${symIcon(ch)}</button>`).join('');
+  $('#hmIcons').innerHTML=HABIT_ICONS.map(ch=>`<button type="button" class="${UI.habitModalIcon===ch?'sel':''}" data-act="habitIconPick" data-ic="${ch}" title="${ch}">${UI.habitModalIcon===ch?ic('check','sm'):symIcon(ch)}</button>`).join('');
 }
 function renderHabitPerDaySeg(){
   document.querySelectorAll('#hmPerDaySeg .fpill').forEach(b=>b.classList.toggle('sel',b.dataset.v===UI.habitModalPerDay));
