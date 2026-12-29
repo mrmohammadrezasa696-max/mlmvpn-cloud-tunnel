@@ -48,3 +48,80 @@ const NOTES_POOL=['امروز تمرکزم خیلی بهتر بود؛ تکنیک
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function gregFa(d){try{return new Intl.DateTimeFormat('fa-IR-u-ca-gregory',{day:'numeric',month:'long',year:'numeric'}).format(parseISO(d));}catch(e){return d;}}
 function nowTimeStr(){const n=new Date();return String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');}
+
+/* E14: small themed Jalali calendar picker for date inputs */
+let jpState=null;
+function jpAddDays(dt,n){const x=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate());x.setDate(x.getDate()+n);return x;}
+function jpIso(dt){const p2=n=>String(n).padStart(2,'0');return dt.getFullYear()+'-'+p2(dt.getMonth()+1)+'-'+p2(dt.getDate());}
+function jpDaysIn(first,y,m){let n=0;while(n<=31){const j=jparts(jpAddDays(first,n));if(j.y!==y||j.m!==m)break;n++;}return n;}
+function jpEnsure(){
+  let p=document.getElementById('jalaliPicker');if(p)return p;
+  p=document.createElement('div');p.id='jalaliPicker';p.className='jalali-picker';p.hidden=true;
+  p.innerHTML='<div class="jp-head"><button type="button" class="headbtn jp-nav" data-jp="prev" aria-label="ماه قبل">›</button><div class="jp-title"></div><button type="button" class="headbtn jp-nav" data-jp="next" aria-label="ماه بعد">‹</button></div><div class="jp-grid"></div><div class="jp-foot"><button type="button" class="btn ghost sm" data-jp="today">امروز</button><button type="button" class="btn ghost sm" data-jp="clear">پاک‌کردن</button><button type="button" class="btn ghost sm" data-jp="close">بستن</button></div>';
+  document.body.appendChild(p);
+  p.addEventListener('click',e=>{
+    const day=e.target.closest&&e.target.closest('[data-jp-day]');
+    if(day){jpPick(parseISO(day.dataset.jpDay));return;}
+    const b=e.target.closest&&e.target.closest('[data-jp]');if(!b||!jpState)return;
+    const a=b.dataset.jp;
+    if(a==='close'){jpClose();return;}
+    if(a==='clear'){jpState.input.value='';jpState.input.dispatchEvent(new Event('change',{bubbles:true}));jpClose();return;}
+    if(a==='today'){jpPick(new Date());return;}
+    if(a==='prev'||a==='next'){
+      const j=jparts(jpState.first);
+      if(a==='next'){jpState.first=jpAddDays(jpState.first,jpDaysIn(jpState.first,j.y,j.m));}
+      else{let py=j.y,pm=j.m-1;if(pm<1){pm=12;py--;}const dimPrev=jpDaysIn(jpAddDays(jpState.first,-1),py,pm);jpState.first=jpAddDays(jpState.first,-dimPrev);}
+      jpRender();
+    }
+  });
+  document.addEventListener('pointerdown',e=>{
+    const pp=document.getElementById('jalaliPicker');
+    if(pp&&!pp.hidden&&!(e.target.closest&&e.target.closest('#jalaliPicker'))&&!(e.target.closest&&e.target.closest('input[type="date"]')))jpClose();
+  },true);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')jpClose();});
+  return p;
+}
+function jpRender(){
+  const p=jpEnsure(),j=jparts(jpState.first),y=j.y,m=j.m;
+  p.querySelector('.jp-title').textContent=JMONTHS[m-1]+' '+fa(y);
+  const dim=jpDaysIn(jpState.first,y,m);
+  const startIdx=(jpState.first.getDay()+1)%7;
+  const selVal=jpState.input?jpState.input.value:'';
+  const todayIso=jpIso(new Date());
+  let h=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'].map(x=>'<div class="jp-dow">'+x+'</div>').join('');
+  for(let i=0;i<startIdx;i++)h+='<div class="jp-day empty"></div>';
+  for(let d=1;d<=dim;d++){
+    const iso=jpIso(jpAddDays(jpState.first,d-1));
+    const cls=['jp-day'];if(iso===todayIso)cls.push('today');if(iso===selVal)cls.push('sel');
+    h+='<button type="button" class="'+cls.join(' ')+'" data-jp-day="'+iso+'">'+fa(d)+'</button>';
+  }
+  p.querySelector('.jp-grid').innerHTML=h;
+}
+function jpPick(dt){
+  if(!jpState)return;
+  jpState.input.value=jpIso(dt);
+  jpState.input.dispatchEvent(new Event('change',{bubbles:true}));
+  jpClose();
+}
+function jpClose(){const p=document.getElementById('jalaliPicker');if(p)p.hidden=true;jpState=null;}
+function openJalaliPicker(input,anchorEl){
+  if(!input)return;
+  const p=jpEnsure();
+  let base=input.value?parseISO(input.value):new Date();
+  if(isNaN(base.getTime()))base=new Date();
+  const j=jparts(base);
+  jpState={input:input,first:jpAddDays(base,-(j.d-1))};
+  jpRender();
+  p.hidden=false;
+  let r=null;
+  try{r=(anchorEl&&anchorEl.getBoundingClientRect&&anchorEl.getBoundingClientRect().width)?anchorEl.getBoundingClientRect():input.getBoundingClientRect();}catch(e){}
+  if(!r||!r.width)r={left:12,top:90,bottom:130,width:280};
+  const pw=Math.min(320,window.innerWidth-24);
+  let left=r.left;if(left+pw>window.innerWidth-12)left=Math.max(12,window.innerWidth-pw-12);
+  let top=r.bottom+8;if(top+360>window.innerHeight)top=Math.max(12,r.top-368);
+  p.style.left=left+'px';p.style.top=top+'px';
+}
+document.addEventListener('click',e=>{
+  const inp=e.target.closest&&e.target.closest('input[type="date"]');
+  if(inp&&!inp.disabled){e.preventDefault();openJalaliPicker(inp);}
+},true);

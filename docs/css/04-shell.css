@@ -83,3 +83,14 @@ header #heroResults{max-width:none;margin:8px 0 0}
  body.sb-open #sbOverlay{display:none!important}
 }
 #sbBurger{display:none!important}
+
+/* E14: push header down, bigger search box, tabs in their own rectangular box */
+header.top{margin-top:18px}
+header .herosearch{margin-top:18px;padding:9px}
+header .herosearch input{font-size:16px;padding:12px}
+header .herosearch .btn.sm{width:44px;height:44px;min-width:44px}
+.tabsbar{margin-top:12px;background:var(--glass2);border:1px solid var(--glass-brd);border-radius:14px;padding:8px;box-shadow:var(--sh-card);scrollbar-width:thin;scrollbar-color:var(--accent2) transparent}
+.tabsbar::-webkit-scrollbar{display:block;height:6px}
+.tabsbar::-webkit-scrollbar-thumb{background:var(--accent2);border-radius:99px}
+.tabsbar::-webkit-scrollbar-track{background:transparent}
+.tab{border-radius:10px;padding:8px 16px}

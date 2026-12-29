@@ -1,4 +1,14 @@
 /* E8: central delegated handlers (verbatim move) */
+function animateTaskDone(el,t,d){
+  const wasDone=t.rep==='موقت'?(t.done===true):isAwarded(d,'task:'+t.id);
+  if(wasDone){toggleTask(t,d);return;}
+  const row=el.closest?el.closest('.tkcard,.item,.trow,.urgrow'):null;
+  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!row||reduced){toggleTask(t,d,true);toast('انجام شد ✓');return;}
+  row.classList.add('task-done-anim');
+  if(!row.querySelector('.task-done-badge')){const b=document.createElement('span');b.className='task-done-badge';b.textContent='انجام شد ✓';(row.querySelector('.tkhead')||row).appendChild(b);}
+  setTimeout(()=>{toggleTask(t,d,true);toast('انجام شد ✓');},620);
+}
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');
   if(el){
@@ -22,7 +32,7 @@ document.addEventListener('click',e=>{
     if(act==='todayMode'){S.todayMode=S.todayMode==='full'?'compact':'full';save();return;}
     if(act==='dayPrev'){SEL=addDays(SEL,-1);renderAll();return;}
     if(act==='dayNext'){SEL=addDays(SEL,1);renderAll();return;}
-    if(act==='dayPick'){const di=$('#dayDateInput');if(di){if(di.showPicker)di.showPicker();else di.click();}return;}
+    if(act==='dayPick'){const di=$('#dayDateInput');if(di)openJalaliPicker(di,el);return;}
     if(act==='quickAdd'){
       const inp=$('#quickTaskInput');const v=inp.value.trim();if(!v)return;
       const subs0=subList('study');
@@ -105,7 +115,7 @@ document.addEventListener('click',e=>{
     if(act==='heatMode'){UI.heatMode=el.dataset.m;renderDash();return;}
     if(act==='task'||act==='taskDay'){
       const t=S.tasks.find(x=>x.id===el.dataset.id);
-      if(t)toggleTask(t,el.dataset.d||TODAY);
+      if(t)animateTaskDone(el,t,el.dataset.d||TODAY);
       return;
     }
     if(act==='delTask'){if(confirm('این کار حذف بشه؟')){S.tasks=S.tasks.filter(x=>x.id!==el.dataset.id);save();}return;}
@@ -205,7 +215,7 @@ document.addEventListener('click',e=>{
     }
     if(act==='taskDay'){
       const t=S.tasks.find(x=>x.id===el.dataset.id);
-      if(t)toggleTask(t,el.dataset.d||SEL);
+      if(t)animateTaskDone(el,t,el.dataset.d||SEL);
       return;
     }
     if(act==='weekPrev'){UI.weekOff=(UI.weekOff||0)-1;renderWeek();return;}

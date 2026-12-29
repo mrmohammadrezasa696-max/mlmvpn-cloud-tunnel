@@ -11,7 +11,7 @@ function taskCardHtml(t){
   const expanded=fullMode||UI.expanded.has(t.id);
   const delayed=t.rep==='موقت'&&t.date&&t.date<SEL&&!t.done;
   const priCls=t.pri==='مهم'?'pri-hi':t.pri==='متوسط'?'pri-md':'pri-lo';
-  let h=`<div class="tkcard ${priCls}">
+  let h=`<div class="tkcard ${priCls}" data-tid="${esc(t.id)}">
     <div class="tkhead">
       <div class="chk ${on?'on':''}" data-act="task" data-id="${esc(t.id)}" data-d="${esc(SEL)}">✔</div>
       <div style="flex:1;min-width:0">
@@ -23,7 +23,7 @@ function taskCardHtml(t){
       </div>
       <span class="hint num">${fullMode?'':''}${fa(t.min||0)} دقیقه · ${fa(xpForTask(t))} XP</span>
       ${fullMode?'':`<button class="chevbtn" data-act="taskExpand" data-id="${esc(t.id)}">${expanded?'▴':'▾'}</button>`}
-      <span class="ic sm" style="color:var(--muted)">${IC.grip}</span>
+      <span class="ic sm drag-handle" data-id="${esc(t.id)}" title="برای جابه‌جایی بکشید" style="color:var(--muted)">${IC.grip}</span>
     </div>`;
   if(expanded){
     if(t.desc)h+=`<div class="sub2" style="margin-top:6px">${esc(t.desc)}</div>`;
@@ -48,7 +48,7 @@ function taskCardHtml(t){
   return h;
 }
 function renderToday(){
-  $('#todayIcon').innerHTML=ic('cal');
+  $('#todayIcon').innerHTML=ic('calCheck');
   $('#todayListIcon').innerHTML=ic('list');
   $('#remIcon').innerHTML=ic('list');
   $('#alertIcon').innerHTML=ic('bell');
@@ -118,3 +118,53 @@ function renderToday(){
   $('#catsPanel').style.display=UI.showCats?'block':'none';
 }
 /* ── مودال ساعت دسته (عکس ۳) ── */
+
+/* E14: drag-to-reorder today's tasks by the grip handle (pointer, mouse+touch) */
+(function(){
+  let drag=null;
+  function cleanup(){
+    if(!drag)return;
+    if(drag.clone&&drag.clone.parentNode)drag.clone.parentNode.removeChild(drag.clone);
+    if(drag.ph&&drag.ph.parentNode)drag.ph.parentNode.removeChild(drag.ph);
+    drag.row.style.opacity='';
+    drag=null;
+  }
+  document.addEventListener('pointerdown',e=>{
+    const h=e.target.closest&&e.target.closest('.drag-handle');if(!h)return;
+    const row=h.closest('.tkcard');if(!row||!row.parentNode)return;
+    e.preventDefault();
+    const r=row.getBoundingClientRect();
+    const ph=document.createElement('div');ph.className='tk-placeholder';ph.style.height=r.height+'px';
+    row.parentNode.insertBefore(ph,row);
+    const clone=row.cloneNode(true);clone.classList.add('tk-drag-clone');
+    clone.style.width=r.width+'px';clone.style.left=r.left+'px';clone.style.top=r.top+'px';
+    document.body.appendChild(clone);
+    row.style.opacity=.25;
+    drag={row,ph,clone,id:h.dataset.id,startY:e.clientY,top0:r.top};
+  });
+  document.addEventListener('pointermove',e=>{
+    if(!drag)return;
+    drag.clone.style.top=(drag.top0+(e.clientY-drag.startY))+'px';
+    let under=null;
+    try{under=document.elementFromPoint(e.clientX,e.clientY);}catch(err){}
+    const over=under&&under.closest?under.closest('.tkcard'):null;
+    const list=drag.row.parentNode;
+    if(over&&over!==drag.row&&list&&over.parentElement===list){
+      const rr=over.getBoundingClientRect();
+      if(e.clientY<rr.top+rr.height/2)list.insertBefore(drag.ph,over);else list.insertBefore(drag.ph,over.nextSibling);
+    }
+  });
+  function commit(){
+    if(!drag)return;
+    const row=drag.row,ph=drag.ph,list=row.parentNode;
+    if(list&&ph&&ph.parentNode===list)list.insertBefore(row,ph);
+    cleanup();
+    if(!list)return;
+    const ids=[...list.querySelectorAll('.tkcard[data-tid]')].map(x=>x.dataset.tid);
+    const td=tasksForDate(SEL);const byId={};td.forEach(t=>byId[t.id]=t);
+    const pos=[];S.tasks.forEach((t,i)=>{if(byId[t.id])pos.push(i);});
+    if(pos.length===ids.length&&ids.every(id=>byId[id])){pos.forEach((p,i)=>{S.tasks[p]=byId[ids[i]];});save();}
+  }
+  document.addEventListener('pointerup',commit);
+  document.addEventListener('pointercancel',commit);
+})();
