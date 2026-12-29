@@ -1,8 +1,23 @@
 /* week: monthly-goals + week-summary pairing */
-#v-week .stack{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-content:start}
-#v-week .stack>.card{margin:0}
-#v-week .stack>.card:nth-child(1){grid-row:1;grid-column:1/span 12}
-#v-week .stack>.card:nth-child(2){grid-row:2;grid-column:1/span 12}
-#v-week .stack>.card:nth-child(3){grid-row:3;grid-column:1/span 5}
-#v-week .stack>.card:nth-child(4){grid-row:3;grid-column:6/span 7}
-#v-week .stack>.card:nth-child(5){grid-row:4;grid-column:1/span 12}
+#v-week>.stack{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-content:start}
+#v-week>.stack>.card{margin:0;min-width:0}
+#v-week>.stack>.card:nth-child(1){grid-row:1;grid-column:1/span 12}
+#v-week>.stack>.card:nth-child(2){grid-row:2;grid-column:1/span 12}
+#v-week>.stack>.card:nth-child(3){grid-row:3;grid-column:1/span 5}
+#v-week>.stack>.card:nth-child(4){grid-row:3;grid-column:6/span 7}
+#v-week>.stack>.card:nth-child(5){grid-row:4;grid-column:1/span 12}
+@media(max-width:1023px){
+  #v-week>.stack>.card:nth-child(3),
+  #v-week>.stack>.card:nth-child(4){grid-column:1/-1}
+}
+
+/* ── E12 Week page polish (scoped #v-week) ── */
+#v-week .sec-t{font-weight:700}
+#v-week .daybar .btn{min-width:44px;min-height:44px;padding:0 12px}
+#v-week .daypill{font-weight:700;font-size:15px;padding:12px}
+#v-week .chk{width:26px;height:26px}
+#v-week .iconbtn{width:40px;height:40px;border-radius:10px}
+#v-week .weekcols>div{box-shadow:var(--sh-card)}
+#v-week .item{border-radius:12px}
+#v-week #weekJumpDate{padding:10px;border-radius:10px;min-height:42px}
+#v-week .empty{padding:22px 12px}
