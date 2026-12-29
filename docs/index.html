@@ -370,6 +370,12 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 .segwrap{display:flex;gap:6px;flex-wrap:wrap}
 .segbtn{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:11px;padding:8px 14px;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer}
 .segbtn.sel{background:var(--accent);color:var(--accent-ink,#fff);border-color:transparent}
+.herosearch{max-width:560px;margin:14px auto 0;display:flex;gap:8px}
+.herosearch input{flex:1;background:var(--bg)}
+#heroResults{display:none;text-align:right;max-width:560px;margin:10px auto 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+#heroResults.show{display:block}
+#heroResults button{width:100%;text-align:right;background:none;border:none;border-bottom:1px dashed var(--line);color:var(--ink);font-family:inherit;font-size:13px;padding:10px 14px;cursor:pointer}
+#heroResults button:last-child{border-bottom:none}
 </style>
 </head>
 <body data-theme="cappuccino">
@@ -390,6 +396,11 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 
 
 <div class="wrap">
+  <div class="herosearch">
+    <button class="btn sm" data-act="heroSearchBtn" title="جستجو"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></button>
+    <input id="heroSearch" placeholder="جستجو...">
+  </div>
+  <div id="heroResults"></div>
 
 
 <!-- ═══ داشبورد ═══ -->
@@ -1759,6 +1770,7 @@ let UI={libType:'همه',histFilter:'همه روزها',histOpen:[],finOff:0,fin
 function toggleViews(){
   window.__vr=1;
   const secs=toggleViews._s||(toggleViews._s=window.__secs&&window.__secs.length?window.__secs:(()=>{let a=[...document.querySelectorAll('section[id^="v-"]')];if(a.length<14){const seen=new Set(a.map(x=>x.id));(typeof TABS!=='undefined'?TABS:[]).forEach(t=>{const el=document.getElementById('v-'+t.id);if(el&&!seen.has(el.id)){a.push(el);seen.add(el.id);}});}window.__secs=a;return a;})());
+  if(!secs.some(s=>s.id==='v-'+CUR))CUR='dash';
   const wrap=document.querySelector('.wrap');
   secs.forEach(v=>{try{const on=v.id==='v-'+CUR;try{v.classList.toggle('on',on);}catch(e){}try{v.style.setProperty('display',on?'block':'none','important');}catch(e){v.style.display=on?'block':'none';}v.hidden=!on;if(wrap){if(on){if(v.parentNode!==wrap)wrap.appendChild(v);}else if(v.parentNode){v.parentNode.removeChild(v);}}}catch(e){}});
 }
@@ -2205,7 +2217,6 @@ function doHeroSearch(q){
   S.reminders.forEach(r=>{if(r.t.includes(q))res.push({title:r.t,tab:'today',label:'یادم باشه'});});
   diaryEntries().forEach(e=>{if(e.tx&&e.tx.includes(q))res.push({title:e.tx.slice(0,60),tab:'journal',label:'دفترچه'});});
   S.library.forEach(l=>{if(l.t.includes(q))res.push({title:l.t,tab:'library',label:'کتابخانه'});});
-  S.cards.forEach(c=>{if(c.q.includes(q))res.push({title:c.q,tab:'flash',label:'فلش‌کارت'});});
   box.innerHTML=res.length?res.slice(0,8).map(r=>`<button data-act="gotoTab" data-id="${r.tab}">${r.label}: ${r.title}</button>`).join(''):'<button>چیزی پیدا نشد</button>';
   box.classList.add('show');
 }
