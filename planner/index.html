@@ -490,6 +490,68 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
  #v-dash .tiles{grid-template-columns:repeat(2,1fr)}
  #v-dash .tile{min-height:64px}
 }
+
+/* ═══ GENERALIZATION · PHASE 5 (scoped per-section, CSS only) ═══ */
+/* unified card titles + approved hover (lift<=2px + deeper shadow) on content cards;
+   form/table-heavy pages (journal/table/settings) intentionally excluded from lift */
+#v-week .sec-t,#v-month .sec-t,#v-goals .sec-t,#v-habits .sec-t,#v-road .sec-t,#v-stats .sec-t,#v-journal .sec-t,#v-history .sec-t,#v-finance .sec-t,#v-library .sec-t,#v-table .sec-t,#v-settings .sec-t{font-weight:600}
+#v-week .stack>.card:hover,#v-month .stack>.card:hover,#v-goals .stack>.card:hover,#v-habits .stack>.card:hover,#v-road .stack>.card:hover,#v-stats .stack>.card:hover,#v-history .stack>.card:hover,#v-library .stack>.card:hover,#v-finance .stack>.card:hover{transform:translateY(-2px);box-shadow:0 1px 0 var(--glass-brd) inset,0 22px 44px -16px var(--shc)}
+#v-road .phase2:hover,#v-history .histrow:hover,#v-history .histmonth:hover,#v-library .libitem:hover{box-shadow:0 1px 0 var(--glass-brd) inset,0 18px 38px -16px var(--shc)}
+#v-week .fpill,#v-month .fpill,#v-goals .fpill,#v-habits .fpill,#v-stats .fpill,#v-journal .fpill,#v-finance .fpill,#v-library .fpill{min-height:34px}
+/* week: monthly-goals + week-summary pairing */
+#v-week .stack{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-content:start}
+#v-week .stack>.card{margin:0}
+#v-week .stack>.card:nth-child(1){grid-row:1;grid-column:1/span 12}
+#v-week .stack>.card:nth-child(2){grid-row:2;grid-column:1/span 12}
+#v-week .stack>.card:nth-child(3){grid-row:3;grid-column:1/span 5}
+#v-week .stack>.card:nth-child(4){grid-row:3;grid-column:6/span 7}
+#v-week .stack>.card:nth-child(5){grid-row:4;grid-column:1/span 12}
+/* month: summary + month-goals pairing, legend hint own row */
+#v-month .stack{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-content:start}
+#v-month .stack>.card{margin:0}
+#v-month .stack>.card:nth-child(1){grid-row:1;grid-column:1/span 12}
+#v-month .stack>.card:nth-child(2){grid-row:2;grid-column:1/span 5}
+#v-month .stack>.card:nth-child(3){grid-row:2;grid-column:6/span 7}
+#v-month .stack>.hint{grid-row:3;grid-column:1/span 12}
+#v-month .stack>.card:nth-child(5){grid-row:4;grid-column:1/span 12}
+/* finance: budget + transactions pairing */
+#v-finance .stack{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-content:start}
+#v-finance .stack>*{margin-top:0!important}
+#v-finance .fin3{grid-row:1;grid-column:1/span 12}
+#v-finance .stack>.card:nth-child(2){grid-row:2;grid-column:1/span 12}
+#v-finance .stack>.card:nth-child(3){grid-row:3;grid-column:1/span 5}
+#v-finance .stack>.card:nth-child(4){grid-row:3;grid-column:6/span 7}
+#v-finance .stack>.card:nth-child(5){grid-row:4;grid-column:1/span 12}
+/* settings: XP + backup pairing, the rest full width */
+#v-settings .stack{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-content:start}
+#v-settings .stack>*{margin-top:0}
+#v-settings .stack>:nth-child(1){grid-row:1;grid-column:1/span 12}
+#v-settings .stack>.card:nth-child(2){grid-row:2;grid-column:1/span 12}
+#v-settings .stack>.card:nth-child(3){grid-row:3;grid-column:1/span 12}
+#v-settings .stack>.card:nth-child(4){grid-row:4;grid-column:1/span 12}
+#v-settings .stack>.card:nth-child(5){grid-row:5;grid-column:1/span 12}
+#v-settings .stack>.card:nth-child(6){grid-row:6;grid-column:1/span 6}
+#v-settings .stack>.card:nth-child(7){grid-row:6;grid-column:7/span 6}
+#v-settings .stack>.card:nth-child(8){grid-row:7;grid-column:1/span 12}
+#v-settings .stack>:nth-child(9){grid-row:8;grid-column:1/span 12}
+/* nested lists: uniform gaps */
+#v-goals #goalsWrap,#v-road #roadWrap,#v-history #historyWrap,#v-library #libList,#v-finance #finTxList,#v-finance #debtList,#v-finance #finAccounts,#v-settings #setCatsWrap{gap:12px}
+/* journal: inner entry form reads as a soft inset panel, not a card-in-card */
+#v-journal form.f.card{background:var(--soft);background-color:var(--soft);box-shadow:none;border-radius:18px}
+@media(min-width:1024px){
+ #v-library #libList{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+}
+@media(max-width:1023px){
+ #v-week .stack>*,#v-month .stack>*,#v-finance .stack>*,#v-settings .stack>*{grid-column:1/-1!important;grid-row:auto!important}
+}
+@media(max-width:640px){
+ #v-week .daybar{flex-wrap:wrap}
+ #v-month .cal{gap:4px}
+ #v-month .cal .cd{min-height:64px;padding:5px}
+ #v-month .monthctrl>span{flex-wrap:wrap}
+ #v-finance .fin3{grid-template-columns:1fr}
+ #v-settings .rowline{flex-wrap:wrap;gap:6px}
+}
 </style>
 </head>
 <body data-theme="cappuccino">
