@@ -31,7 +31,7 @@ function renderLibrary(){
       <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px">
         <span class="chip cat">${esc(l.type)}</span>
         <select data-act-ch="libStatus2" data-id="${esc(l.id)}" style="padding:3px 8px;font-size:12px">${['می‌خوام ببینم/بخونم','در حال انجام','تمام شد'].map(s=>`<option ${st===s?'selected':''}>${esc(s)}</option>`).join('')}</select>
-        ${l.rating?`<span>${Array.from({length:5},(_,i)=>`<span style="color:${i<l.rating?'#f0b429':'#ddd3c0'}">${ic('star','sm')}</span>`).join('')}</span>`:''}
+        ${l.rating?starSummary(l.rating,'امتیاز '+l.t,'برای تغییر امتیاز، مورد را ویرایش کنید'):''}
         ${l.total?`<span class="chip num">${(l.type||'').includes('پادکست')?'قسمت':(l.type||'').includes('فیلم')?'دقیقه‌ی':'صفحه‌ی'} ${fa(l.cur||0)} از ${fa(l.total)}</span>`:''}
         ${eps.length?`<span class="chip num">${fa(epDone)}/${fa(eps.length)} قسمت</span>`:''}
         ${l.fin?`<span class="chip num">${ic('flag','sm')} اتمام: ${jd(l.fin)}</span>`:''}
@@ -44,7 +44,7 @@ function renderLibrary(){
   }).join(''):'<div class="empty">موردی در این فیلتر نیست — با «افزودن» اضافه کن</div>';
 }
 function renderLmStars(){
-  $('#lmStars').innerHTML=Array.from({length:5},(_,i)=>`<button type="button" data-act="lmStar" data-i="${i+1}" style="background:none;border:none;font-size:22px;cursor:pointer;color:${i<LMEDIT.rate?'#f0b429':'#ddd3c0'}">${ic('star')}</button>`).join('')+(LMEDIT.rate?`<button type="button" data-act="lmStar" data-i="0" style="background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer;margin-inline-start:6px">پاک کن</button>`:'');
+  $('#lmStars').innerHTML=Array.from({length:5},(_,i)=>`<button type="button" data-act="lmStar" data-i="${i+1}" aria-label="امتیاز ${fa(i+1)} از ۵" aria-pressed="${LMEDIT.rate===i+1}" style="background:none;border:none;font-size:22px;cursor:pointer;color:${i<LMEDIT.rate?'#f0b429':'#ddd3c0'}">${ic('star')}</button>`).join('')+(LMEDIT.rate?`<button type="button" data-act="lmStar" data-i="0" aria-label="پاک کردن امتیاز" style="background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer;margin-inline-start:6px">پاک کن</button>`:'');
 }
 function openLibModal(id){
   LMEDIT.id=id||null;

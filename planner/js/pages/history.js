@@ -48,7 +48,7 @@ function renderHistory(){
         return `<div class="histrow" data-act="histDayToggle" data-d="${esc(d)}">
           <div class="sec-h">
             <span style="font-weight:700">${jwd(d)} <span class="num">${fa(jp.d)} ${JMONTHS[jp.m-1]} ${fa(jp.y)}</span></span>
-            <span class="hint num" style="margin:0">${stars?Array.from({length:5},(_,i)=>`<span style="color:${i<stars?'#f0b429':'#ddd3c0'}">${ic('star','sm')}</span>`).join(''):''}${sleep?' · '+ic('moon','sm')+' '+fa(sleep):''}${e.totalMin?' · '+ic('clock','sm')+' '+faDur(e.totalMin):''}${e.xp?' · XP '+fa(e.xp):''}</span>
+            <span class="hint num" style="margin:0">${stars?starSummary(stars,'ارزیابی '+jd(d)):''}${sleep?' · '+ic('moon','sm')+' '+fa(sleep):''}${e.totalMin?' · '+ic('clock','sm')+' '+faDur(e.totalMin):''}${e.xp?' · XP '+fa(e.xp):''}</span>
           </div>
           ${rest?'<span class="chip soon" style="margin-top:6px">Free Day</span>':''}
           ${note?`<div style="font-size:13px;margin-top:6px">${esc(note)}</div>`:''}

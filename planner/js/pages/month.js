@@ -43,7 +43,7 @@ function histDetailHtml(d){
       <div class="tile" style="text-align:center;padding:10px 4px"><div class="hint" style="font-size:11px">خواب</div><div class="num" style="font-weight:700;font-size:17px">${esc(sleep)}</div></div>
       <div class="tile" style="text-align:center;padding:10px 4px"><div class="hint" style="font-size:11px">XP</div><div class="num" style="font-weight:700;font-size:17px;color:#e8a13c">${fa(e.xp||0)}</div></div>
     </div>
-    <div style="margin-top:10px" class="num">ارزیابی: ${Array.from({length:5},(_,i)=>`<span style="color:${i<stars?'#f0b429':'#ddd3c0'}">${ic('star','sm')}</span>`).join('')}</div>
+    <div style="margin-top:10px" class="num">ارزیابی: ${starSummary(stars,'ارزیابی '+jd(d))}</div>
     <div class="sec-t" style="font-size:13px;margin-top:14px">تسک‌های روتین</div>
     ${routines.length?routines.map(t=>rrow(t.t,taskDoneOn(t,d),t.sub||catOf(t.cat).n)).join(''):'<div class="hint">روتینی برای این روز نیست</div>'}
     ${[...ghostIds].map(g=>rrow('(تسک حذف شده: '+g+')',true,'')).join('')}

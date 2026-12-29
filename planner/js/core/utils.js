@@ -46,6 +46,11 @@ const ROUTINE=[
 const NOTES_POOL=['امروز تمرکزم خیلی بهتر بود؛ تکنیک پومودورو واقعاً جواب می‌ده.','ایده: هفته‌ای یک روز فقط برای مرور بذارم.','ماک تست خوب شد ولی مرور شبانه لازم دارم.','جلسه‌ی تیم طول کشید و تکلیف موند برای شب.','خسته بودم ولی برنامه رو نپیچوندم.','هفته‌ی پرباری بود؛ میان‌ترم هم خوب پیش رفت.'];
 
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Read-only rating summaries stay distinct from the editable daily/library controls. */
+function starSummary(stars,label,title){
+  const value=Math.max(0,Math.min(5,Number(stars)||0));
+  return `<span class="stars-summary" role="img" aria-label="${esc(label||'ارزیابی')}: ${fa(value)} از ۵" title="${esc(title||'ارزیابی ثبت‌شده')}">${Array.from({length:5},(_,i)=>`<span aria-hidden="true" style="color:${i<value?'#f0b429':'#ddd3c0'}">${ic('star','sm')}</span>`).join('')}</span>`;
+}
 function gregFa(d){try{return new Intl.DateTimeFormat('fa-IR-u-ca-gregory',{day:'numeric',month:'long',year:'numeric'}).format(parseISO(d));}catch(e){return d;}}
 function nowTimeStr(){const n=new Date();return String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');}
 

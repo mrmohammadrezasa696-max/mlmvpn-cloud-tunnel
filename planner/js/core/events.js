@@ -1,4 +1,12 @@
 /* E8: central delegated handlers (verbatim move) */
+function animateStar(el){
+  if(!el||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+  el.classList.remove('star-pop');
+  void el.offsetWidth;
+  el.classList.add('star-pop');
+  clearTimeout(el._starPopTimer);
+  el._starPopTimer=setTimeout(()=>el.classList.remove('star-pop'),260);
+}
 function animateTaskDone(el,t,d){
   const wasDone=t.rep==='موقت'?(t.done===true):isAwarded(d,'task:'+t.id);
   if(wasDone){toggleTask(t,d);return;}
@@ -388,7 +396,12 @@ document.addEventListener('click',async e=>{
     if(act==='libTypeFilter'){UI.libType=el.dataset.f;renderLibrary();return;}
     if(act==='libAddOpen'){openLibModal(null);return;}
     if(act==='libEdit'){openLibModal(el.dataset.id);return;}
-    if(act==='lmStar'){LMEDIT.rate=+el.dataset.i;renderLmStars();return;}
+    if(act==='lmStar'){
+      LMEDIT.rate=+el.dataset.i;
+      renderLmStars();
+      if(LMEDIT.rate)animateStar($(`#lmStars [data-i="${LMEDIT.rate}"]`));
+      return;
+    }
     if(act==='libEpAdd'){
       const l=S.library.find(x=>x.id===el.dataset.id);
       if(!l)return;
@@ -686,11 +699,25 @@ $('#subForm')?.addEventListener('submit',e=>{
   $('#newSubName').value='';
   toast('زیرشاخه اضافه شد');save();
 });
-$('#stars').addEventListener('click',e=>{
-  const idx=[...$('#stars').children].indexOf(e.target);
-  if(idx<0)return;
+function setDayRating(idx){
+  if(idx<1||idx>5)return;
   if(!S.notes[SEL])S.notes[SEL]={r:0,sl:'',tx:''};
-  S.notes[SEL].r=idx+1;save();
+  S.notes[SEL].r=idx;
+  save();
+  animateStar($('#stars').children[idx-1]);
+}
+$('#stars').addEventListener('click',e=>{
+  const star=e.target.closest&&e.target.closest('#stars > span');
+  if(!star||star.parentElement!==$('#stars'))return;
+  const idx=[...$('#stars').children].indexOf(star);
+  if(idx>=0)setDayRating(idx+1);
+});
+$('#stars').addEventListener('keydown',e=>{
+  if(e.key!=='Enter'&&e.key!==' '&&e.key!=='Spacebar')return;
+  const star=e.target.closest&&e.target.closest('#stars > span');
+  if(!star||star.parentElement!==$('#stars'))return;
+  const idx=[...$('#stars').children].indexOf(star);
+  if(idx>=0){e.preventDefault();setDayRating(idx+1);}
 });
 $('#sleepH').addEventListener('change',e=>{
   if(!S.notes[SEL])S.notes[SEL]={r:0,sl:'',tx:''};

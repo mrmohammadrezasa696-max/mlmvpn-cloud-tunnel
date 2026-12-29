@@ -155,6 +155,43 @@ section[id^="v-"] input:focus-visible,
 section[id^="v-"] select:focus-visible,
 section[id^="v-"] textarea:focus-visible{outline:2px solid var(--border-focus);outline-offset:2px}
 
+/* Sticky search: only the search dock stays at the top; the rest of the shell scrolls. */
+html{scroll-padding-top:82px}
+header.top{position:static;top:auto}
+.toprow .brandhero{flex:0 1 auto;min-width:0;margin:0}
+.toprow .brandhero .logo{white-space:nowrap}
+.search-dock{position:sticky;top:10px;z-index:60;margin:8px 10px 0}
+.search-dock .herosearch{width:100%;max-width:none;min-height:50px;margin:0;padding:0;gap:0;background:var(--surface-secondary);border:1px solid var(--border-color);border-radius:12px;box-shadow:var(--shadow-card)}
+.search-dock .herosearch:focus-within{border-color:var(--border-focus);box-shadow:var(--focus-ring)}
+.search-dock .herosearch input{flex:1;min-width:0;min-height:48px;padding:10px 14px;font-size:14px;background:transparent;border:0;box-shadow:none}
+.search-dock .herosearch .btn.sm{width:44px;height:44px;min-width:44px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--muted);box-shadow:none}
+.search-dock .herosearch .btn.sm:hover{background:color-mix(in srgb,var(--accent) 8%,transparent);transform:none}
+.search-dock #heroResults{position:absolute;top:calc(100% + 8px);left:0;right:0;width:auto;max-width:none;margin:0;border-radius:12px;max-height:min(360px,60vh);overflow-y:auto}
+.wrap{scroll-margin-top:82px}
+@media(max-width:640px){
+  header.top{margin:10px 8px 0}
+  .search-dock{margin:8px 8px 0}
+  .toprow .brandhero .logo{font-size:16px}
+}
+@media(max-width:380px){
+  .toprow .brandhero .logo{font-size:14px;gap:4px}
+  .toprow .brandhero .logo .ic{width:20px;height:20px}
+  .headactions .headbtn{padding-inline:7px}
+}
+
+/* Rating controls: feedback is brief and never changes the saved rating schema. */
+#stars>span{display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:32px;border-radius:8px;cursor:pointer;transition:transform var(--dur-micro) var(--ease)}
+#stars>span:focus-visible,#lmStars button:focus-visible{outline:2px solid var(--border-focus);outline-offset:2px;box-shadow:var(--focus-ring)}
+#lmStars button{display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:36px;border-radius:8px;transition:transform var(--dur-micro) var(--ease)}
+#stars>span.star-pop,#lmStars button.star-pop{animation:starPop var(--dur-dropdown) var(--ease-out)}
+@keyframes starPop{0%{transform:scale(1)}45%{transform:scale(1.28) rotate(-8deg)}100%{transform:scale(1) rotate(0)}}
+.stars-summary{cursor:default;white-space:nowrap}
+.stars-summary .ic{display:inline-block;vertical-align:middle}
+@media(prefers-reduced-motion:reduce){
+  #stars>span,#lmStars button{transition:none}
+  #stars>span.star-pop,#lmStars button.star-pop{animation:none!important;transform:none!important}
+}
+
 /* Motion: meaningful, short feedback; no repeated card entrance or delayed interaction. */
 #v-dash.stg .dashgrid>*{animation:none}
 .stackchart>div{animation-duration:var(--dur-dropdown);animation-delay:0ms}

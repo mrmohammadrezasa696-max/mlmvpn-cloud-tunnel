@@ -99,7 +99,13 @@ function renderToday(){
   const n=S.notes[SEL]||{r:0,sl:'',tx:'',tags:[],cats:[]};
   const he=histEntry(SEL);
   const effStars=n.r||he.stars||0;
-  [...$('#stars').children].forEach((s,i)=>s.classList.toggle('on',i<effStars));
+  [...$('#stars').children].forEach((s,i)=>{
+    s.classList.toggle('on',i<effStars);
+    s.tabIndex=0;
+    s.setAttribute('role','button');
+    s.setAttribute('aria-label','ثبت امتیاز '+fa(i+1)+' از ۵');
+    s.setAttribute('aria-pressed',String(i<effStars));
+  });
   if(document.activeElement!==$('#sleepH'))$('#sleepH').value=n.sl||(he.sleep?fa(Math.floor(he.sleep))+':'+fa(String(Math.round((he.sleep%1)*60)).padStart(2,'0')):'');
   if(document.activeElement!==$('#dayNote'))$('#dayNote').value=n.tx||(he.note||'');
   const presets=['#تمرکز','#دانشگاه','#ورزش','#خانواده','#قافیه'];
