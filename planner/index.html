@@ -649,6 +649,21 @@
         <label class="btn ghost sm" style="cursor:pointer">⬆ باز‌یابی JSON<input type="file" id="importFile" accept=".json" style="display:none"></label>
       </div>
     </div>
+        <div class="card">
+      <div class="sec-t" style="font-size:15px">🎨 استودیو تم شخصی</div>
+      <div class="hint" style="margin-top:6px">تم خودت را بساز: رنگ‌ها را انتخاب کن، پیش‌نمایش زنده بگیر و ذخیره کن. تم ساخته‌شده فقط روی همین دستگاه ذخیره می‌شود و در گالری رنگ‌ها کنار تم‌های اصلی و کلاسیک می‌آید.</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:end">
+        <label class="hint">نام تم<input id="ctName" type="text" placeholder="مثلاً تم من" style="display:block;margin-top:4px;min-width:150px"></label>
+<label class="hint">پس‌زمینه<input id="ctBg" type="color" value="#131120" style="display:block;margin-top:4px;width:54px;height:38px;padding:2px;cursor:pointer"></label><label class="hint">کارت<input id="ctCard" type="color" value="#1D1A2E" style="display:block;margin-top:4px;width:54px;height:38px;padding:2px;cursor:pointer"></label><label class="hint">متن اصلی<input id="ctInk" type="color" value="#F3F0FB" style="display:block;margin-top:4px;width:54px;height:38px;padding:2px;cursor:pointer"></label><label class="hint">متن فرعی<input id="ctMuted" type="color" value="#A79FC0" style="display:block;margin-top:4px;width:54px;height:38px;padding:2px;cursor:pointer"></label><label class="hint">اکسنت<input id="ctAccent" type="color" value="#8F7BFF" style="display:block;margin-top:4px;width:54px;height:38px;padding:2px;cursor:pointer"></label><label class="hint">اکسنت دوم<input id="ctAccent2" type="color" value="#B7A6FF" style="display:block;margin-top:4px;width:54px;height:38px;padding:2px;cursor:pointer"></label><label class="hint">سطح دوم<input id="ctSoft" type="color" value="#29243F" style="display:block;margin-top:4px;width:54px;height:38px;padding:2px;cursor:pointer"></label><label class="hint">حاشیه<input id="ctLine" type="color" value="#322C4E" style="display:block;margin-top:4px;width:54px;height:38px;padding:2px;cursor:pointer"></label>
+      </div>
+      <div id="ctWarn" class="hint" style="margin-top:8px;color:#e8a13c"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn sm" data-act="ctSave" type="button">ذخیره و فعال‌کردن</button>
+        <button class="btn ghost sm" data-act="ctPreview" type="button">پیش‌نمایش زنده</button>
+        <button class="btn ghost sm" data-act="ctReset" type="button">لغو پیش‌نمایش</button>
+      </div>
+      <div id="ctList" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"></div>
+    </div>
     <div class="card" style="border-color:#e5b4b4">
       <div class="sec-t" style="font-size:15px;color:#e0526e">⚠ منطقه خطر</div>
       <div class="hint" style="margin:8px 0 10px">با این دکمه همه‌ی اطلاعات ذخیره‌شده در همین مرورگر (کارها، عادت‌ها، اهداف، مالی، دفترچه و کتابخانه) پاک می‌شه و پلنر به حالت اولیه برمی‌گرده. این کار برگشت‌پذیر نیست؛ قبل از انجام، از بخش پشتیبان‌گیری خروجی JSON بگیر.</div>

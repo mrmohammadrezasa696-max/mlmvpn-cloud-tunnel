@@ -49,7 +49,8 @@ function remapCatId(oldId,newId){
   if(S.streakCat===oldId)S.streakCat=newId;
 }
 function renderSettings(){
-  const tw=$('#themeWrap');if(tw)tw.innerHTML=THEMES.map(t=>`<button class="themechip ${S.theme===t.id?'on':''}" data-act="theme" data-id="${esc(t.id)}"><span class="sw" style="background:linear-gradient(135deg,${t.c} 50%,${t.c2||t.c} 50%)"></span>${t.n}</button>`).join('');
+  const tw=$('#themeWrap');if(tw)tw.innerHTML=(typeof allThemes==='function'?allThemes():THEMES).map(t=>`<button class="themechip ${S.theme===t.id?'on':''}" data-act="theme" data-id="${esc(t.id)}"><span class="sw" style="background:linear-gradient(135deg,${t.c} 50%,${t.c2||t.c} 50%)"></span>${t.n}</button>`).join('');
+  if(window.__ctRenderList)__ctRenderList();
   document.querySelectorAll('[data-act="setAppearance"]').forEach(b=>b.classList.toggle('sel',b.dataset.v===(S.appearance||'auto')));
   document.querySelectorAll('[data-act="setHabitModel"]').forEach(b=>b.classList.toggle('sel',b.dataset.v===((S.settings&&S.settings.habitModel)||'جدول ماه')));
   const wrap=$('#setCatsWrap');
@@ -175,3 +176,46 @@ document.addEventListener('change',e=>{
   }
 });
 /* تم‌ها */
+
+/* E6: custom theme builder controller */
+(function(){
+  var editId=null;
+  function val(id){var el=document.getElementById(id);return el?el.value:'';}
+  function readPal(){return {bg:val('ctBg'),card:val('ctCard'),ink:val('ctInk'),muted:val('ctMuted'),line:val('ctLine'),accent:val('ctAccent'),accent2:val('ctAccent2'),soft:val('ctSoft')};}
+  function warn(){
+    var w=document.getElementById('ctWarn'); if(!w)return;
+    var p=readPal(),msgs=[];
+    if(ctRatio(p.ink,p.card)<4.5)msgs.push('کنتراست متن اصلی روی کارت کمتر از ۴٫۵ است');
+    if(ctRatio(p.muted,p.card)<4.5)msgs.push('کنتراست متن فرعی روی کارت کمتر از ۴٫۵ است');
+    if(ctRatio(ctAccentInk(p.accent,p.ink),p.accent)<4.5)msgs.push('کنتراست متن روی دکمه‌ی اصلی کمتر از ۴٫۵ است');
+    w.textContent=msgs.length?('⚠ '+msgs.join(' · ')):'';
+  }
+  document.addEventListener('input',function(e){if(e.target.id&&e.target.id.indexOf('ct')===0)warn();});
+  document.addEventListener('click',function(e){
+    var el=e.target.closest&&e.target.closest('[data-act]'); if(!el)return;
+    var act=el.dataset.act; if(!act||act.indexOf('ct')!==0)return;
+    if(act==='ctPreview'){applyThemeFor(null,ctCompletePal(readPal()));toast('پیش‌نمایش تم اعمال شد؛ برای لغو یک تم دیگر را انتخاب کن');}
+    else if(act==='ctReset'){applyTheme();var w=document.getElementById('ctWarn');if(w)w.textContent='پیش‌نمایش لغو شد';}
+    else if(act==='ctSave'){
+      var p=ctCompletePal(readPal()),name=val('ctName').trim()||'تم شخصی';
+      S.customThemes=S.customThemes||[];
+      if(editId){var t=S.customThemes.find(function(x){return x.id===editId;});if(t){t.n=name;t.pal=p;t.c=p.accent;t.c2=p.accent2;}toast('تم به‌روزرسانی شد');}
+      else{editId='custom-'+Date.now().toString(36);S.customThemes.push({id:editId,n:name,c:p.accent,c2:p.accent2,pal:p});toast('تم شخصی ذخیره و فعال شد');}
+      S.theme=editId;save();applyTheme();
+    }
+    else if(act==='ctUse'){S.theme=el.dataset.id;save();applyTheme();}
+    else if(act==='ctEdit'){
+      var t2=(S.customThemes||[]).find(function(x){return x.id===el.dataset.id;}); if(!t2)return; editId=t2.id;
+      var set=function(id,v){var n=document.getElementById(id);if(n&&v)n.value=v;};
+      set('ctName',t2.n);set('ctBg',t2.pal.bg);set('ctCard',t2.pal.card);set('ctInk',t2.pal.ink);set('ctMuted',t2.pal.muted);set('ctLine',t2.pal.line);set('ctAccent',t2.pal.accent);set('ctAccent2',t2.pal.accent2);set('ctSoft',t2.pal.soft);
+      warn();toast('تم «'+t2.n+'» برای ویرایش بارگذاری شد');
+    }
+    else if(act==='ctDel'){
+      var id=el.dataset.id;
+      S.customThemes=(S.customThemes||[]).filter(function(x){return x.id!==id;});
+      if(S.theme===id)S.theme='cappuccino';
+      if(editId===id)editId=null;
+      save();applyTheme();toast('تم شخصی حذف شد');
+    }
+  });
+})();
