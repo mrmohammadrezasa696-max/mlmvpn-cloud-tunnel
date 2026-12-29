@@ -3,7 +3,7 @@
 #v-table .tt2grid{gap:7px}
 #v-table .tt2grid .hd{font-size:12px;font-weight:700;padding:6px 0}
 #v-table .tt2grid .tm2{border-radius:11px;min-height:40px}
-#v-table .tt2grid .slot2{min-height:42px;border-radius:11px;transition:border-color var(--dur-micro) var(--ease)}
+#v-table .tt2grid .slot2{min-height:42px;border-radius:11px;transition:border-color var(--dur-hover) var(--ease),transform var(--dur-hover) var(--ease)}
 #v-table .tt2grid .slot2:hover{border-color:var(--accent)}
 #v-table .tt2grid .slot2.filled{box-shadow:var(--sh-card)}
 #v-table .del{min-width:32px;min-height:32px}
