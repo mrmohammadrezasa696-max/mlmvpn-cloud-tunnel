@@ -8,6 +8,7 @@ function applyThemeFor(tid,palOverride){
   if(t&&t.pal)Object.entries(t.pal).forEach(([k,v])=>b.style.setProperty('--'+k,v));
   const appDark=S.appearance==='dark'||(S.appearance==='auto'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
   document.body.classList.toggle('dark',!!(appDark||(t&&t.dark)));
+  try{if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){b.classList.remove('theme-anim');void b.offsetWidth;b.classList.add('theme-anim');clearTimeout(b._taT);b._taT=setTimeout(()=>{b.classList.remove('theme-anim');},340);}}catch(e){}
 }
 function applyTheme(){applyThemeFor(S.theme||'cappuccino');applyFont();}
 function setAppearance(v){

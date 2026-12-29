@@ -594,3 +594,46 @@ button.sw:active{transform:scale(.94)}
 .modalcard,.jalali-picker,#pomoPanel,#heroResults,#toast,.drawer{background:var(--glass-solid)}
 #tourCard{background:#22344d}
 }
+
+/* ═══ E13.4 PAGE MOTION: first-enter stagger, directional month, chart entrances, chevron state, drawer slide, theme-switch tint ═══ */
+@keyframes dashCardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#v-dash.stg .dashgrid>*{animation:dashCardIn .34s var(--ease-out) backwards}
+#v-dash.stg .dashgrid>*:nth-child(1){animation-delay:0ms}
+#v-dash.stg .dashgrid>*:nth-child(2){animation-delay:30ms}
+#v-dash.stg .dashgrid>*:nth-child(3){animation-delay:60ms}
+#v-dash.stg .dashgrid>*:nth-child(4){animation-delay:90ms}
+#v-dash.stg .dashgrid>*:nth-child(5){animation-delay:120ms}
+#v-dash.stg .dashgrid>*:nth-child(6){animation-delay:150ms}
+#v-dash.stg .dashgrid>*:nth-child(7){animation-delay:180ms}
+#v-dash.stg .dashgrid>*:nth-child(8){animation-delay:210ms}
+#v-dash.stg .dashgrid>*:nth-child(9){animation-delay:240ms}
+#v-dash.stg .dashgrid>*:nth-child(n+10){animation-delay:270ms}
+@keyframes monthInNext{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+@keyframes monthInPrev{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+#v-month.mdir-next .cal{animation:monthInNext .28s var(--ease-out)}
+#v-month.mdir-prev .cal{animation:monthInPrev .28s var(--ease-out)}
+@keyframes colIn{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.stackchart>div{animation:colIn .38s var(--ease) backwards;transform-origin:bottom}
+.stackchart>div:nth-child(2){animation-delay:30ms}
+.stackchart>div:nth-child(3){animation-delay:60ms}
+.stackchart>div:nth-child(4){animation-delay:90ms}
+.stackchart>div:nth-child(5){animation-delay:120ms}
+.stackchart>div:nth-child(6){animation-delay:150ms}
+.stackchart>div:nth-child(7){animation-delay:180ms}
+.stackchart>div:nth-child(8){animation-delay:210ms}
+.stackchart>div:nth-child(9){animation-delay:240ms}
+.stackchart>div:nth-child(10){animation-delay:270ms}
+.stackchart>div:nth-child(11){animation-delay:300ms}
+.stackchart>div:nth-child(12){animation-delay:330ms}
+@keyframes donutIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.donutwrap svg{animation:donutIn .32s var(--ease-out) backwards}
+@keyframes popOnce{35%{transform:scale(1.22)}}
+.pop{animation:popOnce .22s var(--ease)}
+.chevbtn svg{transition:transform var(--dur-hover) var(--ease)}
+#v-goals .chevbtn svg,#v-road .chevbtn svg{transform:rotate(90deg)}
+#v-goals .chevbtn.open svg,#v-road .chevbtn.open svg{transform:rotate(0deg)}
+#v-today .chevbtn.open svg{transform:rotate(180deg)}
+@keyframes drawerIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.overlay.open .drawer{animation:drawerIn var(--dur-drawer) var(--ease-out)}
+.overlay.closing .drawer{transform:translateX(16px);opacity:0;transition:transform var(--dur-modal-exit) var(--ease),opacity var(--dur-modal-exit) var(--ease)}
+body.theme-anim,body.theme-anim *{transition:background-color .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease),fill .3s var(--ease),stroke .3s var(--ease)!important}

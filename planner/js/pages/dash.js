@@ -1,5 +1,6 @@
 /* E7 extraction (verbatim move from inline script; behavior unchanged) */
 function renderDash(){
+  if(!window._dashStg){window._dashStg=1;try{const v=$('#v-dash');if(v){v.classList.add('stg');setTimeout(()=>{v.classList.remove('stg');},950);}}catch(e){}}
   const td=tasksForDate(TODAY);
   const doneTd=td.filter(t=>taskDoneOn(t,TODAY)).length;
   const minsToday=histEntry(TODAY).totalMin;

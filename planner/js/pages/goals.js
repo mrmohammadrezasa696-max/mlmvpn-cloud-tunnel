@@ -34,7 +34,7 @@ function goalCard(g){
     <div class="goalhead">
       <span class="ic sm" style="color:var(--muted)">${IC.grip}</span>
       <div class="chk ${isComplete(g)?'on':''}" data-act="goalCheckAll" data-id="${esc(g.id)}">${ic('check')}</div>
-      <button class="chevbtn" data-act="goalCollapse" data-id="${esc(g.id)}">${open?ic('chevD'):ic('chevL')}</button>
+      <button class="chevbtn${open?' open':''}" data-act="goalCollapse" data-id="${esc(g.id)}">${ic('chevD')}</button>
       <span style="font-weight:700;font-size:15px">${esc(g.t)}</span>
       ${typeChip}
       ${g.type==='ماهانه'?`<span class="hint num">${(g.start?jd(g.start):'')} ${g.deadline?'· '+jd(g.deadline):''}</span>`:`<span class="hint num">${fa(totC)} زیرهدف</span>`}
@@ -62,7 +62,7 @@ function goalCard(g){
         const subOpen=UI.openSubs.includes(key);
         let sh=`<div class="subrow">
           <div class="chk ${dn?'on':''}" data-act="subgoal" data-gid="${esc(g.id)}" data-i="${si}">${ic('check')}</div>
-          ${s.subs?`<button class="chevbtn" data-act="subExpand" data-gid="${esc(g.id)}" data-i="${si}">${subOpen?ic('chevD'):ic('chevL')}</button>`:''}
+          ${s.subs?`<button class="chevbtn${subOpen?' open':''}" data-act="subExpand" data-gid="${esc(g.id)}" data-i="${si}">${ic('chevD')}</button>`:''}
           <div style="flex:1;min-width:0">
             <span class="${dn?'done':''}">${esc(s.t)}</span>
             ${s.deadline&&!dn?(()=>{const dd=Math.round((parseISO(s.deadline)-parseISO(TODAY))/864e5);return `<span class="chip ${dd<=7?'urgent':'soon'}" style="margin-inline-start:6px">${fa(dd)} روز مونده · ${jd(s.deadline)}</span>`;})():''}
