@@ -1,0 +1,3 @@
+@media(min-width:1024px){
+ #v-library #libList{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+}
