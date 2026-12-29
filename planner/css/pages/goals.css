@@ -1,20 +1,20 @@
 /* ═══ E12 Goals page polish (scoped #v-goals) ═══ */
-#v-goals .sec-t{font-weight:700}
-#v-goals .iconbtn{width:40px;height:40px;border-radius:10px}
-#v-goals #goalStatusSel{padding:9px 12px;min-height:40px;border-radius:10px}
-#v-goals .fpill{border-radius:10px;min-height:38px}
-#v-goals .goalcard{border-radius:16px;box-shadow:var(--sh-card);transition:box-shadow var(--dur-micro) var(--ease),border-color var(--dur-micro) var(--ease)}
-#v-goals .goalcard:hover{box-shadow:var(--sh-pop);border-color:var(--accent)}
-#v-goals .goalmeta{font-size:12px}
+#v-goals .sec-t{font-weight:var(--fw-section)}
+#v-goals .iconbtn{width:var(--ctrl-icon-size);height:var(--ctrl-icon-size);border-radius:var(--r-sm)}
+#v-goals #goalStatusSel{padding:var(--sp-2) var(--sp-3);min-height:var(--ctrl-h-md);border-radius:var(--r-md)}
+#v-goals .fpill{border-radius:var(--r-sm);min-height:var(--ctrl-h-filter)}
+#v-goals .goalcard{border-radius:var(--r-lg);border-color:var(--border-color);box-shadow:var(--shadow-card);transition:box-shadow var(--dur-micro) var(--ease),border-color var(--dur-micro) var(--ease)}
+#v-goals .goalcard:hover{box-shadow:var(--shadow-pop);border-color:var(--border-focus)}
+#v-goals .goalmeta{font-size:var(--fs-caption)}
 #v-goals .pbar{height:12px}
 #v-goals .pbar i{border-radius:6px}
 #v-goals .subrow{transition:background var(--dur-micro) var(--ease),border-color var(--dur-micro) var(--ease)}
 #v-goals .subrow:hover{background:var(--card);border-color:var(--accent)}
 #v-goals .subrow .done{opacity:.75}
 #v-goals .chk{width:26px;height:26px}
-#v-goals .chevbtn{min-width:40px;min-height:40px;display:grid;place-items:center;border-radius:10px}
+#v-goals .chevbtn{min-width:var(--ctrl-h-md);min-height:var(--ctrl-h-md);display:grid;place-items:center;border-radius:var(--r-sm)}
 #v-goals .chevbtn:hover{background:var(--soft)}
-#v-goals .quickrow2 input{padding:11px;border-radius:10px}
-#v-goals .quickrow2 .btn{min-height:40px}
-#v-goals .empty{padding:22px 12px}
+#v-goals .quickrow2 input{padding:var(--sp-3);border-radius:var(--r-md)}
+#v-goals .quickrow2 .btn{min-height:var(--ctrl-h-md)}
+#v-goals .empty{padding:var(--sp-5) var(--sp-3)}
 @media (prefers-reduced-motion:reduce){#v-goals .goalcard:hover{transform:none}}

@@ -119,12 +119,20 @@ function renderMonth(){
   for(let ci=0;ci<totalCells;ci++){
     const d=addDays(mr.first,ci-lead);
     const inMonth=jparts(parseISO(d)).m===mr.month&&jparts(parseISO(d)).y===mr.year;
-    const lines=monthCellLines(d);
-    const show=lines.slice(0,5);
-    html+=`<div class="cd ${d===TODAY?'td':''} ${inMonth?'':'filler'}" data-act="calDayGo" data-d="${esc(d)}" style="cursor:pointer">
-      <div class="n num">${fa(jparts(parseISO(d)).d)}<span style="font-size:9px;color:var(--muted);margin-inline-start:3px">${fa(parseISO(d).getDate())}</span></div>
-      ${show.map(l=>`<span class="tt2 ${l.done?'done':''}">${esc(l.t)}</span>`).join('')}
-      ${lines.length>5?`<span class="tt2" style="color:var(--accent);font-weight:600">+${fa(lines.length-5)} مورد دیگر</span>`:''}
+    const lines=inMonth?monthCellLines(d):[];
+    const isOpen=UI.calOpen&&UI.calOpen.has(d);
+    const show=isOpen?lines:lines.slice(0,2);
+    const hiddenCount=Math.max(0,lines.length-show.length);
+    const kindOrder=['routine','week','temp','rem','goal'];
+    const kinds=kindOrder.filter(k=>lines.some(l=>l.kind===k));
+    const dots=inMonth&&lines.length?`<span class="caldots" aria-hidden="true">${kinds.map(k=>`<i class="caldot kind-${k}"></i>`).join('')}</span>`:'';
+    const moreBtn=inMonth&&hiddenCount?`<button type="button" class="calmore" data-act="calMore" data-d="${esc(d)}">+${fa(hiddenCount)} مورد دیگر</button>`:'';
+    const lessBtn=inMonth&&isOpen&&lines.length>2?`<button type="button" class="calmore" data-act="calMore" data-d="${esc(d)}">کمتر</button>`:'';
+    const cellTitle=lines.length?esc(lines.map(l=>l.t).join('، ')):'';
+    html+=`<div class="cd ${d===TODAY?'td':''} ${inMonth?'':'filler'} ${wIdxOf(d)===6?'fri':''} ${isOpen?'open':''}" data-act="calDayGo" data-d="${esc(d)}" style="cursor:pointer"${cellTitle?` title="${cellTitle}"`:''}>
+      <div class="n num"><span class="daynum">${fa(jparts(parseISO(d)).d)}</span><span class="gregnum2">${fa(parseISO(d).getDate())}</span></div>
+      ${show.map(l=>`<span class="tt2 kind-${l.kind} ${l.done?'done':''}">${esc(l.t)}</span>`).join('')}
+      ${dots}${moreBtn}${lessBtn}
     </div>`;
   }
   $('#calendar2').innerHTML=html;
@@ -141,7 +149,7 @@ function renderMonth(){
   }).length;
   const remDone=S.reminders.filter(r=>r.done).length;
   const sumBar=(label,done,tot,color)=>`<div class="sumrow"><span class="sumlbl">${label}</span><span class="pbar sumbar"><i style="width:${tot?done/tot*100:0}%;background:${color}"></i></span><span class="hint num">${fa(done)} / ${fa(tot)}</span></div>`;
-  let sumHtml=sumBar('کارهای روزانه',dDone,dTot,'#3ba770')+sumBar('کارهای هفتگی',wDone,wkInMonth.length,'#6ea8dd')+sumBar('یادم باشه',remDone,S.reminders.length,'#4db6ac');
+  let sumHtml=sumBar('کارهای روزانه',dDone,dTot,'var(--success)')+sumBar('کارهای هفتگی',wDone,wkInMonth.length,'var(--info)')+sumBar('یادم باشه',remDone,S.reminders.length,'var(--page-accent)');
   effCats().forEach(c=>{sumHtml+=`<div class="rowline"><span>ساعت ${esc(c.n)}</span><b class="num">${faDur(catMinutes(c.id,mr.first,mr.last))}</b></div>`;});
   sumHtml+=`<div class="rowline"><span>کل ساعت‌ها</span><b class="num">${faDur(rangeMinutes(mr.first,mr.last))}</b></div>`;
   sumHtml+=`<div class="rowline"><span>روزهای فعال</span><b class="num">${fa(activeDays(mr.first,mr.last,d=>histEntry(d).totalMin>0))} / ${fa(mr.days.length)}</b></div>`;

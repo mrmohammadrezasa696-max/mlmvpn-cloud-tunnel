@@ -1,5 +1,5 @@
 /* ═══ DASHBOARD REDESIGN · PHASE 2 (scoped #v-dash) ═══ */
-#v-dash .stack{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-content:start;grid-auto-flow:dense}
+#v-dash .stack{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--sp-4);align-content:start;grid-auto-flow:dense}
 #v-dash .stack>.card{margin:0}
 #v-dash .stack>.card.dash-w12{grid-column:span 12}
 #v-dash .stack>.card.dash-w5{grid-column:span 5}
@@ -7,31 +7,31 @@
 #v-dash .stack>.card.dash-w4{grid-column:span 4}
 #v-dash .stack>.card.dash-w8{grid-column:span 8}
 #v-dash .card.dash-hidden{display:none!important}
-#v-dash .dash-tools{display:flex;justify-content:flex-start;margin-bottom:12px}
+#v-dash .dash-tools{display:flex;justify-content:flex-start;margin-bottom:var(--sp-3)}
 #v-dash .card:hover{transform:translateY(-2px);box-shadow:0 1px 0 var(--glass-brd) inset,0 22px 44px -16px var(--shc)}
-#v-dash .sec-t{font-weight:600}
+#v-dash .sec-t{font-weight:var(--fw-section)}
 #v-dash .tiles{grid-template-columns:repeat(auto-fit,minmax(132px,1fr))}
 @media(max-width:1023px){
  #v-dash .stack>.card{grid-column:1/-1!important;grid-row:auto!important}
  #v-dash .tiles{grid-template-columns:repeat(3,1fr)}
 }
 @media(max-width:640px){
- #v-dash .dashboxes{grid-template-columns:1fr 1fr;gap:10px}
+ #v-dash .dashboxes{grid-template-columns:1fr 1fr;gap:var(--sp-3)}
  #v-dash .dashbox.wide{grid-column:1/-1}
  #v-dash .tiles{grid-template-columns:repeat(2,1fr)}
  #v-dash .tile{min-height:64px}
 }
 
 /* E11 dashboard customization modal */
-#dashCustomModal .dashcrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-card,14px);margin-bottom:8px;background:var(--card)}
-#dashCustomModal .dashcrow-t{font-weight:600;font-size:14px}
+#dashCustomModal .dashcrow{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);padding:var(--sp-2) var(--sp-3);border:1px solid var(--border-color);border-radius:var(--r-inner);margin-bottom:var(--sp-2);background:var(--surface-main)}
+#dashCustomModal .dashcrow-t{font-weight:var(--fw-card);font-size:var(--fs-body);line-height:var(--lh-compact)}
 #dashCustomModal .dashcrow.is-hidden{opacity:.6}
 #dashCustomModal .dashcrow-b{display:flex;gap:6px}
-#dashCustomModal .dashcrow-b .btn{min-width:44px;min-height:40px}
+#dashCustomModal .dashcrow-b .btn{min-width:var(--ctrl-h-lg);min-height:var(--ctrl-h-md)}
 
 /* E12-pre: streak + heatmap bigger/complete, level bolder */
 #v-dash [data-wid="streak"] .streakflex{gap:6px}
-#v-dash [data-wid="streak"] .cell28{height:42px;border-radius:10px;background:var(--soft)}
+#v-dash [data-wid="streak"] .cell28{height:42px;border-radius:var(--r-sm);background:var(--soft)}
 #v-dash [data-wid="streak"] .cell28.on{background:var(--accent);border-color:var(--accent)}
 #v-dash [data-wid="streak"] .cell28.today{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
 #v-dash [data-wid="heat"] .hm .col{gap:5px}

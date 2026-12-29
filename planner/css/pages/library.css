@@ -2,11 +2,11 @@
  #v-library #libList{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
 }
 /* ── E12 Library page polish (scoped #v-library) ── */
-#v-library .sec-t{font-weight:700}
-#v-library .fpill{border-radius:10px;min-height:38px}
-#v-library .iconbtn{width:40px;height:40px;border-radius:10px}
-#v-library .libitem{box-shadow:var(--sh-card);border-radius:16px}
-#v-library .libitem select{min-height:36px;border-radius:9px}
-#v-library .libico{border-radius:10px}
+#v-library .sec-t{font-weight:var(--fw-section)}
+#v-library .fpill{border-radius:var(--r-sm);min-height:var(--ctrl-h-filter)}
+#v-library .iconbtn{width:var(--ctrl-icon-size);height:var(--ctrl-icon-size);border-radius:var(--r-sm)}
+#v-library .libitem{box-shadow:var(--shadow-card);border-color:var(--border-color);border-radius:var(--r-lg)}
+#v-library .libitem select{min-height:var(--ctrl-h-sm);border-radius:var(--r-sm)}
+#v-library .libico{border-radius:var(--r-sm)}
 #v-library .subgoal .chk{width:24px;height:24px}
-#v-library .empty{padding:22px 12px}
+#v-library .empty{padding:var(--sp-5) var(--sp-3)}

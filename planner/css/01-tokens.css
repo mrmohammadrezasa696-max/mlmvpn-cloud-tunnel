@@ -1,12 +1,12 @@
 @font-face{font-family:'Vazirmatn';src:url('../fonts/Vazirmatn.woff2') format('woff2-variations');font-weight:100 900;font-style:normal;font-display:swap}
 /* ═══════════ VISUAL REDESIGN · DESIGN SYSTEM (2026-12-28) ═══════════ */
 :root{
- --r-card:22px;--r-btn:13px;--r-inp:12px;
+ --r-xs:6px;--r-sm:10px;--r-md:12px;--r-inner:14px;--r-lg:16px;--r-card:18px;--r-xl:20px;--r-full:999px;--r-btn:12px;--r-inp:12px;
  --blur:16px;--blur-sm:8px;
  --dur-micro:180ms;--dur-tab:240ms;--dur-modal:290ms;
  --dur-hover:170ms;--dur-dropdown:200ms;--dur-toast:240ms;--dur-drawer:290ms;--dur-modal-exit:180ms;
  --ease:cubic-bezier(.22,1,.36,1);--ease-out:cubic-bezier(.16,1,.3,1);--ease-in-out:cubic-bezier(.65,0,.35,1);
- --fs-title:16.5px;
+ --fs-title:17px;
 }
 body{
  --glass:rgba(255,253,248,.6);--glass2:rgba(255,253,248,.86);--glass-brd:rgba(255,255,255,.65);--shc:rgba(122,92,46,.2);
@@ -19,18 +19,39 @@ body{
  --glass-hi:color-mix(in srgb,var(--glass-brd) 45%,transparent);
  --glass-solid:var(--card);--glass-sh:var(--sh-pop);--glass-sat:1.25;
  --glass-backdrop:rgba(26,21,16,.55);
+ /* E14.1: palette-derived surface/border/icon tokens (all built-in + custom themes) */
+ --shadow-card:var(--sh-card);--shadow-pop:var(--sh-pop);--shadow-btn:var(--sh-btn);
+ --surface-page:var(--bg);--surface-main:var(--card);--surface-secondary:var(--soft);
+ --surface-elevated:color-mix(in srgb,var(--card,#ffffff) 95%,var(--ink,#26221d));
+ --surface-floating:var(--glass-bg-strong);
+ --surface-active:color-mix(in srgb,var(--accent,#777777) 5%,var(--card,#ffffff));
+ --border-subtle:color-mix(in srgb,var(--line,#9a958c) 85%,var(--ink,#26221d));
+ --border-color:color-mix(in srgb,var(--line,#9a958c) 68%,var(--ink,#26221d));
+ --border-strong:color-mix(in srgb,var(--line,#9a958c) 45%,var(--ink,#26221d));
+ --border-focus:var(--accent,var(--ink,#26221d));--focus-ring:0 0 0 3px color-mix(in srgb,var(--accent,#777777) 22%,transparent);
+ --icon-color:color-mix(in srgb,var(--muted,#6d675f) 82%,var(--ink,#26221d));--icon-color-strong:var(--ink,#26221d);--icon-stroke:1.8;
+ /* E14 Complete: semantic + chart tokens derived from anchors and the active palette (no theme palette edits) */
+ --success:#2e9e62;--success-text:color-mix(in srgb,#207546 55%,var(--ink,#26221d));--success-soft:color-mix(in srgb,var(--success) 13%,var(--card,#ffffff));
+ --warning:#b7791f;--warning-text:color-mix(in srgb,#8a5a12 55%,var(--ink,#26221d));--warning-soft:color-mix(in srgb,var(--warning) 15%,var(--card,#ffffff));
+ --danger:#c94a4a;--danger-text:color-mix(in srgb,#9c2b2b 50%,var(--ink,#26221d));--danger-soft:color-mix(in srgb,var(--danger) 12%,var(--card,#ffffff));
+ --info:#3d7bd9;--info-text:color-mix(in srgb,#2f68bd 55%,var(--ink,#26221d));--info-soft:color-mix(in srgb,var(--info) 12%,var(--card,#ffffff));
+ --chart-grid:var(--border-subtle);--chart-axis:var(--muted,#6d675f);--chart-empty:var(--surface-secondary);
  background:
-  radial-gradient(1100px 520px at 88% -6%,var(--soft),transparent 62%),
-  radial-gradient(920px 500px at -12% 12%,var(--soft),transparent 58%),
-  var(--bg);
+  radial-gradient(1100px 520px at 88% -6%,color-mix(in srgb,var(--accent,#777777) 11%,transparent),transparent 62%),
+  radial-gradient(920px 500px at -12% 12%,color-mix(in srgb,var(--accent2,var(--accent,#777777)) 9%,transparent),transparent 58%),
+  linear-gradient(180deg,color-mix(in srgb,var(--bg,#ffffff) 96%,var(--card,#ffffff)),var(--bg,#ffffff));
  background-attachment:fixed;
 }
 
 /* E5: spacing / typography / modal tokens (single source; themes supply color tokens) */
 :root{
- --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;
+ --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-7:32px;--sp-8:40px;
  --fw-400:400;--fw-500:500;--fw-600:600;--fw-700:700;
- --fs-body:15px;--fs-small:13px;--fs-page:21px;--lh-body:1.75;
+ --fw-body:var(--fw-400);--fw-label:var(--fw-500);--fw-button:var(--fw-500);--fw-card:var(--fw-600);--fw-section:var(--fw-600);--fw-display:var(--fw-700);
+ --fs-display:23px;--fs-page:21px;--fs-section:17px;--fs-card:15px;--fs-body:14.5px;--fs-small:13px;--fs-caption:12px;--fs-micro:11px;--fs-numeric:19px;--fs-search:16px;
+ --lh-display:1.45;--lh-title:1.6;--lh-body:1.75;--lh-compact:1.65;--lh-caption:1.65;
+ --ctrl-h-sm:36px;--ctrl-h-md:40px;--ctrl-h-lg:44px;--ctrl-h-filter:38px;--ctrl-icon-size:40px;
+ --icon-xs:14px;--icon-sm:16px;--icon-md:18px;--icon-lg:20px;--icon-xl:22px;--icon-display:24px;
  --fontfam:'Vazirmatn','Segoe UI',Tahoma,sans-serif;
  --r-modal:24px;
 }

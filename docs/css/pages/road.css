@@ -1,12 +1,12 @@
 /* ═══ E12 Road page polish (scoped #v-road) ═══ */
-#v-road .sec-t{font-weight:700}
-#v-road .phase2{border-radius:16px;box-shadow:var(--sh-card);transition:border-color var(--dur-hover) var(--ease),box-shadow var(--dur-hover) var(--ease)}
+#v-road .sec-t{font-weight:var(--fw-section)}
+#v-road .phase2{border-radius:var(--r-lg);border-color:var(--border-color);box-shadow:var(--shadow-card);transition:border-color var(--dur-hover) var(--ease),box-shadow var(--dur-hover) var(--ease)}
 #v-road .phase2:hover{border-color:var(--accent)}
-#v-road .iconbtn{width:40px;height:40px;border-radius:10px}
-#v-road .chevbtn{min-width:40px;min-height:40px;display:grid;place-items:center;border-radius:10px}
+#v-road .iconbtn{width:var(--ctrl-icon-size);height:var(--ctrl-icon-size);border-radius:var(--r-sm)}
+#v-road .chevbtn{min-width:var(--ctrl-h-md);min-height:var(--ctrl-h-md);display:grid;place-items:center;border-radius:var(--r-sm)}
 #v-road .chevbtn:hover{background:var(--soft)}
 #v-road .chk{width:26px;height:26px}
-#v-road .subgoal{border-radius:10px;padding:9px 10px}
+#v-road .subgoal{border-radius:var(--r-sm);padding:var(--sp-2) var(--sp-3)}
 #v-road .subgoal:hover{background:var(--soft)}
-#v-road [data-roadinput2]{padding:10px;border-radius:10px}
-#v-road .empty{padding:22px 12px}
+#v-road [data-roadinput2]{padding:var(--sp-3);border-radius:var(--r-md)}
+#v-road .empty{padding:var(--sp-5) var(--sp-3)}

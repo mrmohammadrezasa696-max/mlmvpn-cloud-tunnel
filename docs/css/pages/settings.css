@@ -1,5 +1,5 @@
 /* settings: XP + backup pairing, the rest full width */
-#v-settings>.stack{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-content:start}
+#v-settings>.stack{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--sp-4);align-content:start}
 #v-settings>.stack>*{margin-top:0}
 #v-settings>.stack>:nth-child(1){grid-row:1;grid-column:1/span 12}
 #v-settings>.stack>.card:nth-child(2){grid-row:2;grid-column:1/span 12}
@@ -12,14 +12,14 @@
 #v-settings>.stack>:nth-child(9){grid-row:8;grid-column:1/span 12}
 
 /* ── E12 Settings page polish (scoped #v-settings) ── */
-#v-settings .sec-t{font-weight:700}
-#v-settings .appbtn{min-height:84px;border-radius:14px}
-#v-settings select{min-height:42px;border-radius:10px}
-#v-settings input[type=text],#v-settings input:not([type]){min-height:42px;border-radius:10px}
-#v-settings .iconbtn{width:40px;height:40px;border-radius:10px}
-#v-settings .themechip{border-radius:12px;min-height:42px}
-#v-settings .fpill{border-radius:10px;min-height:38px}
-#v-settings .empty{padding:22px 12px}
+#v-settings .sec-t{font-weight:var(--fw-section)}
+#v-settings .appbtn{min-height:84px;border-radius:var(--r-inner)}
+#v-settings select{min-height:var(--ctrl-h-md);border-radius:var(--r-md)}
+#v-settings input[type=text],#v-settings input:not([type]){min-height:var(--ctrl-h-md);border-radius:var(--r-md)}
+#v-settings .iconbtn{width:var(--ctrl-icon-size);height:var(--ctrl-icon-size);border-radius:var(--r-sm)}
+#v-settings .themechip{border-radius:var(--r-md);min-height:var(--ctrl-h-md)}
+#v-settings .fpill{border-radius:var(--r-sm);min-height:var(--ctrl-h-filter)}
+#v-settings .empty{padding:var(--sp-5) var(--sp-3)}
 @media(max-width:1023px){
   #v-settings>.stack>.card:nth-child(6),
   #v-settings>.stack>.card:nth-child(7){grid-column:1/-1}

@@ -65,11 +65,11 @@ function finDonutHTML(txs,ty){
   let cum=0;
   const segs=entries.map((e,i)=>{
     const len=e[1]/tot*C;
-    const s=`<circle cx="55" cy="55" r="${R}" fill="none" stroke="${FIN_COLORS[i%FIN_COLORS.length]}" stroke-width="15" stroke-dasharray="${len.toFixed(1)} ${(C-len).toFixed(1)}" stroke-dashoffset="${(-cum).toFixed(1)}"/>`;
+    const s=`<circle class="donut-seg" cx="55" cy="55" r="${R}" fill="none" stroke="${FIN_COLORS[i%FIN_COLORS.length]}" stroke-width="15" stroke-dasharray="${len.toFixed(1)} ${(C-len).toFixed(1)}" stroke-dashoffset="${(-cum).toFixed(1)}"><title>${esc(e[0])}: ${faNum(e[1])} تومان · ${fa(Math.round(e[1]/tot*100))}٪</title></circle>`;
     cum+=len;
     return s;
   }).join('');
-  const legend=entries.map((e,i)=>`<div style="display:flex;gap:7px;align-items:center;font-size:12px;padding:2.5px 0"><span class="dotc" style="background:${FIN_COLORS[i%FIN_COLORS.length]}"></span><span style="font-weight:700">${esc(e[0])}</span><span class="hint num" style="margin-inline-start:auto">${faNum(e[1])} · ${fa(Math.round(e[1]/tot*100))}٪</span></div>`).join('');
+  const legend=entries.map((e,i)=>`<div class="fin-legend-row"><span class="dotc" style="background:${FIN_COLORS[i%FIN_COLORS.length]}"></span><span class="fin-legend-name">${esc(e[0])}</span><span class="hint num fin-legend-val">${faNum(e[1])} · ${fa(Math.round(e[1]/tot*100))}٪</span></div>`).join('');
   return `<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px"><div class="donutwrap"><svg viewBox="0 0 110 110" width="118" height="118">${segs}</svg><div class="donutctr"><b class="num" style="font-size:13px">${faNum(tot)}</b><span class="hint" style="font-size:10px">تومان</span></div></div><div style="flex:1;min-width:150px">${legend}</div></div>`;
 }
 function renderFinance(){
@@ -119,12 +119,13 @@ function renderFinance(){
     return{mm,inc:tt.filter(t=>t.ty==='in').reduce((a,t)=>a+t.amt,0),exp:tt.filter(t=>t.ty==='out').reduce((a,t)=>a+t.amt,0)};
   });
   const tMax=Math.max(1,...tData.flatMap(x=>[x.inc,x.exp]));
-  $('#finTrendChart').innerHTML=`<div style="display:flex;justify-content:space-around;align-items:flex-end">${tData.map(x=>`<div style="display:flex;flex-direction:column;align-items:center;gap:2px"><div style="display:flex;align-items:flex-end;gap:3px;height:120px"><div class="tbar" style="height:${Math.max(2,x.inc/tMax*100)}%;background:#3ba770" title="درآمد ${JMONTHS[x.mm.month-1]}: ${faMoney(x.inc)}"></div><div class="tbar" style="height:${Math.max(2,x.exp/tMax*100)}%;background:#e0526e" title="خرج ${JMONTHS[x.mm.month-1]}: ${faMoney(x.exp)}"></div></div><div class="num" style="font-size:9.5px;color:var(--muted)">${faNum(x.inc+x.exp)}</div><div style="font-size:10.5px;font-weight:700">${JMONTHS[x.mm.month-1]}</div></div>`).join('')}</div>`;
+  const trendTotal=tData.reduce((a,x)=>a+x.inc+x.exp,0);
+  $('#finTrendChart').innerHTML=trendTotal?`<div class="fin-trend-legend"><span><i class="fin-trend-dot inc"></i>درآمد</span><span><i class="fin-trend-dot exp"></i>خرج</span></div><div class="fin-trend">${tData.map(x=>`<div class="fin-trend-col"><div class="fin-trend-bars"><div class="tbar" data-tip="درآمد ${JMONTHS[x.mm.month-1]}: ${faMoney(x.inc)}" style="height:${Math.max(2,x.inc/tMax*100)}%;background:var(--success)" title="درآمد ${JMONTHS[x.mm.month-1]}: ${faMoney(x.inc)}"></div><div class="tbar" data-tip="خرج ${JMONTHS[x.mm.month-1]}: ${faMoney(x.exp)}" style="height:${Math.max(2,x.exp/tMax*100)}%;background:var(--danger)" title="خرج ${JMONTHS[x.mm.month-1]}: ${faMoney(x.exp)}"></div></div><div class="fin-trend-val num">${faNum(x.inc+x.exp)}</div><div class="fin-trend-lbl">${JMONTHS[x.mm.month-1]}</div></div>`).join('')}</div>`:`<div class="empty chart-empty">${ic('chart')}<div>برای این دوره تراکنشی ثبت نشده است</div><span class="hint">درآمد و خرج ماه‌های اخیر اینجا کنار هم دیده می‌شوند.</span></div>`;
   const budgets=F.budgets||[];
   $('#finBudgetList').innerHTML=budgets.length?budgets.map((b,i)=>{
     const spent=mtx.filter(t=>t.ty==='out'&&t.cat===b.cat).reduce((a,t)=>a+t.amt,0);
     const pct=b.cap?Math.min(100,Math.round(spent/b.cap*100)):0;
-    return `<div style="padding:7px 2px;border-bottom:1px dashed var(--line)"><div class="sec-h"><span style="font-weight:600">${esc(b.cat)}</span><span class="hint num" style="margin:0">${faNum(spent)} از ${faNum(b.cap)} · ${fa(pct)}٪</span><button class="del" data-act="finBudgetDel" data-i="${i}">${ic('x','sm')}</button></div><div class="pbar" style="height:6px;margin-top:5px"><i style="width:${pct}%;background:${pct>=100?'#d9534f':pct>=75?'#e8a13c':'#3ba770'}"></i></div></div>`;
+    return `<div style="padding:7px 2px;border-bottom:1px dashed var(--line)"><div class="sec-h"><span style="font-weight:600">${esc(b.cat)}</span><span class="hint num" style="margin:0">${faNum(spent)} از ${faNum(b.cap)} · ${fa(pct)}٪</span><button class="del" data-act="finBudgetDel" data-i="${i}">${ic('x','sm')}</button></div><div class="pbar" style="height:6px;margin-top:5px"><i style="width:${pct}%;background:${pct>=100?'var(--danger)':pct>=75?'var(--warning)':'var(--success)'}"></i></div></div>`;
   }).join(''):'<div class="empty"><div style="margin-bottom:6px"><span class="ic" style="width:34px;height:34px">${IC.target}</span></div>هنوز بودجه‌ای تعریف نشده<br><span class="hint">برای هر دسته یه سقف خرج ماهانه بذار تا کنترل دستت باشه</span></div>';
   const tf=UI.finTxFilter||'همه';
   const tq=(UI.finTxSearch||'').trim();

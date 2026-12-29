@@ -1,9 +1,9 @@
 /* ═══ E12 Week-table page polish (scoped #v-table) ═══ */
-#v-table .sec-t{font-weight:700}
+#v-table .sec-t{font-weight:var(--fw-section)}
 #v-table .tt2grid{gap:7px}
-#v-table .tt2grid .hd{font-size:12px;font-weight:700;padding:6px 0}
-#v-table .tt2grid .tm2{border-radius:11px;min-height:40px}
-#v-table .tt2grid .slot2{min-height:42px;border-radius:11px;transition:border-color var(--dur-hover) var(--ease),transform var(--dur-hover) var(--ease)}
+#v-table .tt2grid .hd{font-size:var(--fs-caption);font-weight:var(--fw-label);line-height:var(--lh-caption);padding:var(--sp-1) 0}
+#v-table .tt2grid .tm2{border-radius:var(--r-md);min-height:var(--ctrl-h-md)}
+#v-table .tt2grid .slot2{min-height:var(--ctrl-h-md);border-radius:var(--r-md);transition:border-color var(--dur-hover) var(--ease),transform var(--dur-hover) var(--ease)}
 #v-table .tt2grid .slot2:hover{border-color:var(--accent)}
 #v-table .tt2grid .slot2.filled{box-shadow:var(--sh-card)}
 #v-table .del{min-width:32px;min-height:32px}

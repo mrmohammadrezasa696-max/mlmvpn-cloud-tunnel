@@ -1,11 +1,11 @@
 /* journal: inner entry form reads as a soft inset panel, not a card-in-card */
-#v-journal form.f.card{background:var(--soft);background-color:var(--soft);box-shadow:none;border-radius:18px}
+#v-journal form.f.card{background:var(--surface-secondary);background-color:var(--surface-secondary);box-shadow:none;border-radius:var(--r-lg)}
 /* ── E12 Journal page polish (scoped #v-journal) ── */
-#v-journal .sec-t{font-weight:700}
-#v-journal #journalSearch{padding:12px;border-radius:12px;font-size:15px}
-#v-journal .fpill{border-radius:10px;min-height:38px}
-#v-journal form.f.card{border-radius:16px;padding:14px}
-#v-journal form.f.card input,#v-journal form.f.card select{min-height:42px;border-radius:10px}
-#v-journal .jitem{border-radius:14px;box-shadow:var(--sh-card)}
+#v-journal .sec-t{font-weight:var(--fw-section)}
+#v-journal #journalSearch{padding:var(--sp-3);border-radius:var(--r-md);font-size:var(--fs-body)}
+#v-journal .fpill{border-radius:var(--r-sm);min-height:var(--ctrl-h-filter)}
+#v-journal form.f.card{border-radius:var(--r-lg);padding:var(--sp-4)}
+#v-journal form.f.card input,#v-journal form.f.card select{min-height:var(--ctrl-h-md);border-radius:var(--r-md)}
+#v-journal .jitem{border-radius:var(--r-inner);border-color:var(--border-color);box-shadow:var(--shadow-card)}
 #v-journal .chip{min-height:28px}
-#v-journal .empty{padding:22px 12px}
+#v-journal .empty{padding:var(--sp-5) var(--sp-3)}

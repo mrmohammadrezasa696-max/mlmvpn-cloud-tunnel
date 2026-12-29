@@ -1,5 +1,5 @@
 /* month: summary + month-goals pairing, legend hint own row */
-#v-month>.stack{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-content:start}
+#v-month>.stack{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--sp-4);align-content:start}
 #v-month>.stack>.card{margin:0;min-width:0}
 #v-month>.stack>.card:nth-child(1){grid-row:1;grid-column:1/span 12}
 #v-month>.stack>.card:nth-child(2){grid-row:2;grid-column:1/span 5}
@@ -12,11 +12,57 @@
 }
 
 /* ── E12 Month page polish (scoped #v-month) ── */
-#v-month .sec-t{font-weight:700}
-#v-month .monthctrl .btn{min-width:44px;min-height:44px}
-#v-month .monthctrl select{min-height:42px;border-radius:10px;padding:8px 10px}
-#v-month .fpill{border-radius:10px;min-height:38px}
-#v-month .cal .cd{border-radius:12px}
+#v-month .sec-t{font-weight:var(--fw-section)}
+#v-month .monthctrl .btn{min-width:var(--ctrl-h-lg);min-height:var(--ctrl-h-lg)}
+#v-month .monthctrl select{min-height:var(--ctrl-h-md);border-radius:var(--r-md);padding:var(--sp-2) var(--sp-3)}
+#v-month .fpill{border-radius:var(--r-sm);min-height:var(--ctrl-h-filter)}
+#v-month .cal .cd{border-radius:var(--r-md)}
 #v-month .chk{width:26px;height:26px}
-#v-month .iconbtn{width:40px;height:40px;border-radius:10px}
-#v-month .empty{padding:22px 12px}
+#v-month .iconbtn{width:var(--ctrl-icon-size);height:var(--ctrl-icon-size);border-radius:var(--r-sm)}
+#v-month .empty{padding:var(--sp-5) var(--sp-3)}
+
+/* ═══ E14 Complete calendar: calmer toolbar, semantic dots, smart cell overflow ═══ */
+#v-month .monthctrl{background:var(--surface-secondary);border:1px solid var(--border-color);border-radius:var(--r-inner);padding:var(--sp-3);margin-bottom:var(--sp-3)}
+#v-month .monthctrl #monthTitle{font-size:var(--fs-card);font-weight:var(--fw-section);line-height:var(--lh-title);min-width:118px;text-align:center}
+#v-month .monthctrl .btn{width:44px;min-width:44px;height:44px;min-height:44px;padding:0;border-radius:var(--r-md)}
+#v-month .monthctrl .btn .ic{width:var(--icon-md);height:var(--icon-md)}
+#v-month .monthctrl select{min-height:44px;height:44px;border-radius:var(--r-md);padding:var(--sp-2) var(--sp-3);font-weight:var(--fw-label)}
+#v-month .mfilters{justify-content:space-between;align-items:center;margin:var(--sp-2) 0 var(--sp-4)}
+#v-month #monthTypeFilters,#v-month #monthDoneFilters{display:inline-flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center}
+#v-month .mfilters .fpill{min-height:40px;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-sm)}
+#v-month .mfilters .fpill .ic{width:var(--icon-xs);height:var(--icon-xs);color:inherit}
+#v-month .cal{gap:var(--sp-2);align-items:stretch}
+#v-month .cal .cd{min-height:104px;padding:var(--sp-3);border-radius:var(--r-md);display:flex;flex-direction:column;gap:2px;overflow:hidden;background:var(--surface-main)}
+#v-month .cal .cd.fri{background:color-mix(in srgb,var(--page-accent) 6%,var(--surface-main))}
+#v-month .cal .cd.filler{background:transparent;border-style:dashed;opacity:.58}
+#v-month .cal .cd .n{display:flex;align-items:baseline;gap:var(--sp-1);margin-bottom:var(--sp-1)}
+#v-month .cal .cd .daynum{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 var(--sp-1);border-radius:var(--r-full);font-size:var(--fs-small);font-weight:var(--fw-card);line-height:1}
+#v-month .cal .cd.td{border-color:var(--page-accent);background:var(--surface-active);box-shadow:0 0 0 2px color-mix(in srgb,var(--page-accent) 24%,transparent),var(--shadow-card)}
+#v-month .cal .cd.td .daynum{background:var(--accent);color:var(--accent-ink,#fff)}
+#v-month .cal .cd .gregnum2{font-size:var(--fs-micro);font-weight:var(--fw-body);color:var(--muted);opacity:.72}
+#v-month .cal .cd.td .gregnum2{opacity:1;color:var(--ink)}
+#v-month .cal .cd .tt2{border-inline-start:2px solid var(--border-color);padding-inline-start:var(--sp-1);margin-top:1px}
+#v-month .cal .cd .tt2.kind-routine{border-inline-start-color:var(--success)}
+#v-month .cal .cd .tt2.kind-week,#v-month .cal .cd .tt2.kind-temp,#v-month .cal .cd .tt2.kind-rem{border-inline-start-color:var(--info)}
+#v-month .cal .cd .tt2.kind-goal{border-inline-start-color:var(--warning)}
+#v-month .cal .cd.open{overflow:visible}
+#v-month .caldots{display:flex;gap:4px;align-items:center;margin-top:auto;padding-top:var(--sp-1)}
+#v-month .caldot{width:7px;height:7px;border-radius:50%;flex:none}
+#v-month .caldot.kind-routine{background:var(--success)}
+#v-month .caldot.kind-week,#v-month .caldot.kind-temp,#v-month .caldot.kind-rem{background:var(--info)}
+#v-month .caldot.kind-goal{background:var(--warning)}
+#v-month .calmore{margin-top:var(--sp-1);align-self:flex-start;border:0;background:transparent;color:color-mix(in srgb,var(--page-accent) 68%,var(--ink) 32%);font-family:inherit;font-size:var(--fs-micro);font-weight:var(--fw-card);line-height:var(--lh-caption);padding:2px var(--sp-1);border-radius:var(--r-xs);cursor:pointer}
+#v-month .calmore:hover{background:var(--page-accent-soft)}
+#v-month .cal .cd:focus-visible{outline:2px solid var(--border-focus);outline-offset:2px;box-shadow:var(--focus-ring)}
+@media(max-width:640px){
+ #v-month .monthctrl{padding:var(--sp-2)}
+ #v-month .monthctrl #monthTitle{min-width:92px}
+ #v-month .mfilters{justify-content:flex-start}
+ #v-month .cal{gap:var(--sp-1)}
+ #v-month .cal .cd{min-height:78px;padding:var(--sp-2);border-radius:var(--r-sm)}
+ #v-month .cal .cd .tt2{display:none}
+ #v-month .cal .cd.open .tt2{display:block}
+ #v-month .cal .cd .gregnum2{display:none}
+ #v-month .caldots{padding-top:var(--sp-2)}
+}
+@media(prefers-reduced-motion:reduce){#v-month .cal .cd{transition:none}}
