@@ -32,7 +32,7 @@ header.top{position:sticky;top:0;z-index:60;background:var(--bg);border-bottom:1
 .tabsbar{display:flex;gap:5px;overflow-x:auto;padding:9px 0 10px;scrollbar-width:none}
 .tabsbar::-webkit-scrollbar{display:none}
 .tab{border:1px solid var(--line);background:var(--card);color:var(--muted);font-family:inherit;font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
-.tab.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.tab.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .view{display:none!important;margin-top:18px}
 .view.on{display:block!important}
 section[id^="v-"]{display:none!important}
@@ -376,9 +376,10 @@ header.top{background:var(--card);box-shadow:0 1px 14px rgba(16,24,40,.07)}
 .tabsbar{gap:4px}
 .tab{border-color:transparent;background:transparent;transition:background .15s,color .15s;display:inline-flex;align-items:center;gap:6px}
 .tab:hover{background:var(--soft);color:var(--ink)}
-.tab.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.tab.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .tab .ic{display:inline-flex}
 .tab .ic svg{width:15px;height:15px}
+.tabsbar{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px}
 .card{padding:20px;box-shadow:0 2px 14px rgba(16,24,40,.06);transition:box-shadow .2s}
 .card:hover{box-shadow:0 6px 26px rgba(16,24,40,.09)}
 .stack{gap:16px}
@@ -869,7 +870,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
     <div class="fin3">
       <button class="btn" data-act="finTxOpen" data-ty="in" style="background:#2e9e62;color:#fff">＋ ثبت درآمد</button>
       <button class="btn" data-act="finTxOpen" data-ty="out" style="background:#d9534f;color:#fff">− ثبت خرج</button>
-      <button class="btn ghost" data-act="finTransferOpen">⇄ انتقال</button>
+      <button class="btn" data-act="finTransferOpen" style="background:var(--ink);color:#fff">⇄ انتقال</button>
     </div>
     <div class="card">
       <div class="sec-h">
@@ -1056,7 +1057,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
     <button class="btn ghost sm" data-pmode="short">کوتاه</button>
     <button class="btn ghost sm" data-pmode="long">بلند</button>
   </div>
-  <div style="margin-top:8px"><select id="pomoCatSel" style="width:100%"></select></div>
+  <div style="margin-top:8px"><div class="hint" style="margin-bottom:4px">ثبت زمان تمرکز در:</div><select id="pomoCatSel" style="width:100%"></select></div>
   <div style="display:flex;gap:8px;margin-top:10px">
     <button class="btn sm" id="pomoStart" style="flex:1">شروع</button>
     <button class="btn ghost sm" id="pomoReset" style="flex:1">⟲</button>
@@ -2633,7 +2634,7 @@ function renderMonth(){
     const lines=monthCellLines(d);
     const show=lines.slice(0,5);
     html+=`<div class="cd ${d===TODAY?'td':''} ${inMonth?'':'filler'}" data-act="calDayGo" data-d="${esc(d)}" style="cursor:pointer">
-      <div class="n num">${fa(jparts(parseISO(d)).d)}</div>
+      <div class="n num">${fa(jparts(parseISO(d)).d)}<span style="font-size:9px;color:var(--muted);margin-inline-start:3px">${fa(parseISO(d).getDate())}</span></div>
       ${show.map(l=>`<span class="tt2 ${l.done?'done':''}">${l.done?'✓ ':''}${esc(l.t)}</span>`).join('')}
       ${lines.length>5?`<span class="tt2" style="color:var(--accent);font-weight:800">+${fa(lines.length-5)} مورد دیگر</span>`:''}
     </div>`;
@@ -3135,7 +3136,7 @@ function renderLibrary(){
   $('#libTypeFilters').innerHTML=types.map(t=>`<button class="fpill ${UI.libType===t?'on':''}" data-act="libTypeFilter" data-f="${esc(t)}">${t==='همه'?'همه':libTypeIcon(t)+' '+t} <span class="num">${fa(t==='همه'?S.library.length:S.library.filter(l=>(l.type||'').includes(t)).length)}</span></button>`).join('');
   const doneBooks=S.library.filter(l=>(l.type||'').includes('کتاب')&&libNormStatus(l.status)==='تمام شد').length;
   const reading=S.library.filter(l=>libNormStatus(l.status)==='در حال انجام').length;
-  $('#libStatsLine').textContent='امسال '+fa(doneBooks)+' کتاب تموم شده · الان در حال انجام '+fa(reading)+' مورد';
+  $('#libStatsLine').textContent='امسال '+fa(doneBooks)+' کتاب · الان می‌خونی '+fa(reading);
   const list=(UI.libType==='همه'?S.library:S.library.filter(l=>(l.type||'').includes(UI.libType)));
   $('#libList').innerHTML=list.length?list.map(l=>{
     const eps=l.episodes||[];
@@ -3543,7 +3544,7 @@ function renderFinance(){
   $('#finTiles').innerHTML=`
     <div class="stat"><div class="big num" style="color:#2e9e62">${faNum(inc)}</div><div class="lbl">درآمد این ماه</div></div>
     <div class="stat"><div class="big num" style="color:#d9534f">${faNum(exp)}</div><div class="lbl">خرج این ماه</div></div>
-    <div class="stat"><div class="big num" style="color:${inc-exp>=0?'#2e9e62':'#d9534f'}">${faNum(inc-exp)}</div><div class="lbl">مانده این ماه</div></div>`;
+    <div class="stat"><div class="big num" style="color:#3d7bd9">${faNum(inc-exp)}</div><div class="lbl">مانده این ماه</div></div>`;
   $('#finDonutIn').innerHTML=finDonutHTML(mtx,'in');
   $('#finDonutOut').innerHTML=finDonutHTML(mtx,'out');
   const endOff=(UI.finOff||0)+(UI.finTrendOff||0);
@@ -3963,7 +3964,7 @@ function renderPomo(){
   const pt=$('#pomoTime');if(pt)pt.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
   const sess=pomoSessionsToday();
   const cyc=(sess%6)+1;
-  const cl=$('#pomoCycleLabel');if(cl)cl.textContent='دور '+fa(cyc)+' · جلسه امروز';
+  const cl=$('#pomoCycleLabel');if(cl)cl.textContent='دور '+fa(cyc)+' · '+fa(sess)+' جلسه امروز';
   const pd=$('#pomoDots');if(pd)pd.innerHTML=Array.from({length:6},(_,i)=>`<i class="${i<cyc?'on':''}"></i>`).join('');
   document.querySelectorAll('[data-pmode]').forEach(b=>b.classList.toggle('on',b.dataset.pmode===POMO.mode));
   const st=$('#pomoStart');if(st)st.textContent=POMO.running?'توقف':'شروع ▷';
@@ -4765,7 +4766,7 @@ function renderSettings(){
       html+=`<div class="setcatrow">
         <span class="ic sm" style="color:var(--muted)">⠿</span>
         <span style="width:15px;height:15px;border-radius:5px;background:${c.c};flex:none"></span>
-        <div style="flex:1;min-width:0"><div style="font-weight:800">${c.icon?c.icon+' ':''}${esc(c.n)}</div><div class="hint" style="font-size:11px">زیرمجموعه‌های ${esc(c.n)} · <span class="num">${fa(c.subs.length)}</span> مورد</div></div>
+        <div style="flex:1;min-width:0"><div style="font-weight:800">${c.icon?c.icon+' ':''}${esc(c.n)} ${c.subs.length?'<span class="chip" style="font-size:10px">گروه</span>':''} <span class="chip num" style="font-size:10px">${esc(c.id)}</span></div><div class="hint" style="font-size:11px">زیرمجموعه‌های ${esc(c.n)} · <span class="num">${fa(c.subs.length)}</span> مورد</div></div>
         ${iconBtns('setCatEdit','setCatDel','data-id="'+c.id+'"')}
       </div>`;
       c.subs.forEach(s=>{
