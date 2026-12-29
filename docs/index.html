@@ -467,6 +467,91 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* ═══ DASHBOARD REDESIGN · PHASE 2 (scoped #v-dash) ═══ */
+#v-dash .stack{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-content:start}
+#v-dash .stack>.card{margin:0}
+#v-dash .stack>.card:nth-child(1){grid-row:1;grid-column:1/span 12}
+#v-dash .stack>.card:nth-child(2){grid-row:2;grid-column:1/span 5}
+#v-dash .stack>.card:nth-child(3){grid-row:3;grid-column:1/span 12}
+#v-dash .stack>.card:nth-child(4){grid-row:2;grid-column:6/span 7}
+#v-dash .stack>.card:nth-child(5){grid-row:4;grid-column:1/span 4}
+#v-dash .stack>.card:nth-child(6){grid-row:4;grid-column:5/span 8}
+#v-dash .card:hover{transform:translateY(-2px);box-shadow:0 1px 0 var(--glass-brd) inset,0 22px 44px -16px var(--shc)}
+#v-dash .sec-t{font-weight:600}
+#v-dash .tiles{grid-template-columns:repeat(auto-fit,minmax(132px,1fr))}
+@media(max-width:1023px){
+ #v-dash .stack>.card{grid-column:1/-1!important;grid-row:auto!important}
+ #v-dash .tiles{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:640px){
+ #v-dash .dashboxes{grid-template-columns:1fr 1fr;gap:10px}
+ #v-dash .dashbox.wide{grid-column:1/-1}
+ #v-dash .tiles{grid-template-columns:repeat(2,1fr)}
+ #v-dash .tile{min-height:64px}
+}
+
+/* ═══ GENERALIZATION · PHASE 5 (scoped per-section, CSS only) ═══ */
+/* unified card titles + approved hover (lift<=2px + deeper shadow) on content cards;
+   form/table-heavy pages (journal/table/settings) intentionally excluded from lift */
+#v-week .sec-t,#v-month .sec-t,#v-goals .sec-t,#v-habits .sec-t,#v-road .sec-t,#v-stats .sec-t,#v-journal .sec-t,#v-history .sec-t,#v-finance .sec-t,#v-library .sec-t,#v-table .sec-t,#v-settings .sec-t{font-weight:600}
+#v-week .stack>.card:hover,#v-month .stack>.card:hover,#v-goals .stack>.card:hover,#v-habits .stack>.card:hover,#v-road .stack>.card:hover,#v-stats .stack>.card:hover,#v-history .stack>.card:hover,#v-library .stack>.card:hover,#v-finance .stack>.card:hover{transform:translateY(-2px);box-shadow:0 1px 0 var(--glass-brd) inset,0 22px 44px -16px var(--shc)}
+#v-road .phase2:hover,#v-history .histrow:hover,#v-history .histmonth:hover,#v-library .libitem:hover{box-shadow:0 1px 0 var(--glass-brd) inset,0 18px 38px -16px var(--shc)}
+#v-week .fpill,#v-month .fpill,#v-goals .fpill,#v-habits .fpill,#v-stats .fpill,#v-journal .fpill,#v-finance .fpill,#v-library .fpill{min-height:34px}
+/* week: monthly-goals + week-summary pairing */
+#v-week .stack{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-content:start}
+#v-week .stack>.card{margin:0}
+#v-week .stack>.card:nth-child(1){grid-row:1;grid-column:1/span 12}
+#v-week .stack>.card:nth-child(2){grid-row:2;grid-column:1/span 12}
+#v-week .stack>.card:nth-child(3){grid-row:3;grid-column:1/span 5}
+#v-week .stack>.card:nth-child(4){grid-row:3;grid-column:6/span 7}
+#v-week .stack>.card:nth-child(5){grid-row:4;grid-column:1/span 12}
+/* month: summary + month-goals pairing, legend hint own row */
+#v-month .stack{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-content:start}
+#v-month .stack>.card{margin:0}
+#v-month .stack>.card:nth-child(1){grid-row:1;grid-column:1/span 12}
+#v-month .stack>.card:nth-child(2){grid-row:2;grid-column:1/span 5}
+#v-month .stack>.card:nth-child(3){grid-row:2;grid-column:6/span 7}
+#v-month .stack>.hint{grid-row:3;grid-column:1/span 12}
+#v-month .stack>.card:nth-child(5){grid-row:4;grid-column:1/span 12}
+/* finance: budget + transactions pairing */
+#v-finance .stack{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-content:start}
+#v-finance .stack>*{margin-top:0!important}
+#v-finance .fin3{grid-row:1;grid-column:1/span 12}
+#v-finance .stack>.card:nth-child(2){grid-row:2;grid-column:1/span 12}
+#v-finance .stack>.card:nth-child(3){grid-row:3;grid-column:1/span 5}
+#v-finance .stack>.card:nth-child(4){grid-row:3;grid-column:6/span 7}
+#v-finance .stack>.card:nth-child(5){grid-row:4;grid-column:1/span 12}
+/* settings: XP + backup pairing, the rest full width */
+#v-settings .stack{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-content:start}
+#v-settings .stack>*{margin-top:0}
+#v-settings .stack>:nth-child(1){grid-row:1;grid-column:1/span 12}
+#v-settings .stack>.card:nth-child(2){grid-row:2;grid-column:1/span 12}
+#v-settings .stack>.card:nth-child(3){grid-row:3;grid-column:1/span 12}
+#v-settings .stack>.card:nth-child(4){grid-row:4;grid-column:1/span 12}
+#v-settings .stack>.card:nth-child(5){grid-row:5;grid-column:1/span 12}
+#v-settings .stack>.card:nth-child(6){grid-row:6;grid-column:1/span 6}
+#v-settings .stack>.card:nth-child(7){grid-row:6;grid-column:7/span 6}
+#v-settings .stack>.card:nth-child(8){grid-row:7;grid-column:1/span 12}
+#v-settings .stack>:nth-child(9){grid-row:8;grid-column:1/span 12}
+/* nested lists: uniform gaps */
+#v-goals #goalsWrap,#v-road #roadWrap,#v-history #historyWrap,#v-library #libList,#v-finance #finTxList,#v-finance #debtList,#v-finance #finAccounts,#v-settings #setCatsWrap{gap:12px}
+/* journal: inner entry form reads as a soft inset panel, not a card-in-card */
+#v-journal form.f.card{background:var(--soft);background-color:var(--soft);box-shadow:none;border-radius:18px}
+@media(min-width:1024px){
+ #v-library #libList{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+}
+@media(max-width:1023px){
+ #v-week .stack>*,#v-month .stack>*,#v-finance .stack>*,#v-settings .stack>*{grid-column:1/-1!important;grid-row:auto!important}
+}
+@media(max-width:640px){
+ #v-week .daybar{flex-wrap:wrap}
+ #v-month .cal{gap:4px}
+ #v-month .cal .cd{min-height:64px;padding:5px}
+ #v-month .monthctrl>span{flex-wrap:wrap}
+ #v-finance .fin3{grid-template-columns:1fr}
+ #v-settings .rowline{flex-wrap:wrap;gap:6px}
+}
 </style>
 </head>
 <body data-theme="cappuccino">
@@ -2442,10 +2527,10 @@ const THEMES=[
   {id:'silver',n:'سرمه‌ای و نقره‌ای',c:'#c0c8d8',c2:'#26375a',dark:1,pal:{bg:'#0f1626',card:'#162036',ink:'#e8eef8',muted:'#8fa3c4',line:'#26375a',accent:'#c0c8d8',accent2:'#7d93bd',soft:'#1e2c4a','accent-ink':'#101725'}},
   {id:'navyorg',n:'نارنجی و سرمه‌ای',c:'#f07f2e',c2:'#131a2e',dark:1,pal:{bg:'#131a2e',card:'#1a2440',ink:'#f2ecdf',muted:'#93a3c9',line:'#2b3a66',accent:'#f07f2e',accent2:'#ffb26b',soft:'#232f52','accent-ink':'#241304'}},
   {id:'ultra2',n:'فرابنفش ۲',c:'#9a5cff',c2:'#261a4d',dark:1,pal:{bg:'#150e26',card:'#1e153d',ink:'#f0e9ff',muted:'#a58fd4',line:'#342458',accent:'#9a5cff',accent2:'#c39aff',soft:'#261a4d','accent-ink':'#170b33'}},
-  {id:'lavender-dream',n:'لاوندر دریم',c:'#8577d9',c2:'#b3a6ec',pop:1,pal:{bg:'#f2effc',card:'#fdfcff',ink:'#3b335c',muted:'#8f88b5',line:'#e1dbf6',accent:'#8577d9',accent2:'#b3a6ec',soft:'#ebe7fb','accent-ink':'#ffffff',glass:'rgba(255,255,255,.55)',glass2:'rgba(255,255,255,.8)','glass-brd':'rgba(255,255,255,.85)',shc:'rgba(99,84,180,.28)'}},
-  {id:'rose-mist',n:'رز میست',c:'#e2739b',c2:'#f3aec4',pal:{bg:'#fdf1f3',card:'#fffafa',ink:'#5f3542',muted:'#bd8f9d',line:'#f5dbe1',accent:'#e2739b',accent2:'#f3aec4',soft:'#fbe7ec','accent-ink':'#ffffff',glass:'rgba(255,250,251,.55)',glass2:'rgba(255,251,252,.8)','glass-brd':'rgba(255,255,255,.85)',shc:'rgba(199,105,140,.26)'}},
-  {id:'sage-garden',n:'سیج گاردن',c:'#5f9e6e',c2:'#93c29b',pal:{bg:'#eef4ee',card:'#fcfefc',ink:'#2f4636',muted:'#86a08c',line:'#d7e7d6',accent:'#5f9e6e',accent2:'#93c29b',soft:'#e0efe0','accent-ink':'#ffffff',glass:'rgba(252,254,252,.55)',glass2:'rgba(253,255,253,.8)','glass-brd':'rgba(255,255,255,.85)',shc:'rgba(74,124,88,.26)'}},
-  {id:'midnight-orchid',n:'میدنایت ارکید',c:'#a78bfa',c2:'#c4b5fd',dark:1,pal:{bg:'#130c26',card:'#1f1538',ink:'#f0eafc',muted:'#a79cc9',line:'#342458',accent:'#a78bfa',accent2:'#c4b5fd',soft:'#241a45','accent-ink':'#241243',glass:'rgba(38,26,74,.55)',glass2:'rgba(34,22,68,.85)','glass-brd':'rgba(196,181,253,.3)',shc:'rgba(0,0,0,.55)'}},
+  {id:'lavender-dream',n:'لاوندر دریم',c:'#B69AD9',c2:'#D0BDE6',pop:1,pal:{bg:"#F7F4FC",card:"#FFFFFF",ink:"#30283D",muted:"#776E83",line:"#D3CCDE",accent:"#B69AD9",accent2:"#D0BDE6",soft:"#EAE3F7","accent-ink":"#30283D",glass:"rgba(255,255,255,.55)",glass2:"rgba(255,255,255,.8)","glass-brd":"rgba(255,255,255,.85)",shc:"rgba(60,45,110,.22)"}},
+  {id:'rose-mist',n:'رز میست',c:'#D9A6B6',c2:'#E6C5D0',pal:{bg:"#FCF5F4",card:"#FFFFFF",ink:"#382B31",muted:"#836E77",line:"#DCCED0",accent:"#D9A6B6",accent2:"#E6C5D0",soft:"#F4E5E7","accent-ink":"#382B31",glass:"rgba(255,255,255,.55)",glass2:"rgba(255,255,255,.8)","glass-brd":"rgba(255,255,255,.85)",shc:"rgba(140,70,95,.22)"}},
+  {id:'sage-garden',n:'سیج گاردن',c:'#91B39A',c2:'#B8CEBD',pal:{bg:"#F3F7F3",card:"#FFFFFF",ink:"#29372D",muted:"#6C796F",line:"#CAD4CC",accent:"#91B39A",accent2:"#B8CEBD",soft:"#E1ECE3","accent-ink":"#29372D",glass:"rgba(255,255,255,.55)",glass2:"rgba(255,255,255,.8)","glass-brd":"rgba(255,255,255,.85)",shc:"rgba(50,90,60,.22)"}},
+  {id:'midnight-orchid',n:'میدنایت ارکید',c:'#B69AD9',c2:'#C6B0E1',dark:1,pal:{bg:"#171521",card:"#211D30",ink:"#F3EFF8",muted:"#AAA1B8",line:"#2B223A",accent:"#B69AD9",accent2:"#C6B0E1",soft:"#302641","accent-ink":"#171521",glass:"rgba(33,29,48,.55)",glass2:"rgba(33,29,48,.85)","glass-brd":"rgba(182,154,217,.3)",shc:"rgba(0,0,0,.5)"}},
 ];
 
 /* ── پومودورو ── */
