@@ -1565,7 +1565,7 @@ table.ht .cell{width:20px;height:20px;border-radius:6px}
 </div>
 
 
-<script>document.addEventListener('DOMContentLoaded',function(){if(window.__vr)return;var c='dash';try{if(typeof CUR!=='undefined')c=CUR;}catch(e){}document.querySelectorAll('section[id^="v-"]').forEach(function(v){var on=v.id==='v-'+c;try{v.style.setProperty('display',on?'block':'none','important');}catch(e){v.style.display=on?'block':'none';}v.hidden=!on;});});</script>
+<script>document.addEventListener('DOMContentLoaded',function(){try{var secs=window.__secs;if(!secs||!secs.length){secs=[...document.querySelectorAll('section[id^="v-"]')];window.__secs=secs;}function actId(){try{return 'v-'+CUR;}catch(e){return 'v-dash';}}function guard(){var act=actId();var w=document.querySelector('.wrap');secs.forEach(function(v){try{var on=v.id===act;try{v.classList.toggle('on',on);}catch(e){}try{v.style.setProperty('display',on?'block':'none','important');}catch(e){}v.hidden=!on;if(w){if(on){if(v.parentNode!==w)w.appendChild(v);}else if(v.parentNode)v.parentNode.removeChild(v);}}catch(e){}});}window.__guardViews=guard;guard();new MutationObserver(guard).observe(document.querySelector('.wrap')||document.body,{childList:true});}catch(e){}});</script>
 <script>
 const $=s=>{const el=document.querySelector(s);if(el)return el;try{const secs=toggleViews._s||[];for(let i=0;i<secs.length;i++){const f=secs[i].querySelector(s);if(f)return f;}}catch(e){}return null;};
 const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
@@ -1896,10 +1896,10 @@ let UI={libType:'همه',histFilter:'همه روزها',histOpen:[],finOff:0,fin
 /* ═══ رندر ═══ */
 function toggleViews(){
   window.__vr=1;
-  const secs=toggleViews._s||(toggleViews._s=(()=>{let a=[...document.querySelectorAll('section[id^="v-"]')];if(a.length<15){const seen=new Set(a.map(x=>x.id));(typeof TABS!=='undefined'?TABS:[]).forEach(t=>{const el=document.getElementById('v-'+t.id);if(el&&!seen.has(el.id)){a.push(el);seen.add(el.id);}});}return a;})());
+  const secs=toggleViews._s||(toggleViews._s=window.__secs&&window.__secs.length?window.__secs:(()=>{let a=[...document.querySelectorAll('section[id^="v-"]')];if(a.length<15){const seen=new Set(a.map(x=>x.id));(typeof TABS!=='undefined'?TABS:[]).forEach(t=>{const el=document.getElementById('v-'+t.id);if(el&&!seen.has(el.id)){a.push(el);seen.add(el.id);}});}window.__secs=a;return a;})());
   const wrap=document.querySelector('.wrap');
-  secs.forEach(v=>{const on=v.id==='v-'+CUR;try{v.classList.toggle('on',on);}catch(e){}try{v.style.setProperty('display',on?'block':'none','important');}catch(e){v.style.display=on?'block':'none';}v.hidden=!on;if(wrap){if(on){if(v.parentNode!==wrap)wrap.appendChild(v);}else if(v.parentNode){v.parentNode.removeChild(v);}}});
-  const vd=document.getElementById('viewDiag');if(vd)vd.textContent=' | '+CUR+' | sections:'+document.querySelectorAll('section[id^="v-"]').length;
+  secs.forEach(v=>{try{const on=v.id==='v-'+CUR;try{v.classList.toggle('on',on);}catch(e){}try{v.style.setProperty('display',on?'block':'none','important');}catch(e){v.style.display=on?'block':'none';}v.hidden=!on;if(wrap){if(on){if(v.parentNode!==wrap)wrap.appendChild(v);}else if(v.parentNode){v.parentNode.removeChild(v);}}}catch(e){}});
+  const vd=document.getElementById('viewDiag');if(vd)vd.textContent=' | '+CUR+' | secs:'+secs.length+' attached:'+document.querySelectorAll('section[id^="v-"]').length;
 }
 function renderAll(){
   toggleViews();
