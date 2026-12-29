@@ -21,9 +21,9 @@ function renderCatModal(){
       ${tile(fmtHM(mx),'بیشترین')}
     </div>
     <div style="display:flex;align-items:center;gap:10px;justify-content:center;margin:14px 0 8px">
-      <button class="btn ghost sm" data-act="catPrev">›</button>
+      <button class="btn ghost sm" data-act="catPrev">${ic('chevR')}</button>
       <b class="num">${JMONTHS[mr.month-1]} ${fa(mr.year)}</b>
-      <button class="btn ghost sm" data-act="catNext">‹</button>
+      <button class="btn ghost sm" data-act="catNext">${ic('chevL')}</button>
     </div>
     <div class="calgrid">
       ${JDAYS.map(n=>`<div class="ch">${n.slice(0,2)}</div>`).join('')}
@@ -49,22 +49,22 @@ function openCloseDay(){
     ...oneOff.map(t=>({kind:'task',id:t.id,label:t.t,chip:t.sub||catOf(t.cat).n,checked:true})),
     ...recur.map(t=>({kind:'task',id:t.id,label:t.t,chip:tmrIds.has(t.id)?'فردا هم هست':'تکراری',checked:false,rec:true})),
   ];
-  $('#cdTitle').textContent='🌙 '+fa(UI.cdItems.length)+' تا کار از امروز باقی مونده';
+  $('#cdTitle').innerHTML=ic('moon','sm')+' '+fa(UI.cdItems.length)+' تا کار از امروز باقی مونده';
   const pr=$('#cdPickRow');if(pr)pr.style.display='none';
   renderCloseDay();
   $('#closeDayModal').classList.add('open');
 }
 function renderCloseDay(){
   const cdRow=i=>`<div style="display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:13px;padding:9px 11px;margin-top:8px;cursor:pointer" data-act="cdToggle" data-id="${esc(i.id)}" data-kind="${i.kind}">
-    <span style="width:20px;height:20px;border-radius:6px;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:12px;${i.checked?'background:var(--accent);color:var(--accent-ink,#fff)':'border:1.5px solid var(--muted);color:transparent'}">✔</span>
+    <span style="width:20px;height:20px;border-radius:6px;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:12px;${i.checked?'background:var(--accent);color:var(--accent-ink,#fff)':'border:1.5px solid var(--muted);color:transparent'}">${ic('check','sm')}</span>
     <span style="flex:1;font-weight:700">${i.label}</span>
     <span class="chip">${i.chip}</span>
-    <button class="iconbtn" data-act="cdDoneItem" data-id="${esc(i.id)}" data-kind="${i.kind}" title="انجام شد" style="color:#2e9e62">✔</button>
+    <button class="iconbtn" data-act="cdDoneItem" data-id="${esc(i.id)}" data-kind="${i.kind}" title="انجام شد" style="color:#2e9e62">${ic('check')}</button>
   </div>`;
   const g1=(UI.cdItems||[]).filter(i=>!i.rec),g2=(UI.cdItems||[]).filter(i=>i.rec);
   $('#cdList').innerHTML=(g1.map(cdRow).join('')+(g2.length?`<div class="hint" style="margin:12px 0 2px">کارهای تکراری (خودشان دوباره می‌آیند)</div>`+g2.map(cdRow).join(''):''))||'<div class="empty">کار ناتمامی نداری — آفرین!</div>';
   const n=(UI.cdItems||[]).filter(i=>i.checked).length;
-  const mb=$('#cdMainBtn');if(mb)mb.textContent='↪ انتقال به فردا ('+fa(n)+')';
+  const mb=$('#cdMainBtn');if(mb)mb.textContent='انتقال به فردا ('+fa(n)+')';
 }
 function cdMove(targetDate){
   (UI.cdItems||[]).filter(i=>i.checked).forEach(i=>{
@@ -76,7 +76,7 @@ function cdMove(targetDate){
 }
 function cdFinish(){
   closeModalById('closeDayModal');
-  if(upsertDayJournal()){award(SEL,'closeDay',15);toast('روز بسته شد و توی دفترچه ثبت شد ✓');}
+  if(upsertDayJournal()){award(SEL,'closeDay',15);toast('روز بسته شد و توی دفترچه ثبت شد');}
   save();
 }
 function cdShowPick(){

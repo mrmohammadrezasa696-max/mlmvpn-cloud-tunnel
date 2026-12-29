@@ -4,10 +4,10 @@ function animateTaskDone(el,t,d){
   if(wasDone){toggleTask(t,d);return;}
   const row=el.closest?el.closest('.tkcard,.item,.trow,.urgrow'):null;
   const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!row||reduced){toggleTask(t,d,true);toast('انجام شد ✓');return;}
+  if(!row||reduced){toggleTask(t,d,true);toast('انجام شد');return;}
   row.classList.add('task-done-anim');
-  if(!row.querySelector('.task-done-badge')){const b=document.createElement('span');b.className='task-done-badge';b.textContent='انجام شد ✓';(row.querySelector('.tkhead')||row).appendChild(b);}
-  setTimeout(()=>{toggleTask(t,d,true);toast('انجام شد ✓');},620);
+  if(!row.querySelector('.task-done-badge')){const b=document.createElement('span');b.className='task-done-badge';b.textContent='انجام شد';(row.querySelector('.tkhead')||row).appendChild(b);}
+  setTimeout(()=>{toggleTask(t,d,true);toast('انجام شد');},620);
 }
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');

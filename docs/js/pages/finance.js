@@ -4,12 +4,12 @@ function finAccounts(){
   if(!Array.isArray(F.accounts)){
     const old=F.accounts||{};
     F.accounts=[
-      {id:'main',name:'حساب اصلی',bal:+old.main||0,icon:'🏦',primary:true},
-      {id:'saving',name:'پس‌انداز',bal:+old.saving||0,icon:'🐷'},
+      {id:'main',name:'حساب اصلی',bal:+old.main||0,icon:'landmark',primary:true},
+      {id:'saving',name:'پس‌انداز',bal:+old.saving||0,icon:'piggy'},
     ];
     try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
   }
-  if(!F.accounts.length)F.accounts=[{id:'main',name:'حساب اصلی',bal:0,icon:'🏦',primary:true}];
+  if(!F.accounts.length)F.accounts=[{id:'main',name:'حساب اصلی',bal:0,icon:'landmark',primary:true}];
   return F.accounts;
 }
 function finAccById(id){return finAccounts().find(a=>a.id===id)||finAccounts().find(a=>a.name===id);}
@@ -91,11 +91,11 @@ function renderFinance(){
   $('#finTotalLbl').textContent=faMoney(total);
   $('#finAccounts').innerHTML=accs.map(a=>`<div class="accitem">
     <div style="display:flex;align-items:center;gap:10px">
-      <span class="accico">${a.icon||'💳'}</span>
+      <span class="accico">${symIcon(a.icon||'creditCard')}</span>
       <div style="flex:1;min-width:0"><div style="font-weight:700">${esc(a.name)}</div></div>
       <b class="num" style="font-size:15px">${faMoney(a.bal||0)}</b>
       <span class="chips" style="margin:0">
-        <button class="iconbtn${a.primary?' fin-amber':''}" data-act="finAccPrimary" data-id="${esc(a.id)}" title="حساب اصلی">★</button>
+        <button class="iconbtn${a.primary?' fin-amber':''}" data-act="finAccPrimary" data-id="${esc(a.id)}" title="حساب اصلی">${ic('star')}</button>
         <button class="iconbtn" data-act="finAccEdit" data-id="${esc(a.id)}" title="ویرایش"><span class="ic">${IC.edit}</span></button>
         <button class="iconbtn" data-act="finAccDel" data-id="${esc(a.id)}" title="حذف"><span class="ic">${IC.trash}</span></button>
       </span>
@@ -124,8 +124,8 @@ function renderFinance(){
   $('#finBudgetList').innerHTML=budgets.length?budgets.map((b,i)=>{
     const spent=mtx.filter(t=>t.ty==='out'&&t.cat===b.cat).reduce((a,t)=>a+t.amt,0);
     const pct=b.cap?Math.min(100,Math.round(spent/b.cap*100)):0;
-    return `<div style="padding:7px 2px;border-bottom:1px dashed var(--line)"><div class="sec-h"><span style="font-weight:600">${esc(b.cat)}</span><span class="hint num" style="margin:0">${faNum(spent)} از ${faNum(b.cap)} · ${fa(pct)}٪</span><button class="del" data-act="finBudgetDel" data-i="${i}">✕</button></div><div class="pbar" style="height:6px;margin-top:5px"><i style="width:${pct}%;background:${pct>=100?'#d9534f':pct>=75?'#e8a13c':'#3ba770'}"></i></div></div>`;
-  }).join(''):'<div class="empty"><div style="font-size:22px;margin-bottom:6px">◎</div>هنوز بودجه‌ای تعریف نشده<br><span class="hint">برای هر دسته یه سقف خرج ماهانه بذار تا کنترل دستت باشه</span></div>';
+    return `<div style="padding:7px 2px;border-bottom:1px dashed var(--line)"><div class="sec-h"><span style="font-weight:600">${esc(b.cat)}</span><span class="hint num" style="margin:0">${faNum(spent)} از ${faNum(b.cap)} · ${fa(pct)}٪</span><button class="del" data-act="finBudgetDel" data-i="${i}">${ic('x','sm')}</button></div><div class="pbar" style="height:6px;margin-top:5px"><i style="width:${pct}%;background:${pct>=100?'#d9534f':pct>=75?'#e8a13c':'#3ba770'}"></i></div></div>`;
+  }).join(''):'<div class="empty"><div style="margin-bottom:6px"><span class="ic" style="width:34px;height:34px">${IC.target}</span></div>هنوز بودجه‌ای تعریف نشده<br><span class="hint">برای هر دسته یه سقف خرج ماهانه بذار تا کنترل دستت باشه</span></div>';
   const tf=UI.finTxFilter||'همه';
   const tq=(UI.finTxSearch||'').trim();
   $('#finTxFilters').innerHTML=[['همه','همه'],['in','درآمد'],['out','خرج']].map(([v,l])=>`<button class="fpill ${tf===v?'on':''}" data-act="finTxFilter" data-f="${esc(v)}">${esc(l)}</button>`).join('');
@@ -139,7 +139,7 @@ function renderFinance(){
     const label=d===TODAY?'امروز':d===addDays(TODAY,-1)?'دیروز':jwd(d)+' '+jd(d);
     return `<div><div class="sec-h"><span style="font-weight:700;font-size:13px">${label}</span><span class="hint num" style="margin:0;color:${net>=0?'#2e9e62':'#d9534f'}">${net>=0?'+':''}${faNum(net)}</span></div>
     <div class="stack" style="gap:8px;margin-top:8px">${byDay[d].map(t=>`<div class="txrow">
-      <span class="txico" style="background:${t.ty==='in'?'#2e9e62':'#d9534f'}">${t.ty==='in'?'↗':'↙'}</span>
+      <span class="txico" style="background:${t.ty==='in'?'#2e9e62':'#d9534f'}">${t.ty==='in'?ic('trendUp'):ic('trendDown')}</span>
       <div style="flex:1;min-width:0"><div style="font-weight:600">${esc(t.cat)}<span class="hint" style="font-weight:400"> · ${esc(t.t)}</span></div><div class="sub2 num">${jd(t.date)} · ${esc(finAccName(t.account))}</div></div>
       <b class="num ${t.ty==='in'?'fin-inc':'fin-out'}">${t.ty==='in'?'+':'−'}${faNum(t.amt)}</b>
       <span class="chips" style="margin:0"><button class="iconbtn" data-act="finTxEdit" data-id="${esc(t.id)}" title="ویرایش"><span class="ic">${IC.edit}</span></button><button class="iconbtn" data-act="finDelTx" data-id="${esc(t.id)}" title="حذف"><span class="ic">${IC.trash}</span></button></span>
@@ -167,7 +167,7 @@ function renderFinance(){
     }
     return `<div class="debtcard" style="${settled?'opacity:.65':''}">
       <div style="display:flex;gap:10px;align-items:flex-start">
-        <div class="chk ${settled?'on':''}" data-act="finDebtSettle" data-id="${esc(d.id)}" title="تسویه سریع">✔</div>
+        <div class="chk ${settled?'on':''}" data-act="finDebtSettle" data-id="${esc(d.id)}" title="تسویه سریع">${ic('check')}</div>
         <div style="flex:1;min-width:0">
           <div class="sec-h"><span style="font-weight:700">${esc(d.who)}</span><span class="chip ${d.type==='بدهی'?'soon':'ok'}">${d.type==='بدهی'?'بدهی':'طلب'}</span><span class="chips" style="margin:0"><button class="iconbtn" data-act="finDebtEdit" data-id="${esc(d.id)}" title="ویرایش"><span class="ic">${IC.edit}</span></button><button class="iconbtn" data-act="finDebtDel" data-id="${esc(d.id)}" title="حذف"><span class="ic">${IC.trash}</span></button></span></div>
           ${d.t?`<div style="font-size:13px;margin-top:2px">${esc(d.t)}</div>`:''}
@@ -176,7 +176,7 @@ function renderFinance(){
           <div class="hint num" style="margin-top:4px">پرداخت‌شده ${faNum(d.paid||0)} از ${faNum(d.amt)} · ${fa(pct)}٪</div>
         </div>
         <div style="text-align:left;flex:none"><b class="num" style="font-size:15px">${faNum(rem)}</b><div class="hint" style="font-size:10.5px">تومان مانده</div>
-        ${!settled?`<button class="btn ghost sm" data-act="finDebtPay" data-id="${esc(d.id)}" style="margin-top:6px">ثبت پرداخت</button>`:'<span class="chip ok" style="margin-top:6px">تسویه شد ✓</span>'}
+        ${!settled?`<button class="btn ghost sm" data-act="finDebtPay" data-id="${esc(d.id)}" style="margin-top:6px">ثبت پرداخت</button>`:'<span class="chip ok" style="margin-top:6px">تسویه شد</span>'}
         </div>
       </div></div>`;
   }).join(''):'<div class="empty">قرضی در این فیلتر نیست</div>';
@@ -200,7 +200,7 @@ let TXEDIT={id:null,ty:'out',cat:''};
 function renderFmCats(){
   const cats=finCats(TXEDIT.ty);
   const extra=S.finance.extraCats||[];
-  $('#fmCats').innerHTML=cats.map(c=>`<span class="fpill ${TXEDIT.cat===c?'on':''}" data-act="finCatPick" data-c="${esc(c)}" style="cursor:pointer">${c}${extra.includes(c)?` <button type="button" class="del" data-act="finCatDel" data-c="${esc(c)}" style="padding:0 1px">✕</button>`:''}</span>`).join('')+`<button type="button" class="fpill" data-act="finCatAdd">＋</button>`;
+  $('#fmCats').innerHTML=cats.map(c=>`<span class="fpill ${TXEDIT.cat===c?'on':''}" data-act="finCatPick" data-c="${esc(c)}" style="cursor:pointer">${c}${extra.includes(c)?` <button type="button" class="del" data-act="finCatDel" data-c="${esc(c)}" style="padding:0 1px">${ic('x','sm')}</button>`:''}</span>`).join('')+`<button type="button" class="fpill" data-act="finCatAdd">＋</button>`;
 }
 function openTxModal(ty,id){
   TXEDIT={id:id||null,ty:ty||'out',cat:''};
@@ -278,10 +278,10 @@ $('#transferModalForm').addEventListener('submit',e=>{
   save();
 });
 /* مودال حساب */
-const FIN_ACC_ICONS=['🏦','💳','💰','🐷','👛','📈','💵','🏧','🧾','🎁','✈️','🚗','🏠','🍔','🎓','💊'];
-let ACCEDIT={id:null,icon:'💳'};
+const FIN_ACC_ICONS=['landmark','creditCard','coins','piggy','wallet','trendUp','banknote','receipt','gift','plane','car','home','utensils','gradCap','pill','star'];
+let ACCEDIT={id:null,icon:'creditCard'};
 function renderAcIcons(){
-  $('#acIcons').innerHTML=FIN_ACC_ICONS.map(ic2=>`<button type="button" class="${ACCEDIT.icon===ic2?'sel':''}" data-act="acIconPick" data-ic="${ic2}">${ic2}</button>`).join('');
+  $('#acIcons').innerHTML=FIN_ACC_ICONS.map(ic2=>`<button type="button" class="${ACCEDIT.icon===ic2?'sel':''}" data-act="acIconPick" data-ic="${ic2}">${symIcon(ic2)}</button>`).join('');
 }
 function openAccountModal(id){
   ACCEDIT.id=id||null;
@@ -289,7 +289,7 @@ function openAccountModal(id){
   $('#acHead').textContent=a?'ویرایش حساب':'حساب جدید';
   $('#acName').value=a?a.name:'';
   $('#acBal').value=a?faNum(a.bal||0):'';
-  ACCEDIT.icon=a?(a.icon||'💳'):'💳';
+  ACCEDIT.icon=a?(iconKeyOf(a.icon||'creditCard')||'creditCard'):'creditCard';
   renderAcIcons();
   $('#accountModal').classList.add('open');
   setTimeout(()=>$('#acName').focus(),60);

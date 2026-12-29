@@ -107,7 +107,7 @@ function showTour(){
   const tt=$('#tourTitle');if(tt)tt.textContent=st.t;
   const tx=$('#tourText');if(tx)tx.textContent=st.x;
   const dt=$('#tourDots');if(dt)dt.innerHTML=TOUR_STEPS.map((_,k)=>`<span style="width:7px;height:7px;border-radius:50%;display:inline-block;background:${k===i?'#6ea8dd':'#3a5578'}"></span>`).join('');
-  const nx=$('#tourNext');if(nx)nx.textContent=i===TOUR_STEPS.length-1?'تمومه ✓':'بعدی';
+  const nx=$('#tourNext');if(nx)nx.textContent=i===TOUR_STEPS.length-1?'تمومه':'بعدی';
   const card=$('#tourCard');if(card)card.style.display='block';
   renderAll();
 }

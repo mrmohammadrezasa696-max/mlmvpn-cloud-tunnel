@@ -60,7 +60,7 @@ function renderStats(){
   $('#statsTiles').innerHTML=`
     <div class="stat"><div class="big num" style="font-size:17px">${fmtHM(total)}</div><div class="lbl">کل</div></div>
     <div class="stat"><div class="big num" style="font-size:17px">${fmtHM(perDay)}</div><div class="lbl">میانگین روزانه</div></div>
-    <div class="stat"><div class="big num ${diff>=0?'fin-inc':'fin-out'}" style="font-size:17px">${diff>=0?'▲':'▼'} ${fa(Math.abs(diff))}٪</div><div class="lbl">نسبت به دوره‌ی قبل${prevToEff<prev.to?` (${fa(elapsedDays)} روز اول)`:''}</div></div>`;
+    <div class="stat"><div class="big num ${diff>=0?'fin-inc':'fin-out'}" style="font-size:17px">${diff>=0?ic('trendUp','sm'):ic('trendDown','sm')} ${fa(Math.abs(diff))}٪</div><div class="lbl">نسبت به دوره‌ی قبل${prevToEff<prev.to?` (${fa(elapsedDays)} روز اول)`:''}</div></div>`;
   $('#statsChart').innerHTML=`<div class="stackchart">${bucketData.map(b=>`<div style="flex:1;height:100%;display:flex;flex-direction:column-reverse;justify-content:flex-start;min-width:0" title="${b.label}: ${faDur(b.tot)}">${cats.map(c=>b.seg[c.id]?`<div class="seg" style="height:${(b.seg[c.id]/maxB*100).toFixed(1)}%;background:${c.c}" title="${b.label} · ${esc(c.n)}: ${faDur(b.seg[c.id])}"></div>`:'').join('')}</div>`).join('')}</div><div style="display:flex;gap:8px;margin-top:6px">${bucketData.map(b=>`<div style="flex:1;text-align:center;font-size:9.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap" class="num">${b.label}</div>`).join('')}</div>`;
   $('#statsLegend').innerHTML=cats.map(c=>{
     const m=catMinutes(c.id,rc.from,toEff);
@@ -81,7 +81,7 @@ function renderStats(){
     return `<div style="border:1px solid var(--line);border-radius:16px;padding:12px 14px">
       <div class="sec-h"><span style="font-weight:700"><span class="dotc" style="background:${c.c}"></span> ${esc(c.n)}</span>
       <span class="hint num" style="margin:0">${faDur(totalY)}</span>
-      ${streak?`<span class="chip soon num">🔥 ${fa(streak)}</span>`:''}<span class="chip ok">امروز</span></div>
+      ${streak?`<span class="chip soon num">${ic('flame','sm')} ${fa(streak)}</span>`:''}<span class="chip ok">امروز</span></div>
       <div style="display:flex;gap:2px;margin-top:8px;overflow-x:auto;padding-bottom:2px">
         ${weeks.map(wk=>{
           const firstInWk=wk.find(x=>jparts(parseISO(x)).d===1);
@@ -143,9 +143,9 @@ function renderStats(){
         <div class="catmini"><div class="v num">${fmtHM(monthM)}</div><div class="l">این ماه</div></div>
         <div class="catmini"><div class="v num">${fmtHM(yearM)}</div><div class="l">کل</div></div>
       </div>
-      <div class="sec-h" style="margin-top:9px"><span class="hint num" style="margin:0">${fa(activeM)} روز فعال در ${JMONTHS[mr2.month-1]}</span><button class="btn ghost sm" data-act="statsCatCal" data-id="${esc(c.id)}">تقویم ${openCal?'▴':'⌄'}</button></div>
+      <div class="sec-h" style="margin-top:9px"><span class="hint num" style="margin:0">${fa(activeM)} روز فعال در ${JMONTHS[mr2.month-1]}</span><button class="btn ghost sm" data-act="statsCatCal" data-id="${esc(c.id)}">تقویم ${openCal?ic('chevU','sm'):ic('chevD','sm')}</button></div>
       ${extra}
-      <button class="btn ghost sm" data-act="statsCatSubs" data-id="${esc(c.id)}" style="width:100%;margin-top:10px">تفکیک زیرشاخه‌ها ${openSubs?'▴':'⌄'}</button>
+      <button class="btn ghost sm" data-act="statsCatSubs" data-id="${esc(c.id)}" style="width:100%;margin-top:10px">تفکیک زیرشاخه‌ها ${openSubs?ic('chevU','sm'):ic('chevD','sm')}</button>
     </div>`;
   }).join('');
 }

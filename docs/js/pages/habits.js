@@ -103,7 +103,7 @@ function renderHabitsTable(){
     <div class="stat ringstat">${miniRing(tpct)}<div><div class="big num" style="font-size:17px">${fa(todayDone)}/${fa(todaySched.length)}</div><div class="lbl">امروز</div></div></div>
     <div class="stat ringstat">${miniRing(wpct)}<div><div class="big num" style="font-size:17px">${fa(weekStats.done)}/${fa(weekStats.tot)}</div><div class="lbl">این هفته تا امروز</div></div></div>
     <div class="stat ringstat">${miniRing(mpct)}<div><div class="big num" style="font-size:17px">${fa(monthStats.done)}/${fa(monthStats.tot)}</div><div class="lbl">این ماه</div></div></div>
-    <div class="stat ringstat">${miniRing(p7)}<div><div class="big num" style="font-size:17px">${fa(p7)}٪</div><div class="lbl">۷ روز اخیر</div><div class="sub num">قبلش ${fa(pp7)}٪ ${p7>=pp7?'↑':'↓'}</div></div></div>`;
+    <div class="stat ringstat">${miniRing(p7)}<div><div class="big num" style="font-size:17px">${fa(p7)}٪</div><div class="lbl">۷ روز اخیر</div><div class="sub num">قبلش ${fa(pp7)}٪ ${p7>=pp7?ic('trendUp','sm'):ic('trendDown','sm')}</div></div></div>`;
   const monthPossible=hs.reduce((a,h)=>a+scheduleDays(h,mr.first,mr.last).length,0);
   const monthDone=hs.reduce((a,h)=>a+scheduleDays(h,mr.first,mr.last).filter(d=>habitDone(d,h.id)).length,0);
   const daysLeft=mr.days.filter(d=>d>TODAY).length;
@@ -120,12 +120,12 @@ function renderHabitsTable(){
     const doneC=days.filter(d=>habitDone(d,h.id)).length;
     const target=h.monthTarget||days.length||1;
     const pct=target?Math.round(doneC/target*100):0;
-    tb+=`<tr><td><span class="habitico">${h.ic||'•'}</span>${esc(h.n)}${h.freq&&h.freq!=='روزانه'?` <span class="chip">${h.freq}</span>`:''}</td>`;
+    tb+=`<tr><td><span class="habitico">${symIcon(h.ic)||symIcon('star')}</span>${esc(h.n)}${h.freq&&h.freq!=='روزانه'?` <span class="chip">${h.freq}</span>`:''}</td>`;
     mr.days.forEach(d=>{
       if(!habitScheduled(h,d)){tb+='<td><div class="cell" style="visibility:hidden"></div></td>';return;}
       const on=habitDone(d,h.id);
       const fut=d>TODAY;
-      tb+=`<td><div class="cell ${on?'on':''} ${d===TODAY?'today':''} ${fut?'fut':''}" ${fut?'':`data-act="habitCell" data-d="${esc(d)}" data-id="${esc(h.id)}"`}>${on?'✔':''}</div></td>`;
+      tb+=`<td><div class="cell ${on?'on':''} ${d===TODAY?'today':''} ${fut?'fut':''}" ${fut?'':`data-act="habitCell" data-d="${esc(d)}" data-id="${esc(h.id)}"`}>${on?ic('check','sm'):''}</div></td>`;
     });
     tb+=`<td><div data-act="habitTargetOpen" data-id="${esc(h.id)}" style="cursor:pointer;min-width:76px" title="هدف ماهانه"><div style="font-weight:700" class="num">${fa(pct)}٪</div><div class="hint num">${fa(doneC)}/${fa(target)}</div><div class="pbar" style="height:5px;margin-top:3px"><i style="width:${Math.min(100,pct)}%"></i></div></div></td></tr>`;
   });
@@ -165,15 +165,15 @@ function renderHabitsTable(){
     </div>`;
   }).join('')||'<div class="empty">عادتی نیست</div>';
 }
-const HABIT_ICONS=['★','♥','♦','●','▲','■','◆','☀','☾','⚑','♪','☺','✿','❀','⚡','✦','⬢','◈','♚','⚙','✚','❖','⚽','✈'];
+const HABIT_ICONS=['star','heart','diamond','circle','triangle','square','sun','moon','flag','music','smile','flower','zap','sparkle','hexagon','gem','crown','plus','trophy','plane','target','leaf','flame','bookOpen'];
 function renderHabitIconGrid(){
-  $('#hmIcons').innerHTML=HABIT_ICONS.map(ch=>`<button type="button" class="${UI.habitModalIcon===ch?'sel':''}" data-act="habitIconPick" data-ic="${ch}">${ch}</button>`).join('');
+  $('#hmIcons').innerHTML=HABIT_ICONS.map(ch=>`<button type="button" class="${UI.habitModalIcon===ch?'sel':''}" data-act="habitIconPick" data-ic="${ch}">${symIcon(ch)}</button>`).join('');
 }
 function renderHabitPerDaySeg(){
   document.querySelectorAll('#hmPerDaySeg .fpill').forEach(b=>b.classList.toggle('sel',b.dataset.v===UI.habitModalPerDay));
 }
 function openHabitModal(){
-  UI.habitModalIcon='★';
+  UI.habitModalIcon='star';
   UI.habitModalPerDay='یک بار در روز';
   $('#hmName').value='';$('#hmDesc').value='';$('#hmTime').value='';
   $('#hmTimeWrap').style.display='none';
@@ -191,7 +191,7 @@ $('#habitModalForm').addEventListener('submit',e=>{
   if(!S.habitCustom)S.habitCustom=[];
   const freq=$('#hmFreq').value;
   S.habitCustom.push({
-    id:'h'+Date.now(),n,desc:$('#hmDesc').value.trim(),ic:UI.habitModalIcon||'★',
+    id:'h'+Date.now(),n,desc:$('#hmDesc').value.trim(),ic:UI.habitModalIcon||'star',
     freq,group:$('#hmGroup').value,perDay:UI.habitModalPerDay||'یک بار در روز',
     alertTime:$('#hmTimeWrap').style.display!=='none'?$('#hmTime').value:'',
     weekday:freq==='هفتگی'?5:null,rate:.6,monthTarget:null,
@@ -247,14 +247,14 @@ function renderHabits(){
         const d=addDays(TODAY,-i);
         if(!habitScheduled(h,d))continue;
         const dn=habitDone(d,h.id);
-        weekDots+=`<span title="${jd(d)}" style="width:17px;height:17px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;background:${dn?'#3ba770':'var(--soft)'};color:${dn?'#fff':'var(--muted)'}">${dn?'✔':''}</span>`;
+        weekDots+=`<span title="${jd(d)}" style="width:17px;height:17px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;background:${dn?'#3ba770':'var(--soft)'};color:${dn?'#fff':'var(--muted)'}">${dn?ic('check','sm'):''}</span>`;
       }
       return `<div class="habitcard2">
-        <div class="sec-h"><span class="habitico">${h.ic||'•'}</span><span style="font-weight:700">${esc(h.n)}</span>${h.freq&&h.freq!=='روزانه'?`<span class="chip">${h.freq}</span>`:''}<span class="chip soon num" style="margin-inline-start:auto">🔥 ${fa(streak)}</span></div>
+        <div class="sec-h"><span class="habitico">${symIcon(h.ic)||symIcon('star')}</span><span style="font-weight:700">${esc(h.n)}</span>${h.freq&&h.freq!=='روزانه'?`<span class="chip">${h.freq}</span>`:''}<span class="chip soon num" style="margin-inline-start:auto">${ic('flame','sm')} ${fa(streak)}</span></div>
         <div style="display:flex;gap:4px;margin-top:10px">${weekDots}</div>
         <div class="hint num" style="margin-top:8px">این ماه: ${fa(ms.done)}/${fa(ms.tot)} · ${fa(ms.pct)}٪</div>
         <div class="pbar" style="margin-top:5px"><i style="width:${ms.pct}%"></i></div>
-        ${schedToday?`<button class="btn ${on?'':'ghost'} sm" data-act="habitToday" data-id="${esc(h.id)}" data-d="${TODAY}" style="width:100%;margin-top:10px">${on?'انجام شد ✓':'ثبت امروز'}</button>`:'<div class="hint" style="margin-top:10px">امروز نوبتش نیست</div>'}
+        ${schedToday?`<button class="btn ${on?'':'ghost'} sm" data-act="habitToday" data-id="${esc(h.id)}" data-d="${TODAY}" style="width:100%;margin-top:10px">${on?'انجام شد':'ثبت امروز'}</button>`:'<div class="hint" style="margin-top:10px">امروز نوبتش نیست</div>'}
       </div>`;
     }).join('')||'<div class="empty">عادتی نیست</div>'}</div>`;
   }

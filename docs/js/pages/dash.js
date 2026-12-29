@@ -29,11 +29,11 @@ function renderDash(){
   $('#dashBoxWeek').innerHTML=`<span class="ic sm">${IC.chart}</span> ${faDur(wkMin)}`;
   const diff=wkMin-prevMin;
   $('#dashCompare').innerHTML=diff>=0
-    ?`▲ ${faDur(diff)} بیشتر از هفته‌ی قبل (${faDur(prevMin)})`
-    :`↓ ${faDur(-diff)} کمتر از هفته‌ی قبل (${faDur(prevMin)})`;
+    ?`${ic('trendUp','sm')} ${faDur(diff)} بیشتر از هفته‌ی قبل (${faDur(prevMin)})`
+    :`${ic('arrowDown','sm')} ${faDur(-diff)} کمتر از هفته‌ی قبل (${faDur(prevMin)})`;
   $('#remCountHint').textContent=rems.length?fa(rems.length)+' مورد باز':'';
   $('#dashRemind').innerHTML=rems.length?rems.slice(0,6).map(r=>`<div class="item" data-act="gotoToday" style="cursor:pointer">
-    <div class="chk" data-act="rem" data-id="${esc(r.id)}">✔</div>
+    <div class="chk" data-act="rem" data-id="${esc(r.id)}">${ic('check')}</div>
     <div style="flex:1"><div class="t">${esc(r.t)}</div></div>
     ${r.date?`<span class="chip num">${jd(r.date)}</span>`:''}
   </div>`).join(''):'<div class="empty">یادآوری نداری — آرومی</div>';
@@ -119,7 +119,7 @@ function renderDashCustomList(){
   const box=$('#dashCustomList');if(!box)return;
   box.innerHTML=S.dashOrder.map((id,i)=>{
     const w=DASH_WIDGETS.find(x=>x.id===id);const hid=S.dashHidden.includes(id);
-    return `<div class="dashcrow${hid?' is-hidden':''}"><span class="dashcrow-t">${w.n}${hid?' (مخفی)':''}</span><span class="dashcrow-b"><button type="button" class="btn ghost sm" data-act="dashMove" data-id="${id}" data-dir="-1" ${i===0?'disabled':''} title="انتقال به بالا">↑</button><button type="button" class="btn ghost sm" data-act="dashMove" data-id="${id}" data-dir="1" ${i===S.dashOrder.length-1?'disabled':''} title="انتقال به پایین">↓</button><button type="button" class="btn ghost sm" data-act="dashToggle" data-id="${id}">${hid?'نمایش':'مخفی'}</button></span></div>`;
+    return `<div class="dashcrow${hid?' is-hidden':''}"><span class="dashcrow-t">${w.n}${hid?' (مخفی)':''}</span><span class="dashcrow-b"><button type="button" class="btn ghost sm" data-act="dashMove" data-id="${id}" data-dir="-1" ${i===0?'disabled':''} title="انتقال به بالا">${ic('arrowUp','sm')}</button><button type="button" class="btn ghost sm" data-act="dashMove" data-id="${id}" data-dir="1" ${i===S.dashOrder.length-1?'disabled':''} title="انتقال به پایین">${ic('arrowDown','sm')}</button><button type="button" class="btn ghost sm" data-act="dashToggle" data-id="${id}">${hid?'نمایش':'مخفی'}</button></span></div>`;
   }).join('');
 }
 function openDashCustomize(){

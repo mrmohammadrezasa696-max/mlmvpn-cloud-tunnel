@@ -1,8 +1,32 @@
-/* finance: budget + transactions pairing */
-#v-finance .stack{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-content:start}
-#v-finance .stack>*{margin-top:0!important}
-#v-finance .fin3{grid-row:1;grid-column:1/span 12}
-#v-finance .stack>.card:nth-child(2){grid-row:2;grid-column:1/span 12}
-#v-finance .stack>.card:nth-child(3){grid-row:3;grid-column:1/span 5}
-#v-finance .stack>.card:nth-child(4){grid-row:3;grid-column:6/span 7}
-#v-finance .stack>.card:nth-child(5){grid-row:4;grid-column:1/span 12}
+/* ═══ Finance page layout (E12.3 fix) ═══
+   The 12-column grid applies ONLY to the top-level stack of #v-finance.
+   Nested lists (accounts, day groups, debts) keep the normal flex .stack. */
+#v-finance>.stack{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-content:start}
+#v-finance>.stack>*{margin-top:0!important;min-width:0}
+#v-finance>.stack>.fin3{grid-column:1/-1}
+#v-finance>.stack>.card:nth-child(2){grid-column:1/-1}
+#v-finance>.stack>.card:nth-child(3){grid-column:1/span 5}
+#v-finance>.stack>.card:nth-child(4){grid-column:6/span 7}
+#v-finance>.stack>.card:nth-child(5){grid-column:1/-1}
+@media(max-width:1023px){
+  #v-finance>.stack>.card:nth-child(3),
+  #v-finance>.stack>.card:nth-child(4){grid-column:1/-1}
+}
+/* ── finance polish (scoped) ── */
+#v-finance .sec-t{font-weight:700}
+#v-finance .fin3 .btn{min-height:48px;border-radius:14px;font-size:14px}
+#v-finance .btn .ic{flex:none}
+#v-finance select{min-height:40px;border-radius:10px;padding:8px 10px}
+#v-finance .iconbtn{width:40px;height:40px;border-radius:10px}
+#v-finance .fpill{border-radius:10px;min-height:38px}
+#v-finance .accitem{border-radius:14px;box-shadow:var(--sh-card)}
+#v-finance .accico .ic{width:20px;height:20px}
+#v-finance .txico .ic{width:18px;height:18px}
+#v-finance .txrow{border-radius:14px;transition:border-color var(--dur-micro) var(--ease),transform var(--dur-micro) var(--ease)}
+#v-finance .txrow:hover{border-color:var(--accent)}
+#v-finance .debtcard{border-radius:14px;box-shadow:var(--sh-card)}
+#v-finance .chk{width:26px;height:26px}
+#v-finance #finTxSearch{padding:11px 12px;border-radius:11px}
+#v-finance .donutbox{border:1px solid var(--line);border-radius:14px;padding:14px}
+#v-finance .trendbox{border:1px solid var(--line);border-radius:14px;padding:14px}
+@media (prefers-reduced-motion:reduce){#v-finance .txrow:hover{transform:none}}
