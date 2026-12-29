@@ -1,0 +1,11 @@
+/* ═══ E12 Stats page polish (scoped #v-stats) ═══ */
+#v-stats .sec-t{font-weight:700}
+#v-stats .iconbtn{width:40px;height:40px;border-radius:10px}
+#v-stats .fpill{border-radius:10px;min-height:38px}
+#v-stats [data-act="statsPrev"],#v-stats [data-act="statsNext"]{min-width:44px;min-height:44px;font-size:18px}
+#v-stats #statsRangeTitle{font-size:15px}
+#v-stats .stat{box-shadow:var(--sh-card);border-radius:16px}
+#v-stats .stackchart{border:1px solid var(--line);border-radius:14px;padding:14px 12px 10px;background:var(--soft)}
+#v-stats .catmini{border-radius:12px}
+#v-stats .chip{min-height:28px}
+#v-stats .empty{padding:22px 12px}
