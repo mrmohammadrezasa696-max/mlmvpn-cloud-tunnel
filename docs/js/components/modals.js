@@ -1,0 +1,141 @@
+/* E7 extraction (verbatim move from inline script; behavior unchanged) */
+function openCatModal(cid){
+  UI.catModal=cid;UI.catOff=0;
+  renderCatModal();
+  $('#catModal').classList.add('open');
+}
+function renderCatModal(){
+  const cid=UI.catModal;if(!cid)return;
+  const c=catOf(cid);
+  const mr=jalaliMonthOffset(TODAY,UI.catOff||0);
+  $('#catModalTitle').textContent='ساعت‌های '+c.n;
+  let tot=0,act=0,mx=0;
+  mr.days.forEach(d=>{const m=histEntry(d).min[cid]||0;tot+=m;if(m>0)act++;mx=Math.max(mx,m);});
+  const avg=act?Math.round(tot/act):0;
+  const tile=(v,l)=>`<div class="tile" style="padding:9px 4px"><div class="tv num" style="font-size:16px">${esc(v)}</div><div class="tl" style="min-height:0">${esc(l)}</div></div>`;
+  $('#catModalBody').innerHTML=`
+    <div class="tiles" style="grid-template-columns:repeat(4,1fr);margin-top:2px">
+      ${tile(fmtHM(tot),'جمع ماه')}
+      ${tile(fa(act),'روز فعال')}
+      ${tile(fmtHM(avg),'میانگین روز')}
+      ${tile(fmtHM(mx),'بیشترین')}
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;justify-content:center;margin:14px 0 8px">
+      <button class="btn ghost sm" data-act="catPrev">›</button>
+      <b class="num">${JMONTHS[mr.month-1]} ${fa(mr.year)}</b>
+      <button class="btn ghost sm" data-act="catNext">‹</button>
+    </div>
+    <div class="calgrid">
+      ${JDAYS.map(n=>`<div class="ch">${n.slice(0,2)}</div>`).join('')}
+      ${Array.from({length:wIdxOf(mr.first)},()=>'<div class="cd2 blank"></div>').join('')}
+      ${mr.days.map(d=>{
+        const m=histEntry(d).min[cid]||0;
+        return `<div class="cd2 ${m>0?'act':''} ${d===TODAY?'today':''}" data-act="catDay" data-d="${esc(d)}" data-c="${esc(cid)}"><span class="num">${fa(jparts(parseISO(d)).d)}</span>${m>0?`<span class="tm num">${fmtHM(m)}</span>`:''}</div>`;
+      }).join('')}
+    </div>
+    <div class="hint" style="margin-top:8px;text-align:center">${fa(act)} روز فعال در ${JMONTHS[mr.month-1]} تقویم — روی هر روز بزن تا ساعتش بیاد</div>`;
+}
+
+/* ── بستن روز: انتقال کارهای باقی‌مانده ── */
+function openCloseDay(){
+  const d=SEL;
+  const rems=(S.reminders||[]).filter(r=>!r.done&&(!r.date||r.date<=d));
+  const todays=tasksForDate(d).filter(t=>!taskDoneOn(t,d));
+  const oneOff=todays.filter(t=>t.rep==='موقت');
+  const recur=todays.filter(t=>t.rep!=='موقت');
+  const tmrIds=new Set(tasksForDate(addDays(d,1)).map(t=>t.id));
+  UI.cdItems=[
+    ...rems.map(r=>({kind:'rem',id:r.id,label:r.t,chip:'یادم باشه',checked:true})),
+    ...oneOff.map(t=>({kind:'task',id:t.id,label:t.t,chip:t.sub||catOf(t.cat).n,checked:true})),
+    ...recur.map(t=>({kind:'task',id:t.id,label:t.t,chip:tmrIds.has(t.id)?'فردا هم هست':'تکراری',checked:false,rec:true})),
+  ];
+  $('#cdTitle').textContent='🌙 '+fa(UI.cdItems.length)+' تا کار از امروز باقی مونده';
+  const pr=$('#cdPickRow');if(pr)pr.style.display='none';
+  renderCloseDay();
+  $('#closeDayModal').classList.add('open');
+}
+function renderCloseDay(){
+  const cdRow=i=>`<div style="display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:13px;padding:9px 11px;margin-top:8px;cursor:pointer" data-act="cdToggle" data-id="${esc(i.id)}" data-kind="${i.kind}">
+    <span style="width:20px;height:20px;border-radius:6px;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:12px;${i.checked?'background:var(--accent);color:var(--accent-ink,#fff)':'border:1.5px solid var(--muted);color:transparent'}">✔</span>
+    <span style="flex:1;font-weight:700">${i.label}</span>
+    <span class="chip">${i.chip}</span>
+    <button class="iconbtn" data-act="cdDoneItem" data-id="${esc(i.id)}" data-kind="${i.kind}" title="انجام شد" style="color:#2e9e62">✔</button>
+  </div>`;
+  const g1=(UI.cdItems||[]).filter(i=>!i.rec),g2=(UI.cdItems||[]).filter(i=>i.rec);
+  $('#cdList').innerHTML=(g1.map(cdRow).join('')+(g2.length?`<div class="hint" style="margin:12px 0 2px">کارهای تکراری (خودشان دوباره می‌آیند)</div>`+g2.map(cdRow).join(''):''))||'<div class="empty">کار ناتمامی نداری — آفرین!</div>';
+  const n=(UI.cdItems||[]).filter(i=>i.checked).length;
+  const mb=$('#cdMainBtn');if(mb)mb.textContent='↪ انتقال به فردا ('+fa(n)+')';
+}
+function cdMove(targetDate){
+  (UI.cdItems||[]).filter(i=>i.checked).forEach(i=>{
+    if(i.kind==='rem'){const r=(S.reminders||[]).find(x=>x.id===i.id);if(r)r.date=targetDate;}
+    else{const t=S.tasks.find(x=>x.id===i.id);if(!t)return;
+      if(t.rep==='موقت')t.date=targetDate;
+      else{const cp=Object.assign({},t,{id:'t'+Date.now()+Math.random().toString(36).slice(2,6),rep:'موقت',date:targetDate,done:false,doneDate:null});S.tasks.push(cp);}}
+  });
+}
+function cdFinish(){
+  closeModalById('closeDayModal');
+  if(upsertDayJournal()){award(SEL,'closeDay',15);toast('روز بسته شد و توی دفترچه ثبت شد ✓');}
+  save();
+}
+function cdShowPick(){
+  const row=$('#cdPickRow');if(!row)return;
+  const jp=jparts(parseISO(addDays(SEL,1)));
+  const dy=$('#cdDay'),mn=$('#cdMonth'),yr=$('#cdYear');
+  if(dy&&!dy.options.length){
+    for(let i=1;i<=31;i++){const o=document.createElement('option');o.value=i;o.textContent=fa(i);dy.appendChild(o);}
+    JMONTHS.forEach((m,i)=>{const o=document.createElement('option');o.value=i+1;o.textContent=m;mn.appendChild(o);});
+    for(let y=jp.y-1;y<=jp.y+3;y++){const o=document.createElement('option');o.value=y;o.textContent=fa(y);yr.appendChild(o);}
+  }
+  if(dy){dy.value=jp.d;mn.value=jp.m;yr.value=jp.y;}
+  row.style.display='block';
+}
+
+/* ── مودال کار جدید / ویرایش (عکس ۷) ── */
+let TASKEDIT={id:null};
+function buildTmCatOptions(selVal){
+  $('#tmCatSub').innerHTML=effCats().map(c=>{
+    if(!c.subs.length)return `<option value="${esc(c.id)}|" ${selVal===c.id+'|'?'selected':''}>${esc(c.n)}</option>`;
+    return `<optgroup label="${esc(c.n)}">`+c.subs.map(s=>`<option value="${esc(c.id)}|${esc(s)}" ${selVal===c.id+'|'+s?'selected':''}>${esc(s)}</option>`).join('')+'</optgroup>';
+  }).join('');
+}
+function openTaskModal(id){
+  TASKEDIT.id=id||null;
+  const t=id?S.tasks.find(x=>x.id===id):null;
+  $('#tmHead').textContent=t?'ویرایش کار':'کار جدید';
+  $('#tmTitle').value=t?t.t:'';
+  $('#tmDesc').value=t?(t.desc||''):'';
+  buildTmCatOptions(t?(t.cat+'|'+(t.sub||'')):'study|کلاس‌ها');
+  $('#tmPri').value=t?(t.pri||'بدون اولویت'):'بدون اولویت';
+  $('#tmRep').value=t?t.rep:'روزانه';
+  $('#tmWeeklyChk').checked=!!(t&&t.rep==='هفتگی');
+  $('#tmLink').value=t?(t.link||''):'';
+  $('#tmMin').value=t?(t.min||60):60;
+  $('#tmTimeWrap').style.display=(t&&t.alertTime)?'inline':'none';
+  $('#tmTime').value=t?(t.alertTime||''):'';
+  $('#tmXp').value=t?xpForTask(t):15;
+  $('#taskModal').classList.add('open');
+  setTimeout(()=>$('#tmTitle').focus(),60);
+}
+function closeModalById(mid){const m=document.getElementById(mid);if(m)m.classList.remove('open');}
+
+/* ── دفترچه‌ی من (عکس ۱۲) ── */
+function fillTaskFormSelects(){
+  const catSel=$('#tkCat');if(!catSel)return;
+  const curCat=catSel.value||'study';
+  catSel.innerHTML=effCats().map(c=>`<option value="${esc(c.id)}">${esc(c.n)}</option>`).join('');
+  catSel.value=effCats().some(c=>c.id===curCat)?curCat:'study';
+  const subSel=$('#tkSub');
+  const curSub=subSel.value;
+  const subs=subList(catSel.value);
+  subSel.innerHTML=subs.length?subs.map(s=>`<option ${s===curSub?'selected':''}>${esc(s)}</option>`).join(''):'<option value="">—</option>';
+  const gc=$('#gCat');if(gc){const v=gc.value;gc.innerHTML=effCats().map(c=>`<option value="${esc(c.id)}">${esc(c.n)}</option>`).join('');if(v)gc.value=v;}
+  const pc=$('#pomoCatSel');if(pc){const v=pc.value||'study';pc.innerHTML=effCats().map(c=>`<option value="${esc(c.id)}">${esc(c.n)}</option>`).join('');pc.value=v;}
+}
+let CONFIRM_FN=null;
+function openConfirm(msg,fn){
+  CONFIRM_FN=fn;
+  $('#confirmText').textContent=msg;
+  $('#confirmModal').classList.add('open');
+}

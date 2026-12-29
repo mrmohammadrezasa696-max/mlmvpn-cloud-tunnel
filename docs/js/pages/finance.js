@@ -1,0 +1,373 @@
+/* E7 extraction (verbatim move from inline script; behavior unchanged) */
+function finAccounts(){
+  const F=S.finance;
+  if(!Array.isArray(F.accounts)){
+    const old=F.accounts||{};
+    F.accounts=[
+      {id:'main',name:'حساب اصلی',bal:+old.main||0,icon:'🏦',primary:true},
+      {id:'saving',name:'پس‌انداز',bal:+old.saving||0,icon:'🐷'},
+    ];
+    try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+  }
+  if(!F.accounts.length)F.accounts=[{id:'main',name:'حساب اصلی',bal:0,icon:'🏦',primary:true}];
+  return F.accounts;
+}
+function finAccById(id){return finAccounts().find(a=>a.id===id)||finAccounts().find(a=>a.name===id);}
+function finAccName(id){const a=finAccById(id);return a?a.name:(id||'حساب اصلی');}
+function finPrimaryId(){const a=finAccounts().find(x=>x.primary)||finAccounts()[0];return a?a.id:'main';}
+function finApplyTx(t,dir){
+  const a=finAccById(t.account)||finAccounts()[0];
+  if(!a)return;
+  a.bal=(a.bal||0)+(t.ty==='in'?t.amt:-t.amt)*dir;
+}
+function parseAmt(s){
+  s=String(s||'').replace(/[۰-۹]/g,ch=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(ch)).replace(/[^\d]/g,'');
+  return s?parseInt(s,10):0;
+}
+const FIN_CATS_OUT=['خوراک','حمل‌ونقل','اجاره','تفریح','ورزش','آموزش','حقوق','بیمه','خرید','سایر'];
+const FIN_CATS_IN=['حقوق','پروژه','فریلنس','هدیه','سرمایه‌گذاری','سایر'];
+function finCats(ty){
+  const F=S.finance;
+  if(!F.extraCats)F.extraCats=[];
+  return [...(ty==='in'?FIN_CATS_IN:FIN_CATS_OUT),...F.extraCats];
+}
+function finMaterializeRepeats(){
+  const F=S.finance;
+  if(!F.repTpl||!F.repTpl.length)return;
+  let changed=false;
+  const cur=jparts(parseISO(TODAY));
+  F.repTpl.forEach(tpl=>{
+    const st=jparts(parseISO(tpl.date));
+    const off=(cur.y-st.y)*12+(cur.m-st.m);
+    for(let i=1;i<=off&&i<36;i++){
+      const mr=jalaliMonthOffset(tpl.date,i);
+      const key=tpl.id+'|'+mr.year+'-'+mr.month;
+      if(F.tx.some(x=>x.repKey===key))continue;
+      const day=Math.min(tpl.day||1,mr.days.length);
+      const date=mr.days[day-1];
+      if(date>TODAY)continue;
+      const tx={id:'tx'+key.replace(/[^a-z0-9]/gi,''),t:tpl.t,cat:tpl.cat,ty:tpl.ty,amt:tpl.amt,date,account:tpl.account,desc:tpl.desc||'',repKey:key};
+      F.tx.push(tx);
+      finApplyTx(tx,1);
+      changed=true;
+    }
+  });
+  if(changed){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+}
+const FIN_COLORS=['#3ba770','#6ea8dd','#e8a13c','#e0526e','#7a6ff0','#4db6ac','#d65d9e','#f0b429','#5b8def','#8a7f8d'];
+function finDonutHTML(txs,ty){
+  const g={};
+  txs.filter(t=>t.ty===ty).forEach(t=>{g[t.cat]=(g[t.cat]||0)+t.amt;});
+  const entries=Object.entries(g).sort((a,b)=>b[1]-a[1]);
+  const tot=entries.reduce((a,e)=>a+e[1],0);
+  if(!tot)return '<div class="empty">موردی نیست</div>';
+  const R=42,C=2*Math.PI*R;
+  let cum=0;
+  const segs=entries.map((e,i)=>{
+    const len=e[1]/tot*C;
+    const s=`<circle cx="55" cy="55" r="${R}" fill="none" stroke="${FIN_COLORS[i%FIN_COLORS.length]}" stroke-width="15" stroke-dasharray="${len.toFixed(1)} ${(C-len).toFixed(1)}" stroke-dashoffset="${(-cum).toFixed(1)}"/>`;
+    cum+=len;
+    return s;
+  }).join('');
+  const legend=entries.map((e,i)=>`<div style="display:flex;gap:7px;align-items:center;font-size:12px;padding:2.5px 0"><span class="dotc" style="background:${FIN_COLORS[i%FIN_COLORS.length]}"></span><span style="font-weight:700">${esc(e[0])}</span><span class="hint num" style="margin-inline-start:auto">${faNum(e[1])} · ${fa(Math.round(e[1]/tot*100))}٪</span></div>`).join('');
+  return `<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px"><div class="donutwrap"><svg viewBox="0 0 110 110" width="118" height="118">${segs}</svg><div class="donutctr"><b class="num" style="font-size:13px">${faNum(tot)}</b><span class="hint" style="font-size:10px">تومان</span></div></div><div style="flex:1;min-width:150px">${legend}</div></div>`;
+}
+function renderFinance(){
+  finAccounts();
+  finMaterializeRepeats();
+  $('#finHeadIcon').innerHTML=ic('wallet');
+  $('#finBudgetIcon').innerHTML=ic('target');
+  $('#finTxIcon').innerHTML=ic('swap');
+  $('#debtHeadIcon').innerHTML=ic('hand');
+  const F=S.finance;
+  const mr=jalaliMonthOffset(TODAY,UI.finOff||0);
+  $('#finMonthLabel').textContent=JMONTHS[mr.month-1]+' '+fa(mr.year);
+  const cur=jparts(parseISO(TODAY));
+  const ms=$('#finMonthSel'),ys=$('#finYearSel');
+  if(ms&&document.activeElement!==ms)ms.innerHTML=JMONTHS.map((n,i)=>`<option value="${i+1}" ${i+1===mr.month?'selected':''}>${n}</option>`).join('');
+  if(ys&&document.activeElement!==ys)ys.innerHTML=[cur.y-1,cur.y,cur.y+1].map(y=>`<option value="${y}" ${y===mr.year?'selected':''}>${fa(y)}</option>`).join('');
+  const accs=finAccounts();
+  const total=accs.reduce((a,x)=>a+(x.bal||0),0);
+  $('#finTotalLbl').textContent=faMoney(total);
+  $('#finAccounts').innerHTML=accs.map(a=>`<div class="accitem">
+    <div style="display:flex;align-items:center;gap:10px">
+      <span class="accico">${a.icon||'💳'}</span>
+      <div style="flex:1;min-width:0"><div style="font-weight:700">${esc(a.name)}</div></div>
+      <b class="num" style="font-size:15px">${faMoney(a.bal||0)}</b>
+      <span class="chips" style="margin:0">
+        <button class="iconbtn${a.primary?' fin-amber':''}" data-act="finAccPrimary" data-id="${esc(a.id)}" title="حساب اصلی">★</button>
+        <button class="iconbtn" data-act="finAccEdit" data-id="${esc(a.id)}" title="ویرایش"><span class="ic">${IC.edit}</span></button>
+        <button class="iconbtn" data-act="finAccDel" data-id="${esc(a.id)}" title="حذف"><span class="ic">${IC.trash}</span></button>
+      </span>
+    </div></div>`).join('')||'<div class="empty">حسابی نیست</div>';
+  const inMonth=d=>{const j=jparts(parseISO(d));return j.y===mr.year&&j.m===mr.month;};
+  const mtx=F.tx.filter(t=>inMonth(t.date));
+  const inc=mtx.filter(t=>t.ty==='in').reduce((a,t)=>a+t.amt,0);
+  const exp=mtx.filter(t=>t.ty==='out').reduce((a,t)=>a+t.amt,0);
+  $('#finTiles').innerHTML=`
+    <div class="stat"><div class="big num fin-inc">${faNum(inc)}</div><div class="lbl">درآمد این ماه</div></div>
+    <div class="stat"><div class="big num fin-out">${faNum(exp)}</div><div class="lbl">خرج این ماه</div></div>
+    <div class="stat"><div class="big num fin-bal">${faNum(inc-exp)}</div><div class="lbl">مانده این ماه</div></div>`;
+  $('#finDonutIn').innerHTML=finDonutHTML(mtx,'in');
+  $('#finDonutOut').innerHTML=finDonutHTML(mtx,'out');
+  const endOff=(UI.finOff||0)+(UI.finTrendOff||0);
+  const tMonths=[];
+  for(let i=5;i>=0;i--)tMonths.push(jalaliMonthOffset(TODAY,endOff-i));
+  $('#finTrendLabel').textContent='· '+JMONTHS[tMonths[0].month-1]+' تا '+JMONTHS[tMonths[5].month-1]+' '+fa(mr.year);
+  const tData=tMonths.map(mm=>{
+    const tt=F.tx.filter(t=>{const j=jparts(parseISO(t.date));return j.y===mm.year&&j.m===mm.month;});
+    return{mm,inc:tt.filter(t=>t.ty==='in').reduce((a,t)=>a+t.amt,0),exp:tt.filter(t=>t.ty==='out').reduce((a,t)=>a+t.amt,0)};
+  });
+  const tMax=Math.max(1,...tData.flatMap(x=>[x.inc,x.exp]));
+  $('#finTrendChart').innerHTML=`<div style="display:flex;justify-content:space-around;align-items:flex-end">${tData.map(x=>`<div style="display:flex;flex-direction:column;align-items:center;gap:2px"><div style="display:flex;align-items:flex-end;gap:3px;height:120px"><div class="tbar" style="height:${Math.max(2,x.inc/tMax*100)}%;background:#3ba770" title="درآمد ${JMONTHS[x.mm.month-1]}: ${faMoney(x.inc)}"></div><div class="tbar" style="height:${Math.max(2,x.exp/tMax*100)}%;background:#e0526e" title="خرج ${JMONTHS[x.mm.month-1]}: ${faMoney(x.exp)}"></div></div><div class="num" style="font-size:9.5px;color:var(--muted)">${faNum(x.inc+x.exp)}</div><div style="font-size:10.5px;font-weight:700">${JMONTHS[x.mm.month-1]}</div></div>`).join('')}</div>`;
+  const budgets=F.budgets||[];
+  $('#finBudgetList').innerHTML=budgets.length?budgets.map((b,i)=>{
+    const spent=mtx.filter(t=>t.ty==='out'&&t.cat===b.cat).reduce((a,t)=>a+t.amt,0);
+    const pct=b.cap?Math.min(100,Math.round(spent/b.cap*100)):0;
+    return `<div style="padding:7px 2px;border-bottom:1px dashed var(--line)"><div class="sec-h"><span style="font-weight:600">${esc(b.cat)}</span><span class="hint num" style="margin:0">${faNum(spent)} از ${faNum(b.cap)} · ${fa(pct)}٪</span><button class="del" data-act="finBudgetDel" data-i="${i}">✕</button></div><div class="pbar" style="height:6px;margin-top:5px"><i style="width:${pct}%;background:${pct>=100?'#d9534f':pct>=75?'#e8a13c':'#3ba770'}"></i></div></div>`;
+  }).join(''):'<div class="empty"><div style="font-size:22px;margin-bottom:6px">◎</div>هنوز بودجه‌ای تعریف نشده<br><span class="hint">برای هر دسته یه سقف خرج ماهانه بذار تا کنترل دستت باشه</span></div>';
+  const tf=UI.finTxFilter||'همه';
+  const tq=(UI.finTxSearch||'').trim();
+  $('#finTxFilters').innerHTML=[['همه','همه'],['in','درآمد'],['out','خرج']].map(([v,l])=>`<button class="fpill ${tf===v?'on':''}" data-act="finTxFilter" data-f="${esc(v)}">${esc(l)}</button>`).join('');
+  let list=mtx.slice().sort((a,b)=>a.date<b.date?1:-1);
+  if(tf!=='همه')list=list.filter(t=>t.ty===tf);
+  if(tq)list=list.filter(t=>(t.t+' '+t.cat+' '+(t.desc||'')).includes(tq));
+  const byDay={};
+  list.forEach(t=>{(byDay[t.date]=byDay[t.date]||[]).push(t);});
+  $('#finTxList').innerHTML=Object.keys(byDay).length?Object.keys(byDay).map(d=>{
+    const net=byDay[d].reduce((a,t)=>a+(t.ty==='in'?t.amt:-t.amt),0);
+    const label=d===TODAY?'امروز':d===addDays(TODAY,-1)?'دیروز':jwd(d)+' '+jd(d);
+    return `<div><div class="sec-h"><span style="font-weight:700;font-size:13px">${label}</span><span class="hint num" style="margin:0;color:${net>=0?'#2e9e62':'#d9534f'}">${net>=0?'+':''}${faNum(net)}</span></div>
+    <div class="stack" style="gap:8px;margin-top:8px">${byDay[d].map(t=>`<div class="txrow">
+      <span class="txico" style="background:${t.ty==='in'?'#2e9e62':'#d9534f'}">${t.ty==='in'?'↗':'↙'}</span>
+      <div style="flex:1;min-width:0"><div style="font-weight:600">${esc(t.cat)}<span class="hint" style="font-weight:400"> · ${esc(t.t)}</span></div><div class="sub2 num">${jd(t.date)} · ${esc(finAccName(t.account))}</div></div>
+      <b class="num ${t.ty==='in'?'fin-inc':'fin-out'}">${t.ty==='in'?'+':'−'}${faNum(t.amt)}</b>
+      <span class="chips" style="margin:0"><button class="iconbtn" data-act="finTxEdit" data-id="${esc(t.id)}" title="ویرایش"><span class="ic">${IC.edit}</span></button><button class="iconbtn" data-act="finDelTx" data-id="${esc(t.id)}" title="حذف"><span class="ic">${IC.trash}</span></button></span>
+    </div>`).join('')}</div></div>`;
+  }).join(''):'<div class="empty">تراکنشی در این ماه نیست</div>';
+  const debts=F.debts||[];
+  const remOf=d=>Math.max(0,d.amt-(d.paid||0));
+  const claimTot=debts.filter(d=>d.type==='طلب').reduce((a,d)=>a+remOf(d),0);
+  const debtTot=debts.filter(d=>d.type==='بدهی').reduce((a,d)=>a+remOf(d),0);
+  $('#debtTiles').innerHTML=`
+    <div class="stat"><div class="big num fin-inc">${faNum(claimTot)}</div><div class="lbl">طلب من (دارم)</div></div>
+    <div class="stat"><div class="big num fin-amber">${faNum(debtTot)}</div><div class="lbl">بدهی من (باید بدم)</div></div>
+    <div class="stat"><div class="big num ${claimTot-debtTot>=0?'fin-inc':'fin-out'}">${faNum(claimTot-debtTot)}</div><div class="lbl">خالص</div></div>`;
+  const df=UI.debtFilter||'باز';
+  $('#debtFilterPills').innerHTML=['باز','تسویه شده','همه'].map(x=>`<button class="fpill ${df===x?'on':''}" data-act="debtFilter" data-f="${esc(x)}">${x}</button>`).join('');
+  const dlist=debts.filter(d=>df==='همه'?true:df==='باز'?remOf(d)>0:remOf(d)===0);
+  $('#debtList').innerHTML=dlist.length?dlist.map(d=>{
+    const rem=remOf(d);
+    const pct=d.amt?Math.round((d.paid||0)/d.amt*100):0;
+    const settled=rem===0;
+    let due='';
+    if(d.deadline){
+      const dd=Math.round((parseISO(d.deadline)-parseISO(TODAY))/864e5);
+      due=dd<0?' · مهلت گذشته':dd===0?' · مهلت: امروز':' · '+fa(dd)+' روز تا مهلت';
+    }
+    return `<div class="debtcard" style="${settled?'opacity:.65':''}">
+      <div style="display:flex;gap:10px;align-items:flex-start">
+        <div class="chk ${settled?'on':''}" data-act="finDebtSettle" data-id="${esc(d.id)}" title="تسویه سریع">✔</div>
+        <div style="flex:1;min-width:0">
+          <div class="sec-h"><span style="font-weight:700">${esc(d.who)}</span><span class="chip ${d.type==='بدهی'?'soon':'ok'}">${d.type==='بدهی'?'بدهی':'طلب'}</span><span class="chips" style="margin:0"><button class="iconbtn" data-act="finDebtEdit" data-id="${esc(d.id)}" title="ویرایش"><span class="ic">${IC.edit}</span></button><button class="iconbtn" data-act="finDebtDel" data-id="${esc(d.id)}" title="حذف"><span class="ic">${IC.trash}</span></button></span></div>
+          ${d.t?`<div style="font-size:13px;margin-top:2px">${esc(d.t)}</div>`:''}
+          <div class="hint num" style="margin-top:2px">${jd(d.date||TODAY)}${due} · ${esc(finAccName(d.account))}</div>
+          <div class="pbar" style="height:6px;margin-top:8px"><i style="width:${pct}%;background:${d.type==='بدهی'?'#e8a13c':'#2e9e62'}"></i></div>
+          <div class="hint num" style="margin-top:4px">پرداخت‌شده ${faNum(d.paid||0)} از ${faNum(d.amt)} · ${fa(pct)}٪</div>
+        </div>
+        <div style="text-align:left;flex:none"><b class="num" style="font-size:15px">${faNum(rem)}</b><div class="hint" style="font-size:10.5px">تومان مانده</div>
+        ${!settled?`<button class="btn ghost sm" data-act="finDebtPay" data-id="${esc(d.id)}" style="margin-top:6px">ثبت پرداخت</button>`:'<span class="chip ok" style="margin-top:6px">تسویه شد ✓</span>'}
+        </div>
+      </div></div>`;
+  }).join(''):'<div class="empty">قرضی در این فیلتر نیست</div>';
+}
+document.addEventListener('change',e=>{
+  if(e.target.id==='finMonthSel'||e.target.id==='finYearSel'){
+    const cur=jparts(parseISO(TODAY));
+    const y=+($('#finYearSel').value||cur.y),m=+($('#finMonthSel').value||cur.m);
+    UI.finOff=(y-cur.y)*12+(m-cur.m);
+    renderFinance();
+  }
+});
+document.addEventListener('input',e=>{
+  if(['fmAmt','trAmt','acBal','dbAmt','bgCap'].includes(e.target.id)){
+    const v=parseAmt(e.target.value);
+    e.target.value=v?Number(v).toLocaleString('fa-IR'):'';
+  }
+});
+/* مودال تراکنش */
+let TXEDIT={id:null,ty:'out',cat:''};
+function renderFmCats(){
+  const cats=finCats(TXEDIT.ty);
+  const extra=S.finance.extraCats||[];
+  $('#fmCats').innerHTML=cats.map(c=>`<span class="fpill ${TXEDIT.cat===c?'on':''}" data-act="finCatPick" data-c="${esc(c)}" style="cursor:pointer">${c}${extra.includes(c)?` <button type="button" class="del" data-act="finCatDel" data-c="${esc(c)}" style="padding:0 1px">✕</button>`:''}</span>`).join('')+`<button type="button" class="fpill" data-act="finCatAdd">＋</button>`;
+}
+function openTxModal(ty,id){
+  TXEDIT={id:id||null,ty:ty||'out',cat:''};
+  const t=id?S.finance.tx.find(x=>x.id===id):null;
+  if(t){TXEDIT.ty=t.ty;TXEDIT.cat=t.cat;}
+  $('#fmHead').textContent=t?(t.ty==='in'?'ویرایش درآمد':'ویرایش خرج'):(TXEDIT.ty==='in'?'ثبت درآمد':'ثبت خرج');
+  $('#fmAmt').value=t?faNum(t.amt):'';
+  $('#fmTitle').value=t?t.t:'';
+  const accs=finAccounts();
+  $('#fmAccount').innerHTML=accs.map(a=>`<option value="${esc(a.id)}" ${t&&t.account===a.id?'selected':''}>${esc(a.name)}</option>`).join('');
+  if(!t)$('#fmAccount').value=finPrimaryId();
+  $('#fmDesc').value=t?(t.desc||''):'';
+  $('#fmDate').value=t?(t.date||TODAY):TODAY;
+  $('#fmRepeat').checked=false;
+  $('#fmRepeat').closest('label').style.display=t?'none':'flex';
+  renderFmCats();
+  $('#txModal').classList.add('open');
+}
+$('#txModalForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const amt=parseAmt($('#fmAmt').value);
+  if(!amt){toast('مبلغ رو بنویس');return;}
+  const cat=TXEDIT.cat||finCats(TXEDIT.ty)[0];
+  const title=$('#fmTitle').value.trim()||cat;
+  const data={t:title,cat,ty:TXEDIT.ty,amt,date:$('#fmDate').value||TODAY,account:$('#fmAccount').value||finPrimaryId(),desc:$('#fmDesc').value.trim()};
+  const F=S.finance;
+  if(TXEDIT.id){
+    const old=F.tx.find(x=>x.id===TXEDIT.id);
+    if(old){finApplyTx(old,-1);Object.assign(old,data);finApplyTx(old,1);}
+    toast('تراکنش به‌روزرسانی شد');
+  }else{
+    const tx={id:'tx'+Date.now(),...data};
+    if($('#fmRepeat').checked){
+      const tpl={id:'rep'+Date.now(),ty:tx.ty,cat:tx.cat,t:tx.t,amt:tx.amt,account:tx.account,desc:tx.desc,date:tx.date,day:jparts(parseISO(tx.date)).d};
+      F.repTpl=F.repTpl||[];
+      F.repTpl.push(tpl);
+      const j=jparts(parseISO(tx.date));
+      tx.repKey=tpl.id+'|'+j.y+'-'+j.m;
+    }
+    F.tx.push(tx);
+    finApplyTx(tx,1);
+    toast('ثبت شد');
+  }
+  closeModalById('txModal');
+  save();
+});
+/* مودال انتقال */
+function openTransferModal(){
+  const accs=finAccounts();
+  const opts=sel=>accs.map(a=>`<option value="${esc(a.id)}" ${a.id===sel?'selected':''}>${esc(a.name)}</option>`).join('');
+  $('#trFrom').innerHTML=opts(finPrimaryId());
+  const other=accs.find(a=>a.id!==finPrimaryId())||accs[0];
+  $('#trTo').innerHTML=opts(other?other.id:finPrimaryId());
+  $('#trAmt').value='';
+  $('#trDesc').value='';
+  $('#trDate').value=TODAY;
+  $('#transferModal').classList.add('open');
+}
+$('#transferModalForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const amt=parseAmt($('#trAmt').value);
+  if(!amt){toast('مبلغ رو بنویس');return;}
+  const fromId=$('#trFrom').value,toId=$('#trTo').value;
+  if(fromId===toId){toast('حساب مبدأ و مقصد نباید یکی باشه');return;}
+  const from=finAccById(fromId),to=finAccById(toId);
+  if(!from||!to)return;
+  const date=$('#trDate').value||TODAY;
+  const desc=$('#trDesc').value.trim();
+  from.bal=(from.bal||0)-amt;
+  to.bal=(to.bal||0)+amt;
+  S.finance.tx.push({id:'tx'+Date.now()+'a',t:'انتقال به '+to.name,cat:'انتقال',ty:'out',amt,date,account:fromId,desc});
+  S.finance.tx.push({id:'tx'+Date.now()+'b',t:'انتقال از '+from.name,cat:'انتقال',ty:'in',amt,date,account:toId,desc});
+  closeModalById('transferModal');
+  toast('انتقال ثبت شد');
+  save();
+});
+/* مودال حساب */
+const FIN_ACC_ICONS=['🏦','💳','💰','🐷','👛','📈','💵','🏧','🧾','🎁','✈️','🚗','🏠','🍔','🎓','💊'];
+let ACCEDIT={id:null,icon:'💳'};
+function renderAcIcons(){
+  $('#acIcons').innerHTML=FIN_ACC_ICONS.map(ic2=>`<button type="button" class="${ACCEDIT.icon===ic2?'sel':''}" data-act="acIconPick" data-ic="${ic2}">${ic2}</button>`).join('');
+}
+function openAccountModal(id){
+  ACCEDIT.id=id||null;
+  const a=id?finAccById(id):null;
+  $('#acHead').textContent=a?'ویرایش حساب':'حساب جدید';
+  $('#acName').value=a?a.name:'';
+  $('#acBal').value=a?faNum(a.bal||0):'';
+  ACCEDIT.icon=a?(a.icon||'💳'):'💳';
+  renderAcIcons();
+  $('#accountModal').classList.add('open');
+  setTimeout(()=>$('#acName').focus(),60);
+}
+$('#accountModalForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('#acName').value.trim();
+  if(!name){toast('نام حساب رو بنویس');return;}
+  const bal=parseAmt($('#acBal').value);
+  if(ACCEDIT.id){
+    const a=finAccById(ACCEDIT.id);
+    if(a){a.name=name;a.bal=bal;a.icon=ACCEDIT.icon;}
+    toast('حساب به‌روزرسانی شد');
+  }else{
+    finAccounts().push({id:'acc'+Date.now(),name,bal,icon:ACCEDIT.icon});
+    toast('حساب جدید اضافه شد');
+  }
+  closeModalById('accountModal');
+  save();
+});
+/* مودال قرض */
+let DEBTEDIT={id:null,ty:'طلب'};
+function openDebtModal(ty,id){
+  DEBTEDIT={id:id||null,ty:ty||'طلب'};
+  const d=id?S.finance.debts.find(x=>x.id===id):null;
+  if(d)DEBTEDIT.ty=d.type;
+  $('#dbHead').textContent=d?'ویرایش قرض':(DEBTEDIT.ty==='طلب'?'قرض دادم (طلب)':'قرض گرفتم (بدهی)');
+  $('#dbWho').value=d?d.who:'';
+  $('#dbAmt').value=d?faNum(d.amt):'';
+  const accs=finAccounts();
+  $('#dbAccount').innerHTML=accs.map(a=>`<option value="${esc(a.id)}" ${d&&d.account===a.id?'selected':''}>${esc(a.name)}</option>`).join('');
+  if(!d)$('#dbAccount').value=finPrimaryId();
+  $('#dbDesc').value=d?(d.t||''):'';
+  $('#dbDate').value=d?(d.date||TODAY):TODAY;
+  $('#dbDeadline').value=d?(d.deadline||''):'';
+  $('#debtModal').classList.add('open');
+}
+$('#debtModalForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const who=$('#dbWho').value.trim();
+  const amt=parseAmt($('#dbAmt').value);
+  if(!who){toast('طرف حساب رو بنویس');return;}
+  if(!amt){toast('مبلغ رو بنویس');return;}
+  const data={who,amt,account:$('#dbAccount').value||finPrimaryId(),t:$('#dbDesc').value.trim(),date:$('#dbDate').value||TODAY,deadline:$('#dbDeadline').value||null,type:DEBTEDIT.ty};
+  if(DEBTEDIT.id){
+    const d=S.finance.debts.find(x=>x.id===DEBTEDIT.id);
+    if(d)Object.assign(d,data);
+    toast('قرض به‌روزرسانی شد');
+  }else{
+    S.finance.debts.unshift({id:'db'+Date.now(),paid:0,...data});
+    toast('قرض ثبت شد');
+  }
+  closeModalById('debtModal');
+  save();
+});
+function finDebtAdjust(d,delta){
+  const a=finAccounts().find(x=>x.id===d.account||x.name===d.account)||finAccounts()[0];
+  if(!a)return;
+  a.bal=(a.bal||0)+(d.type==='بدهی'?-delta:delta);
+}
+/* مودال بودجه */
+function openBudgetModal(){
+  $('#bgCat').innerHTML=finCats('out').map(c=>`<option>${c}</option>`).join('');
+  $('#bgCap').value='';
+  $('#budgetModal').classList.add('open');
+}
+$('#budgetModalForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const cap=parseAmt($('#bgCap').value);
+  if(!cap){toast('سقف بودجه رو بنویس');return;}
+  const cat=$('#bgCat').value;
+  const F=S.finance;
+  if(!F.budgets)F.budgets=[];
+  const ex=F.budgets.find(b=>b.cat===cat);
+  if(ex)ex.cap=cap;else F.budgets.push({cat,cap});
+  closeModalById('budgetModal');
+  toast('بودجه تنظیم شد');
+  save();
+});
+
+/* ── آمار پیشرفته ── */

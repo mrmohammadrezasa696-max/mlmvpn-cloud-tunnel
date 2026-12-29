@@ -1,0 +1,725 @@
+/* E8: central delegated handlers (verbatim move) */
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');
+  if(el){
+    const act=el.dataset.act;
+    if(act==='tab'){CUR=el.dataset.id;renderAll();window.scrollTo({top:0,behavior:'smooth'});return;}
+    if(act==='gotoToday'){CUR='today';SEL=TODAY;renderAll();window.scrollTo({top:0,behavior:'smooth'});return;}
+    if(act==='gotoGoals'){CUR='goals';renderAll();window.scrollTo({top:0,behavior:'smooth'});return;}
+    if(act==='gotoHabits'){CUR='habits';renderAll();window.scrollTo({top:0,behavior:'smooth'});return;}
+    if(act==='gotoTab'){CUR=el.dataset.id;const hb=$('#heroResults');if(hb){hb.classList.remove('show');}renderAll();window.scrollTo({top:0,behavior:'smooth'});return;}
+    if(act==='headThemes'){openThemesModal();return;}
+    if(act==='headGuide'){startTour();return;}
+    if(act==='heroSearchBtn'){doHeroSearch($('#heroSearch').value);return;}
+    if(act==='openCat'){openCatModal(el.dataset.id);return;}
+    if(act==='catPrev'){UI.catOff=(UI.catOff||0)-1;renderCatModal();return;}
+    if(act==='catNext'){UI.catOff=(UI.catOff||0)+1;renderCatModal();return;}
+    if(act==='closeModal'){if(el.dataset.m==='themesModal'&&UI.themeFrom){S.theme=UI.themeFrom;UI.themeFrom=null;applyTheme();}closeModalById(el.dataset.m);return;}
+    if(act==='openTaskNew'){openTaskModal(null);return;}
+    if(act==='editTask'){openTaskModal(el.dataset.id);return;}
+    if(act==='tmAlertToggle'){const w=$('#tmTimeWrap');w.style.display=w.style.display==='none'?'inline':'none';return;}
+    if(act==='taskExpand'){if(UI.expanded.has(el.dataset.id))UI.expanded.delete(el.dataset.id);else UI.expanded.add(el.dataset.id);renderToday();return;}
+    if(act==='todayMode'){S.todayMode=S.todayMode==='full'?'compact':'full';save();return;}
+    if(act==='dayPrev'){SEL=addDays(SEL,-1);renderAll();return;}
+    if(act==='dayNext'){SEL=addDays(SEL,1);renderAll();return;}
+    if(act==='dayPick'){const di=$('#dayDateInput');if(di){if(di.showPicker)di.showPicker();else di.click();}return;}
+    if(act==='quickAdd'){
+      const inp=$('#quickTaskInput');const v=inp.value.trim();if(!v)return;
+      const subs0=subList('study');
+      S.tasks.push({id:'t'+Date.now(),t:v,cat:'study',sub:subs0.includes('کلاس‌ها')?'کلاس‌ها':(subs0[0]||''),min:60,xp:12,pri:'متوسط',rep:'موقت',date:SEL,done:false});
+      inp.value='';toast('کار سریع اضافه شد');save();return;
+    }
+    if(act==='taskNow'){
+      const t=S.tasks.find(x=>x.id===el.dataset.id);
+      if(t){if(!t.start)t.start=nowTimeStr();t.end=nowTimeStr();save();}
+      return;
+    }
+    if(act==='spendPlus'){adjustSpent(el.dataset.id,15);return;}
+    if(act==='spendMinus'){adjustSpent(el.dataset.id,-15);return;}
+    if(act==='remToday'){const r=S.reminders.find(x=>x.id===el.dataset.id);if(r){r.date=SEL;save();toast('به امروز منتقل شد');}return;}
+    if(act==='remTomorrow'){const r=S.reminders.find(x=>x.id===el.dataset.id);if(r){r.date=addDays(SEL,1);save();toast('به فردا منتقل شد');}return;}
+    if(act==='openAlert'){const am=$('#amDate');if(am)am.value=SEL;$('#alertModal').classList.add('open');return;}
+    if(act==='toggleTagsPanel'){UI.showTags=!UI.showTags;renderToday();return;}
+    if(act==='toggleCatsPanel'){UI.showCats=!UI.showCats;renderToday();return;}
+    if(act==='presetTag'){
+      if(!S.notes[SEL])S.notes[SEL]={r:0,sl:'',tx:'',tags:[],cats:[]};
+      if(!S.notes[SEL].tags)S.notes[SEL].tags=[];
+      const tg=el.dataset.t;
+      if(!S.notes[SEL].tags.includes(tg))S.notes[SEL].tags.push(tg);
+      save();return;
+    }
+    if(act==='addTag'){
+      const inp=$('#tagInput');let v=inp.value.trim();if(!v)return;
+      if(!v.startsWith('#'))v='#'+v;
+      if(!S.notes[SEL])S.notes[SEL]={r:0,sl:'',tx:'',tags:[],cats:[]};
+      if(!S.notes[SEL].tags)S.notes[SEL].tags=[];
+      if(!S.notes[SEL].tags.includes(v))S.notes[SEL].tags.push(v);
+      inp.value='';save();return;
+    }
+    if(act==='removeTag'){
+      const n=S.notes[SEL];if(n&&n.tags){n.tags=n.tags.filter(x=>x!==el.dataset.t);save();}
+      return;
+    }
+    if(act==='noteCat'){
+      if(!S.notes[SEL])S.notes[SEL]={r:0,sl:'',tx:'',tags:[],cats:[]};
+      if(!S.notes[SEL].cats)S.notes[SEL].cats=[];
+      const cn=el.dataset.c;
+      if(S.notes[SEL].cats.includes(cn))S.notes[SEL].cats=S.notes[SEL].cats.filter(x=>x!==cn);
+      else S.notes[SEL].cats.push(cn);
+      save();return;
+    }
+    if(act==='removeNoteCat'){
+      const n=S.notes[SEL];if(n&&n.cats){n.cats=n.cats.filter(x=>x!==el.dataset.c);save();}
+      return;
+    }
+    if(act==='diaryOpen'){openDiary();return;}
+    if(act==='diaryFilter'){UI.diaryFilter=el.dataset.f;renderDiary();return;}
+    if(act==='diaryCat'){UI.diaryCat=el.dataset.c;renderDiary();return;}
+    if(act==='diaryEntry'){const c=el.closest('.jentry');if(c)c.classList.toggle('open');return;}
+    if(act==='closeDay'){openCloseDay();return;}
+    if(act==='cdToggle'){const it=(UI.cdItems||[]).find(x=>x.id===el.dataset.id&&x.kind===el.dataset.kind);if(it){it.checked=!it.checked;renderCloseDay();}return;}
+    if(act==='cdDoneItem'){const kind=el.dataset.kind,id=el.dataset.id;if(kind==='rem'){const r=(S.reminders||[]).find(x=>x.id===id);if(r)r.done=true;}else{const t=S.tasks.find(x=>x.id===id);if(t&&!taskDoneOn(t,SEL))toggleTask(t,SEL);}UI.cdItems=(UI.cdItems||[]).filter(x=>!(x.id===id&&x.kind===kind));save();renderCloseDay();return;}
+    if(act==='cdTransfer'){cdMove(addDays(SEL,1));cdFinish();return;}
+    if(act==='cdPick'){cdShowPick();return;}
+    if(act==='cdConfirmPick'){const iso=jalaliToISO(+$('#cdYear').value,+$('#cdMonth').value,+$('#cdDay').value);if(!iso){toast('تاریخ رو درست انتخاب کن');return;}cdMove(iso);cdFinish();return;}
+    if(act==='cdJust'){cdFinish();return;}
+    if(act==='restDay'){
+      if(!S.restDays)S.restDays={};
+      S.restDays[SEL]=!S.restDays[SEL];
+      if(!S.restDays[SEL])delete S.restDays[SEL];
+      toast(S.restDays[SEL]?'امروز روز آزاده':'روز آزاد برداشته شد');
+      save();return;
+    }
+    if(act==='resetDay'){
+      if(!confirm('چک‌این امروز (خواب، ستاره، یادداشت، عادت‌ها) ریست بشه؟'))return;
+      delete S.notes[SEL];
+      effHabits().forEach(h=>{delete S.habitsLog[SEL+'|'+h.id];});
+      if(S.restDays)delete S.restDays[SEL];
+      toast('روز ریست شد');
+      save();return;
+    }
+    if(act==='heatMode'){UI.heatMode=el.dataset.m;renderDash();return;}
+    if(act==='task'||act==='taskDay'){
+      const t=S.tasks.find(x=>x.id===el.dataset.id);
+      if(t)toggleTask(t,el.dataset.d||TODAY);
+      return;
+    }
+    if(act==='delTask'){if(confirm('این کار حذف بشه؟')){S.tasks=S.tasks.filter(x=>x.id!==el.dataset.id);save();}return;}
+    if(act==='rem'){const r=S.reminders.find(x=>x.id===el.dataset.id);if(r){r.done=true;award(TODAY,'rem:'+r.id,5);toast('+۵ XP');save();}return;}
+    if(act==='delRem'){S.reminders=S.reminders.filter(x=>x.id!==el.dataset.id);save();return;}
+    if(act==='delAlert'){S.alerts=(S.alerts||[]).filter(x=>x.id!==el.dataset.id);save();return;}
+    if(act==='habitToday'||act==='habitCell'){
+      const d=el.dataset.d||TODAY,id=el.dataset.id;
+      const k=d+'|'+id;
+      const cur=habitDone(d,id);
+      S.habitsLog[k]=!cur;
+      if(cur)delete S.habitsLog[k];
+      if(!cur&&d===TODAY)toast('+۱۰ XP');
+      save();return;
+    }
+    if(act==='goalCount'){
+      const g=S.goals.find(x=>x.id===el.dataset.id);
+      if(g){g.count=Math.max(0,Math.min(g.target||1,(g.count||0)+(+el.dataset.delta)));if(g.count>=(g.target||1))toast('هدف ماهانه کامل شد');save();}
+      return;
+    }
+    if(act==='subgoal'){
+      if(e.target.closest('.del'))return;
+      const g=S.goals.find(x=>x.id===el.dataset.gid);
+      if(g&&g.subs[g.subs.length-1]!==undefined){
+        const s=g.subs[+el.dataset.i];
+        s.done=!s.done;s.date=s.done?TODAY:null;
+        save();
+      }
+      return;
+    }
+    if(act==='delGoal'){if(confirm('این هدف حذف بشه؟')){S.goals=S.goals.filter(x=>x.id!==el.dataset.id);save();}return;}
+    if(act==='roadItem'){
+      if(e.target.closest('.del'))return;
+      const it=S.roadmap[+el.dataset.p].items[+el.dataset.i];
+      it.done=!it.done;save();return;
+    }
+    if(act==='delRoadItem'){e.stopPropagation();S.roadmap[+el.dataset.p].items.splice(+el.dataset.i,1);save();return;}
+    if(act==='delPhase'){if(confirm('این فاز حذف بشه؟')){S.roadmap.splice(+el.dataset.i,1);save();}return;}
+    if(act==='calMore'){
+      const d=el.dataset.d;
+      if(UI.calOpen.has(d))UI.calOpen.delete(d);else UI.calOpen.add(d);
+      renderMonth();return;
+    }
+    if(act==='weekBar'){UI.weekDayDetail=UI.weekDayDetail===el.dataset.d?null:el.dataset.d;renderStats();return;}
+    if(act==='catDay'){
+      const c=catOf(el.dataset.c);
+      const m=histEntry(el.dataset.d).min[el.dataset.c]||0;
+      toast(jd(el.dataset.d)+' · '+c.n+': '+fmtHM(m));
+      return;
+    }
+    if(act==='delJournal'){S.journal=S.journal.filter(x=>x.id!==el.dataset.id);save();return;}
+    if(act==='delTx'){
+      const t=S.finance.tx.find(x=>x.id===el.dataset.id);
+      if(t){S.finance.accounts.main-=t.ty==='in'?t.amt:-t.amt;S.finance.tx=S.finance.tx.filter(x=>x.id!==t.id);save();}
+      return;
+    }
+    if(act==='payDebt'){
+      const d=S.finance.debts.find(x=>x.id===el.dataset.id);
+      if(!d)return;
+      const rem=d.amt-d.paid;
+      const v=prompt('مبلغ پرداختی (تومان) — مانده: '+faNum(rem),String(rem));
+      if(v===null)return;
+      const amt=Math.min(rem,Math.max(0,parseInt(v.replace(/[^\d]/g,''))||0));
+      if(amt<=0){toast('مبلغ معتبری نیست');return;}
+      d.paid+=amt;
+      toast('پرداخت ثبت شد');
+      save();return;
+    }
+    if(act==='delLib'){S.library=S.library.filter(x=>x.id!==el.dataset.id);save();return;}
+    if(act==='ttCell'){
+      if(!S.timetable)S.timetable={};
+      const k=el.dataset.d+':'+el.dataset.s;
+      const cur=S.timetable[k]||'';
+      const idx=TT_SUBJECTS.indexOf(cur);
+      const nxt=TT_SUBJECTS[idx+1]||'';
+      if(nxt)S.timetable[k]=nxt;else delete S.timetable[k];
+      save();return;
+    }
+    if(act==='ttTime'){
+      if(!S.ttTimes)S.ttTimes={};
+      const i=+el.dataset.i;
+      const v=prompt('بازه‌ی ساعت (مثلاً ۸ تا ۱۰):',S.ttTimes[i]||TT_SLOTS[i]);
+      if(v!==null&&v.trim()){S.ttTimes[i]=v.trim();save();}
+      return;
+    }
+    if(act==='theme'){S.theme=el.dataset.id;save();applyTheme();renderSettings();return;}
+    if(act==='themePrev'){applyThemeFor(el.dataset.id);renderThemesGrid(el.dataset.id);return;}
+    if(act==='delSub'){
+      const c=el.dataset.c,s=el.dataset.s;
+      if(!confirm('زیرشاخه‌ی «'+s+'» حذف بشه؟'))return;
+      if(!S.deletedSubs)S.deletedSubs={};
+      if(!S.deletedSubs[c])S.deletedSubs[c]=[];
+      if(!S.deletedSubs[c].includes(s))S.deletedSubs[c].push(s);
+      S.subsExtra[c]=(S.subsExtra[c]||[]).filter(x=>x!==s);
+      save();return;
+    }
+    if(act==='taskDay'){
+      const t=S.tasks.find(x=>x.id===el.dataset.id);
+      if(t)toggleTask(t,el.dataset.d||SEL);
+      return;
+    }
+    if(act==='weekPrev'){UI.weekOff=(UI.weekOff||0)-1;renderWeek();return;}
+    if(act==='weekNext'){UI.weekOff=(UI.weekOff||0)+1;renderWeek();return;}
+    if(act==='weekThis'){UI.weekOff=0;renderWeek();return;}
+    if(act==='weekViewTable'){UI.weekView='table';renderWeek();return;}
+    if(act==='weekViewList'){UI.weekView='list';renderWeek();return;}
+    if(act==='weekDayToggle'){
+      const d=el.dataset.d;
+      if(!UI.weekListOpen)UI.weekListOpen=[];
+      if(UI.weekListOpen.includes(d))UI.weekListOpen=UI.weekListOpen.filter(x=>x!==d);
+      else UI.weekListOpen.push(d);
+      renderWeek();return;
+    }
+    if(act==='weekGoDay'){SEL=el.dataset.d;CUR='today';renderAll();window.scrollTo({top:0,behavior:'smooth'});return;}
+    if(act==='wkEdit'){
+      const t=S.tasks.find(x=>x.id===el.dataset.id);
+      if(!t)return;
+      if(t.rep==='هفتگی')openWeeklyModal(t.id);else openTaskModal(t.id);
+      return;
+    }
+    if(act==='openWeeklyNew'){openWeeklyModal(null);return;}
+    if(act==='transferWeek'){
+      const ws=addDays(weekStart(TODAY),(UI.weekOff||0)*7);
+      const undone=S.tasks.filter(t=>weekMatches(t,ws)&&!weeklyDone(t,ws));
+      if(!undone.length){toast('کار ناتموم هفتگی‌ای برای انتقال نیست');return;}
+      openConfirm('این '+fa(undone.length)+' کار ناتموم رو می‌خوای به هفته‌ی بعد منتقل کنی؟',()=>{
+        const nxt=addDays(ws,7);
+        undone.forEach(t=>{t.week=nxt;});
+        toast(fa(undone.length)+' کار به هفته‌ی بعد منتقل شد');
+        save();
+      });
+      return;
+    }
+    if(act==='confirmYes'){closeModalById('confirmModal');if(CONFIRM_FN){const f=CONFIRM_FN;CONFIRM_FN=null;f();}return;}
+    if(act==='goalWeekToggle'){
+      if(!S.goalWeeks)S.goalWeeks={};
+      const ws=addDays(weekStart(TODAY),(UI.weekOff||0)*7);
+      if(!S.goalWeeks[el.dataset.id])S.goalWeeks[el.dataset.id]={};
+      S.goalWeeks[el.dataset.id][ws]=!S.goalWeeks[el.dataset.id][ws];
+      if(!S.goalWeeks[el.dataset.id][ws])delete S.goalWeeks[el.dataset.id][ws];
+      save();return;
+    }
+    if(act==='journalPrompt'){
+      const ta=el.dataset.target==='month'?$('#monthJournalText'):$('#weekJournalText');
+      if(!ta)return;
+      const p=el.dataset.prompt;
+      ta.value+=(ta.value&&!ta.value.endsWith('\n')?'\n':'')+p+' ';
+      ta.focus();
+      if(el.dataset.target==='month'){S.monthJournal[jalaliMonthRange(TODAY).first]=ta.value;}
+      else{S.weekJournal[weekStart(TODAY)]=ta.value;}
+      localStorage.setItem(KEY,JSON.stringify(S));
+      return;
+    }
+    if(act==='calDayGo'){SEL=el.dataset.d;CUR='today';renderAll();window.scrollTo({top:0,behavior:'smooth'});return;}
+    if(act==='monthPrev'){UI.monthOff=(UI.monthOff||0)-1;renderMonth();return;}
+    if(act==='monthNext'){UI.monthOff=(UI.monthOff||0)+1;renderMonth();return;}
+    if(act==='monthTypeToggle'){
+      if(!UI.monthTypes)UI.monthTypes={routine:true,task:true,goal:true};
+      const k=el.dataset.t;
+      UI.monthTypes[k]=!UI.monthTypes[k];
+      renderMonth();return;
+    }
+    if(act==='monthTypeAll'){UI.monthTypes={routine:true,task:true,goal:true};renderMonth();return;}
+    if(act==='monthDoneFilter'){UI.monthDone=el.dataset.f;renderMonth();return;}
+    if(act==='goalTypeFilter'){UI.goalType=el.dataset.f;renderGoals();return;}
+    if(act==='goalSort'){
+      const by=el.dataset.by;
+      if(UI.goalSort===by)UI.goalSortDir=(UI.goalSortDir||1)*-1;
+      else{UI.goalSort=by;UI.goalSortDir=1;}
+      renderGoals();return;
+    }
+    if(act==='goalCollapse'){
+      const id=el.dataset.id;
+      if(UI.openGoals.includes(id))UI.openGoals=UI.openGoals.filter(x=>x!==id);
+      else UI.openGoals.push(id);
+      renderGoals();return;
+    }
+    if(act==='goalCheckAll'){
+      const g=S.goals.find(x=>x.id===el.dataset.id);
+      if(!g)return;
+      const all=isComplete(g);
+      if(g.type==='ماهانه'){g.count=all?0:(g.target||1);}
+      else{
+        const setAll=(s)=>{s.done=!all;s.date=!all?TODAY:null;if(s.subs)s.subs.forEach(setAll);};
+        (g.subs||[]).forEach(setAll);
+      }
+      save();return;
+    }
+    if(act==='goalArchive'){
+      const g=S.goals.find(x=>x.id===el.dataset.id);
+      if(g){g.archived=!g.archived;toast(g.archived?'به آرشیو رفت':'از آرشیو برگشت');save();}
+      return;
+    }
+    if(act==='goalEdit'){openGoalModal(el.dataset.id);return;}
+    if(act==='goalNew'){openGoalModal(null);return;}
+    if(act==='subExpand'){
+      const key=el.dataset.gid+':'+el.dataset.i;
+      if(UI.openSubs.includes(key))UI.openSubs=UI.openSubs.filter(x=>x!==key);
+      else UI.openSubs.push(key);
+      renderGoals();return;
+    }
+    if(act==='subStep'){
+      const g=S.goals.find(x=>x.id===el.dataset.gid);
+      if(!g)return;
+      const p=g.subs[+el.dataset.i];
+      const st=p&&p.subs?p.subs[+el.dataset.si]:null;
+      if(st){st.done=!st.done;st.date=st.done?TODAY:null;p.done=p.subs.every(x=>x.done);p.date=p.done?TODAY:null;save();}
+      return;
+    }
+    if(act==='delGSub'){
+      const g=S.goals.find(x=>x.id===el.dataset.gid);
+      if(g&&confirm('این مرحله حذف بشه؟')){g.subs.splice(+el.dataset.i,1);save();}
+      return;
+    }
+    if(act==='delGStep'){
+      const g=S.goals.find(x=>x.id===el.dataset.gid);
+      if(g&&confirm('این مرحله حذف بشه؟')){
+        const p=g.subs[+el.dataset.i];
+        if(p&&p.subs){p.subs.splice(+el.dataset.si,1);p.done=p.subs.length?p.subs.every(x=>x.done):p.done;save();}
+      }
+      return;
+    }
+    if(act==='quickSub'){
+      const inp=document.querySelector('[data-quickgoal="'+el.dataset.gid+'"]');
+      const v=inp&&inp.value.trim();if(!v)return;
+      const g=S.goals.find(x=>x.id===el.dataset.gid);
+      if(g){if(!g.subs)g.subs=[];g.subs.push({t:v,done:false});if(!UI.openGoals.includes(g.id))UI.openGoals.push(g.id);save();}
+      return;
+    }
+    if(act==='quickStep'){
+      const inp=document.querySelector('[data-quickstep="'+el.dataset.gid+':'+el.dataset.i+'"]');
+      const v=inp&&inp.value.trim();if(!v)return;
+      const g=S.goals.find(x=>x.id===el.dataset.gid);
+      const p=g&&g.subs[+el.dataset.i];
+      if(p){if(!p.subs)p.subs=[];p.subs.push({t:v,done:false});save();}
+      return;
+    }
+    if(act==='openStep'){openStepModal(el.dataset.gid,-1);return;}
+    if(act==='openStepSub'){openStepModal(el.dataset.gid,+el.dataset.i);return;}
+    if(act==='habitFilter'){UI.habitFilter=el.dataset.f;renderHabits();return;}
+    if(act==='habitMonthPrev'){UI.habitMonthOff=(UI.habitMonthOff||0)-1;renderHabits();return;}
+    if(act==='habitMonthNext'){UI.habitMonthOff=(UI.habitMonthOff||0)+1;renderHabits();return;}
+    if(act==='habitGear'){CUR='settings';renderAll();window.scrollTo({top:0,behavior:'smooth'});return;}
+    if(act==='habitTargetOpen'){openHabitTarget(el.dataset.id);return;}
+    if(act==='habitNewOpen'){openHabitModal();return;}
+    if(act==='habitIconPick'){UI.habitModalIcon=el.dataset.ic;renderHabitIconGrid();return;}
+    if(act==='hmPerDay'){UI.habitModalPerDay=el.dataset.v;renderHabitPerDaySeg();return;}
+    if(act==='hmTimeToggle'){const w=$('#hmTimeWrap');w.style.display=w.style.display==='none'?'inline':'none';return;}
+    if(act==='trendDay'){toast(jd(el.dataset.d)+' — '+fa(el.dataset.p)+'٪');return;}
+
+    if(act==='libTypeFilter'){UI.libType=el.dataset.f;renderLibrary();return;}
+    if(act==='libAddOpen'){openLibModal(null);return;}
+    if(act==='libEdit'){openLibModal(el.dataset.id);return;}
+    if(act==='lmStar'){LMEDIT.rate=+el.dataset.i;renderLmStars();return;}
+    if(act==='libEpAdd'){
+      const l=S.library.find(x=>x.id===el.dataset.id);
+      if(!l)return;
+      const v=prompt('اسم قسمت جدید:');
+      if(v&&v.trim()){l.episodes=l.episodes||[];l.episodes.push({t:v.trim(),done:false});save();}
+      return;
+    }
+    if(act==='libEpToggle'){
+      const l=S.library.find(x=>x.id===el.dataset.id);
+      const e=l&&l.episodes[+el.dataset.i];
+      if(e){e.done=!e.done;save();}
+      return;
+    }
+    if(act==='libEpDel'){
+      const l=S.library.find(x=>x.id===el.dataset.id);
+      if(l&&confirm('این قسمت حذف بشه؟')){l.episodes.splice(+el.dataset.i,1);save();}
+      return;
+    }
+    if(act==='phaseNewOpen'){openPhaseModal(null);return;}
+    if(act==='phaseEdit'){openPhaseModal(+el.dataset.i);return;}
+    if(act==='roadCollapse'){
+      const i=+el.dataset.i;
+      if(!UI.roadOpen)UI.roadOpen=[];
+      if(UI.roadOpen.includes(i))UI.roadOpen=UI.roadOpen.filter(x=>x!==i);
+      else UI.roadOpen.push(i);
+      renderRoad();return;
+    }
+    if(act==='wkTableAddRow'){
+      ttEnsure();
+      const v=prompt('ساعت (مثلاً 08:00-09:30):','00:00-00:00');
+      if(v===null)return;
+      S.ttRows.push({time:v.trim()||'00:00-00:00'});
+      save();return;
+    }
+    if(act==='wkTableTime'){
+      ttEnsure();
+      const i=+el.dataset.i;
+      const v=prompt('ساعت (مثلاً 08:00-09:30):',S.ttRows[i].time);
+      if(v!==null&&v.trim()){S.ttRows[i].time=v.trim();save();}
+      return;
+    }
+    if(act==='ttDelRow'){
+      ttEnsure();const i=+el.dataset.i;
+      if(S.ttRows.length<=1){toast('حداقل یک ردیف باید بمونه');return;}
+      if(!confirm('ردیف «'+S.ttRows[i].time+'» حذف بشه؟'))return;
+      S.ttRows.splice(i,1);
+      const nt2={};Object.keys(S.timetable).forEach(k=>{const pp=k.split(':');const dd=+pp[0],ss=+pp[1];if(ss===i)return;nt2[dd+':'+(ss>i?ss-1:ss)]=S.timetable[k];});
+      S.timetable=nt2;save();return;
+    }
+    if(act==='wkTableCell'){
+      ttEnsure();
+      const k=el.dataset.d+':'+el.dataset.s;
+      const cur=S.timetable[k]||'';
+      const v=prompt('درس این خانه:',cur);
+      if(v===null)return;
+      if(v.trim())S.timetable[k]=v.trim();else delete S.timetable[k];
+      save();return;
+    }
+    if(act==='histMonthToggle'){
+      if(!UI.histOpen)UI.histOpen=[];
+      const k=el.dataset.k;
+      if(UI.histOpen.includes(k))UI.histOpen=UI.histOpen.filter(x=>x!==k);
+      else UI.histOpen.push(k);
+      renderHistory();return;
+    }
+    if(act==='histDayGo'){SEL=el.dataset.d;CUR='today';renderAll();window.scrollTo({top:0,behavior:'smooth'});return;}
+    if(act==='histDayToggle'){UI.histDayOpen=(UI.histDayOpen===el.dataset.d)?null:el.dataset.d;renderHistory();return;}
+    if(act==='finMonthPrev'){UI.finOff=(UI.finOff||0)-1;renderFinance();return;}
+    if(act==='finMonthNext'){UI.finOff=(UI.finOff||0)+1;renderFinance();return;}
+    if(act==='finTrendPrev'){UI.finTrendOff=(UI.finTrendOff||0)-1;renderFinance();return;}
+    if(act==='finTrendNext'){UI.finTrendOff=(UI.finTrendOff||0)+1;renderFinance();return;}
+    if(act==='finTxFilter'){UI.finTxFilter=el.dataset.f;renderFinance();return;}
+    if(act==='finTxOpen'){openTxModal(el.dataset.ty,null);return;}
+    if(act==='finTxEdit'){openTxModal(null,el.dataset.id);return;}
+    if(act==='finDelTx'){
+      const t=S.finance.tx.find(x=>x.id===el.dataset.id);
+      if(t&&confirm('این تراکنش حذف بشه؟')){finApplyTx(t,-1);S.finance.tx=S.finance.tx.filter(x=>x.id!==t.id);save();}
+      return;
+    }
+    if(act==='finTransferOpen'){openTransferModal();return;}
+    if(act==='finAccNewOpen'){openAccountModal(null);return;}
+    if(act==='finAccEdit'){openAccountModal(el.dataset.id);return;}
+    if(act==='finAccPrimary'){
+      finAccounts().forEach(a=>{a.primary=a.id===el.dataset.id;});
+      save();return;
+    }
+    if(act==='finAccDel'){
+      const accs=finAccounts();
+      if(accs.length<=1){toast('حداقل یه حساب لازم داری');return;}
+      if(!confirm('این حساب حذف بشه؟'))return;
+      const id=el.dataset.id;
+      S.finance.tx.forEach(t=>{if(t.account===id)t.account=accs.find(a=>a.id!==id).id;});
+      S.finance.accounts=accs.filter(a=>a.id!==id);
+      if(!finAccounts().some(a=>a.primary))finAccounts()[0].primary=true;
+      save();return;
+    }
+    if(act==='acIconPick'){ACCEDIT.icon=el.dataset.ic;renderAcIcons();return;}
+    if(act==='finCatPick'){TXEDIT.cat=el.dataset.c;renderFmCats();return;}
+    if(act==='finCatDel'){
+      const c=el.dataset.c;
+      S.finance.extraCats=(S.finance.extraCats||[]).filter(x=>x!==c);
+      if(TXEDIT.cat===c)TXEDIT.cat='';
+      renderFmCats();return;
+    }
+    if(act==='finCatAdd'){
+      const v=prompt('نام دسته‌ی تازه:');
+      if(v&&v.trim()){
+        const c=v.trim();
+        if(!S.finance.extraCats)S.finance.extraCats=[];
+        if(!S.finance.extraCats.includes(c))S.finance.extraCats.push(c);
+        TXEDIT.cat=c;
+        renderFmCats();
+      }
+      return;
+    }
+    if(act==='finBudgetOpen'){openBudgetModal();return;}
+    if(act==='finBudgetDel'){
+      if(confirm('این بودجه حذف بشه؟')){S.finance.budgets.splice(+el.dataset.i,1);save();}
+      return;
+    }
+    if(act==='finDebtOpen'){openDebtModal(el.dataset.ty,null);return;}
+    if(act==='finDebtEdit'){openDebtModal(null,el.dataset.id);return;}
+    if(act==='finDebtDel'){
+      if(confirm('این قرض حذف بشه؟')){S.finance.debts=S.finance.debts.filter(x=>x.id!==el.dataset.id);save();}
+      return;
+    }
+    if(act==='finDebtSettle'){
+      const d=S.finance.debts.find(x=>x.id===el.dataset.id);
+      if(!d)return;
+      const rem=Math.max(0,d.amt-(d.paid||0));
+      if(rem>0){
+        if(!confirm('تسویه‌ی کامل («'+d.who+'») ثبت بشه؟'))return;
+        finDebtAdjust(d,rem);
+        d.paid=d.amt;
+      }else{
+        finDebtAdjust(d,-d.amt);
+        d.paid=0;
+      }
+      save();return;
+    }
+    if(act==='finDebtPay'){
+      const d=S.finance.debts.find(x=>x.id===el.dataset.id);
+      if(!d)return;
+      const rem=Math.max(0,d.amt-(d.paid||0));
+      const v=prompt('مبلغ پرداختی (تومان) — مانده: '+faNum(rem),String(rem));
+      if(v===null)return;
+      const amt=Math.min(rem,parseAmt(v));
+      if(amt<=0){toast('مبلغ معتبری نیست');return;}
+      d.paid=(d.paid||0)+amt;
+      finDebtAdjust(d,amt);
+      toast('پرداخت ثبت شد');
+      save();return;
+    }
+    if(act==='debtFilter'){UI.debtFilter=el.dataset.f;renderFinance();return;}
+    if(act==='journalTypeFilter'){UI.journalType=el.dataset.f;renderJournal();return;}
+    if(act==='journalCatFilter'){UI.journalCat=el.dataset.c;renderJournal();return;}
+    if(act==='journalTagFilter'){UI.journalTag=el.dataset.t;renderJournal();return;}
+    if(act==='statsRange'){UI.statsRange=el.dataset.f;UI.statsOff=0;renderStats();return;}
+    if(act==='statsPrev'){UI.statsOff=(UI.statsOff||0)-1;renderStats();return;}
+    if(act==='statsNext'){UI.statsOff=(UI.statsOff||0)+1;renderStats();return;}
+    if(act==='statsGear'){CUR='settings';renderAll();window.scrollTo({top:0,behavior:'smooth'});return;}
+    if(act==='statsCatCal'||act==='statsCatSubs'){
+      if(!UI.statsCatOpen)UI.statsCatOpen=[];
+      const k=(act==='statsCatCal'?'cal:':'sub:')+el.dataset.id;
+      if(UI.statsCatOpen.includes(k))UI.statsCatOpen=UI.statsCatOpen.filter(x=>x!==k);
+      else UI.statsCatOpen.push(k);
+      renderStats();return;
+    }
+      if(act==='setAppearance'){S.appearance=el.dataset.v;save();return;}
+    if(act==='setHabitModel'){
+      if(!S.settings)S.settings={};
+      S.settings.habitModel=el.dataset.v;
+      save();return;
+    }
+    if(act==='setCatNew'){openCatModalEdit({kind:'new'});return;}
+    if(act==='setCatChart'){const id=el.dataset.id;if(!S.chartCats)S.chartCats=effCats().map(x=>x.id);const ci=S.chartCats.indexOf(id);if(ci>=0)S.chartCats.splice(ci,1);else S.chartCats.push(id);save();return;}
+    if(act==='setCatEdit'||act==='setCatIcon'){openCatModalEdit({kind:'cat',id:el.dataset.id});return;}
+    if(act==='setSubEdit'){openCatModalEdit({kind:'sub',cat:el.dataset.c,sub:el.dataset.s});return;}
+    if(act==='setCatDel'){
+      const id=el.dataset.id;
+      const c=effCats().find(x=>x.id===id);
+      if(!c)return;
+      if(!confirm('دسته‌ی «'+c.n+'» حذف بشه؟'))return;
+      const isCustom=(S.catsExtra||[]).some(x=>x.id===id);
+      if(isCustom){
+        S.catsExtra=S.catsExtra.filter(x=>x.id!==id);
+        if(S.catOverrides)delete S.catOverrides[id];
+      }else{
+        if(!S.deletedCats)S.deletedCats=[];
+        if(!S.deletedCats.includes(id))S.deletedCats.push(id);
+      }
+      save();return;
+    }
+    if(act==='cmColorPick'){CMEDIT.color=el.dataset.c;renderCmColors();return;}
+    if(act==='cmIconPick'){CMEDIT.icon=el.dataset.ic;renderCmIcons();return;}
+    if(act==='allTabsOpen'){openAllTabsModal();return;}
+    if(act==='allTabsGo'){
+      CUR=el.dataset.id;
+      closeModalById('allTabsModal');
+      renderAll();
+      window.scrollTo({top:0,behavior:'smooth'});
+      return;
+    }
+    if(act==='tourNext'){
+      UI.tourStep=(UI.tourStep||0)+1;
+      if(UI.tourStep>=TOUR_STEPS.length)endTour();
+      else showTour();
+      return;
+    }
+    if(act==='tourSkip'){endTour();return;}
+  }
+const pm=e.target.closest('[data-pmode]');
+  if(pm){
+    POMO.mode=pm.dataset.pmode;POMO.left=POMO_DUR[POMO.mode];
+    POMO.running=false;clearInterval(POMO.timer);POMO.timer=null;
+    renderAll();return;
+  }
+  const fc=e.target.closest('.fc[data-fc]');
+  if(fc&&!e.target.closest('button')&&!e.target.closest('select')){
+    const a=fc.querySelector('.a'),r=fc.querySelector('.rate');
+    if(a){const show=a.style.display==='none';a.style.display=show?'block':'none';r.style.display=show?'flex':'none';}
+  }
+});
+document.addEventListener('change',e=>{
+  const el=e.target.closest('[data-act-ch]');
+  if(el){
+    const a=el.dataset.actCh;
+    if(a==='assignDay'){
+      const t=S.tasks.find(x=>x.id===el.dataset.id);
+      if(t){if(el.value==='-1'){t.day=null;t.days=[];}else{t.day=+el.value;t.days=[+el.value];}save();}
+    }
+    if(a==='libStatus'){const l=S.library.find(x=>x.id===el.dataset.id);if(l){l.status=el.value;save();}}
+    if(a==='libRating'){const l=S.library.find(x=>x.id===el.dataset.id);if(l){l.rating=+el.value;save();}}
+    return;
+  }
+  if(e.target.id==='tkCat'){fillTaskFormSelects();}
+  if(e.target.id==='eligibility'){}
+  if(e.target.id==='appearanceMode'){S.appearance=e.target.value;save();}
+  if(e.target.id==='streakCatSel'){S.streakCat=e.target.value;save();}
+  if(e.target.id==='xpModeSel'){S.settings.xpMode=e.target.value;save();}
+  if(e.target.id==='ntDeadline'){S.settings.deadlineRemind=e.target.checked;save();}
+  if(e.target.id==='ntHour'){S.settings.hour=+e.target.value||0;save();}
+  if(e.target.id==='ntMin'){S.settings.min=+e.target.value||0;save();}
+  if(e.target.id==='jumpDate'){
+    if(e.target.value){SEL=e.target.value;renderAll();toast(jd(SEL));}
+  }
+});
+$('#remForm2').addEventListener('submit',e=>{
+  e.preventDefault();
+  const t=$('#remText2').value.trim();if(!t)return;
+  S.reminders.push({id:'r'+Date.now(),t,date:$('#remDate2').value||null,done:false});
+  $('#remText2').value='';$('#remDate2').value='';
+  toast('یادم باشه ثبت شد');save();
+});
+$('#goalForm')?.addEventListener('submit',e=>{
+  e.preventDefault();
+  const t=$('#gTitle').value.trim();if(!t)return;
+  const type=$('#gType').value;
+  const g={id:'g'+Date.now(),t,type,cat:$('#gCat').value,start:$('#gStart').value||null,deadline:$('#gDeadline').value||null};
+  if(type==='ماهانه'){g.count=0;g.target=1;g.unit='';}
+  else g.subs=[];
+  S.goals.push(g);
+  $('#gTitle').value='';
+  toast('هدف اضافه شد');save();
+});
+$('#habitForm')?.addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('#habitName').value.trim();if(!n)return;
+  if(!S.habitCustom)S.habitCustom=[];
+  S.habitCustom.push({id:'h'+Date.now(),n,ic:$('#habitIcon').value.trim(),rate:.6});
+  $('#habitName').value='';$('#habitIcon').value='';
+  toast('عادت اضافه شد');save();
+});
+$('#journalForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const tx=$('#jText').value.trim();if(!tx)return;
+  S.journal.push({id:'j'+Date.now(),date:$('#jDate').value||TODAY,type:$('#jType').value,tx});
+  $('#jText').value='';
+  toast('نوشته ثبت شد');save();
+});
+$('#catForm')?.addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('#newCatName').value.trim();if(!n)return;
+  if(!S.catsExtra)S.catsExtra=[];
+  S.catsExtra.push({id:'cat'+Date.now(),n});
+  $('#newCatName').value='';
+  save();
+});
+$('#subForm')?.addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('#newSubName').value.trim();if(!n)return;
+  const cid=$('#subCatSel').value;
+  if(!S.subsExtra[cid])S.subsExtra[cid]=[];
+  S.subsExtra[cid].push(n);
+  $('#newSubName').value='';
+  toast('زیرشاخه اضافه شد');save();
+});
+$('#stars').addEventListener('click',e=>{
+  const idx=[...$('#stars').children].indexOf(e.target);
+  if(idx<0)return;
+  if(!S.notes[SEL])S.notes[SEL]={r:0,sl:'',tx:''};
+  S.notes[SEL].r=idx+1;save();
+});
+$('#sleepH').addEventListener('change',e=>{
+  if(!S.notes[SEL])S.notes[SEL]={r:0,sl:'',tx:''};
+  S.notes[SEL].sl=e.target.value;save();
+});
+$('#dayNote').addEventListener('change',e=>{
+  if(!S.notes[SEL])S.notes[SEL]={r:0,sl:'',tx:''};
+  S.notes[SEL].tx=e.target.value;save();
+});
+$('#weekJournalText').addEventListener('change',e=>{
+  S.weekJournal[weekStart(TODAY)]=e.target.value;save();
+});
+$('#monthJournalText').addEventListener('change',e=>{
+  S.monthJournal[jalaliMonthRange(TODAY).first]=e.target.value;save();
+});
+$('#exportBtn').addEventListener('click',()=>{
+  const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='yasi-planner-backup.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  S.backupAt=TODAY;localStorage.setItem(KEY,JSON.stringify(S));
+  toast('پشتیبان دانلود شد');
+  renderSettings();
+});
+$('#importFile').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    try{
+      const data=JSON.parse(rd.result);
+      if(!data||typeof data!=='object')throw new Error('bad');
+      S=Object.assign(JSON.parse(JSON.stringify(SEED)),data);
+      save();toast('بازگردانی انجام شد');
+    }catch(err){toast('فایل پشتیبان معتبر نیست');}
+  };
+  rd.readAsText(f);
+});
+$('#resetDeviceBtn').addEventListener('click',()=>{
+  if(confirm('همه‌ی اطلاعات این دستگاه حذف می‌شه و قابل برگشت نیست. اگر خروجی JSON نگرفتی، کنسل کن و اول پشتیبان بگیر. مطمئنی؟')){
+    localStorage.removeItem(KEY);location.reload();
+  }
+});
+$('#pomoFab').addEventListener('click',()=>{$('#pomoPanel').classList.toggle('open');});
+$('#pomoStart').addEventListener('click',()=>{
+  if(POMO.running){
+    POMO.running=false;clearInterval(POMO.timer);POMO.timer=null;
+  }else{
+    POMO.running=true;
+    POMO.timer=setInterval(()=>{
+      POMO.left--;
+      if(POMO.left<=0)pomoFinish();
+      else renderPomo();
+    },1000);
+  }
+  renderPomo();
+});
+$('#pomoReset').addEventListener('click',()=>{
+  POMO.running=false;clearInterval(POMO.timer);POMO.timer=null;
+  POMO.left=POMO_DUR[POMO.mode];
+  renderPomo();
+});
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener&&window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>renderAll());
+

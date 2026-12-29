@@ -1,0 +1,120 @@
+/* E7 extraction (verbatim move from inline script; behavior unchanged) */
+function spentOf(t,d){
+  const l=S.log[d];
+  if(l&&l.taskSpent&&t.id in l.taskSpent)return l.taskSpent[t.id]||0;
+  return taskDoneOn(t,d)?(t.min||0):0;
+}
+function taskCardHtml(t){
+  const on=taskDoneOn(t,SEL);
+  const spent=spentOf(t,SEL);
+  const fullMode=S.todayMode!=='compact';
+  const expanded=fullMode||UI.expanded.has(t.id);
+  const delayed=t.rep==='موقت'&&t.date&&t.date<SEL&&!t.done;
+  const priCls=t.pri==='مهم'?'pri-hi':t.pri==='متوسط'?'pri-md':'pri-lo';
+  let h=`<div class="tkcard ${priCls}">
+    <div class="tkhead">
+      <div class="chk ${on?'on':''}" data-act="task" data-id="${esc(t.id)}" data-d="${esc(SEL)}">✔</div>
+      <div style="flex:1;min-width:0">
+        <span class="t ${on?'done':''}">${esc(t.t)}</span>
+        ${t.pri?priChip(t.pri):''}
+        <span class="chip cat">${esc(t.sub||catOf(t.cat).n)}</span>
+        ${t.link&&/^https?:\/\//i.test(t.link)?`<a class="chip" href="${esc(t.link)}" target="_blank" rel="noopener">لینک</a>`:''}
+        ${delayed?'<span class="chip urgent">عقب‌افتاده</span>':''}
+      </div>
+      <span class="hint num">${fullMode?'':''}${fa(t.min||0)} دقیقه · ${fa(xpForTask(t))} XP</span>
+      ${fullMode?'':`<button class="chevbtn" data-act="taskExpand" data-id="${esc(t.id)}">${expanded?'▴':'▾'}</button>`}
+      <span class="ic sm" style="color:var(--muted)">${IC.grip}</span>
+    </div>`;
+  if(expanded){
+    if(t.desc)h+=`<div class="sub2" style="margin-top:6px">${esc(t.desc)}</div>`;
+    h+=`<div class="tk-times">
+      <span>از</span><input type="time" class="tkTime" data-f="start" data-id="${esc(t.id)}" value="${t.start||''}">
+      <span>تا</span><input type="time" class="tkTime" data-f="end" data-id="${esc(t.id)}" value="${t.end||''}">
+      <button class="btn ghost sm" data-act="taskNow" data-id="${esc(t.id)}">الان</button>
+      <button class="btn ghost sm" data-act="spendMinus" data-id="${esc(t.id)}">−۱۵ دقیقه</button>
+      <button class="btn ghost sm" data-act="spendPlus" data-id="${esc(t.id)}">＋۱۵ دقیقه</button>
+      <button class="del" data-act="delTask" data-id="${esc(t.id)}" title="حذف">✕</button>
+    </div>`;
+    if(spent>0||on){
+      const left=(t.min||0)-spent;
+      h+=`<div class="tkprog num">${fa(spent)} از ${fa(t.min||0)} دقیقه ${left>0?'↓-'+fa(left):'✓ کامل شد'}</div>`;
+    }
+    h+=`<div class="tk-actions">
+      <button class="btn ghost sm" data-act="editTask" data-id="${esc(t.id)}">✎ ویرایش</button>
+      <button class="btn ghost sm" data-act="delTask" data-id="${esc(t.id)}">حذف</button>
+    </div>`;
+  }
+  h+='</div>';
+  return h;
+}
+function renderToday(){
+  $('#todayIcon').innerHTML=ic('cal');
+  $('#todayListIcon').innerHTML=ic('list');
+  $('#remIcon').innerHTML=ic('list');
+  $('#alertIcon').innerHTML=ic('bell');
+  $('#deadlineIcon').innerHTML=ic('target');
+  $('#habitTodayIcon').innerHTML=ic('repeat');
+  $('#diaryBtnIcon').innerHTML=ic('book');
+  const td=tasksForDate(SEL);
+  const doneCnt=td.filter(t=>taskDoneOn(t,SEL)).length;
+  $('#todayModeBtn').textContent=S.todayMode==='full'?'حالت فشرده':'حالت کامل';
+  $('#restDayBtn').classList.toggle('reston',!!(S.restDays&&S.restDays[SEL]));
+  $('#dayPill').innerHTML=`<span class="ic sm">${IC.cal}</span> <span class="num">${jd(SEL)}</span>${SEL===TODAY?' <span class="chip urgent">امروز</span>':''}`;
+  $('#todayList').innerHTML=td.length?td.map(taskCardHtml).join(''):'<div class="empty">برای این روز کاری نیست — استراحت هم بخشی از پلنه</div>';
+  const rems=S.reminders.filter(r=>!r.done);
+  const old=rems.filter(r=>r.date&&r.date<SEL);
+  $('#remOldBanner').innerHTML=old.length?`<div class="oldbanner">${ic('bell','sm')} <span>${fa(old.length)} مورد از روزهای قبل مونده</span></div>`:'';
+  $('#remList2').innerHTML=rems.length?rems.map(r=>`<div class="item">
+    <div class="chk" data-act="rem" data-id="${esc(r.id)}">✔</div>
+    <div style="flex:1"><div class="t">${esc(r.t)}</div>${r.date?`<div class="sub2 num">${jd(r.date)}</div>`:''}</div>
+    <div class="chips">
+      ${(!r.date||r.date!==SEL)?`<button class="btn ghost sm" data-act="remToday" data-id="${esc(r.id)}">بردن به امروز</button>`:''}
+      <button class="btn ghost sm" data-act="remTomorrow" data-id="${esc(r.id)}">بردن به فردا</button>
+      <button class="del" data-act="delRem" data-id="${esc(r.id)}">✕</button>
+    </div></div>`).join(''):'<div class="empty">یادآوری نداری — آرومی</div>';
+  $('#alertList').innerHTML=(S.alerts&&S.alerts.length)?S.alerts.map(a=>`<div class="item">
+    <span class="chip soon num">${esc(a.time||'')}</span>
+    <div style="flex:1"><div class="t">${esc(a.t)}</div><div class="sub2">${esc(a.rep||'یک‌بار')}${a.date?' · '+jd(a.date):''}</div></div>
+    <button class="del" data-act="delAlert" data-id="${esc(a.id)}">✕</button></div>`).join(''):'<div class="empty">هنوز یادآوری نداری. مثلاً «زنگ به مامان، ساعت ۶ عصر».</div>';
+  const dls=S.goals.filter(g=>g.deadline).sort((a,b)=>a.deadline<b.deadline?-1:1).slice(0,5);
+  $('#deadlineList').innerHTML=dls.length?dls.map(g=>{
+    const sub=(g.subs||[]).find(s=>!s.done)||{t:''};
+    const days=Math.round((parseISO(g.deadline)-parseISO(TODAY))/864e5);
+    return `<div class="item" data-act="gotoGoals" style="cursor:pointer">
+      <span class="ic sm">${IC.flag}</span>
+      <div style="flex:1"><div class="hint">${esc(g.t)}</div><div class="t">${esc(sub.t||g.t)}</div></div>
+      <span class="num" style="font-size:12.5px;color:var(--muted)">${days<0?'گذشت':fa(days)+' روز مونده'}<br>${jd(g.deadline)}</span>
+    </div>`;
+  }).join(''):'<div class="empty">ددلاین هدفی ثبت نشده</div>';
+  const hs=effHabits();
+  const doneH=hs.filter(h=>habitDone(SEL,h.id)).length;
+  $('#habitTodayCount').textContent='('+fa(doneH)+' از '+fa(hs.length)+')';
+  $('#restBanner').innerHTML=(S.restDays&&S.restDays[SEL])?'<span class="chip soon" style="margin-top:8px">امروز روز آزاده — استراحت هم بخشی از پلنه</span>':'';
+  $('#habitToday').innerHTML=hs.map(h=>{
+    const on=habitDone(SEL,h.id);
+    return `<button class="habitchip ${on?'on':''}" data-act="habitToday" data-id="${esc(h.id)}" data-d="${esc(SEL)}">${on?'✓ ':''}${esc(h.n)}</button>`;
+  }).join('');
+  const n=S.notes[SEL]||{r:0,sl:'',tx:'',tags:[],cats:[]};
+  const he=histEntry(SEL);
+  const effStars=n.r||he.stars||0;
+  [...$('#stars').children].forEach((s,i)=>s.classList.toggle('on',i<effStars));
+  if(document.activeElement!==$('#sleepH'))$('#sleepH').value=n.sl||(he.sleep?fa(Math.floor(he.sleep))+':'+fa(String(Math.round((he.sleep%1)*60)).padStart(2,'0')):'');
+  if(document.activeElement!==$('#dayNote'))$('#dayNote').value=n.tx||(he.note||'');
+  const presets=['#تمرکز','#دانشگاه','#ورزش','#خانواده','#قافیه'];
+  $('#tagPresets').innerHTML=presets.map(t=>`<span class="chip ${(n.tags||[]).includes(t)?'sel':''}" data-act="presetTag" data-t="${esc(t)}">${esc(t)}</span>`).join('');
+  const allCats=[];
+  effCats().forEach(c=>{allCats.push(c.n);c.subs.forEach(s=>allCats.push(s));});
+  $('#noteCats').innerHTML=[...new Set(allCats)].map(cn=>{
+    const cat=effCats().find(c=>c.n===cn||c.subs.includes(cn));
+    const col=cat?cat.c:'#999';
+    const sel=(n.cats||[]).includes(cn);
+    return `<span class="chip ${sel?'sel':''}" data-act="noteCat" data-c="${esc(cn)}"><span class="dotc" style="background:${col}"></span> ${esc(cn)}</span>`;
+  }).join('');
+  const selChips=[];
+  (n.tags||[]).forEach(t=>selChips.push(`<span class="chip cat">${esc(t)} <button class="del" data-act="removeTag" data-t="${esc(t)}" style="padding:0 2px">✕</button></span>`));
+  (n.cats||[]).forEach(c=>selChips.push(`<span class="chip">${c} <button class="del" data-act="removeNoteCat" data-c="${esc(c)}" style="padding:0 2px">✕</button></span>`));
+  $('#noteSelChips').innerHTML=selChips.join(' ');
+  $('#tagsPanel').style.display=UI.showTags?'block':'none';
+  $('#catsPanel').style.display=UI.showCats?'block':'none';
+}
+/* ── مودال ساعت دسته (عکس ۳) ── */

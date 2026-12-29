@@ -1,0 +1,91 @@
+/* E7 extraction (verbatim move from inline script; behavior unchanged) */
+function renderDash(){
+  const td=tasksForDate(TODAY);
+  const doneTd=td.filter(t=>taskDoneOn(t,TODAY)).length;
+  const minsToday=histEntry(TODAY).totalMin;
+  const rems=S.reminders.filter(r=>!r.done);
+  const ws=weekStart(TODAY);
+  const wkMin=rangeMinutes(ws,addDays(ws,6));
+  const prevMin=rangeMinutes(addDays(ws,-7),addDays(ws,-1));
+  $('#dashIcon1').innerHTML=ic('sun');
+  $('#dashIcon2').innerHTML=ic('list');
+  $('#dashIcon3').innerHTML=ic('trophy');
+  $('#dashIcon4').innerHTML=ic('target');
+  $('#dashIcon5').innerHTML=ic('flame');
+  $('#dashIcon6').innerHTML=ic('flame');
+  const pct=td.length?doneTd/td.length:0;
+  const C=2*Math.PI*52;
+  $('#dashRing').innerHTML=`
+    <svg viewBox="0 0 120 120" style="width:100%;height:100%;transform:rotate(-90deg)">
+      <circle cx="60" cy="60" r="52" fill="none" stroke="var(--soft)" stroke-width="10"/>
+      <circle cx="60" cy="60" r="52" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}"/>
+    </svg>
+    <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+      <div style="font-weight:700;font-size:19px" class="num">${fa(doneTd)}/${fa(td.length)}</div>
+      <div class="hint">کار</div>
+    </div>`;
+  $('#dashBoxToday').innerHTML=`<span class="ic sm">${IC.clock}</span> ${faDur(minsToday)}`;
+  $('#dashBoxRemind').innerHTML=`<span class="ic sm">${IC.bell}</span> ${fa(rems.length)}`;
+  $('#dashBoxWeek').innerHTML=`<span class="ic sm">${IC.chart}</span> ${faDur(wkMin)}`;
+  const diff=wkMin-prevMin;
+  $('#dashCompare').innerHTML=diff>=0
+    ?`▲ ${faDur(diff)} بیشتر از هفته‌ی قبل (${faDur(prevMin)})`
+    :`↓ ${faDur(-diff)} کمتر از هفته‌ی قبل (${faDur(prevMin)})`;
+  $('#remCountHint').textContent=rems.length?fa(rems.length)+' مورد باز':'';
+  $('#dashRemind').innerHTML=rems.length?rems.slice(0,6).map(r=>`<div class="item" data-act="gotoToday" style="cursor:pointer">
+    <div class="chk" data-act="rem" data-id="${esc(r.id)}">✔</div>
+    <div style="flex:1"><div class="t">${esc(r.t)}</div></div>
+    ${r.date?`<span class="chip num">${jd(r.date)}</span>`:''}
+  </div>`).join(''):'<div class="empty">یادآوری نداری — آرومی</div>';
+  const L=lvl();const sc=S.streakCat||'study';
+  $('#levelCard').innerHTML=`
+    <div class="sec-h"><span style="font-weight:700">سطح ${fa(L.n)} · ${L.name}</span><span class="hint num" style="margin:0">${faNum(L.p)} / ${faNum(L.need)} XP</span></div>
+    <div class="pbar" style="margin:10px 0 4px"><i style="width:${L.p/L.need*100}%"></i></div>`;
+  const tiles=[];
+  tiles.push({label:'روز فعلی',val:fa(jparts(parseISO(TODAY)).d)});
+  tiles.push({label:'استریک '+catOf(sc).n,val:'<span style="color:#e8a13c">🔥</span> '+fa(catStreak(sc))});
+  let totAll=0;
+  effCats().forEach(c=>{
+    let tot=0;for(let off=364;off>=0;off--)tot+=histEntry(addDays(TODAY,-off)).min[c.id]||0;
+    totAll+=tot;
+    if(S.chartCats&&!S.chartCats.includes(c.id))return;
+    tiles.push({label:c.n,val:fmtHM(tot),cat:c.id});
+  });
+  tiles.push({label:'کل ساعت‌ها',val:fmtHM(totAll)});
+  $('#levelTiles').innerHTML=tiles.map(t=>`<div class="tile ${t.cat?'clickable':''}" ${t.cat?`data-act="openCat" data-id="${esc(t.cat)}" title="دیدن ساعت‌های ${esc(catOf(t.cat).n)}"`:''}>
+    <div class="tl">${esc(t.label)}</div><div class="tv num">${t.val}</div></div>`).join('');
+  const urg=S.goals.filter(g=>g.deadline).map(g=>{
+      const sg=(g.subs||[]).find(s=>!s.done)||g.subs[0]||{t:''};
+      return{t:g.t,sub:sg.t,date:g.deadline};
+    }).sort((a,b)=>a.date<b.date?-1:1).slice(0,4);
+  $('#urgentList').innerHTML=urg.length?urg.map(u=>{
+    const days=Math.round((parseISO(u.date)-parseISO(TODAY))/864e5);
+    const cls=days<=2?'hot':days<=7?'warm':'';
+    return `<div class="urgrow ${cls}" data-act="gotoGoals">
+      <span><span class="ic sm">${IC.clock}</span></span>
+      <div style="flex:1"><div class="hint">${esc(u.t)}</div><div style="font-weight:700">${esc(u.sub)}</div></div>
+      <span class="num" style="font-size:12.5px;color:var(--muted)">${days<0?'گذشت':days===0?'امروز':fa(days)+' روز مونده'} · ${jd(u.date)}</span>
+    </div>`;
+  }).join(''):'<div class="empty">ددلاین نزدیکی نداری</div>';
+  const scName=catOf(sc).n;
+  $('#streak28Title').textContent='استریک '+scName+' ( ۲۸ روز اخیر )';
+  let s28='';
+  for(let off=27;off>=0;off--){const d=addDays(TODAY,-off);const on=(histEntry(d).min[sc]||0)>0||dayXP(d)>0;s28+=`<div class="cell28 ${on?'on':''}" title="${jd(d)}"></div>`;}
+  $('#streak28').innerHTML=s28;
+  let hy='';
+  for(let w=51;w>=0;w--){
+    hy+='<div class="col">';
+    for(let i=0;i<7;i++){
+      const d=addDays(weekStart(TODAY),i-w*7);
+      let cl='';
+      if(UI.heatMode==='hours'){const m=histEntry(d).totalMin;cl=m===0?'':m<60?'l1':m<150?'l2':m<280?'l3':'l4';}
+      else{const x=dayXP(d);cl=x===0?'':x<30?'l1':x<70?'l2':x<120?'l3':'l4';}
+      hy+=`<div class="sq ${cl}" title="${jd(d)} — ${faDur(histEntry(d).totalMin)}"></div>`;
+    }
+    hy+='</div>';
+  }
+  $('#heatYear').innerHTML=hy;
+  document.querySelectorAll('[data-act="heatMode"]').forEach(b=>b.classList.toggle('on',b.dataset.m===UI.heatMode));
+}
+
+/* ── آیکون‌های خطی ── */
