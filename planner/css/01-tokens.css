@@ -33,7 +33,7 @@ body{
 @font-face{font-family:'Sahel';src:url('../fonts/Sahel-FD-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'Sahel';src:url('../fonts/Sahel-FD-SemiBold.woff2') format('woff2');font-weight:500 600;font-style:normal;font-display:swap}
 @font-face{font-family:'Sahel';src:url('../fonts/Sahel-FD-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:'Sahel';src:url('../fonts/Sahel-FD-Black.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Sahel';src:url('../fonts/Sahel-FD-Black.woff2') format('woff2');font-weight:900;font-style:normal;font-display:swap}
 @font-face{font-family:'Shabnam';src:url('../fonts/Shabnam-FD-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'Shabnam';src:url('../fonts/Shabnam-FD-Medium.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:'Shabnam';src:url('../fonts/Shabnam-FD-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
