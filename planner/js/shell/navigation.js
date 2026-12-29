@@ -17,7 +17,22 @@ function toggleViews(){
 }
 function renderTabs(){
   $('#tabsBar').innerHTML=`<button class="tab" data-act="allTabsOpen" title="همه‌ی تب‌ها">⊞</button>`+TABS.map(t=>`<button class="tab ${t.id===CUR?'on':''}" data-act="tab" data-id="${esc(t.id)}">${IC[t.ic]?ic(t.ic):''}${t.n}</button>`).join('');
+  renderSideNav();
+  try{document.body.classList.toggle('sb-collapsed',!!(S&&S.shellCollapsed));}catch(e){}
 }
+function renderSideNav(){
+  const sn=$('#sideNav'); if(!sn)return;
+  sn.innerHTML=TABS.map(t=>`<button class="tab ${t.id===CUR?'on':''}" data-act="tab" data-id="${esc(t.id)}" title="${esc(t.n)}">${IC[t.ic]?ic(t.ic):''}<span class="lbl">${t.n}</span></button>`).join('');
+}
+/* E10: sidebar collapse (desktop, persisted) + drawer (mobile) */
+document.addEventListener('click',function(e){
+  const el=e.target.closest&&e.target.closest('[data-act]'); if(!el)return;
+  const a=el.dataset.act;
+  if(a==='sbCollapse'){S.shellCollapsed=!S.shellCollapsed;save();}
+  else if(a==='sbOpen'){document.body.classList.add('sb-open');}
+  else if(a==='sbClose'||a==='tab'){document.body.classList.remove('sb-open');}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.body.classList.remove('sb-open');});
 function renderAllTabsGrid(){
   const q=(UI.allTabsQ||'').trim();
   const list=TABS.filter(t=>!q||t.n.includes(q));
