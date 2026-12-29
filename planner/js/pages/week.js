@@ -1,0 +1,168 @@
+/* E7 extraction (verbatim move from inline script; behavior unchanged) */
+function weeklyDays(t){if(t.days&&t.days.length)return t.days;if(t.day!=null&&t.day>=0)return[t.day];return[];}
+function weekMatches(t,ws){if(t.rep!=='هفتگی')return false;if(!t.week)return true;return t.week===ws;}
+function weeklyDone(t,ws){
+  const ds=weeklyDays(t);
+  if(!ds.length)return taskDoneOn(t,ws);
+  return ds.some(di=>taskDoneOn(t,addDays(ws,di)));
+}
+function wkChipHtml(t,d){
+  const on=taskDoneOn(t,d);
+  const lbl=t.rep==='روزانه'?'روزانه':(t.sub||catOf(t.cat).n);
+  const col=t.rep==='روزانه'?'#3ba770':t.rep==='هفتگی'?'#7a6ff0':'#e0526e';
+  const priCls=t.pri==='مهم'?'pri-hi':t.pri==='متوسط'?'pri-md':'pri-lo';
+  return `<div class="wkchip ${priCls} ${on?'done':''}" data-act="wkEdit" data-id="${esc(t.id)}">${esc(t.t)}<span class="cl" style="color:${col}">${esc(lbl)}</span></div>`;
+}
+function renderWeek(){
+  $('#weekListIcon').innerHTML=ic('cal');
+  $('#weekGoalIcon').innerHTML=ic('target');
+  $('#weekSumIcon').innerHTML=ic('chart');
+  $('#weekJournalIcon').innerHTML=ic('book');
+  $('#weekDiaryIcon').innerHTML=ic('book');
+  const ws=addDays(weekStart(TODAY),(UI.weekOff||0)*7);
+  const we=addDays(ws,6);
+  $('#weekRangePill').innerHTML=`<span class="ic sm">${IC.cal}</span> <span class="num">${jd(ws)} تا ${jd(we)}</span>${UI.weekOff===0?' <span class="chip urgent">این هفته</span>':''}`;
+  $('#weekViewTableBtn').className=UI.weekView==='table'?'btn sm':'btn ghost sm';
+  $('#weekViewListBtn').className=UI.weekView==='list'?'btn sm':'btn ghost sm';
+  const wrap=$('#weekGridWrap');
+  if(UI.weekView==='list'){
+    if(!UI.weekListOpen||!UI.weekListOpen.length)UI.weekListOpen=[TODAY];
+    let html='';
+    for(let i=0;i<7;i++){
+      const d=addDays(ws,i);
+      const daily=S.tasks.filter(t=>t.rep==='روزانه');
+      const dailyDone=daily.filter(t=>taskDoneOn(t,d)).length;
+      const wk=S.tasks.filter(t=>weekMatches(t,ws)&&weeklyDays(t).includes(i));
+      const temp=S.tasks.filter(t=>t.rep==='موقت'&&t.date===d);
+      const rems=S.reminders.filter(r=>r.date===d&&!r.done);
+      const open=UI.weekListOpen.includes(d);
+      html+=`<div class="dayacc">
+        <div class="dayacch" data-act="weekDayToggle" data-d="${esc(d)}">
+          <span>${jwd(d)} <span class="num">${fa(jparts(parseISO(d)).d)} ${JMONTHS[jparts(parseISO(d)).m-1]}</span></span>
+          <span class="hint num" style="margin-inline-start:auto">روتین‌ها ${fa(dailyDone)} از ${fa(daily.length)}${temp.length||rems.length?' · موقت '+(temp.length+rems.length):''} ${open?'▴':'▾'}</span>
+        </div>`;
+      if(open){
+        html+='<div class="dayaccb">';
+        html+='<div class="hint" style="font-weight:800;margin-bottom:4px">روتین‌ها</div>';
+        html+=daily.map(t=>`<div class="item" style="padding:6px 8px"><span class="dotc" style="background:${t.pri==='مهم'?'#e0526e':t.pri==='متوسط'?'#e8a13c':'#6ea8dd'}"></span><span class="${taskDoneOn(t,d)?'done':''}">${esc(t.t)}</span><span class="chips"><span class="chip">روزانه</span></span></div>`).join('');
+        const dayTasks=[...wk.map(t=>({t,kind:'هفتگی'})),...temp.map(t=>({t,kind:'موقت'}))];
+        if(dayTasks.length){
+          html+='<div class="hint" style="font-weight:800;margin:10px 0 4px">کارهای این روز</div>';
+          html+=dayTasks.map(x=>`<div class="item" style="padding:6px 8px;cursor:pointer" data-act="wkEdit" data-id="${esc(x.t.id)}"><span class="dotc" style="background:${x.kind==='هفتگی'?'#7a6ff0':'#e0526e'}"></span><span class="${taskDoneOn(x.t,d)?'done':''}">${esc(x.t.t)}</span><span class="chips"><span class="chip">${x.kind}</span></span></div>`).join('');
+        }
+        if(rems.length){
+          html+='<div class="hint" style="font-weight:800;margin:10px 0 4px">یادم باشه</div>';
+          html+=rems.map(r=>`<div class="item" style="padding:6px 8px;cursor:pointer" data-act="weekGoDay" data-d="${esc(d)}"><span class="dotc" style="background:#e8a13c"></span><span>${esc(r.t)}</span><span class="chips"><span class="chip soon">موقت</span></span></div>`).join('');
+        }
+        html+=`<div style="text-align:left;margin-top:8px"><button class="btn ghost sm" data-act="weekGoDay" data-d="${esc(d)}">برو به این روز ›</button></div>`;
+        html+='</div>';
+      }
+      html+='</div>';
+    }
+    wrap.innerHTML=html;
+  }else{
+    let html='<div class="weekcols">';
+    for(let i=0;i<7;i++){
+      const d=addDays(ws,i);
+      const daily=S.tasks.filter(t=>t.rep==='روزانه');
+      const wk=S.tasks.filter(t=>weekMatches(t,ws)&&weeklyDays(t).includes(i));
+      const temp=S.tasks.filter(t=>t.rep==='موقت'&&t.date===d);
+      html+=`<div class="wcol ${d===TODAY?'today':''}"><div class="wcolh">${jwd(d)}<span class="num">${fa(jparts(parseISO(d)).d)} ${JMONTHS[jparts(parseISO(d)).m-1]}</span></div>`;
+      html+=daily.map(t=>wkChipHtml(t,d)).join('');
+      html+=wk.map(t=>wkChipHtml(t,d)).join('');
+      html+=temp.map(t=>wkChipHtml(t,d)).join('');
+      html+='</div>';
+    }
+    html+='</div>';
+    wrap.innerHTML=html;
+  }
+  const wkAll=S.tasks.filter(t=>weekMatches(t,ws));
+  const undone=wkAll.filter(t=>!weeklyDone(t,ws));
+  $('#transferCount').textContent=undone.length?'('+fa(undone.length)+')':'';
+  $('#weekTaskList').innerHTML=wkAll.length?wkAll.map(t=>{
+    const ds=weeklyDays(t);
+    const dFor=ds.length?addDays(ws,ds[0]):ws;
+    const on=weeklyDone(t,ws);
+    const dayOpts=`<option value="-1" ${!ds.length?'selected':''}>آزاد</option>`+JDAYS.map((n,idx)=>`<option value="${idx}" ${ds.length===1&&ds[0]===idx?'selected':''}>${n}</option>`).join('');
+    return `<div class="item">
+      <div class="chk ${on?'on':''}" data-act="taskDay" data-id="${esc(t.id)}" data-d="${esc(dFor)}">✔</div>
+      <div style="flex:1;cursor:pointer" data-act="wkEdit" data-id="${esc(t.id)}"><div class="t ${on?'done':''}">${esc(t.t)}</div><div class="sub2 num">${fa(t.min||0)} دقیقه${t.goalId?' · متصل به هدف':''}</div></div>
+      <div class="chips"><span class="chip cat">${esc(t.sub||catOf(t.cat).n)}</span>
+      <select data-act-ch="assignDay" data-id="${esc(t.id)}" style="padding:3px 7px;font-size:12px">${dayOpts}</select></div>
+    </div>`;
+  }).join(''):'<div class="empty">برای این هفته کار هفتگی‌ای ثبت نشده — با «کار جدید» اضافه کن</div>';
+  if(!S.goalWeeks)S.goalWeeks={};
+  const monthly=S.goals.filter(g=>g.type==='ماهانه'&&!g.archived);
+  $('#monthGoalsWeek').innerHTML=monthly.length?monthly.map(g=>{
+    const on=!!(S.goalWeeks[g.id]&&S.goalWeeks[g.id][ws]);
+    return `<div class="item"><div style="flex:1"><div class="t">${esc(g.t)}</div><div class="sub2 num">${fa(g.count||0)} از ${fa(g.target||1)} ${esc(g.unit||'')}</div></div>
+    <button class="${on?'btn sm':'btn ghost sm'}" data-act="goalWeekToggle" data-id="${esc(g.id)}">${on?'این هفته ✓':'+ این هفته'}</button></div>`;
+  }).join(''):'<div class="empty">هدف ماهانه‌ای نداری</div>';
+  const daily=S.tasks.filter(t=>t.rep==='روزانه');
+  let dDone=0,dTot=0;
+  for(let i=0;i<7;i++){const d=addDays(ws,i);daily.forEach(t=>{dTot++;if(taskDoneOn(t,d))dDone++;});}
+  const wDone=wkAll.filter(t=>weeklyDone(t,ws)).length;
+  const remDone=S.reminders.filter(r=>r.done).length;
+  const sumBar=(label,done,tot,color)=>`<div class="sumrow"><span class="sumlbl">${label}</span><span class="pbar sumbar"><i style="width:${tot?done/tot*100:0}%;background:${color}"></i></span><span class="hint num">${fa(done)} / ${fa(tot)}</span></div>`;
+  let sumHtml=sumBar('کارهای روزانه',dDone,dTot,'#3ba770')+sumBar('کارهای هفتگی',wDone,wkAll.length,'#6ea8dd')+sumBar('یادم باشه',remDone,S.reminders.length,'#4db6ac');
+  effCats().forEach(c=>{
+    const m=catMinutes(c.id,ws,we);
+    sumHtml+=`<div class="rowline"><span>ساعت ${esc(c.n)}</span><b class="num">${faDur(m)}</b></div>`;
+  });
+  sumHtml+=`<div class="rowline"><span>کل ساعت‌ها</span><b class="num">${faDur(rangeMinutes(ws,we))}</b></div>`;
+  sumHtml+=`<div class="rowline"><span>روزهای فعال</span><b class="num">${fa(activeDays(ws,TODAY,d=>histEntry(d).totalMin>0))} / ۷</b></div>`;
+  $('#weekSummaryCard').innerHTML=sumHtml;
+  const su=S.weekJournal[ws]||'';
+  if(document.activeElement!==$('#weekJournalText'))$('#weekJournalText').value=su;
+}
+
+/* ── مودال کار هفتگی ── */
+let WKEDIT={id:null,week:null};
+function openWeeklyModal(id){
+  WKEDIT.id=id||null;
+  WKEDIT.week=addDays(weekStart(TODAY),(UI.weekOff||0)*7);
+  const t=id?S.tasks.find(x=>x.id===id):null;
+  $('#wmHead').textContent=t?'ویرایش کار هفتگی':'کار هفتگی جدید';
+  $('#wmTitle').value=t?t.t:'';
+  $('#wmDesc').value=t?(t.desc||''):'';
+  $('#wmCatSub').innerHTML=effCats().map(c=>{
+    if(!c.subs.length)return `<option value="${esc(c.id)}|" ${t&&t.cat===c.id&&!t.sub?'selected':''}>${esc(c.n)}</option>`;
+    return `<optgroup label="${esc(c.n)}">`+c.subs.map(s=>`<option value="${esc(c.id)}|${esc(s)}" ${t&&t.cat===c.id&&t.sub===s?'selected':''}>${esc(s)}</option>`).join('')+'</optgroup>';
+  }).join('');
+  if(!t)$('#wmCatSub').value='study|'+(subList('study')[0]||'');
+  $('#wmPri').value=t?(t.pri||'بدون اولویت'):'بدون اولویت';
+  const ds=t?weeklyDays(t):[];
+  $('#wmDay').value=ds.length===1?String(ds[0]):'';
+  $('#wmGoal').innerHTML='<option value="">— بدون اتصال —</option>'+S.goals.filter(g=>!g.archived).map(g=>`<option value="${esc(g.id)}" ${t&&t.goalId===g.id?'selected':''}>${esc(g.t)}</option>`).join('');
+  $('#wmLink').value=t?(t.link||''):'';
+  $('#weeklyModal').classList.add('open');
+  setTimeout(()=>$('#wmTitle').focus(),60);
+}
+$('#weeklyModalForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const title=$('#wmTitle').value.trim();
+  if(!title){toast('عنوان کار رو بنویس');return;}
+  const [cat,sub]=($('#wmCatSub').value||'study|').split('|');
+  const priRaw=$('#wmPri').value;
+  const pri=priRaw==='بدون اولویت'?'':priRaw;
+  const dayVal=$('#wmDay').value;
+  const data={
+    t:title,desc:$('#wmDesc').value.trim(),cat,sub:sub||'',pri,
+    rep:'هفتگی',week:WKEDIT.week,link:$('#wmLink').value.trim(),
+    goalId:$('#wmGoal').value||null,min:60,
+  };
+  if(dayVal===''){data.day=null;data.days=[];}
+  else{data.day=+dayVal;data.days=[+dayVal];}
+  if(WKEDIT.id){
+    const t=S.tasks.find(x=>x.id===WKEDIT.id);
+    if(t){Object.assign(t,data);toast('کار به‌روزرسانی شد');}
+  }else{
+    data.id='t'+Date.now();data.xp=15;data.done=false;
+    S.tasks.push(data);
+    toast('کار هفتگی اضافه شد');
+  }
+  closeModalById('weeklyModal');
+  save();
+});
+
+/* ── ماه (تقویم + فیلترها + خلاصه + پریود + جمع‌بندی) ── */

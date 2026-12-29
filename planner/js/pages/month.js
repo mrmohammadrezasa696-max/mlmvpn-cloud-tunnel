@@ -1,0 +1,176 @@
+/* E7 extraction (verbatim move from inline script; behavior unchanged) */
+function tasksOnCal(d){
+  const lines=[];
+  const ts=tasksForDate(d);
+  ts.forEach(t=>lines.push(t.t));
+  if(S.reminders.some(r=>r.date===d&&!r.done))lines.unshift('🔔 یادم باشه');
+  if(S.goals.some(g=>g.deadline===d))lines.unshift('🎯 ددلاین هدف');
+  return lines;
+}
+
+
+
+
+
+
+function histDetailHtml(d){
+  const e=histEntry(d);
+  const nt=diaryEntries().find(x=>x.date===d)||null;
+  const stars=nt?(nt.stars||0):(e.stars||0);
+  const sleep=nt&&nt.sleep?nt.sleep:(e.sleep?fa(Math.floor(e.sleep))+':'+fa(String(Math.round((e.sleep%1)*60)).padStart(2,'0')):'—');
+  const note=nt?(nt.tx||''):(e.note||'');
+  const cats=effCats().filter(c=>!S.chartCats||S.chartCats.includes(c.id));
+  const tiles=cats.map(c=>{const m=e.min[c.id]||0;return `<div class="tile" style="text-align:center;padding:10px 4px"><div class="hint" style="font-size:11px">${esc(c.n)}</div><div class="num" style="font-weight:900;font-size:16px;color:${m?'#2e9e62':'var(--muted)'}">${m?faDur(m):'۰'}</div></div>`;}).join('');
+  const log=S.log[d]||{};
+  const known=new Set(S.tasks.map(t=>t.id));
+  const ghostIds=new Set();
+  Object.keys(log.awards||{}).forEach(k=>{if(k.startsWith('task:')&&!known.has(k.slice(5)))ghostIds.add(k.slice(5));});
+  Object.keys(log.taskCredit||{}).forEach(id=>{if(!known.has(id))ghostIds.add(id);});
+  const routines=tasksForDate(d).filter(t=>t.rep!=='موقت');
+  const wi=wIdxOf(d);
+  ttEnsure();
+  const ttItems=[];(S.ttRows||[]).forEach((rr,si)=>{const v=S.timetable[wi+':'+si];if(v)ttItems.push({v,time:rr.time});});
+  const rrow=(t,done,chip)=>`<div style="display:flex;align-items:center;gap:9px;padding:7px 2px;border-bottom:1px dashed var(--line)">
+    <span style="width:20px;height:20px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:11px;${done?'background:#2e9e62;color:#fff':'border:1.5px solid var(--muted);color:var(--muted)'}">${done?'✔':'○'}</span>
+    <span style="flex:1;${done?'':'color:var(--muted)'}">${esc(t)}</span>${chip?`<span class="chip">${esc(chip)}</span>`:''}</div>`;
+  return `<div style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px">
+    <div style="display:flex;align-items:center;gap:8px">
+      <b>${jwd(d)} <span class="num">${jd(d)}</span></b>
+      <button class="btn ghost sm" data-act="histDayGo" data-d="${esc(d)}" style="margin-inline-start:auto">مشاهده در امروز ←</button>
+    </div>
+    <div class="tiles" style="grid-template-columns:repeat(3,1fr);margin-top:10px">${tiles}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+      <div class="tile" style="text-align:center;padding:10px 4px"><div class="hint" style="font-size:11px">خواب</div><div class="num" style="font-weight:900;font-size:17px">${esc(sleep)}</div></div>
+      <div class="tile" style="text-align:center;padding:10px 4px"><div class="hint" style="font-size:11px">XP</div><div class="num" style="font-weight:900;font-size:17px;color:#e8a13c">${fa(e.xp||0)}</div></div>
+    </div>
+    <div style="margin-top:10px" class="num">ارزیابی: ${Array.from({length:5},(_,i)=>`<span style="color:${i<stars?'#f0b429':'#ddd3c0'}">★</span>`).join('')}</div>
+    <div class="sec-t" style="font-size:13px;margin-top:14px">تسک‌های روتین</div>
+    ${routines.length?routines.map(t=>rrow(t.t,taskDoneOn(t,d),t.sub||catOf(t.cat).n)).join(''):'<div class="hint">روتینی برای این روز نیست</div>'}
+    ${[...ghostIds].map(g=>rrow('(تسک حذف شده: '+g+')',true,'')).join('')}
+    ${ttItems.length?`<div class="sec-t" style="font-size:13px;margin-top:14px">کارهای برنامه هفتگی</div>`+ttItems.map(x=>rrow(x.v,true,x.time)).join(''):''}
+    <div class="sec-t" style="font-size:13px;margin-top:14px">یادداشت</div>
+    <div style="font-size:13px;margin-top:4px;line-height:1.9">${esc(note||'—')}</div>
+  </div>`;
+}
+
+const faMoney=n=>faNum(n)+' تومان';
+
+
+const TT_SLOTS=['۸ تا ۱۰','۱۰ تا ۱۲','۱۴ تا ۱۶','۱۶ تا ۱۸','۱۸ تا ۲۰','۲۰ تا ۲۲'];
+const TT_SUBJECTS=['',...COURSES,'مرور فلش‌کارت','ورزش','استراحت','زبان'];
+function gregParts(d){
+  try{
+    const o={};
+    new Intl.DateTimeFormat('fa-IR-u-ca-gregory',{year:'numeric',month:'long',day:'numeric'}).formatToParts(parseISO(d)).forEach(p=>o[p.type]=p.value);
+    return o;
+  }catch(e){return{day:'',month:'',year:''};}
+}
+function monthCellLines(d){
+  const lines=[];
+  const types=UI.monthTypes||{routine:true,task:true,goal:true};
+  if(types.routine){
+    S.tasks.filter(t=>t.rep==='روزانه').forEach(t=>lines.push({t:t.t,done:taskDoneOn(t,d),kind:'routine'}));
+  }
+  if(types.task){
+    const ws=weekStart(d);
+    S.tasks.filter(t=>weekMatches(t,ws)&&weeklyDays(t).includes(wIdxOf(d))).forEach(t=>lines.push({t:t.t,done:weeklyDone(t,ws),kind:'week'}));
+    S.tasks.filter(t=>t.rep==='موقت'&&t.date===d).forEach(t=>lines.push({t:t.t,done:!!t.done,kind:'temp'}));
+    S.reminders.filter(r=>r.date===d).forEach(r=>lines.push({t:'🔔 '+r.t,done:!!r.done,kind:'rem'}));
+  }
+  if(types.goal){
+    S.goals.filter(g=>g.deadline===d&&!g.archived).forEach(g=>{
+      const sg=(g.subs||[]).find(s=>!s.done)||{t:g.t};
+      lines.push({t:'🎯 '+sg.t,done:false,kind:'goal'});
+    });
+  }
+  const f=UI.monthDone||'all';
+  if(f==='done')return lines.filter(l=>l.done);
+  if(f==='undone')return lines.filter(l=>!l.done);
+  return lines;
+}
+function renderMonth(){
+  $('#monthSumIcon').innerHTML=ic('chart');
+  $('#monthGoalIcon').innerHTML=ic('target');
+  $('#monthJournalIcon').innerHTML=ic('book');
+  const mr=jalaliMonthOffset(TODAY,UI.monthOff||0);
+  $('#monthTitle').textContent=JMONTHS[mr.month-1]+' '+fa(mr.year);
+  const cur=jparts(parseISO(TODAY));
+  const ys=$('#monthYearSel'),ms=$('#monthSel');
+  if(ys){
+    ys.innerHTML=[cur.y-1,cur.y,cur.y+1].map(y=>`<option value="${y}" ${y===mr.year?'selected':''}>${fa(y)}</option>`).join('');
+  }
+  if(ms){
+    ms.innerHTML=JMONTHS.map((n,i)=>`<option value="${i+1}" ${i+1===mr.month?'selected':''}>${n}</option>`).join('');
+  }
+  if(!UI.monthTypes)UI.monthTypes={routine:true,task:true,goal:true};
+  const tf=$('#monthTypeFilters');
+  if(tf){
+    const allOn=UI.monthTypes.routine&&UI.monthTypes.task&&UI.monthTypes.goal;
+    const pill=(key,label)=>`<button class="fpill ${UI.monthTypes[key]?'on':''}" data-act="monthTypeToggle" data-t="${key}">${UI.monthTypes[key]?'◉':'○'} ${label}</button>`;
+    tf.innerHTML=`<button class="fpill ${allOn?'on':''}" data-act="monthTypeAll">همه</button>`+pill('routine','روتین')+pill('task','کارها')+pill('goal','اهداف');
+  }
+  const df=$('#monthDoneFilters');
+  if(df){
+    df.innerHTML=[['all','همه'],['done','انجام‌شده'],['undone','انجام‌نشده']].map(([v,l])=>`<button class="fpill ${(UI.monthDone||'all')===v?'on':''}" data-act="monthDoneFilter" data-f="${esc(v)}">${esc(l)}</button>`).join('');
+  }
+  const lead=wIdxOf(mr.first);
+  const totalCells=Math.ceil((lead+mr.days.length)/7)*7;
+  let html=JDAYS.map(n=>`<div style="text-align:center;font-size:11px;color:var(--muted);font-weight:800">${n}</div>`).join('');
+  for(let ci=0;ci<totalCells;ci++){
+    const d=addDays(mr.first,ci-lead);
+    const inMonth=jparts(parseISO(d)).m===mr.month&&jparts(parseISO(d)).y===mr.year;
+    const lines=monthCellLines(d);
+    const show=lines.slice(0,5);
+    html+=`<div class="cd ${d===TODAY?'td':''} ${inMonth?'':'filler'}" data-act="calDayGo" data-d="${esc(d)}" style="cursor:pointer">
+      <div class="n num">${fa(jparts(parseISO(d)).d)}<span style="font-size:9px;color:var(--muted);margin-inline-start:3px">${fa(parseISO(d).getDate())}</span></div>
+      ${show.map(l=>`<span class="tt2 ${l.done?'done':''}">${l.done?'✓ ':''}${esc(l.t)}</span>`).join('')}
+      ${lines.length>5?`<span class="tt2" style="color:var(--accent);font-weight:800">+${fa(lines.length-5)} مورد دیگر</span>`:''}
+    </div>`;
+  }
+  $('#calendar2').innerHTML=html;
+  const daily=S.tasks.filter(t=>t.rep==='روزانه');
+  let dDone=0,dTot=0;
+  mr.days.forEach(d=>{if(d>TODAY)return;daily.forEach(t=>{dTot++;if(taskDoneOn(t,d))dDone++;});});
+  const wkInMonth=S.tasks.filter(t=>t.rep==='هفتگی'&&weeklyDays(t).some(di=>{
+    const d=addDays(mr.first,di-wIdxOf(mr.first));
+    return mr.days.includes(d);
+  }));
+  const wDone=wkInMonth.filter(t=>{
+    const ws=weekStart(addDays(mr.first,weeklyDays(t)[0]||0));
+    return weeklyDone(t,ws);
+  }).length;
+  const remDone=S.reminders.filter(r=>r.done).length;
+  const sumBar=(label,done,tot,color)=>`<div class="sumrow"><span class="sumlbl">${label}</span><span class="pbar sumbar"><i style="width:${tot?done/tot*100:0}%;background:${color}"></i></span><span class="hint num">${fa(done)} / ${fa(tot)}</span></div>`;
+  let sumHtml=sumBar('کارهای روزانه',dDone,dTot,'#3ba770')+sumBar('کارهای هفتگی',wDone,wkInMonth.length,'#6ea8dd')+sumBar('یادم باشه',remDone,S.reminders.length,'#4db6ac');
+  effCats().forEach(c=>{sumHtml+=`<div class="rowline"><span>ساعت ${esc(c.n)}</span><b class="num">${faDur(catMinutes(c.id,mr.first,mr.last))}</b></div>`;});
+  sumHtml+=`<div class="rowline"><span>کل ساعت‌ها</span><b class="num">${faDur(rangeMinutes(mr.first,mr.last))}</b></div>`;
+  sumHtml+=`<div class="rowline"><span>روزهای فعال</span><b class="num">${fa(activeDays(mr.first,mr.last,d=>histEntry(d).totalMin>0))} / ${fa(mr.days.length)}</b></div>`;
+  $('#monthSummaryCard').innerHTML=sumHtml;
+  const monthly=S.goals.filter(g=>g.type==='ماهانه'&&!g.archived);
+  $('#monthGoalsList').innerHTML=monthly.length?monthly.map(g=>{
+    const col=catOf(g.cat).c;
+    return `<div class="item" data-act="gotoGoals" style="cursor:pointer">
+      <span class="dotc" style="background:${col};width:11px;height:11px"></span>
+      <div style="flex:1"><div class="t">${esc(g.t)}</div><div class="sub2 num">${fa(g.count||0)} از ${fa(g.target||1)} ${esc(g.unit||'')}</div></div>
+      <div class="chips"><button class="btn ghost sm" data-act="goalCount" data-id="${esc(g.id)}" data-delta="-1">−</button><button class="btn sm" data-act="goalCount" data-id="${esc(g.id)}" data-delta="1">＋۱</button></div>
+    </div>`;
+  }).join(''):'<div class="empty">هدفی برای این ماه نداری</div>';
+  const mj=S.monthJournal[mr.first]||'';
+  if(document.activeElement!==$('#monthJournalText'))$('#monthJournalText').value=mj;
+}
+document.addEventListener('change',e=>{
+  if(e.target.id==='monthSel'||e.target.id==='monthYearSel'){
+    const cur=jparts(parseISO(TODAY));
+    const y=+($('#monthYearSel').value||cur.y);
+    const m=+($('#monthSel').value||cur.m);
+    UI.monthOff=(y-cur.y)*12+(m-cur.m);
+    renderMonth();
+  }
+  if(e.target.id==='weekJumpDate'&&e.target.value){
+    const diff=Math.round((parseISO(weekStart(e.target.value))-parseISO(weekStart(TODAY)))/6048e5);
+    UI.weekOff=diff;
+    renderWeek();
+  }
+});
+
+/* ── اهداف (فیلترها + کارت‌های تو در تو + مودال‌های هدف/مرحله) ── */
