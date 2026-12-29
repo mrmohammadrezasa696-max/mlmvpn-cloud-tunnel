@@ -98,6 +98,10 @@ document.addEventListener('click',e=>{
       toast('روز ریست شد');
       save();return;
     }
+    if(act==='dashCustomize'){openDashCustomize();return;}
+    if(act==='dashMove'){dashMoveWidget(el.dataset.id,el.dataset.dir);return;}
+    if(act==='dashToggle'){dashToggleWidget(el.dataset.id);return;}
+    if(act==='dashReset'){dashResetLayout();return;}
     if(act==='heatMode'){UI.heatMode=el.dataset.m;renderDash();return;}
     if(act==='task'||act==='taskDay'){
       const t=S.tasks.find(x=>x.id===el.dataset.id);

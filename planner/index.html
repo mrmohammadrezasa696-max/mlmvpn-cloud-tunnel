@@ -53,8 +53,9 @@
 <!-- ═══ هفته ═══ -->
 <!-- ═══ هفته ═══ -->
 <section class="view" id="v-dash" style="display:none" hidden>
+  <div class="dash-tools"><button class="btn ghost sm" data-act="dashCustomize">شخصی‌سازی داشبورد</button></div>
   <div class="stack">
-    <div class="card">
+    <div class="card dash-w12" data-wid="hero">
       <div class="sec-h">
         <span class="sec-t" style="margin:0;font-size:16px"><span id="dashIcon1"></span> امروز در یک نگاه</span>
         <button class="btn ghost sm" data-act="gotoToday">برو به امروز ←</button>
@@ -70,7 +71,7 @@
       <span class="compare" id="dashCompare"></span>
     </div>
 
-    <div class="card">
+    <div class="card dash-w5" data-wid="remind">
       <div class="sec-h">
         <span class="sec-t" style="margin:0;font-size:16px;cursor:pointer" data-act="gotoToday"><span id="dashIcon2"></span> یادم باشه</span>
         <button class="btn ghost sm" data-act="gotoToday">همه ←</button>
@@ -78,24 +79,24 @@
       <div id="dashRemind" style="margin-top:6px"></div>
     </div>
 
-    <div class="card">
+    <div class="card dash-w12" data-wid="level">
       <div class="sec-t" style="font-size:16px"><span id="dashIcon3"></span> سطح فعلی</div>
       <div id="levelCard"></div>
       <div class="tiles" id="levelTiles"></div>
     </div>
 
-    <div class="card">
+    <div class="card dash-w7" data-wid="urgent">
       <div class="sec-t" style="font-size:16px"><span id="dashIcon4"></span> کارهای فوری</div>
       <div id="urgentList"></div>
     </div>
 
-    <div class="card">
+    <div class="card dash-w4" data-wid="streak">
       <div class="sec-t" style="font-size:16px"><span id="dashIcon5"></span> <span id="streak28Title">استریک (۲۸ روز اخیر)</span></div>
       <div class="streakflex" id="streak28"></div>
       <div class="legend"><span><i style="background:#86c79a"></i> روز فعال</span><span><i style="background:#24344d;border:1px solid var(--line)"></i> روز آزاد</span></div>
     </div>
 
-    <div class="card">
+    <div class="card dash-w8" data-wid="heat">
       <div class="sec-h">
         <span class="sec-t" style="margin:0;font-size:16px"><span id="dashIcon6"></span> هیتمپ سالانه</span>
         <span class="chips" style="margin:0">
@@ -1030,6 +1031,18 @@
 </div>
 
 <div id="toast"></div>
+
+<div class="modal" id="dashCustomModal">
+  <div class="modalcard" style="width:min(480px,100%)">
+    <div class="mtitle"><span>شخصی‌سازی داشبورد</span><button class="del" type="button" data-act="closeModal" data-m="dashCustomModal">✕</button></div>
+    <div class="hint" style="margin-bottom:10px">ترتیب کارت‌ها را با دکمه‌های بالا و پایین عوض کنید یا یک کارت را مخفی کنید. تغییرات ذخیره می‌شود و با «بازگردانی پیش‌فرض» به حالت اول برمی‌گردد.</div>
+    <div id="dashCustomList"></div>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button class="btn ghost" type="button" data-act="dashReset">بازگردانی پیش‌فرض</button>
+      <button class="btn" type="button" data-act="closeModal" data-m="dashCustomModal" style="flex:1">بستن</button>
+    </div>
+  </div>
+</div>
 
 <!-- ═══ مودال دسته‌بندی (تنظیمات) ═══ -->
 <div class="overlay" id="catSetModal">
