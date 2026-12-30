@@ -15,6 +15,38 @@ const SEED={
   backupAt:null,
 };
 const KEY='yasi-planner-v3';
+/* Appearance preferences are kept separate from planner records. Missing
+   layout settings keep the original responsive shell byte-for-byte. */
+const LAYOUT_DEFAULTS={
+  fontScale:100,tabFontSize:0,tabWidth:0,tabHeight:0,
+  boxScale:100,controlScale:100,orientation:'auto',placement:'auto',
+};
+function normalizeLayoutSettings(value){
+  const src=value&&typeof value==='object'&&!Array.isArray(value)?value:{};
+  const number=(key,min,max,fallback)=>{
+    const n=Number(src[key]);
+    return Number.isFinite(n)&&n>0?Math.round(Math.min(max,Math.max(min,n))):fallback;
+  };
+  const optionalNumber=(key,min,max)=>{
+    const n=Number(src[key]);
+    return Number.isFinite(n)&&n>0?Math.round(Math.min(max,Math.max(min,n))):0;
+  };
+  let orientation=['auto','horizontal','vertical'].includes(src.orientation)?src.orientation:LAYOUT_DEFAULTS.orientation;
+  const placement=['auto','top','bottom','left','right'].includes(src.placement)?src.placement:LAYOUT_DEFAULTS.placement;
+  /* A fixed edge has a natural direction. If an imported backup contains a
+     conflicting pair, the edge wins and orientation returns to automatic. */
+  if((placement==='top'||placement==='bottom')&&orientation==='vertical')orientation='auto';
+  if((placement==='left'||placement==='right')&&orientation==='horizontal')orientation='auto';
+  return{
+    fontScale:number('fontScale',90,120,LAYOUT_DEFAULTS.fontScale),
+    tabFontSize:optionalNumber('tabFontSize',12,20),
+    tabWidth:optionalNumber('tabWidth',72,240),
+    tabHeight:optionalNumber('tabHeight',36,72),
+    boxScale:number('boxScale',85,125,LAYOUT_DEFAULTS.boxScale),
+    controlScale:number('controlScale',90,125,LAYOUT_DEFAULTS.controlScale),
+    orientation,placement,
+  };
+}
 let S;
 try{const raw=localStorage.getItem(KEY);const base=JSON.parse(JSON.stringify(SEED));S=raw?Object.assign(base,JSON.parse(raw)):base;}catch(e){S=JSON.parse(JSON.stringify(SEED));}
 
@@ -119,6 +151,7 @@ function normalizeState(data){
   ['tasks','reminders','goals','habits','library','roadmap','ttRows','journal'].forEach(k=>{if(!Array.isArray(data[k]))data[k]=DEF0[k]||[];});
   ['log','notes','habitsLog','restDays','timetable','subsExtra','deletedSubs','weekJournal','monthJournal','goalWeeks'].forEach(k=>{if(!data[k]||typeof data[k]!=='object'||Array.isArray(data[k]))data[k]=DEF0[k]||{};});
   data.settings=Object.assign({},DEF0.settings,(data.settings&&typeof data.settings==='object'&&!Array.isArray(data.settings))?data.settings:{});
+  if(Object.prototype.hasOwnProperty.call(data.settings,'layout'))data.settings.layout=normalizeLayoutSettings(data.settings.layout);
   if(!data.finance||typeof data.finance!=='object'||Array.isArray(data.finance))data.finance=DEF0.finance;
   ['tx','debts','budgets','trend'].forEach(k=>{if(!Array.isArray(data.finance[k]))data.finance[k]=DEF0.finance[k]||[];});
   if('period' in data)delete data.period;

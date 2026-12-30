@@ -9,10 +9,19 @@
   function keepActiveTabVisible(){
     const bar=document.getElementById('tabsBar');
     if(!bar||!window.getComputedStyle)return;
-    if(getComputedStyle(bar).position!=='fixed')return;
+    const style=getComputedStyle(bar);
+    if(style.position!=='fixed')return;
     const active=bar.querySelector('.tab.on');
     if(!active)return;
     const br=bar.getBoundingClientRect(),ar=active.getBoundingClientRect();
+    const vertical=style.flexDirection==='column'||style.flexDirection==='column-reverse';
+    if(vertical){
+      if(ar.top>=br.top+4&&ar.bottom<=br.bottom-4)return;
+      const delta=ar.top-br.top-(br.height-ar.height)/2;
+      if(typeof bar.scrollBy==='function')bar.scrollBy({top:delta,behavior:reducedMotion()?'auto':'smooth'});
+      else bar.scrollTop+=delta;
+      return;
+    }
     if(ar.left>=br.left+4&&ar.right<=br.right-4)return;
     const delta=ar.left-br.left-(br.width-ar.width)/2;
     if(typeof bar.scrollBy==='function')bar.scrollBy({left:delta,behavior:reducedMotion()?'auto':'smooth'});
