@@ -99,16 +99,41 @@ function taskDoneOn(t,d){
   if(t.rep==='موقت')return t.done&&(!t.doneDate||t.doneDate===d);
   return isAwarded(d,'task:'+t.id);
 }
+/* Day status is derived from the current day items, never from XP or a saved color. */
+function dayProgress(d){
+  const tasks=tasksForDate(d);
+  const reminders=(S.reminders||[]).filter(r=>r.date===d);
+  const total=tasks.length+reminders.length;
+  const done=tasks.filter(t=>taskDoneOn(t,d)).length+reminders.filter(r=>r.done).length;
+  const status=!total||done===0?'open':done===total?'complete':'partial';
+  return {status,total,done};
+}
+function dayStatusText(p){
+  if(!p.total)return 'بدون کار';
+  if(p.status==='complete')return 'انجام‌شده';
+  if(p.status==='partial')return 'نسبی';
+  return 'انجام‌نشده';
+}
+function dayStatusBadge(d,compact){
+  const p=dayProgress(d),label=dayStatusText(p);
+  const description=label+(p.total?' · '+fa(p.done)+' از '+fa(p.total):'');
+  return `<span class="day-status-badge day-status-${p.status}${compact?' day-status-mini':''}" title="${esc(description)}" aria-label="${esc(description)}"><span class="day-status-label">${esc(label)}</span>${p.total?`<span class="num">${fa(p.done)}/${fa(p.total)}</span>`:''}</span>`;
+}
+function setDayStatusClass(el,d){
+  if(!el)return;
+  ['complete','partial','open'].forEach(status=>el.classList.remove('day-status-'+status));
+  el.classList.add('day-status-'+dayProgress(d).status);
+}
 function toggleTask(t,d,quiet){
   const l=ensureLog(d);
   const key='task:'+t.id;
   const spent=(l.taskSpent&&l.taskSpent[t.id])||0;
   if(t.rep==='موقت'){
     if(t.done){const cr=(l.taskCredit&&l.taskCredit[t.id])||0;addMinutes(d,t.cat,-cr);if(l.taskCredit)l.taskCredit[t.id]=0;t.done=false;t.doneDate=null;award(d,key,0);}
-    else{t.done=true;t.doneDate=d;const credit=Math.max(0,(t.min||0)-spent);addMinutes(d,t.cat,credit);l.taskCredit[t.id]=credit;award(d,key,xpForTask(t));if(!quiet)toast('+'+fa(xpForTask(t))+' XP');}
+    else{t.done=true;t.doneDate=d;const credit=Math.max(0,(t.min||0)-spent);addMinutes(d,t.cat,credit);l.taskCredit[t.id]=credit;award(d,key,xpForTask(t));}
   }else{
     if(isAwarded(d,key)){const cr=(l.taskCredit&&l.taskCredit[t.id])||0;addMinutes(d,t.cat,-cr);if(l.taskCredit)l.taskCredit[t.id]=0;award(d,key,0);}
-    else{const credit=Math.max(0,(t.min||0)-spent);addMinutes(d,t.cat,credit);l.taskCredit[t.id]=credit;award(d,key,xpForTask(t));if(!quiet)toast('+'+fa(xpForTask(t))+' XP');}
+    else{const credit=Math.max(0,(t.min||0)-spent);addMinutes(d,t.cat,credit);l.taskCredit[t.id]=credit;award(d,key,xpForTask(t));}
   }
   save();
 }

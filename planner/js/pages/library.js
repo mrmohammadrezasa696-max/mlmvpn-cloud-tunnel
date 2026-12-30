@@ -44,7 +44,8 @@ function renderLibrary(){
   }).join(''):'<div class="empty">موردی در این فیلتر نیست — با «افزودن» اضافه کن</div>';
 }
 function renderLmStars(){
-  $('#lmStars').innerHTML=Array.from({length:5},(_,i)=>`<button type="button" data-act="lmStar" data-i="${i+1}" aria-label="امتیاز ${fa(i+1)} از ۵" aria-pressed="${LMEDIT.rate===i+1}" style="background:none;border:none;font-size:22px;cursor:pointer;color:${i<LMEDIT.rate?'#f0b429':'#ddd3c0'}">${ic('star')}</button>`).join('')+(LMEDIT.rate?`<button type="button" data-act="lmStar" data-i="0" aria-label="پاک کردن امتیاز" style="background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer;margin-inline-start:6px">پاک کن</button>`:'');
+  const rate=Math.max(0,Math.min(5,Number(LMEDIT.rate)||0));
+  $('#lmStars').innerHTML=Array.from({length:5},(_,i)=>`<button type="button" class="lm-star ${i<rate?'on':''}" data-act="lmStar" data-i="${i+1}" aria-label="امتیاز ${fa(i+1)} از ۵" aria-pressed="${i<rate}" title="ثبت امتیاز ${fa(i+1)} از ۵">${ic('star')}</button>`).join('')+(rate?`<button type="button" class="lm-star-clear" data-act="lmStar" data-i="0" aria-label="پاک کردن امتیاز">پاک کن</button>`:'');
 }
 function openLibModal(id){
   LMEDIT.id=id||null;

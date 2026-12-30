@@ -1,0 +1,146 @@
+/* Global soft-glass presentation layer. Theme IDs and saved palettes stay intact. */
+:root{--shell-content-width:1180px}
+body{
+  --soft-accent:color-mix(in srgb,var(--accent) 62%,var(--ink) 38%);
+  --soft-accent-2:color-mix(in srgb,var(--accent2,var(--accent)) 58%,var(--muted) 42%);
+  --soft-accent-3:color-mix(in srgb,var(--accent3,var(--accent)) 55%,var(--muted) 45%);
+  --soft-page-accent:color-mix(in srgb,var(--page-accent,var(--accent)) 62%,var(--ink) 38%);
+  --soft-accent-surface:color-mix(in srgb,var(--soft-accent) 20%,var(--card));
+  --soft-accent-surface-2:color-mix(in srgb,var(--soft-accent-2) 16%,var(--card));
+  --soft-accent-surface-3:color-mix(in srgb,var(--soft-accent-3) 14%,var(--card));
+  --glass-surface:color-mix(in srgb,var(--card) 78%,transparent);
+  --glass-surface-strong:color-mix(in srgb,var(--card) 88%,transparent);
+  --glass-button:color-mix(in srgb,var(--card) 72%,transparent);
+  --glass-border:color-mix(in srgb,var(--border-color) 72%,transparent);
+  --soft-shadow:0 12px 28px -20px var(--shc),inset 0 1px 0 color-mix(in srgb,var(--glass-brd) 60%,transparent);
+  --soft-halo:0 0 0 3px color-mix(in srgb,var(--soft-accent) 18%,transparent);
+  --day-complete:color-mix(in srgb,#78a98a 20%,var(--surface-main));
+  --day-partial:color-mix(in srgb,#d0b36b 18%,var(--surface-main));
+  --day-open:var(--surface-main);
+}
+body.dark{
+  --soft-accent-surface:color-mix(in srgb,var(--soft-accent) 25%,var(--card));
+  --soft-accent-surface-2:color-mix(in srgb,var(--soft-accent-2) 20%,var(--card));
+  --soft-accent-surface-3:color-mix(in srgb,var(--soft-accent-3) 18%,var(--card));
+  --success-text:color-mix(in srgb,#c4e8d2 65%,var(--ink) 35%);
+  --warning-text:color-mix(in srgb,#f0d49a 65%,var(--ink) 35%);
+  --danger-text:color-mix(in srgb,#f0b4b4 65%,var(--ink) 35%);
+  --info-text:color-mix(in srgb,#b8d5f5 65%,var(--ink) 35%);
+  --glass-surface:color-mix(in srgb,var(--card) 72%,transparent);
+  --glass-surface-strong:color-mix(in srgb,var(--card) 84%,transparent);
+  --glass-button:color-mix(in srgb,var(--card) 68%,transparent);
+  --day-complete:color-mix(in srgb,#5f9f7c 30%,var(--surface-main));
+  --day-partial:color-mix(in srgb,#b99a58 26%,var(--surface-main));
+}
+
+/* Shared translucent surfaces; solid fallbacks keep offline/older browsers usable. */
+.card,.hero-panel,.modalcard,.drawer,.search-dock .herosearch,.search-dock #heroResults,.tabsbar{
+  background:var(--glass-surface);
+  border-color:var(--glass-border);
+  box-shadow:var(--shadow-card);
+  backdrop-filter:blur(14px) saturate(1.12);
+  -webkit-backdrop-filter:blur(14px) saturate(1.12);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .card,.hero-panel,.modalcard,.drawer,.search-dock .herosearch,.search-dock #heroResults,.tabsbar{background:var(--surface-main);backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+
+/* Buttons have a quiet glass depth instead of a flat, single-color fill. */
+.btn,.iconbtn,.headbtn,.tab,.fpill,.quickbtn,.appbtn,.themechip,.tabtile,.habitchip,.jp-day,.jp-nav{
+  border:1px solid var(--glass-border);
+  background:var(--glass-button);
+  box-shadow:var(--soft-shadow);
+  backdrop-filter:blur(10px) saturate(1.12);
+  -webkit-backdrop-filter:blur(10px) saturate(1.12);
+  transition:transform var(--dur-micro) var(--ease),box-shadow var(--dur-hover) var(--ease),border-color var(--dur-hover) var(--ease),background var(--dur-hover) var(--ease),color var(--dur-hover) var(--ease);
+}
+.btn:not(.ghost):not(.green):not(.danger):not(.yellow),.tab.on,.fpill.on,.habitchip.on,.tabtile.sel{
+  background:linear-gradient(135deg,var(--soft-accent-surface),var(--soft-accent-surface-2) 55%,var(--soft-accent-surface-3));
+  color:var(--ink);
+  border-color:color-mix(in srgb,var(--soft-accent) 48%,var(--border-color));
+}
+body .tabsbar .tab.on,body .side-nav .tab.on{background:linear-gradient(135deg,var(--soft-accent-surface),var(--soft-accent-surface-2) 55%,var(--soft-accent-surface-3));color:var(--ink);border-color:color-mix(in srgb,var(--soft-accent) 48%,var(--border-color))}
+.btn.green{background:color-mix(in srgb,var(--success) 18%,var(--card));color:var(--success-text);border-color:color-mix(in srgb,var(--success) 35%,var(--border-color))}
+.btn.danger{background:color-mix(in srgb,var(--danger) 16%,var(--card));color:var(--danger-text);border-color:color-mix(in srgb,var(--danger) 35%,var(--border-color))}
+.btn.yellow{background:color-mix(in srgb,var(--warning) 18%,var(--card));color:var(--warning-text);border-color:color-mix(in srgb,var(--warning) 35%,var(--border-color))}
+.btn.ghost{background:var(--glass-button);box-shadow:var(--soft-shadow);backdrop-filter:blur(10px) saturate(1.12);-webkit-backdrop-filter:blur(10px) saturate(1.12)}
+.btn.ghost,.iconbtn,.headbtn,.tab:not(.on),.fpill:not(.on),.quickbtn,.appbtn,.themechip,.tabtile:not(.sel),.habitchip:not(.on),.jp-day,.jp-nav{color:var(--ink)}
+#v-finance .fin3 .btn:not(.green):not(.danger){background:var(--glass-button);color:var(--ink);border:1px solid var(--glass-border);box-shadow:var(--soft-shadow)}
+@media(hover:hover){
+  .btn:hover,.iconbtn:hover,.headbtn:hover,.tab:hover,.fpill:hover,.quickbtn:hover,.appbtn:hover,.themechip:hover,.tabtile:hover,.habitchip:hover,.jp-day:hover,.jp-nav:hover{
+    transform:translateY(-1px);filter:none;border-color:var(--soft-accent);box-shadow:var(--soft-shadow),var(--soft-halo);
+  }
+  .btn.ghost:hover,.iconbtn:hover,.headbtn:hover,.tab:not(.on):hover,.fpill:not(.on):hover,.quickbtn:hover,.appbtn:hover,.themechip:hover,.tabtile:not(.sel):hover,.habitchip:not(.on):hover,.jp-day:hover,.jp-nav:hover{background:var(--surface-active);color:var(--ink)}
+}
+.btn:active,.iconbtn:active,.headbtn:active,.tab:active,.fpill:active,.quickbtn:active,.appbtn:active,.themechip:active,.tabtile:active,.habitchip:active,.jp-day:active,.jp-nav:active{transform:translateY(0) scale(.98);box-shadow:var(--soft-shadow)}
+.btn:focus-visible,.iconbtn:focus-visible,.headbtn:focus-visible,.tab:focus-visible,.fpill:focus-visible,.quickbtn:focus-visible,.appbtn:focus-visible,.themechip:focus-visible,.tabtile:focus-visible,.habitchip:focus-visible,.jp-day:focus-visible,.jp-nav:focus-visible{outline:2px solid var(--border-focus);outline-offset:2px;box-shadow:var(--soft-shadow),var(--soft-halo)}
+
+/* Muted semantic accents retain variety without neon or childish contrast. */
+.dotc,.caldot,.wkchip .cl,.libico,.tile .tv,.urgrow .ic,.stars-summary{filter:saturate(.68)}
+.chip.cat{background:color-mix(in srgb,var(--soft-accent-2) 14%,var(--surface-main));color:color-mix(in srgb,var(--soft-accent-2) 65%,var(--ink))}
+.chip.pri-hi{background:color-mix(in srgb,var(--danger) 13%,var(--surface-main));color:var(--danger-text)}
+.chip.pri-md{background:color-mix(in srgb,var(--warning) 14%,var(--surface-main));color:var(--warning-text)}
+.chip.pri-lo{background:color-mix(in srgb,var(--info) 13%,var(--surface-main));color:var(--info-text)}
+.chip.soon{background:color-mix(in srgb,var(--warning) 14%,var(--surface-main));color:var(--warning-text)}
+.chip.ok{background:color-mix(in srgb,var(--success) 14%,var(--surface-main));color:var(--success-text)}
+[stroke="var(--accent)"]{stroke:var(--soft-accent)!important}
+[fill="var(--accent)"]{fill:var(--soft-accent)!important}
+[stroke="var(--page-accent)"]{stroke:var(--soft-page-accent)!important}
+[fill="var(--page-accent)"]{fill:var(--soft-page-accent)!important}
+
+/* Day progress is a visual state, not a new data field. */
+.day-status-complete,.day-status-partial,.day-status-open{transition:background-color var(--dur-tab) var(--ease),border-color var(--dur-tab) var(--ease),box-shadow var(--dur-tab) var(--ease)}
+.day-status-complete{background:var(--day-complete)!important;border-color:color-mix(in srgb,var(--success) 32%,var(--border-color))!important}
+.day-status-partial{background:var(--day-partial)!important;border-color:color-mix(in srgb,var(--warning) 32%,var(--border-color))!important}
+.day-status-open{background:var(--day-open)!important;border-color:var(--border-color)!important}
+
+/* Compact status badges share the same three semantic roles as their day surface. */
+.day-status-badge{display:inline-flex;align-items:center;gap:4px;flex:none;min-height:22px;padding:2px 7px;border:1px solid var(--glass-border);border-radius:var(--r-full);font-size:10px;font-weight:var(--fw-label);line-height:1.4;white-space:nowrap;vertical-align:middle}
+.day-status-badge .num{font-size:10px}
+.day-status-mini{min-height:18px;padding:1px 3px;font-size:9px}
+.day-status-mini .day-status-label{display:none}
+.day-status-mini-row{display:flex;justify-content:center;width:100%;margin:0 0 3px}
+.day-status-mini-row .day-status-badge{max-width:100%}
+.day-status-complete .day-status-badge,.day-status-badge.day-status-complete{color:var(--success-text)}
+.day-status-partial .day-status-badge,.day-status-badge.day-status-partial{color:var(--warning-text)}
+.day-status-open .day-status-badge,.day-status-badge.day-status-open{color:var(--muted)}
+.histrow.day-status-complete,.histrow.day-status-partial,.histrow.day-status-open{border-inline-start:3px solid transparent}
+.histrow.day-status-complete{border-inline-start-color:var(--success)}
+.histrow.day-status-partial{border-inline-start-color:var(--warning)}
+.histrow.day-status-open{border-inline-start-color:var(--border-color)}
+
+/* Search shares the shell width and hides only while scrolling down. */
+.search-dock{width:calc(100% - 20px);max-width:var(--shell-content-width);margin:8px auto 0;transition:transform var(--dur-tab) var(--ease),opacity var(--dur-tab) var(--ease),visibility 0s linear var(--dur-tab)}
+.search-dock.search-hidden{transform:translateY(-140%);opacity:0;visibility:hidden;pointer-events:none}
+.search-dock.search-visible{transform:translateY(0);opacity:1;visibility:visible;pointer-events:auto;transition:transform var(--dur-tab) var(--ease),opacity var(--dur-tab) var(--ease),visibility 0s}
+.tabsbar{width:100%;max-width:var(--shell-content-width);margin-inline:auto}
+.wrap{max-width:var(--shell-content-width)}
+@media(max-width:1023px){
+  .search-dock{width:calc(100% - 16px);max-width:none;margin:8px auto 0}
+  .tabsbar{left:8px;right:8px;width:auto;max-width:none;margin:0}
+}
+
+/* Real rating buttons and explicitly read-only summaries. */
+#stars>[data-day-star]{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;padding:3px;border:1px solid var(--glass-border);border-radius:9px;background:var(--glass-button);color:var(--muted);box-shadow:var(--soft-shadow);cursor:pointer;transition:transform var(--dur-micro) var(--ease),color var(--dur-micro) var(--ease),border-color var(--dur-micro) var(--ease),box-shadow var(--dur-micro) var(--ease)}
+#stars>[data-day-star].on{color:var(--soft-accent-2)!important;border-color:color-mix(in srgb,var(--soft-accent-2) 45%,var(--border-color))}
+#stars>[data-day-star]:hover{transform:translateY(-1px);border-color:var(--soft-accent);box-shadow:var(--soft-shadow),var(--soft-halo)}
+#stars>[data-day-star]:active{transform:scale(.94)}
+#stars>[data-day-star].star-pop,#lmStars button.star-pop{animation:starPop var(--dur-dropdown) var(--ease-out)}
+#lmStars{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#lmStars button{background:var(--glass-button);border:1px solid var(--glass-border);box-shadow:var(--soft-shadow);filter:saturate(.68);color:var(--muted)}
+#lmStars .lm-star{min-width:40px;min-height:40px;font-size:22px}
+#lmStars .lm-star.on{color:var(--soft-accent-2);border-color:color-mix(in srgb,var(--soft-accent-2) 42%,var(--border-color))}
+#lmStars .lm-star-clear{min-width:0;min-height:32px;margin-inline-start:6px;padding:3px 8px;color:var(--muted);font-size:12px}
+.stars-summary-text{display:inline-block;margin-inline-end:5px;color:var(--muted);font-size:var(--fs-micro);font-weight:var(--fw-label);white-space:nowrap}
+.stars-summary{cursor:default;white-space:nowrap}
+.stars-summary .star-on{color:var(--soft-accent-2)}
+.stars-summary .star-off{color:var(--muted);opacity:.45}
+.day-status-slot{display:inline-flex;align-items:center}
+.dayacc .dayacch{background:transparent}
+.wcolh .day-status-badge{display:inline-flex;margin-top:5px}
+.search-dock .herosearch .btn.sm{background:transparent;color:var(--muted);box-shadow:none;border:0}
+
+@media(prefers-reduced-motion:reduce){
+  .search-dock,.day-status-complete,.day-status-partial,.day-status-open,#stars>[data-day-star],.btn,.iconbtn,.headbtn,.tab,.fpill,.quickbtn,.appbtn,.themechip,.tabtile,.habitchip,.jp-day,.jp-nav{transition:none!important;transform:none!important}
+  #stars>[data-day-star].star-pop,#lmStars button.star-pop{animation:none!important;transform:none!important}
+}

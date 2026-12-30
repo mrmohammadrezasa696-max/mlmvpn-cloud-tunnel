@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="css/pages/settings.css">
 <link rel="stylesheet" href="css/05-clarity.css">
 <link rel="stylesheet" href="css/06-polish.css">
+<link rel="stylesheet" href="css/07-global-soft.css">
 
 </head>
 <body data-theme="cappuccino">
@@ -71,6 +72,7 @@
     <div class="card dash-w12" data-wid="hero">
       <div class="sec-h">
         <span class="sec-t" style="margin:0;font-size:16px"><span id="dashIcon1"></span> امروز در یک نگاه</span>
+        <span id="dashDayStatus" class="day-status-slot"></span>
         <button class="btn ghost sm" data-act="gotoToday">برو به امروز <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
       </div>
       <div class="dashgrid" style="margin-top:14px">
@@ -142,7 +144,7 @@
         <button class="btn ghost sm" data-act="dayNext" title="روز بعد"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
       </div>
       <input type="date" id="dayDateInput" style="display:none">
-      <div class="sec-t" style="font-size:14px;margin-top:18px"><span id="todayListIcon"></span> کارهای امروز</div>
+      <div class="sec-t" style="font-size:14px;margin-top:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span><span id="todayListIcon"></span> کارهای امروز</span><span id="todayStatus" class="day-status-slot"></span></div>
       <div class="quickrow">
         <button class="quickbtn" data-act="quickAdd" title="افزودن"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 10 4 15 9 20"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></svg></span></button>
         <input id="quickTaskInput" placeholder="＋ کار سریع... (Enter بزن)">
@@ -196,7 +198,7 @@
       </div>
       <div class="card">
         <div style="font-weight:600;font-size:13.5px">ارزیابی روز</div>
-        <div class="stars" id="stars" style="margin-top:8px"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2.5 14.9 8.4 21.5 9.4 16.7 14.1 17.8 20.6 12 17.6 6.2 20.6 7.3 14.1 2.5 9.4 9.1 8.4 12 2.5"/></svg></span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2.5 14.9 8.4 21.5 9.4 16.7 14.1 17.8 20.6 12 17.6 6.2 20.6 7.3 14.1 2.5 9.4 9.1 8.4 12 2.5"/></svg></span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2.5 14.9 8.4 21.5 9.4 16.7 14.1 17.8 20.6 12 17.6 6.2 20.6 7.3 14.1 2.5 9.4 9.1 8.4 12 2.5"/></svg></span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2.5 14.9 8.4 21.5 9.4 16.7 14.1 17.8 20.6 12 17.6 6.2 20.6 7.3 14.1 2.5 9.4 9.1 8.4 12 2.5"/></svg></span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2.5 14.9 8.4 21.5 9.4 16.7 14.1 17.8 20.6 12 17.6 6.2 20.6 7.3 14.1 2.5 9.4 9.1 8.4 12 2.5"/></svg></span></div>
+        <div class="stars" id="stars" style="margin-top:8px" role="group" aria-label="ارزیابی روز"><button type="button" class="day-star" data-day-star data-i="1" aria-label="ثبت امتیاز ۱ از ۵" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2.5 14.9 8.4 21.5 9.4 16.7 14.1 17.8 20.6 12 17.6 6.2 20.6 7.3 14.1 2.5 9.4 9.1 8.4 12 2.5"/></svg></button><button type="button" class="day-star" data-day-star data-i="2" aria-label="ثبت امتیاز ۲ از ۵" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2.5 14.9 8.4 21.5 9.4 16.7 14.1 17.8 20.6 12 17.6 6.2 20.6 7.3 14.1 2.5 9.4 9.1 8.4 12 2.5"/></svg></button><button type="button" class="day-star" data-day-star data-i="3" aria-label="ثبت امتیاز ۳ از ۵" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2.5 14.9 8.4 21.5 9.4 16.7 14.1 17.8 20.6 12 17.6 6.2 20.6 7.3 14.1 2.5 9.4 9.1 8.4 12 2.5"/></svg></button><button type="button" class="day-star" data-day-star data-i="4" aria-label="ثبت امتیاز ۴ از ۵" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2.5 14.9 8.4 21.5 9.4 16.7 14.1 17.8 20.6 12 17.6 6.2 20.6 7.3 14.1 2.5 9.4 9.1 8.4 12 2.5"/></svg></button><button type="button" class="day-star" data-day-star data-i="5" aria-label="ثبت امتیاز ۵ از ۵" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2.5 14.9 8.4 21.5 9.4 16.7 14.1 17.8 20.6 12 17.6 6.2 20.6 7.3 14.1 2.5 9.4 9.1 8.4 12 2.5"/></svg></button></div>
       </div>
     </div>
 
@@ -508,7 +510,7 @@
     <div class="fin3">
       <button class="btn green" data-act="finTxOpen" data-ty="in">＋ ثبت درآمد</button>
       <button class="btn danger" data-act="finTxOpen" data-ty="out">− ثبت خرج</button>
-      <button class="btn" data-act="finTransferOpen" style="background:var(--ink);color:#fff"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3-4 4 4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span> انتقال</button>
+      <button class="btn" data-act="finTransferOpen"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3-4 4 4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span> انتقال</button>
     </div>
     <div class="card">
       <div class="sec-h">
@@ -702,7 +704,7 @@
     <div class="card" style="border-color:#e5b4b4">
       <div class="sec-t fin-out" style="font-size:15px"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span> منطقه خطر</div>
       <div class="hint" style="margin:8px 0 10px">با این دکمه همه‌ی اطلاعات ذخیره‌شده در همین مرورگر (کارها، عادت‌ها، اهداف، مالی، دفترچه و کتابخانه) پاک می‌شه و پلنر به حالت اولیه برمی‌گرده. این کار برگشت‌پذیر نیست؛ قبل از انجام، از بخش پشتیبان‌گیری خروجی JSON بگیر.</div>
-      <button class="btn sm" id="resetDeviceBtn" type="button" style="background:#c0392b;color:#fff"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.7 9.7 0 0 0-6.7 2.7L3 8"/><path d="M3 3v5h5"/></svg></span> بازنشانی اطلاعات این دستگاه</button>
+      <button class="btn danger sm" id="resetDeviceBtn" type="button"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.7 9.7 0 0 0-6.7 2.7L3 8"/><path d="M3 3v5h5"/></svg></span> بازنشانی اطلاعات این دستگاه</button>
     </div>
     <div class="hint num" style="text-align:center">نسخه ۱٫۰</div>
       </div>

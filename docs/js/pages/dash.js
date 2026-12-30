@@ -14,6 +14,8 @@ function renderDash(){
   $('#dashIcon4').innerHTML=ic('target');
   $('#dashIcon5').innerHTML=ic('flame');
   $('#dashIcon6').innerHTML=ic('flame');
+  setDayStatusClass($('#v-dash [data-wid="hero"]'),TODAY);
+  const dashStatusSlot=$('#dashDayStatus');if(dashStatusSlot)dashStatusSlot.innerHTML=dayStatusBadge(TODAY);
   const pct=td.length?doneTd/td.length:0;
   const C=2*Math.PI*52;
   $('#dashRing').innerHTML=`

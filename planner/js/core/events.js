@@ -134,7 +134,7 @@ document.addEventListener('click',async e=>{
       return;
     }
     if(act==='delTask'){if(await askConfirm('این کار حذف بشه؟')){S.tasks=S.tasks.filter(x=>x.id!==el.dataset.id);save();}return;}
-    if(act==='rem'){const r=S.reminders.find(x=>x.id===el.dataset.id);if(r){r.done=true;award(TODAY,'rem:'+r.id,5);toast('+۵ XP');save();}return;}
+    if(act==='rem'){const r=S.reminders.find(x=>x.id===el.dataset.id);if(r){r.done=true;award(TODAY,'rem:'+r.id,5);save();}return;}
     if(act==='delRem'){S.reminders=S.reminders.filter(x=>x.id!==el.dataset.id);save();return;}
     if(act==='delAlert'){S.alerts=(S.alerts||[]).filter(x=>x.id!==el.dataset.id);save();return;}
     if(act==='habitToday'||act==='habitCell'){
@@ -143,7 +143,6 @@ document.addEventListener('click',async e=>{
       const cur=habitDone(d,id);
       S.habitsLog[k]=!cur;
       if(cur)delete S.habitsLog[k];
-      if(!cur&&d===TODAY)toast('+۱۰ XP');
       save();
       const ne=document.querySelector('[data-act="'+act+'"][data-id="'+id+'"]'+(el.dataset.d?'[data-d="'+d+'"]':''));
       if(ne){ne.classList.remove('pop');void ne.offsetWidth;ne.classList.add('pop');}
@@ -704,20 +703,12 @@ function setDayRating(idx){
   if(!S.notes[SEL])S.notes[SEL]={r:0,sl:'',tx:''};
   S.notes[SEL].r=idx;
   save();
-  animateStar($('#stars').children[idx-1]);
+  animateStar($('#stars').querySelector('button[data-day-star][data-i="'+idx+'"]'));
 }
 $('#stars').addEventListener('click',e=>{
-  const star=e.target.closest&&e.target.closest('#stars > span');
+  const star=e.target.closest&&e.target.closest('button[data-day-star]');
   if(!star||star.parentElement!==$('#stars'))return;
-  const idx=[...$('#stars').children].indexOf(star);
-  if(idx>=0)setDayRating(idx+1);
-});
-$('#stars').addEventListener('keydown',e=>{
-  if(e.key!=='Enter'&&e.key!==' '&&e.key!=='Spacebar')return;
-  const star=e.target.closest&&e.target.closest('#stars > span');
-  if(!star||star.parentElement!==$('#stars'))return;
-  const idx=[...$('#stars').children].indexOf(star);
-  if(idx>=0){e.preventDefault();setDayRating(idx+1);}
+  setDayRating(Number(star.dataset.i));
 });
 $('#sleepH').addEventListener('change',e=>{
   if(!S.notes[SEL])S.notes[SEL]={r:0,sl:'',tx:''};

@@ -180,16 +180,16 @@ header.top{position:static;top:auto}
 }
 
 /* Rating controls: feedback is brief and never changes the saved rating schema. */
-#stars>span{display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:32px;border-radius:8px;cursor:pointer;transition:transform var(--dur-micro) var(--ease)}
-#stars>span:focus-visible,#lmStars button:focus-visible{outline:2px solid var(--border-focus);outline-offset:2px;box-shadow:var(--focus-ring)}
+#stars>[data-day-star]{display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:32px;border-radius:8px;cursor:pointer;transition:transform var(--dur-micro) var(--ease)}
+#stars>[data-day-star]:focus-visible,#lmStars button:focus-visible{outline:2px solid var(--border-focus);outline-offset:2px;box-shadow:var(--focus-ring)}
 #lmStars button{display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:36px;border-radius:8px;transition:transform var(--dur-micro) var(--ease)}
-#stars>span.star-pop,#lmStars button.star-pop{animation:starPop var(--dur-dropdown) var(--ease-out)}
+#stars>[data-day-star].star-pop,#lmStars button.star-pop{animation:starPop var(--dur-dropdown) var(--ease-out)}
 @keyframes starPop{0%{transform:scale(1)}45%{transform:scale(1.28) rotate(-8deg)}100%{transform:scale(1) rotate(0)}}
 .stars-summary{cursor:default;white-space:nowrap}
 .stars-summary .ic{display:inline-block;vertical-align:middle}
 @media(prefers-reduced-motion:reduce){
-  #stars>span,#lmStars button{transition:none}
-  #stars>span.star-pop,#lmStars button.star-pop{animation:none!important;transform:none!important}
+  #stars>[data-day-star],#lmStars button{transition:none}
+  #stars>[data-day-star].star-pop,#lmStars button.star-pop{animation:none!important;transform:none!important}
 }
 
 /* Motion: meaningful, short feedback; no repeated card entrance or delayed interaction. */

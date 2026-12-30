@@ -55,6 +55,8 @@ function renderToday(){
   $('#alertIcon').innerHTML=ic('bell');
   $('#deadlineIcon').innerHTML=ic('target');
   $('#habitTodayIcon').innerHTML=ic('repeat');
+  setDayStatusClass($('#v-today .stack > .card:first-child'),SEL);
+  const todayStatusSlot=$('#todayStatus');if(todayStatusSlot)todayStatusSlot.innerHTML=dayStatusBadge(SEL);
   $('#diaryBtnIcon').innerHTML=ic('bookOpen');
   const td=tasksForDate(SEL);
   const doneCnt=td.filter(t=>taskDoneOn(t,SEL)).length;
@@ -101,8 +103,6 @@ function renderToday(){
   const effStars=n.r||he.stars||0;
   [...$('#stars').children].forEach((s,i)=>{
     s.classList.toggle('on',i<effStars);
-    s.tabIndex=0;
-    s.setAttribute('role','button');
     s.setAttribute('aria-label','ثبت امتیاز '+fa(i+1)+' از ۵');
     s.setAttribute('aria-pressed',String(i<effStars));
   });

@@ -49,7 +49,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 /* Read-only rating summaries stay distinct from the editable daily/library controls. */
 function starSummary(stars,label,title){
   const value=Math.max(0,Math.min(5,Number(stars)||0));
-  return `<span class="stars-summary" role="img" aria-label="${esc(label||'ارزیابی')}: ${fa(value)} از ۵" title="${esc(title||'ارزیابی ثبت‌شده')}">${Array.from({length:5},(_,i)=>`<span aria-hidden="true" style="color:${i<value?'#f0b429':'#ddd3c0'}">${ic('star','sm')}</span>`).join('')}</span>`;
+  return `<span class="stars-summary" role="img" data-readonly="true" aria-label="${esc(label||'ارزیابی')} ثبت‌شده: ${fa(value)} از ۵" title="${esc(title||'ارزیابی ثبت‌شده')}"><span class="stars-summary-text" aria-hidden="true">امتیاز ثبت‌شده</span>${Array.from({length:5},(_,i)=>`<span class="${i<value?'star-on':'star-off'}" aria-hidden="true">${ic('star','sm')}</span>`).join('')}</span>`;
 }
 function gregFa(d){try{return new Intl.DateTimeFormat('fa-IR-u-ca-gregory',{day:'numeric',month:'long',year:'numeric'}).format(parseISO(d));}catch(e){return d;}}
 function nowTimeStr(){const n=new Date();return String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');}

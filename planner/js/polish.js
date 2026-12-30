@@ -122,6 +122,29 @@
     polishThemeContainers('themeWrap').forEach(el=>polishThemeContainer(el,'settings'));
   }
 
+  /* Search is sticky, but yields to downward reading and returns on upward scrolling. */
+  let searchLastY=Math.max(0,window.scrollY||0),searchTicking=false;
+  function updateSearchScroll(){
+    searchTicking=false;
+    const dock=document.querySelector('.search-dock');if(!dock)return;
+    const y=Math.max(0,window.scrollY||(document.documentElement&&document.documentElement.scrollTop)||0);
+    const delta=y-searchLastY;
+    if(y<=80||delta < -4){
+      dock.classList.remove('search-hidden');dock.classList.add('search-visible');
+    }else if(delta > 4){
+      dock.classList.remove('search-visible');dock.classList.add('search-hidden');
+    }else if(!dock.classList.contains('search-hidden'))dock.classList.add('search-visible');
+    searchLastY=y;
+  }
+  function queueSearchScroll(){if(!searchTicking){searchTicking=true;raf(updateSearchScroll);}}
+  window.addEventListener('scroll',queueSearchScroll,{passive:true});
+  document.addEventListener('keydown',e=>{
+    if(!((e.ctrlKey||e.metaKey)&&e.key&&e.key.toLowerCase()==='k')&&e.key!=='/')return;
+    const dock=document.querySelector('.search-dock');
+    if(dock){dock.classList.remove('search-hidden');dock.classList.add('search-visible');}
+  },true);
+  updateSearchScroll();
+
   /* Later tasks extend this same idempotent synchronization entry point. */
   function syncPolishUI(){syncNavigation();syncDateControls();syncThemePresentation();}
   window.syncPolishUI=syncPolishUI;

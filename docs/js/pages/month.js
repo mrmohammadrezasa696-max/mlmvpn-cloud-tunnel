@@ -36,6 +36,7 @@ function histDetailHtml(d){
   return `<div style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px">
     <div style="display:flex;align-items:center;gap:8px">
       <b>${jwd(d)} <span class="num">${jd(d)}</span></b>
+      ${dayStatusBadge(d,true)}
       <button class="btn ghost sm" data-act="histDayGo" data-d="${esc(d)}" style="margin-inline-start:auto">مشاهده در امروز ${ic('arrowLeft','sm')}</button>
     </div>
     <div class="tiles" style="grid-template-columns:repeat(3,1fr);margin-top:10px">${tiles}</div>
@@ -130,8 +131,10 @@ function renderMonth(){
     const moreBtn=inMonth&&hiddenCount?`<button type="button" class="calmore" data-act="calMore" data-d="${esc(d)}">+${fa(hiddenCount)} مورد دیگر</button>`:'';
     const lessBtn=inMonth&&isOpen&&lines.length>2?`<button type="button" class="calmore" data-act="calMore" data-d="${esc(d)}">کمتر</button>`:'';
     const cellTitle=lines.length?esc(lines.map(l=>l.t).join('، ')):'';
-    html+=`<div class="cd ${d===TODAY?'td':''} ${inMonth?'':'filler'} ${wIdxOf(d)===6?'fri':''} ${isOpen?'open':''}" data-act="calDayGo" data-d="${esc(d)}" style="cursor:pointer"${cellTitle?` title="${cellTitle}"`:''}>
+    const dayState=inMonth?dayProgress(d):null;
+    html+=`<div class="cd ${d===TODAY?'td':''} ${inMonth?'':'filler'} ${wIdxOf(d)===6?'fri':''} ${isOpen?'open':''} ${dayState?'day-status-'+dayState.status:''}" data-act="calDayGo" data-d="${esc(d)}" ${dayState?`data-day-status="${esc(d)}"`:''} style="cursor:pointer"${cellTitle?` title="${cellTitle}"`:''}>
       <div class="n num"><span class="daynum">${fa(jparts(parseISO(d)).d)}</span><span class="gregnum2">${fa(parseISO(d).getDate())}</span></div>
+      ${dayState?`<div class="day-status-mini-row">${dayStatusBadge(d,true)}</div>`:''}
       ${show.map(l=>`<span class="tt2 kind-${l.kind} ${l.done?'done':''}">${esc(l.t)}</span>`).join('')}
       ${dots}${moreBtn}${lessBtn}
     </div>`;

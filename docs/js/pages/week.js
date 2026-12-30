@@ -37,9 +37,11 @@ function renderWeek(){
       const temp=S.tasks.filter(t=>t.rep==='موقت'&&t.date===d);
       const rems=S.reminders.filter(r=>r.date===d&&!r.done);
       const open=UI.weekListOpen.includes(d);
-      html+=`<div class="dayacc">
+      const dayState=dayProgress(d);
+      html+=`<div class="dayacc day-status-${dayState.status}" data-day-status="${esc(d)}">
         <div class="dayacch" data-act="weekDayToggle" data-d="${esc(d)}">
           <span>${jwd(d)} <span class="num">${fa(jparts(parseISO(d)).d)} ${JMONTHS[jparts(parseISO(d)).m-1]}</span></span>
+          ${dayStatusBadge(d)}
           <span class="hint num" style="margin-inline-start:auto">روتین‌ها ${fa(dailyDone)} از ${fa(daily.length)}${temp.length||rems.length?' · موقت '+(temp.length+rems.length):''} ${open?ic('chevU','sm'):ic('chevD','sm')}</span>
         </div>`;
       if(open){
@@ -68,7 +70,8 @@ function renderWeek(){
       const daily=S.tasks.filter(t=>t.rep==='روزانه');
       const wk=S.tasks.filter(t=>weekMatches(t,ws)&&weeklyDays(t).includes(i));
       const temp=S.tasks.filter(t=>t.rep==='موقت'&&t.date===d);
-      html+=`<div class="wcol ${d===TODAY?'today':''}"><div class="wcolh">${jwd(d)}<span class="num">${fa(jparts(parseISO(d)).d)} ${JMONTHS[jparts(parseISO(d)).m-1]}</span></div>`;
+      const dayState=dayProgress(d);
+      html+=`<div class="wcol day-status-${dayState.status} ${d===TODAY?'today':''}" data-day-status="${esc(d)}"><div class="wcolh">${jwd(d)}<span class="num">${fa(jparts(parseISO(d)).d)} ${JMONTHS[jparts(parseISO(d)).m-1]}</span>${dayStatusBadge(d,true)}</div>`;
       html+=daily.map(t=>wkChipHtml(t,d)).join('');
       html+=wk.map(t=>wkChipHtml(t,d)).join('');
       html+=temp.map(t=>wkChipHtml(t,d)).join('');

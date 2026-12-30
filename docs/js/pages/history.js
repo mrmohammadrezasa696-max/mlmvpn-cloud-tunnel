@@ -45,9 +45,11 @@ function renderHistory(){
         const sleep=nt&&nt.sleep?nt.sleep:(e.sleep?String(e.sleep):'');
         const note=nt?(nt.tx||''):(e.note||'');
         const jp=jparts(parseISO(d));
-        return `<div class="histrow" data-act="histDayToggle" data-d="${esc(d)}">
+        const dayState=dayProgress(d);
+        return `<div class="histrow day-status-${dayState.status}" data-act="histDayToggle" data-d="${esc(d)}" data-day-status="${esc(d)}">
           <div class="sec-h">
             <span style="font-weight:700">${jwd(d)} <span class="num">${fa(jp.d)} ${JMONTHS[jp.m-1]} ${fa(jp.y)}</span></span>
+            ${dayStatusBadge(d)}
             <span class="hint num" style="margin:0">${stars?starSummary(stars,'ارزیابی '+jd(d)):''}${sleep?' · '+ic('moon','sm')+' '+fa(sleep):''}${e.totalMin?' · '+ic('clock','sm')+' '+faDur(e.totalMin):''}${e.xp?' · XP '+fa(e.xp):''}</span>
           </div>
           ${rest?'<span class="chip soon" style="margin-top:6px">Free Day</span>':''}
