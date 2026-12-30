@@ -1,23 +1,28 @@
 /* E7 extraction (verbatim move from inline script; behavior unchanged) */
-function subDone(s){if(s.subs&&s.subs.length)return s.subs.every(x=>x.done);return !!s.done;}
+function subDone(s){if(s.subs&&s.subs.length)return s.subs.every(subDone);return !!s.done;}
+function setSubtreeDone(s,done){s.done=done;s.date=done?TODAY:null;if(s.subs)s.subs.forEach(x=>setSubtreeDone(x,done));}
 function goalPct(g){
   if(g.type==='ماهانه')return g.target?Math.min(100,Math.round((g.count||0)/g.target*100)):0;
   const subs=g.subs||[];
-  if(!subs.length)return 0;
+  if(!subs.length)return g.done?100:0;
   return Math.round(subs.filter(subDone).length/subs.length*100);
 }
 function goalDoneCount(g){
   if(g.type==='ماهانه')return g.count||0;
-  return (g.subs||[]).filter(subDone).length;
+  const subs=g.subs||[];
+  if(!subs.length)return g.done?1:0;
+  return subs.filter(subDone).length;
 }
 function goalTotalCount(g){
   if(g.type==='ماهانه')return g.target||1;
-  return (g.subs||[]).length;
+  const subs=g.subs||[];
+  return subs.length||1;
 }
 function isComplete(g){
   if(g.type==='ماهانه')return (g.count||0)>=(g.target||1);
   const subs=g.subs||[];
-  return subs.length>0&&subs.every(subDone);
+  if(!subs.length)return !!g.done;
+  return subs.every(subDone);
 }
 function goalCard(g){
   const open=UI.openGoals.includes(g.id);
@@ -34,10 +39,10 @@ function goalCard(g){
     <div class="goalhead">
       <span class="ic sm" style="color:var(--muted)">${IC.grip}</span>
       <div class="chk ${isComplete(g)?'on':''}" data-act="goalCheckAll" data-id="${esc(g.id)}">${ic('check')}</div>
-      <button class="chevbtn${open?' open':''}" data-act="goalCollapse" data-id="${esc(g.id)}">${ic('chevD')}</button>
+      <button class="chevbtn${open?' open':''}" data-act="goalCollapse" data-id="${esc(g.id)}" aria-expanded="${open?'true':'false'}" aria-label="${open?'جمع‌کردن':'بازکردن'} هدف ${esc(g.t)}">${ic('chevD')}</button>
       <span style="font-weight:700;font-size:15px">${esc(g.t)}</span>
       ${typeChip}
-      ${g.type==='ماهانه'?`<span class="hint num">${(g.start?jd(g.start):'')} ${g.deadline?'· '+jd(g.deadline):''}</span>`:`<span class="hint num">${fa(totC)} زیرهدف</span>`}
+      ${g.type==='ماهانه'?`<span class="hint num">${(g.start?jd(g.start):'')} ${g.deadline?'· '+jd(g.deadline):''}</span>`:`<span class="hint num">${(g.subs||[]).length?fa(totC)+' زیرهدف':'هدف ساده'}</span>`}
       ${g.archived?'<span class="chip">آرشیو شده</span>':''}
       <span style="margin-inline-start:auto;display:flex;gap:6px">
         <button class="iconbtn" data-act="goalArchive" data-id="${esc(g.id)}" title="${g.archived?'بازگردانی از آرشیو':'آرشیو'}">${''}<span class="ic">${IC.archive}</span></button>
@@ -62,7 +67,7 @@ function goalCard(g){
         const subOpen=UI.openSubs.includes(key);
         let sh=`<div class="subrow">
           <div class="chk ${dn?'on':''}" data-act="subgoal" data-gid="${esc(g.id)}" data-i="${si}">${ic('check')}</div>
-          ${s.subs?`<button class="chevbtn${subOpen?' open':''}" data-act="subExpand" data-gid="${esc(g.id)}" data-i="${si}">${ic('chevD')}</button>`:''}
+          ${s.subs?`<button class="chevbtn${subOpen?' open':''}" data-act="subExpand" data-gid="${esc(g.id)}" data-i="${si}" aria-expanded="${subOpen?'true':'false'}" aria-label="${subOpen?'جمع‌کردن':'بازکردن'} زیرمرحله ${esc(s.t)}">${ic('chevD')}</button>`:''}
           <div style="flex:1;min-width:0">
             <span class="${dn?'done':''}">${esc(s.t)}</span>
             ${s.deadline&&!dn?(()=>{const dd=Math.round((parseISO(s.deadline)-parseISO(TODAY))/864e5);return `<span class="chip ${dd<=7?'urgent':'soon'}" style="margin-inline-start:6px">${fa(dd)} روز مونده · ${jd(s.deadline)}</span>`;})():''}

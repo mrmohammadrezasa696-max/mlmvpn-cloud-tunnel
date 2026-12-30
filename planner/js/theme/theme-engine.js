@@ -59,6 +59,6 @@ function __ctRenderList(){
   var list=(typeof S!=='undefined'&&S.customThemes)||[];
   el.innerHTML=list.length?list.map(function(t){
     var on=S.theme===t.id;
-    return '<span class="chip" style="display:inline-flex;gap:6px;align-items:center;padding:6px 10px">'+esc(t.n)+(on?' · فعال':'')+' <button class="btn ghost sm" data-act="ctUse" data-id="'+esc(t.id)+'">فعال‌کردن</button> <button class="btn ghost sm" data-act="ctEdit" data-id="'+esc(t.id)+'">ویرایش</button> <button class="btn ghost sm" data-act="ctDel" data-id="'+esc(t.id)+'">حذف</button></span>';
+    return '<span class="chip" style="display:inline-flex;gap:6px;align-items:center;padding:6px 10px;max-width:100%;flex-wrap:wrap;white-space:normal">'+esc(t.n)+(on?' · فعال':'')+' <button class="btn ghost sm" data-act="ctUse" data-id="'+esc(t.id)+'">فعال‌کردن</button> <button class="btn ghost sm" data-act="ctEdit" data-id="'+esc(t.id)+'">ویرایش</button> <button class="btn ghost sm" data-act="ctDel" data-id="'+esc(t.id)+'">حذف</button></span>';
   }).join(''):'<span class="hint">هنوز تم شخصی‌ای نساخته‌ای؛ از رنگ‌های بالا شروع کن.</span>';
 }

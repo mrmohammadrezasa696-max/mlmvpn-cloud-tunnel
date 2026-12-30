@@ -5,16 +5,20 @@ function habitBaseDate(h,d){
     const wd=h.weekday!=null?h.weekday:5;
     return addDays(d,wIdxOf(d)-wd);
   }
-  if(h.freq==='ماهانه')return d.slice(0,8)+'01';
+  if(h.freq==='ماهانه')return jalaliMonthRange(d).first;
   return d;
 }
+function habitLogKey(h,d,hid){return (h?habitBaseDate(h,d):d)+'|'+hid;}
+function habitLegacyLogKey(h,d,hid){return h&&h.freq==='ماهانه'?d.slice(0,8)+'01|'+hid:null;}
 function habitDone(d,hid){
   const h=effHabits().find(x=>x.id===hid);
   const base=h?habitBaseDate(h,d):d;
-  const k=base+'|'+hid;
+  const k=habitLogKey(h,d,hid);
   if(k in S.habitsLog)return !!S.habitsLog[k];
+  const legacy=habitLegacyLogKey(h,d,hid);
+  if(legacy&&legacy in S.habitsLog)return !!S.habitsLog[legacy];
   if(base>=TODAY)return false;
-  const rate=h?h.rate||.6:.6;
+  const rate=h&&h.rate!=null?h.rate:.6;
   const seedKey=h&&h.freq==='هفتگی'?'hbw'+base+hid:h&&h.freq==='ماهانه'?'hbm'+base+hid:'hb'+base+'|'+hid;
   return seeded(seedKey)<rate;
 }
@@ -58,6 +62,14 @@ function habitBest(hid){
     let best=0,run=0;
     for(let i=51;i>=0;i--){
       const base=addDays(habitBaseDate(h,TODAY),-7*i);
+      if(habitDone(base,hid)){run++;best=Math.max(best,run);}else run=0;
+    }
+    return best;
+  }
+  if(h&&h.freq==='ماهانه'){
+    let best=0,run=0;
+    for(let off=23;off>=0;off--){
+      const base=jalaliMonthOffset(TODAY,-off).first;
       if(habitDone(base,hid)){run++;best=Math.max(best,run);}else run=0;
     }
     return best;

@@ -63,6 +63,7 @@ function renderToday(){
   $('#todayModeBtn').textContent=S.todayMode==='full'?'حالت فشرده':'حالت کامل';
   $('#restDayBtn').classList.toggle('reston',!!(S.restDays&&S.restDays[SEL]));
   $('#dayPill').innerHTML=`<span class="ic sm">${IC.calCheck}</span> <span class="num">${jd(SEL)}</span>${SEL===TODAY?' <span class="chip urgent">امروز</span>':''}`;
+  $('#dayPill').setAttribute('aria-label','انتخاب تاریخ، '+jd(SEL));
   const dayDate=$('#dayDateInput');if(dayDate)dayDate.value=SEL;
   $('#todayList').innerHTML=td.length?td.map(taskCardHtml).join(''):'<div class="empty">برای این روز کاری نیست — استراحت هم بخشی از پلنه</div>';
   const rems=S.reminders.filter(r=>!r.done);
@@ -74,12 +75,12 @@ function renderToday(){
     <div class="chips">
       ${(!r.date||r.date!==SEL)?`<button class="btn ghost sm" data-act="remToday" data-id="${esc(r.id)}">بردن به امروز</button>`:''}
       <button class="btn ghost sm" data-act="remTomorrow" data-id="${esc(r.id)}">بردن به فردا</button>
-      <button class="del" data-act="delRem" data-id="${esc(r.id)}">${ic('x','sm')}</button>
+      <button class="del" data-act="delRem" data-id="${esc(r.id)}" aria-label="حذف یادآوری ${esc(r.t)}">${ic('x','sm')}</button>
     </div></div>`).join(''):'<div class="empty">یادآوری نداری — آرومی</div>';
   $('#alertList').innerHTML=(S.alerts&&S.alerts.length)?S.alerts.map(a=>`<div class="item">
     <span class="chip soon num">${esc(a.time||'')}</span>
     <div style="flex:1"><div class="t">${esc(a.t)}</div><div class="sub2">${esc(a.rep||'یک‌بار')}${a.date?' · '+jd(a.date):''}</div></div>
-    <button class="del" data-act="delAlert" data-id="${esc(a.id)}">${ic('x','sm')}</button></div>`).join(''):'<div class="empty">هنوز یادآوری نداری. مثلاً «زنگ به مامان، ساعت ۶ عصر».</div>';
+    <button class="del" data-act="delAlert" data-id="${esc(a.id)}" aria-label="حذف یادآور ${esc(a.t)}">${ic('x','sm')}</button></div>`).join(''):'<div class="empty">هنوز یادآوری نداری. مثلاً «زنگ به مامان، ساعت ۶ عصر».</div>';
   const dls=S.goals.filter(g=>g.deadline).sort((a,b)=>a.deadline<b.deadline?-1:1).slice(0,5);
   $('#deadlineList').innerHTML=dls.length?dls.map(g=>{
     const sub=(g.subs||[]).find(s=>!s.done)||{t:''};
@@ -119,8 +120,8 @@ function renderToday(){
     return `<span class="chip ${sel?'sel':''}" data-act="noteCat" data-c="${esc(cn)}"><span class="dotc" style="background:${col}"></span> ${esc(cn)}</span>`;
   }).join('');
   const selChips=[];
-  (n.tags||[]).forEach(t=>selChips.push(`<span class="chip cat">${esc(t)} <button class="del" data-act="removeTag" data-t="${esc(t)}" style="padding:0 2px">${ic('x','sm')}</button></span>`));
-  (n.cats||[]).forEach(c=>selChips.push(`<span class="chip">${c} <button class="del" data-act="removeNoteCat" data-c="${esc(c)}" style="padding:0 2px">${ic('x','sm')}</button></span>`));
+  (n.tags||[]).forEach(t=>selChips.push(`<span class="chip cat">${esc(t)} <button class="del" data-act="removeTag" data-t="${esc(t)}" aria-label="حذف تگ ${esc(t)}" style="padding:0 2px">${ic('x','sm')}</button></span>`));
+  (n.cats||[]).forEach(c=>selChips.push(`<span class="chip">${c} <button class="del" data-act="removeNoteCat" data-c="${esc(c)}" aria-label="حذف دسته ${esc(c)}" style="padding:0 2px">${ic('x','sm')}</button></span>`));
   $('#noteSelChips').innerHTML=selChips.join(' ');
   $('#tagsPanel').style.display=UI.showTags?'block':'none';
   $('#catsPanel').style.display=UI.showCats?'block':'none';

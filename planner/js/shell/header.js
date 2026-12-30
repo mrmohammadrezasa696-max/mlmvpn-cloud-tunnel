@@ -9,16 +9,53 @@ function doHeroSearch(q){
   const box=$('#heroResults');
   if(!q){box.classList.remove('show');box.innerHTML='';return;}
   const res=[];
-  S.tasks.forEach(t=>{if(t.t.includes(q))res.push({title:t.t,tab:'today',label:'کار'});});
+  S.tasks.forEach(t=>{if(t.t.includes(q))res.push({title:t.t,tab:'today',label:'کار',kind:'task',id:t.id});});
   S.goals.forEach(g=>{
-    if(g.t.includes(q))res.push({title:g.t,tab:'goals',label:'هدف'});
-    (g.subs||[]).forEach(s=>{if(s.t.includes(q))res.push({title:s.t,tab:'goals',label:'هدف'});});
+    if(g.t.includes(q))res.push({title:g.t,tab:'goals',label:'هدف',kind:'goal',id:g.id});
+    (g.subs||[]).forEach((s,i)=>{if(s.t.includes(q))res.push({title:s.t,tab:'goals',label:'هدف',kind:'subgoal',id:g.id,gid:g.id,i});});
   });
-  S.reminders.forEach(r=>{if(r.t.includes(q))res.push({title:r.t,tab:'today',label:'یادم باشه'});});
-  diaryEntries().forEach(e=>{if(e.tx&&e.tx.includes(q))res.push({title:e.tx.slice(0,60),tab:'journal',label:'دفترچه'});});
-  S.library.forEach(l=>{if(l.t.includes(q))res.push({title:l.t,tab:'library',label:'کتابخانه'});});
-  box.innerHTML=res.length?res.slice(0,8).map(r=>`<button data-act="gotoTab" data-id="${r.tab}">${r.label}: ${esc(r.title)}</button>`).join(''):'<button>چیزی پیدا نشد</button>';
+  S.reminders.forEach(r=>{if(r.t.includes(q))res.push({title:r.t,tab:'today',label:'یادم باشه',kind:'reminder',id:r.id});});
+  diaryEntries().forEach(e=>{if(e.tx&&e.tx.includes(q))res.push({title:e.tx.slice(0,60),tab:'journal',label:'دفترچه',kind:'journal',id:e.id});});
+  S.library.forEach(l=>{if(l.t.includes(q))res.push({title:l.t,tab:'library',label:'کتابخانه',kind:'library',id:l.id});});
+  box.innerHTML=res.length?res.slice(0,8).map(r=>`<button data-act="gotoTab" data-tab="${esc(r.tab)}" data-kind="${esc(r.kind)}" data-id="${esc(r.id)}"${r.gid?` data-gid="${esc(r.gid)}"`:''}${r.i!==undefined?` data-i="${esc(r.i)}"`:''}>${r.label}: ${esc(r.title)}</button>`).join(''):'<button>چیزی پیدا نشد</button>';
   box.classList.add('show');
+}
+function goHeroSearchResult(el){
+  const kind=el.dataset.kind||'',id=el.dataset.id||'';
+  if(kind==='task'){
+    const t=S.tasks.find(x=>x.id===id);SEL=TODAY;
+    if(t&&t.rep==='موقت'&&t.date)SEL=t.date;
+    else if(t&&t.rep==='هفتگی'){
+      const days=Array.isArray(t.days)&&t.days.length?t.days:(t.day!=null?[t.day]:[]),base=t.week||weekStart(TODAY),day=days.length?days[0]:wIdxOf(base);
+      SEL=addDays(base,day-wIdxOf(base));
+    }
+  }else if(kind==='reminder')SEL=TODAY;
+  else if(kind==='goal'||kind==='subgoal'){
+    const gid=kind==='subgoal'?el.dataset.gid:id,g=S.goals.find(x=>x.id===gid);
+    UI.goalStatus='همه';UI.goalType='همه';
+    if(g&&!UI.openGoals.includes(g.id))UI.openGoals.push(g.id);
+    if(g&&kind==='subgoal'){const key=g.id+':'+el.dataset.i;if(!UI.openSubs.includes(key))UI.openSubs.push(key);}
+  }else if(kind==='journal'){
+    UI.journalType='همه';UI.journalCat='همه‌ی دسته‌ها';UI.journalTag='همه';UI.journalSearch='';if($('#journalSearch'))$('#journalSearch').value='';
+  }else if(kind==='library'){
+    UI.libType='همه';UI.libSearch='';if($('#libSearch'))$('#libSearch').value='';
+  }
+  CUR=el.dataset.tab;renderAll();
+  setTimeout(()=>{
+    document.querySelectorAll('.search-result-target').forEach(x=>x.classList.remove('search-result-target'));
+    let target=null;
+    if(kind==='task')target=[...document.querySelectorAll('#todayList .tkcard')].find(x=>x.dataset.tid===id)||null;
+    else if(kind==='reminder')target=[...document.querySelectorAll('#remList2 .item')].find(x=>x.querySelector('[data-act="rem"]')?.dataset.id===id)||null;
+    else if(kind==='goal')target=[...document.querySelectorAll('#goalsWrap .goalcard')].find(x=>x.querySelector('[data-act="goalEdit"]')?.dataset.id===id)||null;
+    else if(kind==='subgoal')target=[...document.querySelectorAll('#goalsWrap .subrow')].find(x=>{const b=x.querySelector('[data-act="subgoal"]');return b&&b.dataset.gid===el.dataset.gid&&b.dataset.i===el.dataset.i;})||null;
+    else if(kind==='journal')target=[...document.querySelectorAll('#journalList .jentry')].find(x=>x.dataset.id===id)||null;
+    else if(kind==='library')target=[...document.querySelectorAll('#libList .libitem')].find(x=>x.querySelector('[data-act="libEdit"]')?.dataset.id===id)||null;
+    if(!target){toast('مورد جستجو در این نما پیدا نشد');return;}
+    target.scrollIntoView({behavior:window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+    target.classList.add('search-result-target');if(!target.hasAttribute('tabindex'))target.setAttribute('tabindex','-1');
+    try{target.focus({preventScroll:true});}catch(e){}
+    clearTimeout(target._searchResultTimer);target._searchResultTimer=setTimeout(()=>target.classList.remove('search-result-target'),1800);
+  },90);
 }
 
 /* ── لیسنرهای مودال‌ها و ورودی‌های پویا ── */

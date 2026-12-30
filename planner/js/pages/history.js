@@ -16,8 +16,12 @@ function renderHistory(){
     cur.days.push(d);
   }
   if(!UI.histOpen)UI.histOpen=[];
+  const pageSize=UI.histPageSize||3;
+  const pageCount=Math.max(1,Math.ceil(months.length/pageSize));
+  UI.histPage=Math.max(0,Math.min(pageCount-1,Math.floor(Number(UI.histPage)||0)));
+  const pageMonths=months.slice(UI.histPage*pageSize,UI.histPage*pageSize+pageSize);
   let html='';
-  months.forEach((mo,mi)=>{
+  pageMonths.forEach((mo,mi)=>{
     const actDays=mo.days.filter(d=>histEntry(d).totalMin>0).length;
     const mins=mo.days.reduce((a,d)=>a+histEntry(d).totalMin,0);
     const xp=mo.days.reduce((a,d)=>a+histEntry(d).xp,0);
@@ -29,7 +33,7 @@ function renderHistory(){
       if(f==='فقط ناتمام')return !rest&&e.totalMin===0;
       return true;
     });
-    const isCur=mi===0;
+    const isCur=mo.key===months[0].key;
     const open=isCur||UI.histOpen.includes(mo.key);
     if(!isCur){
       html+=`<div class="histmonth" data-act="histMonthToggle" data-k="${mo.key}">
@@ -61,9 +65,14 @@ function renderHistory(){
     }
   });
   $('#historyWrap').innerHTML=html;
+  const pager=$('#historyPagination');
+  if(pager){
+    const button=(page,label,disabled,icon)=>`<button type="button" class="btn ghost sm" data-act="histPage" data-page="${page}" ${disabled?'disabled':''} aria-label="${label}">${ic(icon,'sm')} ${label}</button>`;
+    pager.innerHTML=button(UI.histPage-1,'قبلی',UI.histPage===0,'chevR')+`<span class="hint num">صفحه ${fa(UI.histPage+1)} از ${fa(pageCount)}</span>`+button(UI.histPage+1,'بعدی',UI.histPage>=pageCount-1,'chevL');
+  }
 }
 document.addEventListener('change',e=>{
-  if(e.target.id==='histFilterSel'){UI.histFilter=e.target.value;renderHistory();}
+  if(e.target.id==='histFilterSel'){UI.histFilter=e.target.value;UI.histPage=0;renderHistory();}
 });
 
 /* ── دفترچه‌ی من (تب) ── */

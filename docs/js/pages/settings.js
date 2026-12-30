@@ -94,7 +94,7 @@ function renderSettings(){
 /* مودال دسته‌بندی تنظیمات */
 let CMEDIT={kind:'new',id:null,cat:null,sub:null,color:'#3ba770',icon:'gradCap'};
 function renderCmColors(){
-  $('#cmColors').innerHTML=CAT_COLORS.map(k=>`<button type="button" class="sw ${CMEDIT.color===k?'sel':''}" data-act="cmColorPick" data-c="${esc(k)}" style="background:${k}"></button>`).join('');
+  $('#cmColors').innerHTML=CAT_COLORS.map(k=>`<button type="button" class="sw ${CMEDIT.color===k?'sel':''}" data-act="cmColorPick" data-c="${esc(k)}" aria-label="انتخاب رنگ ${esc(k)}" aria-pressed="${CMEDIT.color===k}" style="background:${k}"></button>`).join('');
   const hx=$('#cmHex');if(hx)hx.value=CMEDIT.color;
   const pk=$('#cmColorPick');if(pk)pk.value=CMEDIT.color;
 }

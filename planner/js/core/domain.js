@@ -90,7 +90,10 @@ function tasksForDate(d){
   const wi=wIdxOf(d);
   return S.tasks.filter(t=>{
     if(t.rep==='روزانه')return true;
-    if(t.rep==='هفتگی')return t.day===wi;
+    if(t.rep==='هفتگی'){
+      const days=Array.isArray(t.days)&&t.days.length?t.days:(t.day!=null&&t.day>=0?[t.day]:[]);
+      return (!t.week||t.week===weekStart(d))&&days.includes(wi);
+    }
     if(t.rep==='موقت')return t.date===d||(!t.done&&t.date&&t.date<d);
     return false;
   });

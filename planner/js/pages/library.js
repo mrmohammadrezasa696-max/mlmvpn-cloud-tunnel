@@ -10,7 +10,8 @@ function renderLibrary(){
   const doneBooks=S.library.filter(l=>(l.type||'').includes('کتاب')&&libNormStatus(l.status)==='تمام شد').length;
   const reading=S.library.filter(l=>libNormStatus(l.status)==='در حال انجام').length;
   $('#libStatsLine').textContent='امسال '+fa(doneBooks)+' کتاب · الان می‌خونی '+fa(reading);
-  const list=(UI.libType==='همه'?S.library:S.library.filter(l=>(l.type||'').includes(UI.libType)));
+  const query=(UI.libSearch||'').trim().toLowerCase();
+  const list=(UI.libType==='همه'?S.library:S.library.filter(l=>(l.type||'').includes(UI.libType))).filter(l=>!query||[l.t,l.creator,l.note,l.type,l.status,...(l.episodes||[]).map(e=>e.t)].join(' ').toLowerCase().includes(query));
   $('#libList').innerHTML=list.length?list.map(l=>{
     const eps=l.episodes||[];
     const epDone=eps.filter(e=>e.done).length;
@@ -38,7 +39,7 @@ function renderLibrary(){
       </div>
       ${l.total?`<div class="pbar" style="margin-top:8px"><i style="width:${prog}%"></i></div>`:''}
       ${l.note?`<div class="hint" style="margin-top:6px">${esc(l.note)}</div>`:''}
-      ${eps.length?`<div style="margin-top:8px">${eps.map((e,ei)=>`<div class="subgoal" style="padding:5px 2px"><span class="chk ${e.done?'on':''}" data-act="libEpToggle" data-id="${esc(l.id)}" data-i="${ei}">${ic('check')}</span><span class="${e.done?'done':''}" style="flex:1">${e.t}</span><button class="del" data-act="libEpDel" data-id="${esc(l.id)}" data-i="${ei}">${ic('x','sm')}</button></div>`).join('')}</div>`:''}
+      ${eps.length?`<div style="margin-top:8px">${eps.map((e,ei)=>`<div class="subgoal" style="padding:5px 2px"><span class="chk ${e.done?'on':''}" data-act="libEpToggle" data-id="${esc(l.id)}" data-i="${ei}">${ic('check')}</span><span class="${e.done?'done':''}" style="flex:1">${e.t}</span><button class="del" data-act="libEpDel" data-id="${esc(l.id)}" data-i="${ei}" aria-label="حذف قسمت ${esc(e.t)}">${ic('x','sm')}</button></div>`).join('')}</div>`:''}
       ${((l.type||'').includes('پادکست')||(l.type||'').includes('فیلم'))?`<button class="btn ghost sm" data-act="libEpAdd" data-id="${esc(l.id)}" style="width:100%;margin-top:8px;border-style:dashed">＋ افزودن قسمت‌ها</button>`:''}
     </div>`;
   }).join(''):'<div class="empty">موردی در این فیلتر نیست — با «افزودن» اضافه کن</div>';
@@ -99,5 +100,6 @@ function libFieldLabels(){
   else{lt.textContent='کل صفحه‌ها (اختیاری)';it.placeholder='مثلاً ۳۲۰';lc.textContent='الان صفحه‌ی چندم (اختیاری)';ic.placeholder='مثلاً ۱۱۰';}
 }
 document.addEventListener('change',e=>{if(e.target.id==='lmType')libFieldLabels();});
+$('#libSearch').addEventListener('input',e=>{UI.libSearch=e.target.value;renderLibrary();});
 
 /* ── نقشه راه ── */

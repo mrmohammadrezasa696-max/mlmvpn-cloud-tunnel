@@ -26,7 +26,10 @@ function histDetailHtml(d){
   const ghostIds=new Set();
   Object.keys(log.awards||{}).forEach(k=>{if(k.startsWith('task:')&&!known.has(k.slice(5)))ghostIds.add(k.slice(5));});
   Object.keys(log.taskCredit||{}).forEach(id=>{if(!known.has(id))ghostIds.add(id);});
-  const routines=tasksForDate(d).filter(t=>t.rep!=='موقت');
+  const dayTasks=tasksForDate(d);
+  const routines=dayTasks.filter(t=>t.rep!=='موقت');
+  const oneOff=dayTasks.filter(t=>t.rep==='موقت');
+  const dayReminders=(S.reminders||[]).filter(r=>r.date===d);
   const wi=wIdxOf(d);
   ttEnsure();
   const ttItems=[];(S.ttRows||[]).forEach((rr,si)=>{const v=S.timetable[wi+':'+si];if(v)ttItems.push({v,time:rr.time});});
@@ -47,6 +50,8 @@ function histDetailHtml(d){
     <div style="margin-top:10px" class="num">ارزیابی: ${starSummary(stars,'ارزیابی '+jd(d))}</div>
     <div class="sec-t" style="font-size:13px;margin-top:14px">تسک‌های روتین</div>
     ${routines.length?routines.map(t=>rrow(t.t,taskDoneOn(t,d),t.sub||catOf(t.cat).n)).join(''):'<div class="hint">روتینی برای این روز نیست</div>'}
+    ${oneOff.length?`<div class="sec-t" style="font-size:13px;margin-top:14px">کارهای موقت</div>`+oneOff.map(t=>rrow(t.t,taskDoneOn(t,d),'موقت')).join(''):''}
+    ${dayReminders.length?`<div class="sec-t" style="font-size:13px;margin-top:14px">یادم باشه</div>`+dayReminders.map(r=>rrow(r.t,!!r.done,'یادم باشه')).join(''):''}
     ${[...ghostIds].map(g=>rrow('(تسک حذف شده: '+g+')',true,'')).join('')}
     ${ttItems.length?`<div class="sec-t" style="font-size:13px;margin-top:14px">کارهای برنامه هفتگی</div>`+ttItems.map(x=>rrow(x.v,true,x.time)).join(''):''}
     <div class="sec-t" style="font-size:13px;margin-top:14px">یادداشت</div>
@@ -69,19 +74,20 @@ function gregParts(d){
 function monthCellLines(d){
   const lines=[];
   const types=UI.monthTypes||{routine:true,task:true,goal:true};
+  const dayTasks=tasksForDate(d);
   if(types.routine){
-    S.tasks.filter(t=>t.rep==='روزانه').forEach(t=>lines.push({t:t.t,done:taskDoneOn(t,d),kind:'routine'}));
+    dayTasks.filter(t=>t.rep==='روزانه').forEach(t=>lines.push({t:t.t,done:taskDoneOn(t,d),kind:'routine'}));
   }
   if(types.task){
-    const ws=weekStart(d);
-    S.tasks.filter(t=>weekMatches(t,ws)&&weeklyDays(t).includes(wIdxOf(d))).forEach(t=>lines.push({t:t.t,done:weeklyDone(t,ws),kind:'week'}));
-    S.tasks.filter(t=>t.rep==='موقت'&&t.date===d).forEach(t=>lines.push({t:t.t,done:!!t.done,kind:'temp'}));
+    dayTasks.filter(t=>t.rep==='هفتگی').forEach(t=>lines.push({t:t.t,done:taskDoneOn(t,d),kind:'week'}));
+    dayTasks.filter(t=>t.rep==='موقت').forEach(t=>lines.push({t:t.t,done:taskDoneOn(t,d),kind:'temp'}));
     S.reminders.filter(r=>r.date===d).forEach(r=>lines.push({t:r.t,done:!!r.done,kind:'rem'}));
   }
   if(types.goal){
     S.goals.filter(g=>g.deadline===d&&!g.archived).forEach(g=>{
-      const sg=(g.subs||[]).find(s=>!s.done)||{t:g.t};
-      lines.push({t:sg.t,done:false,kind:'goal'});
+      const complete=isComplete(g);
+      const sg=(g.subs||[]).find(s=>!subDone(s));
+      lines.push({t:complete||g.type==='ماهانه'||!sg?g.t:sg.t,done:complete,kind:'goal'});
     });
   }
   const f=UI.monthDone||'all';

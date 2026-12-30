@@ -58,7 +58,7 @@ function renderDash(){
   $('#levelTiles').innerHTML=tiles.map(t=>`<div class="tile ${t.cat?'clickable':''}" ${t.cat?`data-act="openCat" data-id="${esc(t.cat)}" title="دیدن ساعت‌های ${esc(catOf(t.cat).n)}"`:''}>
     <div class="tl">${esc(t.label)}</div><div class="tv num">${t.val}</div></div>`).join('');
   const urg=S.goals.filter(g=>g.deadline).map(g=>{
-      const sg=(g.subs||[]).find(s=>!s.done)||g.subs[0]||{t:''};
+      const sg=(g.subs||[]).find(s=>!s.done)||(g.subs||[])[0]||{t:''};
       return{t:g.t,sub:sg.t,date:g.deadline};
     }).sort((a,b)=>a.date<b.date?-1:1).slice(0,4);
   $('#urgentList').innerHTML=urg.length?urg.map(u=>{

@@ -52,20 +52,7 @@ input[type="date"]{cursor:pointer}
 #v-habits .best-habit-row{padding:9px 4px;border-radius:8px}
 #v-habits .best-habit-row:hover{background:var(--surface-secondary)}
 
-/* Stats: fewer competing labels and two readable chart/card columns. */
-#v-stats #statsChart{margin-top:12px}
-#v-stats .stackchart{height:220px;padding:14px 12px 10px;background:linear-gradient(to top,var(--chart-grid) 1px,transparent 1px) 0 100%/100% 25% no-repeat,var(--surface-main)}
-#v-stats .chart-labels{gap:4px;margin-top:8px}
-#v-stats .chart-label{font-size:10px;line-height:1.5}
-#v-stats .chart-label.chart-label-minor{visibility:hidden}
-#v-stats #statsLegend{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;margin-top:12px}
-#v-stats #statsLegend .chip{min-width:0;min-height:30px;padding:4px 8px;font-size:11px}
-#v-stats #catYearWrap,#v-stats #overallCatCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-#v-stats #catYearWrap>div,#v-stats #overallCatCards>div{min-width:0;border-radius:14px!important}
-#v-stats .catminis{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-#v-stats .catmini{padding:8px 4px}
-#v-stats .catmini .v{font-size:14px}
-#v-stats .catmini .l{font-size:10px}
+/* Statistics presentation is owned by css/pages/stats.css. */
 
 /* Finance: one legend, scrollable dense trends, and aligned chart cards. */
 .fin-chart-grid{gap:12px}
@@ -85,6 +72,7 @@ input[type="date"]{cursor:pointer}
 #v-dash [data-wid="heat"] .sq{flex:none}
 
 #settingsCategories{scroll-margin-top:110px}
+.search-result-target{outline:2px solid var(--accent)!important;outline-offset:3px!important;scroll-margin-block:110px}
 #hmDelete[hidden],#hmWeekdayField[hidden]{display:none!important}
 
 @media(max-width:1000px){
@@ -105,6 +93,8 @@ input[type="date"]{cursor:pointer}
  .fin-chart-grid{grid-template-columns:1fr}
  #v-finance .fin-trend-col{flex-basis:50px;min-width:50px}
  #settingsCategories{scroll-margin-top:80px}
+ .overlay.drawerwrap{align-items:stretch}
+ .drawerwrap .drawer{height:100dvh;max-height:100dvh;min-height:0;overflow-y:auto}
 }
 @media(prefers-reduced-motion:reduce){
  #v-habits .habit-edit-hint{transition:none}

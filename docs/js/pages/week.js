@@ -27,7 +27,7 @@ function renderWeek(){
   $('#weekViewListBtn').className=UI.weekView==='list'?'btn sm':'btn ghost sm';
   const wrap=$('#weekGridWrap');
   if(UI.weekView==='list'){
-    if(!UI.weekListOpen||!UI.weekListOpen.length)UI.weekListOpen=[TODAY];
+    if(!Array.isArray(UI.weekListOpen))UI.weekListOpen=[TODAY];
     let html='';
     for(let i=0;i<7;i++){
       const d=addDays(ws,i);
@@ -92,7 +92,8 @@ function renderWeek(){
       <div class="chk ${on?'on':''}" data-act="taskDay" data-id="${esc(t.id)}" data-d="${esc(dFor)}">${ic('check')}</div>
       <div style="flex:1;cursor:pointer" data-act="wkEdit" data-id="${esc(t.id)}"><div class="t ${on?'done':''}">${esc(t.t)}</div><div class="sub2 num">${fa(t.min||0)} دقیقه${t.goalId?' · متصل به هدف':''}</div></div>
       <div class="chips"><span class="chip cat">${esc(t.sub||catOf(t.cat).n)}</span>
-      <select data-act-ch="assignDay" data-id="${esc(t.id)}" style="padding:3px 7px;font-size:12px">${dayOpts}</select></div>
+      <select data-act-ch="assignDay" data-id="${esc(t.id)}" aria-label="اختصاص ${esc(t.t)} به روز" style="padding:3px 7px;font-size:12px">${dayOpts}</select>
+      <button type="button" class="del" data-act="delTask" data-id="${esc(t.id)}" title="حذف کار هفتگی" aria-label="حذف ${esc(t.t)}">${ic('x','sm')}</button></div>
     </div>`;
   }).join(''):'<div class="empty">برای این هفته کار هفتگی‌ای ثبت نشده — با «کار جدید» اضافه کن</div>';
   if(!S.goalWeeks)S.goalWeeks={};
@@ -153,7 +154,7 @@ $('#weeklyModalForm').addEventListener('submit',e=>{
   const data={
     t:title,desc:$('#wmDesc').value.trim(),cat,sub:sub||'',pri,
     rep:'هفتگی',week:WKEDIT.week,link:$('#wmLink').value.trim(),
-    goalId:$('#wmGoal').value||null,min:60,
+    goalId:$('#wmGoal').value||null,
   };
   if(dayVal===''){data.day=null;data.days=[];}
   else{data.day=+dayVal;data.days=[+dayVal];}
@@ -161,7 +162,7 @@ $('#weeklyModalForm').addEventListener('submit',e=>{
     const t=S.tasks.find(x=>x.id===WKEDIT.id);
     if(t){Object.assign(t,data);toast('کار به‌روزرسانی شد');}
   }else{
-    data.id='t'+Date.now();data.xp=15;data.done=false;
+    data.id='t'+Date.now();data.min=60;data.xp=15;data.done=false;
     S.tasks.push(data);
     toast('کار هفتگی اضافه شد');
   }

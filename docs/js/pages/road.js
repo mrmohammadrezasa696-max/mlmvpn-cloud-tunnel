@@ -16,12 +16,12 @@ function renderRoad(){
         <span style="margin-inline-start:auto;display:flex;gap:6px">
           <button class="iconbtn" data-act="phaseEdit" data-i="${pi}" title="ویرایش"><span class="ic">${IC.edit}</span></button>
           <button class="iconbtn" data-act="delPhase" data-i="${pi}" title="حذف"><span class="ic">${IC.trash}</span></button>
-          <button class="chevbtn${open?' open':''}" data-act="roadCollapse" data-i="${pi}">${ic('chevD')}</button>
+          <button class="chevbtn${open?' open':''}" data-act="roadCollapse" data-i="${pi}" aria-expanded="${open?'true':'false'}" aria-label="${open?'جمع‌کردن':'بازکردن'} فاز ${esc(ph.t)}">${ic('chevD')}</button>
         </span>
       </div>
       ${ph.desc?`<div class="hint" style="margin:4px 0">${esc(ph.desc)}</div>`:''}
       <div class="pbar" style="margin:6px 0 8px"><i style="width:${pct}%"></i></div>
-      ${open?items.map((it,ii)=>`<div class="subgoal" data-act="roadItem" data-p="${pi}" data-i="${ii}"><span class="chk ${it.done?'on':''}">${ic('check')}</span><span class="${it.done?'done':''}">${esc(it.t)}</span><button class="del" data-act="delRoadItem" data-p="${pi}" data-i="${ii}" style="margin-inline-start:auto">${ic('x','sm')}</button></div>`).join(''):''}
+      ${open?items.map((it,ii)=>`<div class="subgoal" data-act="roadItem" data-p="${pi}" data-i="${ii}"><span class="chk ${it.done?'on':''}">${ic('check')}</span><span class="${it.done?'done':''}">${esc(it.t)}</span><button class="del" data-act="delRoadItem" data-p="${pi}" data-i="${ii}" aria-label="حذف قدم ${esc(it.t)}" style="margin-inline-start:auto">${ic('x','sm')}</button></div>`).join(''):''}
       ${open?`<form class="f" data-roadform2="${pi}" style="border:none;padding-top:8px"><input placeholder="قدم تازه..." data-roadinput2 style="flex:1;min-width:150px"><button class="btn ghost sm" type="submit">＋</button></form>`:''}
     </div>`;
   }).join('')||'<div class="empty">فازی نیست — با «فاز جدید» شروع کن</div>';

@@ -34,6 +34,65 @@ function catSubMinutes(cid,from,to){
   }
   return res;
 }
+
+function statsChartHTML(bucketData,cats,maxB,total){
+  const ticks=[0,1,2,3,4].map(i=>Math.round(maxB*i/4));
+  const minWidth=Math.max(240,bucketData.length*30);
+  const chartLabel=esc('نمودار ساعت‌های دسته‌ها در بازه‌ی انتخابی؛ مجموع '+faDur(total));
+  return `<div class="stats-chart-layout">
+    <div class="chart-y-axis num" aria-hidden="true">${ticks.map(v=>`<span>${fmtHM(v)}</span>`).join('')}</div>
+    <div class="chart-plot">
+      <div class="chart-scroll" style="--chart-min-width:${minWidth}px">
+        <div class="stackchart chart-board" role="img" aria-label="${chartLabel}">
+          ${bucketData.map(b=>`<div class="chart-col" title="${esc(b.label)}: ${esc(faDur(b.tot))}">
+            <div class="chart-stack">${cats.map(c=>b.seg[c.id]?`<span class="seg chart-seg" data-tip="${esc(b.label)} · ${esc(c.n)}: ${esc(faDur(b.seg[c.id]))}" style="height:${(b.seg[c.id]/maxB*100).toFixed(2)}%;--seg-color:${esc(c.c)}" title="${esc(b.label)} · ${esc(c.n)}: ${esc(faDur(b.seg[c.id]))}"></span>`:'').join('')||'<span class="chart-zero" aria-hidden="true"></span>'}</div>
+          </div>`).join('')}
+        </div>
+        <div class="chart-labels">${bucketData.map((b,i)=>`<div class="chart-label num ${bucketData.length>14&&i%2?'chart-label-minor':''}" ${bucketData.length>14&&i%2?'aria-hidden="true"':''} title="${esc(b.label)}">${b.label}</div>`).join('')}</div>
+      </div>
+      ${bucketData.length>14?'<div class="chart-scroll-note">برای دیدن همه‌ی بازه‌ها، نمودار را جابه‌جا کنید.</div>':''}
+    </div>
+  </div>`;
+}
+
+function statsYearCardHTML(c,weeks,yearDays){
+  const mins=yearDays.map(x=>histEntry(x).min[c.id]||0);
+  const mx=Math.max(1,...mins);
+  const totalY=mins.reduce((a,b)=>a+b,0);
+  const streak=catStreak(c.id);
+  const weekHtml=weeks.map(wk=>{
+    const firstInWk=wk.find(x=>jparts(parseISO(x)).d===1);
+    const mLabel=firstInWk?JMONTHS[jparts(parseISO(firstInWk)).m-1]:'';
+    return `<div class="heatmap-week">
+      <span class="heatmap-month" title="${esc(mLabel)}">${mLabel}</span>
+      <div class="heatmap-days">${wk.map(x=>{
+        const mm=histEntry(x).min[c.id]||0;
+        const level=mm?Math.max(22,Math.round(28+62*mm/mx)):0;
+        return `<span class="ycell ${mm?'has-time':''} ${x===TODAY?'is-today':''}" data-date="${x}" data-min="${mm}" style="--heat:${level}%" title="${esc(jd(x))} · ${esc(c.n)}: ${esc(faDur(mm))}" aria-label="${esc(jd(x))} · ${esc(c.n)}: ${esc(faDur(mm))}"></span>`;
+      }).join('')}</div>
+    </div>`;
+  }).join('');
+  return `<article class="stats-year-card" style="--stats-cat:${esc(c.c)}">
+    <div class="stats-year-head">
+      <div class="stats-category-name"><span class="dotc"></span><span>${esc(c.n)}</span></div>
+      <span class="stats-year-total num">${faDur(totalY)}</span>
+    </div>
+    <div class="stats-year-meta">
+      ${streak?`<span class="chip soon num stats-streak-chip">${ic('flame','sm')} ${fa(streak)} روز پیاپی</span>`:''}
+      <span class="chip ok">امروز</span>
+      <span class="hint">هر خونه یک روز</span>
+    </div>
+    <div class="heatmap-body">
+      <div class="heatmap-weekdays" aria-hidden="true">${JDAYS.map(n=>`<span>${n.slice(0,1)}</span>`).join('')}</div>
+      <div class="heatmap-scroll"><div class="heatmap-grid" role="img" aria-label="${esc(c.n)}؛ هیتمپ یک‌ساله">${weekHtml}</div></div>
+    </div>
+    <div class="heatmap-footer">
+      <span>کم</span><span class="heatmap-scale" aria-hidden="true"><i class="heat-level-1"></i><i class="heat-level-2"></i><i class="heat-level-3"></i><i class="heat-level-4"></i></span><span>زیاد</span>
+      <span class="heatmap-today-key"><i></i>امروز</span>
+    </div>
+  </article>`;
+}
+
 function renderStats(){
   $('#statsHeadIcon').innerHTML=ic('chart');
   $('#overallHeadIcon').innerHTML=ic('chart');
@@ -59,13 +118,14 @@ function renderStats(){
   const prevTotal=cats.reduce((a,c)=>a+catMinutes(c.id,prev.from,prevToEff),0);
   const diff=prevTotal?Math.round((total-prevTotal)/prevTotal*100):0;
   $('#statsTiles').innerHTML=`
-    <div class="stat"><div class="big num" style="font-size:17px">${fmtHM(total)}</div><div class="lbl">کل</div></div>
-    <div class="stat"><div class="big num" style="font-size:17px">${fmtHM(perDay)}</div><div class="lbl">میانگین روزانه</div></div>
-    <div class="stat"><div class="big num ${diff>=0?'fin-inc':'fin-out'}" style="font-size:17px">${diff>=0?ic('trendUp','sm'):ic('trendDown','sm')} ${fa(Math.abs(diff))}٪</div><div class="lbl">نسبت به دوره‌ی قبل${prevToEff<prev.to?` (${fa(elapsedDays)} روز اول)`:''}</div></div>`;
-  $('#statsChart').innerHTML=total?`<div class="stackchart chart-board">${bucketData.map(b=>`<div class="chart-col" title="${b.label}: ${faDur(b.tot)}">${cats.map(c=>b.seg[c.id]?`<div class="seg chart-seg" data-tip="${b.label} · ${esc(c.n)}: ${faDur(b.seg[c.id])}" style="height:${(b.seg[c.id]/maxB*100).toFixed(1)}%;background:${c.c}" title="${b.label} · ${esc(c.n)}: ${faDur(b.seg[c.id])}"></div>`:'').join('')}</div>`).join('')}</div><div class="chart-labels">${bucketData.map((b,i)=>`<div class="chart-label num ${bucketData.length>14&&i%2?'chart-label-minor':''}" ${bucketData.length>14&&i%2?'aria-hidden="true"':''}>${b.label}</div>`).join('')}</div>`:`<div class="empty chart-empty">${ic('chart')}<div>برای این بازه داده‌ای ثبت نشده است</div><span class="hint">با ثبت اولین فعالیت، نمودار این دوره کامل می‌شود.</span></div>`;
+    <div class="stat stats-range-tile"><div class="big num">${fmtHM(total)}</div><div class="lbl">کل زمان</div><div class="sub">در بازه‌ی انتخابی</div></div>
+    <div class="stat stats-range-tile"><div class="big num">${fmtHM(perDay)}</div><div class="lbl">میانگین روزانه</div><div class="sub">در ${fa(elapsedDays)} روز</div></div>
+    <div class="stat stats-range-tile"><div class="big num ${diff>=0?'fin-inc':'fin-out'}">${diff>=0?ic('trendUp','sm'):ic('trendDown','sm')} ${fa(Math.abs(diff))}٪</div><div class="lbl">نسبت به دوره‌ی قبل</div><div class="sub">${prevToEff<prev.to?`(${fa(elapsedDays)} روز اول)`:'دوره‌ی مقایسه'}</div></div>`;
+  $('#statsChart').innerHTML=total?statsChartHTML(bucketData,cats,maxB,total):`<div class="empty chart-empty">${ic('chart')}<div>برای این بازه داده‌ای ثبت نشده است</div><span class="hint">با ثبت اولین فعالیت، نمودار این دوره کامل می‌شود.</span></div>`;
   $('#statsLegend').innerHTML=cats.map(c=>{
     const m=catMinutes(c.id,rc.from,toEff);
-    return `<span class="chip num"><span class="dotc" style="background:${c.c}"></span>${esc(c.n)} · ${fa(total?Math.round(m/total*100):0)}٪</span>`;
+    const pct=total?Math.round(m/total*100):0;
+    return `<span class="chip stats-legend-chip num" style="--legend-color:${esc(c.c)}" title="${esc(c.n)}: ${esc(faDur(m))}"><span class="dotc"></span><span>${esc(c.n)}</span><b>${fa(pct)}٪</b></span>`;
   }).join('');
   const curJ=jparts(parseISO(TODAY));
   const yStart=addDays(TODAY,-364);
@@ -74,29 +134,7 @@ function renderStats(){
   {let d=wStart,g=0;while(d<=TODAY&&g<420){yearDays.push(d);d=addDays(d,1);g++;}}
   const weeks=[];
   for(let i=0;i<yearDays.length;i+=7)weeks.push(yearDays.slice(i,i+7));
-  $('#catYearWrap').innerHTML=cats.map(c=>{
-    const mins=yearDays.map(x=>histEntry(x).min[c.id]||0);
-    const mx=Math.max(1,...mins);
-    const totalY=mins.reduce((a,b)=>a+b,0);
-    const streak=catStreak(c.id);
-    return `<div style="border:1px solid var(--line);border-radius:16px;padding:12px 14px">
-      <div class="sec-h"><span style="font-weight:700"><span class="dotc" style="background:${c.c}"></span> ${esc(c.n)}</span>
-      <span class="hint num" style="margin:0">${faDur(totalY)}</span>
-      ${streak?`<span class="chip soon num">${ic('flame','sm')} ${fa(streak)}</span>`:''}<span class="chip ok">امروز</span></div>
-      <div style="display:flex;gap:2px;margin-top:8px;overflow-x:auto;padding-bottom:2px">
-        ${weeks.map(wk=>{
-          const firstInWk=wk.find(x=>jparts(parseISO(x)).d===1);
-          const mLabel=firstInWk?JMONTHS[jparts(parseISO(firstInWk)).m-1]:'';
-          return `<div style="display:flex;flex-direction:column;gap:2px">
-            <div style="font-size:8.5px;color:var(--muted);height:12px;min-width:9px;white-space:nowrap">${mLabel}</div>
-            ${wk.map(x=>{
-              const mm=histEntry(x).min[c.id]||0;
-              return `<div class="ycell" title="${jd(x)} · ${esc(c.n)}: ${faDur(mm)}" style="background:${mm?c.c:'var(--soft)'};opacity:${mm?(.25+.75*mm/mx):1};${x===TODAY?'outline:1.5px solid #fff;outline-offset:-1px':''}"></div>`;
-            }).join('')}
-          </div>`;
-        }).join('')}
-      </div></div>`;
-  }).join('');
+  $('#catYearWrap').innerHTML=cats.map(c=>statsYearCardHTML(c,weeks,yearDays)).join('');
   let active365=0,sumMin=0,sumXP=0,sleepSum=0,sleepN=0;
   for(let off=364;off>=0;off--){
     const d=addDays(TODAY,-off);
@@ -109,10 +147,10 @@ function renderStats(){
   const avgSleep=sleepN?sleepSum/sleepN:0;
   const sleepTxt=avgSleep?fa(Math.floor(avgSleep))+':'+fa(String(Math.round((avgSleep%1)*60)).padStart(2,'0')):'—';
   $('#overallTiles').innerHTML=`
-    <div class="stat"><div class="big num fin-inc" style="font-size:18px">${fa(active365)}</div><div class="lbl">روزهای فعال</div><div class="sub num">از ${fa(365)} روز</div></div>
-    <div class="stat"><div class="big num" style="font-size:18px">${fmtHM(sumMin)}</div><div class="lbl">ساعت کل کار</div></div>
-    <div class="stat"><div class="big num fin-amber" style="font-size:18px">${fa(sumXP)}</div><div class="lbl">XP کل</div></div>
-    <div class="stat"><div class="big num" style="font-size:18px">${sleepTxt}</div><div class="lbl">میانگین خواب</div></div>`;
+    <div class="stat stats-overview-tile"><div class="big num fin-inc">${fa(active365)}</div><div class="lbl">روزهای فعال</div><div class="sub num">از ${fa(365)} روز</div></div>
+    <div class="stat stats-overview-tile"><div class="big num">${fmtHM(sumMin)}</div><div class="lbl">ساعت کل کار</div><div class="sub">در یک سال اخیر</div></div>
+    <div class="stat stats-overview-tile"><div class="big num fin-amber">${fa(sumXP)}</div><div class="lbl">XP کل</div><div class="sub">امتیاز فعالیت‌ها</div></div>
+    <div class="stat stats-overview-tile"><div class="big num">${sleepTxt}</div><div class="lbl">میانگین خواب</div><div class="sub">ساعت و دقیقه</div></div>`;
   const ws2=weekStart(TODAY);
   const mr2=jalaliMonthRange(TODAY);
   if(!UI.statsCatOpen)UI.statsCatOpen=[];
@@ -124,30 +162,49 @@ function renderStats(){
     const activeM=activeDays(mr2.first,TODAY,d=>(histEntry(d).min[c.id]||0)>0);
     const openCal=UI.statsCatOpen.includes('cal:'+c.id);
     const openSubs=UI.statsCatOpen.includes('sub:'+c.id);
+    const monthMax=Math.max(1,...mr2.days.map(d=>histEntry(d).min[c.id]||0));
     let extra='';
     if(openCal){
-      extra+=`<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px">${JDAYS.map(n=>`<div style="text-align:center;font-size:10px;color:var(--muted);font-weight:600">${n}</div>`).join('')}${Array.from({length:wIdxOf(mr2.first)},()=>'<div></div>').join('')}${mr2.days.map(d=>{
-        const mm=histEntry(d).min[c.id]||0;
-        return `<div class="num" title="${jd(d)} · ${faDur(mm)}" style="text-align:center;font-size:11px;padding:5px 0;border-radius:8px;background:${mm?c.c+'33':'var(--soft)'};${d===TODAY?'outline:1.5px solid var(--accent)':''}">${fa(jparts(parseISO(d)).d)}</div>`;
-      }).join('')}</div>`;
+      extra+=`<div class="stats-details-panel stats-calendar-panel" id="stats-cal-${esc(c.id)}">
+        <div class="stats-details-title">تقویم ${JMONTHS[mr2.month-1]} <span class="hint">رنگ تیره‌تر یعنی زمان بیشتر</span></div>
+        <div class="stats-calendar-weekdays">${JDAYS.map(n=>`<span>${n}</span>`).join('')}</div>
+        <div class="stats-calendar-grid">${Array.from({length:wIdxOf(mr2.first)},()=>'<span class="stats-calendar-filler"></span>').join('')}${mr2.days.map(d=>{
+          const mm=histEntry(d).min[c.id]||0;
+          const level=mm?Math.max(18,Math.round(22+38*mm/monthMax)):0;
+          return `<span class="stats-calendar-day ${mm?'has-time':''} ${d===TODAY?'is-today':''}" data-date="${d}" data-min="${mm}" style="--day-strength:${level}%" title="${esc(jd(d))} · ${esc(faDur(mm))}" aria-label="${esc(jd(d))} · ${esc(faDur(mm))}"><span class="num">${fa(jparts(parseISO(d)).d)}</span>${mm?`<span class="stats-calendar-time num">${fmtHM(mm)}</span>`:''}</span>`;
+        }).join('')}</div>
+      </div>`;
     }
     if(openSubs){
       const subs=catSubMinutes(c.id,mr2.first,TODAY);
-      const totS=Object.values(subs).reduce((a,b)=>a+b,0)||1;
-      extra+=`<div style="margin-top:10px">${Object.entries(subs).sort((a,b)=>b[1]-a[1]).map(([sn,sm])=>`<div class="rowline num"><span>${esc(sn)}</span><b>${faDur(sm)}</b></div><div class="pbar" style="height:5px;margin:3px 0 7px"><i style="width:${Math.round(sm/totS*100)}%;background:${c.c}"></i></div>`).join('')||'<div class="hint">این ماه فعالیتی برای زیرشاخه‌ها ثبت نشده</div>'}</div>`;
+      const subTotal=Object.values(subs).reduce((a,b)=>a+b,0);
+      const totS=subTotal||1;
+      const rows=Object.entries(subs).filter(([,sm])=>sm>0).sort((a,b)=>b[1]-a[1]);
+      extra+=`<div class="stats-details-panel stats-subs-panel" id="stats-subs-${esc(c.id)}">
+        <div class="stats-details-title">تفکیک زیرشاخه‌ها <span class="hint">سهم از زمان این ماه</span></div>
+        ${rows.length?rows.map(([sn,sm])=>{
+          const share=Math.max(1,Math.round(sm/totS*100));
+          return `<div class="stats-subcategory"><div class="stats-subcategory-head"><span>${esc(sn)}</span><b class="num">${faDur(sm)}</b><span class="stats-subcategory-pct num">${fa(share)}٪</span></div><div class="pbar stats-subcategory-track"><i style="width:${(sm/totS*100).toFixed(2)}%"></i></div></div>`;
+        }).join(''):'<div class="hint stats-empty-inline">این ماه فعالیتی برای زیرشاخه‌ها ثبت نشده</div>'}
+      </div>`;
     }
-    return `<div style="border:1px solid var(--line);border-radius:16px;padding:13px 15px">
-      <div class="sec-h"><span class="sec-t" style="margin:0;font-size:14px"><span class="dotc" style="background:${c.c}"></span> ساعت‌های ${esc(c.n)}</span></div>
-      <div class="catminis" style="margin-top:10px">
+    return `<article class="stats-category-card" style="--stats-cat:${esc(c.c)}">
+      <div class="stats-category-head"><div class="stats-category-name"><span class="dotc"></span><span>ساعت‌های ${esc(c.n)}</span></div><span class="stats-category-badge num">${fmtHM(monthM)} این ماه</span></div>
+      <div class="catminis">
         <div class="catmini"><div class="v num">${fmtHM(todayM)}</div><div class="l">امروز</div></div>
         <div class="catmini"><div class="v num">${fmtHM(weekM)}</div><div class="l">این هفته</div></div>
         <div class="catmini"><div class="v num">${fmtHM(monthM)}</div><div class="l">این ماه</div></div>
-        <div class="catmini"><div class="v num">${fmtHM(yearM)}</div><div class="l">کل</div></div>
+        <div class="catmini"><div class="v num">${fmtHM(yearM)}</div><div class="l">یک سال</div></div>
       </div>
-      <div class="sec-h" style="margin-top:9px"><span class="hint num" style="margin:0">${fa(activeM)} روز فعال در ${JMONTHS[mr2.month-1]}</span><button class="btn ghost sm" data-act="statsCatCal" data-id="${esc(c.id)}">تقویم ${openCal?ic('chevU','sm'):ic('chevD','sm')}</button></div>
+      <div class="stats-category-actions">
+        <span class="hint num">${fa(activeM)} روز فعال در ${JMONTHS[mr2.month-1]}</span>
+        <div class="stats-category-buttons">
+          <button class="btn ghost sm" data-act="statsCatCal" data-id="${esc(c.id)}" aria-expanded="${openCal}" aria-controls="stats-cal-${esc(c.id)}">تقویم ${openCal?ic('chevU','sm'):ic('chevD','sm')}</button>
+          <button class="btn ghost sm" data-act="statsCatSubs" data-id="${esc(c.id)}" aria-expanded="${openSubs}" aria-controls="stats-subs-${esc(c.id)}">زیرشاخه‌ها ${openSubs?ic('chevU','sm'):ic('chevD','sm')}</button>
+        </div>
+      </div>
       ${extra}
-      <button class="btn ghost sm" data-act="statsCatSubs" data-id="${esc(c.id)}" style="width:100%;margin-top:10px">تفکیک زیرشاخه‌ها ${openSubs?ic('chevU','sm'):ic('chevD','sm')}</button>
-    </div>`;
+    </article>`;
   }).join('');
 }
 document.addEventListener('change',e=>{

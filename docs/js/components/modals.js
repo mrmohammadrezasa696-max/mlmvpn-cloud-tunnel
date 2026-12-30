@@ -22,9 +22,9 @@ function renderCatModal(){
       ${tile(fmtHM(mx),'بیشترین')}
     </div>
     <div style="display:flex;align-items:center;gap:10px;justify-content:center;margin:14px 0 8px">
-      <button class="btn ghost sm" data-act="catPrev">${ic('chevR')}</button>
+      <button class="btn ghost sm" data-act="catPrev" aria-label="ماه قبل">${ic('chevR')}</button>
       <b class="num date-pick-label" data-act="datePick" data-date-input="catJumpDate" title="انتخاب ماه تقویم">${JMONTHS[mr.month-1]} ${fa(mr.year)}</b>
-      <button class="btn ghost sm" data-act="catNext">${ic('chevL')}</button>
+      <button class="btn ghost sm" data-act="catNext" aria-label="ماه بعد">${ic('chevL')}</button>
     </div>
     <div class="calgrid">
       ${JDAYS.map(n=>`<div class="ch">${n.slice(0,2)}</div>`).join('')}
@@ -126,8 +126,15 @@ function openTaskModal(id){
   $('#taskModal').classList.add('open');
   setTimeout(()=>$('#tmTitle').focus(),60);
 }
-function closeModalById(mid){if(mid==='askModal'&&typeof _askSettle==='function')_askSettle(_askValue);const m=document.getElementById(mid);if(!m||!m.classList.contains('open')||m.classList.contains('closing'))return;const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;let dur=180;try{const v=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--dur-modal-exit'));if(v>0)dur=v;}catch(e){}const gen=(m._closeGen=(m._closeGen||0)+1);m.classList.add('closing');setTimeout(()=>{if(m._closeGen===gen){m.classList.remove('open');m.classList.remove('closing');}},rm?0:dur);}
+function closeModalById(mid){
+  const m=document.getElementById(mid);
+  if(mid==='themesModal'&&m&&m.classList.contains('open')&&!m.classList.contains('closing')&&typeof UI!=='undefined'&&UI.themeFrom){S.theme=UI.themeFrom;UI.themeFrom=null;applyTheme();}
+  if(mid==='askModal'&&typeof _askSettle==='function')_askSettle(_askValue);
+  if(!m||!m.classList.contains('open')||m.classList.contains('closing'))return;
+  const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;let dur=180;try{const v=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--dur-modal-exit'));if(v>0)dur=v;}catch(e){}const gen=(m._closeGen=(m._closeGen||0)+1);m.classList.add('closing');setTimeout(()=>{if(m._closeGen===gen){m.classList.remove('open');m.classList.remove('closing');}},rm?0:dur);
+}
 document.addEventListener('click',e=>{const ov=e.target&&e.target.closest?e.target.closest('.overlay.closing'):null;if(ov){ov._closeGen=(ov._closeGen||0)+1;ov.classList.remove('closing');}},true);
+document.addEventListener('click',e=>{const ov=e.target;if(ov&&ov.classList&&ov.classList.contains('overlay')&&ov.classList.contains('open')&&!ov.classList.contains('closing'))closeModalById(ov.id);});
 
 /* ── دفترچه‌ی من (عکس ۱۲) ── */
 function fillTaskFormSelects(){
