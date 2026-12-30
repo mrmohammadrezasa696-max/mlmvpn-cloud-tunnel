@@ -13,6 +13,9 @@ const SEED={
   catsExtra:[],subsExtra:{},deletedSubs:{},streakCat:'study',
   settings:{deadlineRemind:true,hour:9,min:0,xpMode:'item'},
   backupAt:null,
+  language:{
+    languages:[],vocab:[],grammar:[],topics:[],goals:[],tasks:[],resources:[],records:[],mocks:[],ideas:[],
+  },
 };
 const KEY='yasi-planner-v3';
 /* Appearance preferences are kept separate from planner records. Missing
@@ -154,6 +157,8 @@ function normalizeState(data){
   if(Object.prototype.hasOwnProperty.call(data.settings,'layout'))data.settings.layout=normalizeLayoutSettings(data.settings.layout);
   if(!data.finance||typeof data.finance!=='object'||Array.isArray(data.finance))data.finance=DEF0.finance;
   ['tx','debts','budgets','trend'].forEach(k=>{if(!Array.isArray(data.finance[k]))data.finance[k]=DEF0.finance[k]||[];});
+  if(!data.language||typeof data.language!=='object'||Array.isArray(data.language))data.language={};
+  ['languages','vocab','grammar','topics','goals','tasks','resources','records','mocks','ideas'].forEach(k=>{if(!Array.isArray(data.language[k]))data.language[k]=[];});
   if('period' in data)delete data.period;
   if('cards' in data)delete data.cards;
   return data;

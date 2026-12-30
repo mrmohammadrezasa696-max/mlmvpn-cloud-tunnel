@@ -7,7 +7,7 @@ function renderAll(){
   safe(renderTabs);safe(renderHeader);
   safe(renderDash);safe(renderToday);safe(renderWeek);safe(renderMonth);safe(renderGoals);
   safe(renderHabits);safe(renderRoad);safe(renderStats);safe(renderJournal);safe(renderHistory);
-  safe(renderFinance);safe(renderLibrary);safe(renderTable);safe(renderSettings);safe(renderPomo);
+  safe(renderFinance);safe(renderLibrary);safe(renderTable);safe(renderSettings);safe(renderLanguage);safe(renderPomo);
 }
 
 renderAll();

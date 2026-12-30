@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="css/06-polish.css">
 <link rel="stylesheet" href="css/07-global-soft.css">
 <link rel="stylesheet" href="css/08-appearance.css">
+<link rel="stylesheet" href="css/pages/language.css">
 
 </head>
 <body data-theme="cappuccino">
@@ -601,6 +602,21 @@
 </section>
 
 
+
+<!-- ═══ زبان: برنامه، واژگان، مهارت و آزمون ═══ -->
+<section class="view" id="v-language" style="display:none" hidden>
+  <div class="lang-shell">
+    <div id="langLanguageBar" class="lang-language-bar"></div>
+    <nav class="lang-tabs" aria-label="بخش‌های زبان" role="tablist">
+      <button type="button" role="tab" aria-selected="true" class="lang-tab on" data-lang-tab="plan">برنامه</button>
+      <button type="button" role="tab" aria-selected="false" class="lang-tab" data-lang-tab="vocab">واژگان</button>
+      <button type="button" role="tab" aria-selected="false" class="lang-tab" data-lang-tab="skills">مهارت‌ها و آزمون</button>
+    </nav>
+    <div id="langPlan" class="lang-page"></div>
+    <div id="langVocab" class="lang-page" hidden></div>
+    <div id="langSkills" class="lang-page" hidden></div>
+  </div>
+</section>
 
 <!-- ═══ کتابخانه ═══ -->
 <!-- ═══ کتابخانه من ═══ -->
@@ -1200,6 +1216,7 @@
 <script src="js/pages/journal.js"></script>
 <script src="js/pages/stats.js"></script>
 <script src="js/pages/settings.js"></script>
+<script src="js/pages/language.js"></script>
 <script src="js/components/modals.js"></script>
 <script src="js/components/pomo.js"></script>
 <script src="js/core/events.js"></script>
