@@ -1,13 +1,7 @@
 /* E7 extraction (verbatim move from inline script; behavior unchanged) */
 function ttEnsure(){
-  if(!S.ttRows||!S.ttRows.length){
-    S.ttRows=[{time:'09:00-09:30'},{time:'09:45-11:15'},{time:'11:00-13:00'},{time:'14:00-15:30'},{time:'15:45-17:15'}];
-    if(!S.timetable)S.timetable={};
-    const seed={'0:0':'آمار','1:0':'ریاضی ۲','2:1':'آمار','3:2':'اقتصاد خرد','4:3':'ریاضی ۲'};
-    Object.keys(seed).forEach(k=>{if(!S.timetable[k])S.timetable[k]=seed[k];});
-    try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
-  }
-  if(!S.timetable)S.timetable={};
+  if(!Array.isArray(S.ttRows))S.ttRows=[];
+  if(!S.timetable||typeof S.timetable!=='object'||Array.isArray(S.timetable))S.timetable={};
 }
 const TT_COLORS=['#f6c6d4','#f9dc7a','#bfe3cd','#aecfee','#dccdf5','#f7cfa9','#a9dede','#f3b8b8','#c9e7a8'];
 function ttColor(txt){
@@ -27,7 +21,7 @@ function renderTable(){
     }
   });
   html+='</div>';
-  $('#ttWrap').innerHTML=html;
+  $('#ttWrap').innerHTML=S.ttRows.length?html:'<div class="empty">هنوز ردیفی اضافه نشده؛ با «افزودن ردیف» شروع کن.</div>';
 }
 
 /* ── تاریخچه ── */

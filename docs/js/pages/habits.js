@@ -17,10 +17,8 @@ function habitDone(d,hid){
   if(k in S.habitsLog)return !!S.habitsLog[k];
   const legacy=habitLegacyLogKey(h,d,hid);
   if(legacy&&legacy in S.habitsLog)return !!S.habitsLog[legacy];
-  if(base>=TODAY)return false;
-  const rate=h&&h.rate!=null?h.rate:.6;
-  const seedKey=h&&h.freq==='هفتگی'?'hbw'+base+hid:h&&h.freq==='ماهانه'?'hbm'+base+hid:'hb'+base+'|'+hid;
-  return seeded(seedKey)<rate;
+  /* Only explicit habit log entries count; never invent past completions. */
+  return false;
 }
 function habitScheduled(h,d){
   if(!h||!h.freq||h.freq==='روزانه')return true;

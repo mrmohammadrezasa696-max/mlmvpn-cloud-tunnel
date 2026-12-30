@@ -114,7 +114,10 @@ function openTaskModal(id){
   $('#tmHead').textContent=t?'ویرایش کار':'کار جدید';
   $('#tmTitle').value=t?t.t:'';
   $('#tmDesc').value=t?(t.desc||''):'';
-  buildTmCatOptions(t?(t.cat+'|'+(t.sub||'')):'study|کلاس‌ها');
+  const defaultCat=effCats().some(c=>c.id==='study')?'study':((effCats()[0]||{}).id||'');
+  const selectedCatSub=t?t.cat+'|'+(t.sub||''):defaultCat+'|';
+  buildTmCatOptions(selectedCatSub);
+  ensureSelectValue($('#tmCatSub'),selectedCatSub,t?(t.sub||t.cat):catOf(defaultCat).n);
   $('#tmPri').value=t?(t.pri||'بدون اولویت'):'بدون اولویت';
   $('#tmRep').value=t?t.rep:'روزانه';
   $('#tmWeeklyChk').checked=!!(t&&t.rep==='هفتگی');

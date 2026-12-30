@@ -56,7 +56,7 @@ document.addEventListener('click',async e=>{
       const inp=$('#quickTaskInput');const v=inp.value.trim();if(!v)return;
       const subs0=subList('study');
       const goal=$('#quickGoalSel')&&$('#quickGoalSel').value?S.goals.find(g=>g.id===$('#quickGoalSel').value&&!g.archived):null;
-      S.tasks.push({id:'t'+Date.now()+'-'+Math.random().toString(36).slice(2,7),t:v,cat:goal?(goal.cat||'study'):'study',sub:goal?catOf(goal.cat||'study').n:(subs0.includes('کلاس‌ها')?'کلاس‌ها':(subs0[0]||'')),min:goal?30:60,xp:goal?8:12,pri:'متوسط',rep:'موقت',date:SEL,done:false,goalId:goal?goal.id:null,goalTask:!!goal,source:goal?'goal':undefined});
+      S.tasks.push({id:'t'+Date.now()+'-'+Math.random().toString(36).slice(2,7),t:v,cat:goal?(goal.cat||'study'):'study',sub:goal?catOf(goal.cat||'study').n:(subs0[0]||''),min:goal?30:60,xp:goal?8:12,pri:'متوسط',rep:'موقت',date:SEL,done:false,goalId:goal?goal.id:null,goalTask:!!goal,source:goal?'goal':undefined});
       inp.value='';if($('#quickGoalSel'))$('#quickGoalSel').value='';
       toast(goal?'کار سریع هدف‌دار به امروز و کارهای فوری اضافه شد':'کار سریع اضافه شد');save();return;
     }
@@ -505,7 +505,7 @@ document.addEventListener('click',async e=>{
     }
     if(act==='ttDelRow'){
       ttEnsure();const i=+el.dataset.i;
-      if(S.ttRows.length<=1){toast('حداقل یک ردیف باید بمونه');return;}
+      if(!S.ttRows[i])return;
       if(!await askConfirm('ردیف «'+S.ttRows[i].time+'» حذف بشه؟'))return;
       S.ttRows.splice(i,1);
       const nt2={};Object.keys(S.timetable).forEach(k=>{const pp=k.split(':');const dd=+pp[0],ss=+pp[1];if(ss===i)return;nt2[dd+':'+(ss>i?ss-1:ss)]=S.timetable[k];});
@@ -816,8 +816,9 @@ $('#importFile').addEventListener('change',e=>{
   rd.onload=()=>{
     try{
       const data=JSON.parse(rd.result);
-      if(!data||typeof data!=='object')throw new Error('bad');
-      S=Object.assign(JSON.parse(JSON.stringify(SEED)),data);
+      if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('bad');
+      const imported=Object.assign(JSON.parse(JSON.stringify(SEED)),data);
+      S=stripDemoData(normalizeState(imported));
       save();toast('بازگردانی انجام شد');
     }catch(err){toast('فایل پشتیبان معتبر نیست');}
   };

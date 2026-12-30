@@ -1,58 +1,9 @@
 const catOf=id=>effCats().find(c=>c.id===id)||{n:'—',c:'#999',subs:[]};
 const subList=catId=>catOf(catId).subs||[];
 
-/* ── تاریخچه‌ی ساخته‌شده (مثل دمو پر) + داده‌ی واقعی کاربر ── */
+/* History contains only explicit logs saved by the user. No synthetic demo
+   history is generated for a blank planner. */
 const HIST_BASE={};
-(function buildHist(){
-  const W={study:.374,lang:.128,work:.178,sport:.137,read:.061,family:.072,fun:.050};
-  const TARGET={study:7820,lang:2650,work:3675,sport:2945,read:1285,family:1575,fun:1070};
-  const hand={
-    0:{study:125},
-    1:{study:265,lang:50,sport:65},
-    2:{study:210,lang:45,work:65,sport:65,read:30},
-    3:{work:160,read:30,family:45,fun:25},
-    4:{study:75,lang:90,work:70,sport:30,read:25,family:40,fun:25},
-    5:{study:75,lang:90,work:70,sport:35,read:25,family:40,fun:25},
-    6:{study:70,lang:80,work:70,sport:25,read:20,family:40,fun:20},
-    7:{study:120,work:60,sport:40,lang:20,read:20},
-    8:{study:115,work:60,sport:35,lang:25,read:20},
-    9:{study:110,work:55,sport:40,lang:25,read:20},
-  };
-  const sleeps={0:7.75,1:7.75,2:8,3:7.25,4:7,5:7.5,6:6.75,7:7,8:7.5,9:7};
-  const xps={0:24,1:78,2:84,3:70,4:62,5:66,6:58,7:52,8:50,9:48};
-  for(let off=0;off<=9;off++){const d=addDays(TODAY,-off);HIST_BASE[d]={min:Object.assign({},hand[off]),sleep:sleeps[off],stars:(off===0||off===1)?4:3,xp:xps[off],note:off===1?NOTES_POOL[0]:''};}
-  for(let off=10;off<=364;off++){
-    const d=addDays(TODAY,-off);
-    const r=seeded('day'+d);
-    const e={min:{},sleep:Math.round((5.5+seeded('sl'+d)*3)*4)/4,stars:0,xp:0,note:''};
-    if(r<.206){
-      const total=Math.round((150+seeded('tot'+d)*280)/5)*5;
-      Object.keys(W).forEach(cid=>{const m=Math.round(total*W[cid]*(0.45+seeded(d+cid)*1.1)/5)*5;if(m>=15)e.min[cid]=m;});
-      e.stars=2+Math.floor(seeded('st'+d)*4);
-      const tm=Object.values(e.min).reduce((a,b)=>a+b,0);
-      e.xp=Math.round(tm*.18)+10*Math.floor(seeded('xp'+d)*5);
-      if(seeded('nt'+d)<.16)e.note=NOTES_POOL[Math.floor(seeded('nt'+d+'x')*NOTES_POOL.length)];
-    }
-    HIST_BASE[d]=e;
-  }
-  Object.keys(TARGET).forEach(cid=>{
-    let sum=0;for(let off=10;off<=364;off++)sum+=HIST_BASE[addDays(TODAY,-off)].min[cid]||0;
-    if(!sum)return;const f=TARGET[cid]/sum;
-    for(let off=10;off<=364;off++){const e=HIST_BASE[addDays(TODAY,-off)];if(e.min[cid])e.min[cid]=Math.max(5,Math.round(e.min[cid]*f/5)*5);}
-  });
-  const TT={study:8985,lang:3075,work:4285,sport:3280,read:1475,family:1740,fun:1165};
-  Object.keys(TT).forEach(cid=>{
-    for(let pass=0;pass<40;pass++){
-      let sum=0;for(let off=0;off<=364;off++)sum+=HIST_BASE[addDays(TODAY,-off)].min[cid]||0;
-      let diff=TT[cid]-sum;if(!diff)break;
-      let bo=null,bv=-1;for(let off=10;off<=364;off++){const e=HIST_BASE[addDays(TODAY,-off)];if(e.min[cid]&&e.min[cid]>bv){bv=e.min[cid];bo=e;}}
-      if(!bo)break;
-      bo.min[cid]=Math.max(5,bv+diff);
-    }
-  });
-  let xs=0;for(let off=0;off<=364;off++)xs+=HIST_BASE[addDays(TODAY,-off)].xp||0;
-  if(xs>0){const f=5110/xs;for(let off=0;off<=364;off++){const e=HIST_BASE[addDays(TODAY,-off)];e.xp=Math.round(e.xp*f);}let xs2=0;for(let off=0;off<=364;off++)xs2+=HIST_BASE[addDays(TODAY,-off)].xp||0;HIST_BASE[TODAY].xp+=5110-xs2;}if(SEED_LOG_XP){const y1d=addDays(TODAY,-1);if(HIST_BASE[y1d])HIST_BASE[y1d].xp=Math.max(0,(HIST_BASE[y1d].xp||0)-SEED_LOG_XP);}
-})();
 function histEntry(d){
   const base=HIST_BASE[d]?JSON.parse(JSON.stringify(HIST_BASE[d])):{min:{},sleep:0,stars:0,xp:0,note:''};
   const l=S.log[d];

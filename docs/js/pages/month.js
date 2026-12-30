@@ -63,7 +63,8 @@ const faMoney=n=>faNum(n)+' تومان';
 
 
 const TT_SLOTS=['۸ تا ۱۰','۱۰ تا ۱۲','۱۴ تا ۱۶','۱۶ تا ۱۸','۱۸ تا ۲۰','۲۰ تا ۲۲'];
-const TT_SUBJECTS=['',...COURSES,'مرور فلش‌کارت','ورزش','استراحت','زبان'];
+/* Timetable cells accept custom text; no sample subjects are cycled in. */
+const TT_SUBJECTS=[''];
 function gregParts(d){
   try{
     const o={};

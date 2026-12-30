@@ -19,33 +19,37 @@ const weekStart=d=>addDays(d,-wIdxOf(d));
 const fmtHM=min=>{min=Math.round(min||0);const h=Math.floor(min/60),m=min%60;return fa(h)+':'+fa(String(m).padStart(2,'0'));};
 function faDur(min){min=Math.round(min||0);const h=Math.floor(min/60),m=min%60;if(h&&m)return fa(h)+' ساعت و '+fa(m)+' دقیقه';if(h)return fa(h)+' ساعت';return fa(m)+' دقیقه';}
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1900);}
-function seeded(s){let h=2166136261;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),16777619);}return((h>>>0)%10000)/10000;}
 function jalaliMonthRange(ref){const j=jparts(parseISO(ref));let first=ref;while(jparts(parseISO(first)).d!==1)first=addDays(first,-1);let days=[first];let d=first;while(jparts(parseISO(addDays(d,1))).m===j.m){d=addDays(d,1);days.push(d);}return{first,last:d,days,year:j.y,month:j.m};}
 function jalaliMonthOffset(ref,off){const j=jparts(parseISO(ref));let first=ref;while(jparts(parseISO(first)).d!==1)first=addDays(first,-1);let f=first;const step=off>0?1:-1;for(let i=0;i<Math.abs(off);i++){let d=f;do{d=addDays(d,step);}while(jparts(parseISO(d)).d!==1);f=d;}return jalaliMonthRange(f);}
 function jalaliToISO(jy,jm,jdd){const cur=jparts(parseISO(TODAY));const delta=(jy-cur.y)*12+(jm-cur.m);const mr=jalaliMonthOffset(TODAY,delta);if(!mr||jdd<1||jdd>mr.days.length)return null;return addDays(mr.first,jdd-1);}
 
 /* ── دسته‌ها و درس‌ها ── */
-const COURSES=['آناتومی','فیزیولوژی','بیوشیمی','میکروب‌شناسی','اندیشه اسلامی','مهارت پرستاری','اطلاع‌رسانی پزشکی','فیزیک پزشکی'];
+/* Keep the category names, but do not ship sample subjects. Custom subjects
+   added in Settings are still merged from S.subsExtra by effCats(). */
+const COURSES=[];
 const BASE_CATS=[
-  {id:'study',n:'درس و دانشگاه',c:'#a97c50',subs:[...COURSES,'کلاس‌ها','تکلیف و پروژه‌ی درسی']},
+  {id:'study',n:'درس و دانشگاه',c:'#a97c50',subs:[]},
   {id:'lang',n:'زبان انگلیسی',c:'#4c9ee0',subs:[]},
-  {id:'work',n:'کار',c:'#7a6ff0',subs:['پروژه‌ها','جلسه‌ها']},
-  {id:'sport',n:'ورزش و سلامتی',c:'#3ba770',subs:['باشگاه','پیاده‌روی']},
+  {id:'work',n:'کار',c:'#7a6ff0',subs:[]},
+  {id:'sport',n:'ورزش و سلامتی',c:'#3ba770',subs:[]},
   {id:'read',n:'کتاب‌خوانی',c:'#e8a13c',subs:[]},
   {id:'family',n:'خانواده و دوستان',c:'#e0526e',subs:[]},
   {id:'fun',n:'تفریح',c:'#67b7a5',subs:[]},
 ];
-const ROUTINE=[
-  {id:'study',n:'مطالعه درس امروز',ic:'',rate:.85},
-  {id:'review',n:'مرور فلش‌کارت‌ها',ic:'',rate:.8},
-  {id:'water',n:'هشت لیوان آب',ic:'',rate:.6},
-  {id:'sport',n:'ده دقیقه نرمش صبح',ic:'',rate:.55},
-  {id:'words',n:'ده لغت تازه‌ی انگلیسی',ic:'',rate:.5},
-  {id:'phone',n:'بدون گوشی بعد از ساعت ۱۱',ic:'',rate:.5},
-];
-const NOTES_POOL=['امروز تمرکزم خیلی بهتر بود؛ تکنیک پومودورو واقعاً جواب می‌ده.','ایده: هفته‌ای یک روز فقط برای مرور بذارم.','ماک تست خوب شد ولی مرور شبانه لازم دارم.','جلسه‌ی تیم طول کشید و تکلیف موند برای شب.','خسته بودم ولی برنامه رو نپیچوندم.','هفته‌ی پرباری بود؛ میان‌ترم هم خوب پیش رفت.'];
+/* Habits are user-created; the old built-in demo routine is intentionally empty. */
+const ROUTINE=[];
 
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Keep an existing value available in an editor even when it is no longer a
+   bundled preset. This prevents editing a custom record from erasing its data. */
+function ensureSelectValue(select,value,label){
+  if(!select)return;
+  if(![...select.options].some(o=>o.value===value)){
+    const option=document.createElement('option');
+    option.value=value;option.textContent=label||value;select.add(option);
+  }
+  select.value=value;
+}
 /* Read-only rating summaries stay distinct from the editable daily/library controls. */
 function starSummary(stars,label,title){
   const value=Math.max(0,Math.min(5,Number(stars)||0));

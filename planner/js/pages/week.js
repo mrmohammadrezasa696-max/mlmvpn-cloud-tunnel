@@ -155,7 +155,9 @@ function openWeeklyModal(id){
     if(!c.subs.length)return `<option value="${esc(c.id)}|" ${t&&t.cat===c.id&&!t.sub?'selected':''}>${esc(c.n)}</option>`;
     return `<optgroup label="${esc(c.n)}">`+c.subs.map(s=>`<option value="${esc(c.id)}|${esc(s)}" ${t&&t.cat===c.id&&t.sub===s?'selected':''}>${esc(s)}</option>`).join('')+'</optgroup>';
   }).join('');
-  if(!t)$('#wmCatSub').value='study|'+(subList('study')[0]||'');
+  const defaultCat=effCats().some(c=>c.id==='study')?'study':((effCats()[0]||{}).id||'');
+  const selectedCatSub=t?t.cat+'|'+(t.sub||''):defaultCat+'|'+(subList(defaultCat)[0]||'');
+  ensureSelectValue($('#wmCatSub'),selectedCatSub,t?(t.sub||t.cat):catOf(defaultCat).n);
   $('#wmPri').value=t?(t.pri||'بدون اولویت'):'بدون اولویت';
   const ds=t?weeklyDays(t):[];
   $('#wmDay').value=ds.length===1?String(ds[0]):'';
