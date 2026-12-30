@@ -203,7 +203,7 @@ function langLanguageBar(){
   const d=langData(),current=langCurrent();
   bar.innerHTML=`<div class="lang-language-bar-inner"><div><span class="lang-eyebrow">فضای یادگیری</span><strong>${current?esc(current.name):'زبان خودت را بساز'}</strong></div><div class="lang-language-actions">${d.languages.length?`<select id="langLanguageSelect" aria-label="انتخاب زبان">${langLanguageOptions(current.id)}</select><button type="button" class="btn ghost sm" data-lang-act="langEditLanguage" data-id="${esc(current.id)}">ویرایش</button><button type="button" class="btn ghost sm lang-delete" data-lang-act="langDeleteLanguage" data-id="${esc(current.id)}">حذف</button>`:''}<button type="button" class="btn sm" data-lang-act="langNewLanguage">＋ زبان جدید</button></div></div>`;
 }
-function langNoLanguage(){return langEmpty('برای شروع برنامه، واژگان و آزمون، یک زبان اضافه کن.',{act:'langNewLanguage',label:'＋ افزودن زبان'});}
+function langNoLanguage(){return `<section class="card lang-no-language"><div class="sec-h"><span class="sec-t">زبان</span></div>${langEmpty('برای شروع برنامه، واژگان و آزمون، یک زبان اضافه کن.',{act:'langNewLanguage',label:'＋ افزودن زبان'})}</section>`;}
 
 function langTaskRow(o){
   const t=o.task,d=o.date,done=o.done;
