@@ -1,13 +1,42 @@
 /* E7 extraction (verbatim move from inline script; behavior unchanged) */
+function roadFlatSteps(){
+  const out=[];
+  S.roadmap.forEach((ph,pi)=>(ph.items||[]).forEach((it,ii)=>out.push({pi,ii,ph,it})));
+  return out;
+}
+function roadCurrentIndex(){
+  const steps=roadFlatSteps();if(!steps.length)return-1;
+  if(Number.isInteger(UI.roadStep)&&UI.roadStep>=0&&UI.roadStep<steps.length)return UI.roadStep;
+  const next=steps.findIndex(x=>!x.it.done);return next<0?steps.length-1:next;
+}
+function roadStepperHtml(){
+  const steps=roadFlatSteps(),current=roadCurrentIndex();
+  if(!steps.length)return '<div class="empty road-stepper-empty">برای شروع حالت گام‌به‌گام یک قدم به مسیر اضافه کن.</div>';
+  const done=steps.filter(x=>x.it.done).length,pct=Math.round(done/steps.length*100),step=steps[current];
+  const currentPhase=step?step.pi:-1;
+  return `<section class="road-stepper" aria-label="پیشرفت گام‌به‌گام مسیر">
+    <div class="road-stepper-head"><div><span class="chip cat">مسیر گام‌به‌گام</span><b class="num">گام ${fa(current+1)} از ${fa(steps.length)}</b></div><span class="hint num">${fa(done)}/${fa(steps.length)} · ${fa(pct)}٪</span></div>
+    <div class="road-step-track" aria-hidden="true">${S.roadmap.map((ph,pi)=>{
+      const items=ph.items||[],pd=items.filter(x=>x.done).length,complete=items.length>0&&pd===items.length;
+      return `<span class="road-track-phase ${complete?'done':''} ${pi===currentPhase?'current':''}"><i>${complete?ic('check','sm'):fa(pi+1)}</i><span>${esc(ph.t)}</span></span>`;
+    }).join('')}</div>
+    <div class="road-current-step" aria-live="polite"><span class="road-current-number num">${fa(current+1)}</span><div class="road-current-copy"><div class="hint">${esc(step.ph.t)}</div><div class="t">${esc(step.it.t)}</div>${step.ph.desc?`<div class="sub2">${esc(step.ph.desc)}</div>`:''}</div><span class="chip ${step.it.done?'ok':'soon'}">${step.it.done?'انجام‌شده':'قدم فعلی'}</span></div>
+    <div class="road-step-controls"><button type="button" class="btn ghost sm" data-act="roadStepPrev" ${current===0?'disabled':''}>${ic('chevR','sm')} گام قبلی</button><button type="button" class="btn sm" data-act="roadStepDone">${step.it.done?'بازگشایی این گام':'انجام گام و بعدی'} ${ic('check','sm')}</button><button type="button" class="btn ghost sm" data-act="roadStepNext" ${current===steps.length-1?'disabled':''}>گام بعدی ${ic('chevL','sm')}</button></div>
+  </section>`;
+}
 function renderRoad(){
   $('#roadHeadIcon').innerHTML=ic('flag');
   if(!UI.roadOpen)UI.roadOpen=S.roadmap.map((_,i)=>i);
-  $('#roadWrap').innerHTML=S.roadmap.map((ph,pi)=>{
+  const steps=roadFlatSteps(),totalDone=steps.filter(x=>x.it.done).length,overallPct=steps.length?Math.round(totalDone/steps.length*100):0;
+  const current=roadCurrentIndex(),currentPhase=current>=0?steps[current].pi:-1,stepMode=UI.roadMode==='steps';
+  const modeBtn=$('#roadModeBtn');if(modeBtn){modeBtn.textContent=stepMode?'نمایش همه‌ی فازها':'حالت گام‌به‌گام';modeBtn.classList.toggle('on',stepMode);modeBtn.setAttribute('aria-pressed',String(stepMode));}
+  $('#roadOverall').innerHTML=`<div class="road-overall-head"><span>پیشرفت کل مسیر</span><b class="num">${fa(totalDone)}/${fa(steps.length)} · ${fa(overallPct)}٪</b></div><div class="pbar road-overall-bar" role="progressbar" aria-label="پیشرفت کل نقشه راه" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${overallPct}"><i style="width:${overallPct}%"></i></div>`;
+  $('#roadWrap').innerHTML=(stepMode?roadStepperHtml():'')+S.roadmap.map((ph,pi)=>{
     const items=ph.items||[];
     const done=items.filter(i=>i.done).length;
     const pct=items.length?Math.round(done/items.length*100):0;
-    const open=UI.roadOpen.includes(pi);
-    return `<div class="phase2">
+    const open=stepMode?pi===currentPhase:UI.roadOpen.includes(pi);
+    return `<div class="phase2 ${stepMode?'road-step-phase':''} ${pi===currentPhase&&stepMode?'is-current-phase':''} ${items.length&&done===items.length?'is-complete':''}">
       <div class="sec-h">
         <span class="ic sm drag-handle road-drag-handle" data-i="${pi}" title="برای جابه‌جایی بکشید" style="color:var(--muted)">${IC.grip||'⋮⋮'}</span>
         <span style="font-weight:700">${esc(ph.t)}</span>
@@ -20,8 +49,8 @@ function renderRoad(){
         </span>
       </div>
       ${ph.desc?`<div class="hint" style="margin:4px 0">${esc(ph.desc)}</div>`:''}
-      <div class="pbar" style="margin:6px 0 8px"><i style="width:${pct}%"></i></div>
-      ${open?items.map((it,ii)=>`<div class="subgoal" data-act="roadItem" data-p="${pi}" data-i="${ii}"><span class="chk ${it.done?'on':''}">${ic('check')}</span><span class="${it.done?'done':''}">${esc(it.t)}</span><button class="del" data-act="delRoadItem" data-p="${pi}" data-i="${ii}" aria-label="حذف قدم ${esc(it.t)}" style="margin-inline-start:auto">${ic('x','sm')}</button></div>`).join(''):''}
+      <div class="pbar road-phase-bar" role="progressbar" aria-label="پیشرفت فاز ${esc(ph.t)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" style="margin:6px 0 8px"><i style="width:${pct}%"></i></div>
+      ${open?items.map((it,ii)=>`<div class="subgoal ${stepMode&&current===steps.findIndex(x=>x.pi===pi&&x.ii===ii)?'road-current-item':''}" data-act="roadItem" data-p="${pi}" data-i="${ii}"><span class="chk ${it.done?'on':''}">${ic('check')}</span><span class="${it.done?'done':''}">${esc(it.t)}</span>${stepMode&&current===steps.findIndex(x=>x.pi===pi&&x.ii===ii)?'<span class="chip soon">قدم فعلی</span>':''}<button class="del" data-act="delRoadItem" data-p="${pi}" data-i="${ii}" aria-label="حذف قدم ${esc(it.t)}" style="margin-inline-start:auto">${ic('x','sm')}</button></div>`).join(''):''}
       ${open?`<form class="f" data-roadform2="${pi}" style="border:none;padding-top:8px"><input placeholder="قدم تازه..." data-roadinput2 style="flex:1;min-width:150px"><button class="btn ghost sm" type="submit">＋</button></form>`:''}
     </div>`;
   }).join('')||'<div class="empty">فازی نیست — با «فاز جدید» شروع کن</div>';

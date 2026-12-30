@@ -16,3 +16,12 @@
 #v-today #stars{font-size:27px}
 #v-today .empty{padding:var(--sp-5) var(--sp-3)}
 @media (prefers-reduced-motion:reduce){#v-today .tkcard:hover{transform:none}}
+
+/* Goal selector stays inside the quick-add row at narrow widths. */
+#v-today .today-quickrow{flex-wrap:wrap}
+#v-today #quickTaskInput{min-width:0;flex:1 1 150px}
+#v-today #quickGoalSel{flex:0 1 150px;width:150px;min-width:0;max-width:100%;min-height:var(--ctrl-h-md);padding:var(--sp-2) var(--sp-3);border:1px solid var(--border-color);border-radius:var(--r-md);background:var(--surface-secondary);color:var(--ink);font-family:inherit;font-size:var(--fs-small)}
+@media(max-width:640px){
+ #v-today #quickTaskInput{flex-basis:calc(100% - 54px)}
+ #v-today #quickGoalSel{flex:1 1 100%;width:100%}
+}

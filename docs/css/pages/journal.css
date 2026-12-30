@@ -9,3 +9,25 @@
 #v-journal .jitem{border-radius:var(--r-inner);border-color:var(--border-color);box-shadow:var(--shadow-card)}
 #v-journal .chip{min-height:28px}
 #v-journal .empty{padding:var(--sp-5) var(--sp-3)}
+
+/* Notebook tabs keep reports and daily journals visibly separate. */
+#v-journal .notebook-tabs{display:flex;gap:8px;margin-top:14px;padding:5px;border:1px solid var(--border-color);border-radius:13px;background:var(--surface-secondary);width:max-content;max-width:100%}
+#v-journal .notebook-tabs .fpill{min-height:40px;padding:7px 16px;border-radius:9px;background:transparent;color:var(--muted)}
+#v-journal .notebook-tabs .fpill.on{background:var(--surface-main);color:var(--accent);border-color:var(--accent);box-shadow:var(--shadow-card)}
+#v-journal .notebook-tabs .fpill .num{margin-inline-start:5px;color:var(--muted)}
+#v-journal .notebook-form-hint{margin-top:12px;line-height:1.7}
+#v-journal #journalReportsPanel,#v-journal #journalJournalsPanel{min-width:0}
+#v-journal #journalReportsPanel[hidden],#v-journal #journalJournalsPanel[hidden]{display:none!important}
+#v-journal .notebook-group-title{margin-top:18px;font-size:14px}
+#v-journal .notebook-entry{border-inline-start:3px solid var(--accent);background:var(--surface-main)}
+#v-journal .notebook-period{background:var(--info-soft);color:var(--info-text)}
+#v-journal .journal-save-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px}
+#v-journal .journal-save-row .hint{flex:1;min-width:180px;line-height:1.7}
+#week .journal-save-row,#v-week .journal-save-row,#v-month .journal-save-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px}
+#v-week .journal-save-row .hint,#v-month .journal-save-row .hint{flex:1;min-width:180px;line-height:1.7}
+@media(max-width:640px){
+ #v-journal .notebook-tabs{width:100%}
+ #v-journal .notebook-tabs .fpill{flex:1;padding-inline:8px}
+ #v-journal .journal-save-row,#v-week .journal-save-row,#v-month .journal-save-row{align-items:stretch;flex-direction:column}
+ #v-journal .journal-save-row .btn,#v-week .journal-save-row .btn,#v-month .journal-save-row .btn{width:100%}
+}

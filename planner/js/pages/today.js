@@ -62,6 +62,13 @@ function renderToday(){
   const doneCnt=td.filter(t=>taskDoneOn(t,SEL)).length;
   $('#todayModeBtn').textContent=S.todayMode==='full'?'حالت فشرده':'حالت کامل';
   $('#restDayBtn').classList.toggle('reston',!!(S.restDays&&S.restDays[SEL]));
+  $('#restDayBtn').setAttribute('aria-pressed',String(!!(S.restDays&&S.restDays[SEL])));
+  const quickGoal=$('#quickGoalSel');
+  if(quickGoal){
+    const selected=quickGoal.value;
+    quickGoal.innerHTML='<option value="">بدون هدف</option>'+S.goals.filter(g=>!g.archived).map(g=>`<option value="${esc(g.id)}">${esc(g.t)}</option>`).join('');
+    quickGoal.value=S.goals.some(g=>g.id===selected&&!g.archived)?selected:'';
+  }
   $('#dayPill').innerHTML=`<span class="ic sm">${IC.calCheck}</span> <span class="num">${jd(SEL)}</span>${SEL===TODAY?' <span class="chip urgent">امروز</span>':''}`;
   $('#dayPill').setAttribute('aria-label','انتخاب تاریخ، '+jd(SEL));
   const dayDate=$('#dayDateInput');if(dayDate)dayDate.value=SEL;

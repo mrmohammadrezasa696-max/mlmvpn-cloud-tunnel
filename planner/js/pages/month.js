@@ -160,20 +160,23 @@ function renderMonth(){
   const remDone=S.reminders.filter(r=>r.done).length;
   const sumBar=(label,done,tot,color)=>`<div class="sumrow"><span class="sumlbl">${label}</span><span class="pbar sumbar"><i style="width:${tot?done/tot*100:0}%;background:${color}"></i></span><span class="hint num">${fa(done)} / ${fa(tot)}</span></div>`;
   let sumHtml=sumBar('کارهای روزانه',dDone,dTot,'var(--success)')+sumBar('کارهای هفتگی',wDone,wkInMonth.length,'var(--info)')+sumBar('یادم باشه',remDone,S.reminders.length,'var(--page-accent)');
+  sumHtml+=sumBar('اهداف ماهانه تکمیل‌شده',activeMonthlyGoals().filter(g=>monthlyGoalPct(g)>=100).length,activeMonthlyGoals().length,'#a97c50');
   effCats().forEach(c=>{sumHtml+=`<div class="rowline"><span>ساعت ${esc(c.n)}</span><b class="num">${faDur(catMinutes(c.id,mr.first,mr.last))}</b></div>`;});
   sumHtml+=`<div class="rowline"><span>کل ساعت‌ها</span><b class="num">${faDur(rangeMinutes(mr.first,mr.last))}</b></div>`;
   sumHtml+=`<div class="rowline"><span>روزهای فعال</span><b class="num">${fa(activeDays(mr.first,mr.last,d=>histEntry(d).totalMin>0))} / ${fa(mr.days.length)}</b></div>`;
   $('#monthSummaryCard').innerHTML=sumHtml;
-  const monthly=S.goals.filter(g=>g.type==='ماهانه'&&!g.archived);
+  const monthly=activeMonthlyGoals();
+  const monthWeeks=[];
+  for(let d=weekStart(mr.first);d<=mr.last;d=addDays(d,7))if(addDays(d,6)>=mr.first)monthWeeks.push(d);
   $('#monthGoalsList').innerHTML=monthly.length?monthly.map(g=>{
-    const col=catOf(g.cat).c;
-    return `<div class="item" data-act="gotoGoals" style="cursor:pointer">
-      <span class="dotc" style="background:${col};width:11px;height:11px"></span>
-      <div style="flex:1"><div class="t">${esc(g.t)}</div><div class="sub2 num">${fa(g.count||0)} از ${fa(g.target||1)} ${esc(g.unit||'')}</div></div>
-      <div class="chips"><button class="btn ghost sm" data-act="goalCount" data-id="${esc(g.id)}" data-delta="-1">−</button><button class="btn sm" data-act="goalCount" data-id="${esc(g.id)}" data-delta="1">＋۱</button></div>
+    const pct=monthlyGoalPct(g),connected=goalWeeksInRange(g.id,mr.first,mr.last).length;
+    return `<div class="item monthly-goal-item month-goal-item">
+      <div class="monthly-goal-main"><div class="t">${esc(g.t)}</div><div class="sub2 num">${fa(g.count||0)} از ${fa(g.target||1)} ${esc(g.unit||'')} · ${fa(pct)}٪ · ${fa(connected)} هفته متصل</div><div class="pbar monthly-goal-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="پیشرفت ${esc(g.t)}"><i style="width:${pct}%"></i></div></div>
+      <div class="chips monthly-goal-actions"><button class="btn ghost sm" data-act="goalCount" data-id="${esc(g.id)}" data-delta="-1" aria-label="کاهش پیشرفت ${esc(g.t)}">−</button><button class="btn sm" data-act="goalCount" data-id="${esc(g.id)}" data-delta="1" aria-label="افزایش پیشرفت ${esc(g.t)}">＋۱</button></div>
+      <div class="month-goal-weeks" aria-label="هفته‌های متصل به ${esc(g.t)}">${monthWeeks.map((ws,i)=>{const on=goalWeekSelected(g.id,ws);return `<button type="button" class="fpill ${on?'on':''}" data-act="goalWeekToggle" data-id="${esc(g.id)}" data-week="${ws}" aria-pressed="${on?'true':'false'}" title="${jd(ws)} تا ${jd(addDays(ws,6))}">${on?ic('check','sm'):''} هفته‌ی ${fa(i+1)}</button>`;}).join('')}</div>
     </div>`;
   }).join(''):'<div class="empty">هدفی برای این ماه نداری</div>';
-  const mj=S.monthJournal[mr.first]||'';
+  const mj=journalDraftValue('month',mr.first);
   if(document.activeElement!==$('#monthJournalText'))$('#monthJournalText').value=mj;
 }
 document.addEventListener('change',e=>{

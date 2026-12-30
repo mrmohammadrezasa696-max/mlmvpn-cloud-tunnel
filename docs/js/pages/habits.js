@@ -149,23 +149,35 @@ function renderHabitsTable(){
     const d=addDays(TODAY,-off);
     const sched=hsAll.filter(h=>habitScheduled(h,d));
     const dn=sched.filter(h=>habitDone(d,h.id)).length;
-    pts.push({d,pct:sched.length?dn/sched.length*100:0});
+    pts.push({d,done:dn,total:sched.length,pct:sched.length?dn/sched.length*100:0});
   }
-  const W=700,H=180,P=34;
-  const coords=pts.map((x,i)=>[(P+i*(W-2*P)/29).toFixed(1),(H-P-(x.pct/100)*(H-2*P)).toFixed(1)]);
-  const avg=Math.round(pts.reduce((a,x)=>a+x.pct,0)/pts.length);
-  const avgY=(H-P-(avg/100)*(H-2*P)).toFixed(1);
+  const scheduled=pts.filter(x=>x.total>0);
+  const avg=scheduled.length?Math.round(scheduled.reduce((a,x)=>a+x.pct,0)/scheduled.length):0;
+  const bestDay=scheduled.slice().sort((a,b)=>b.pct-a.pct||(a.d<b.d?1:-1))[0];
+  const W=720,H=250,left=46,right=16,top=18,bottom=44,plotW=W-left-right,plotH=H-top-bottom;
+  const slot=plotW/pts.length,barW=Math.max(7,Math.min(15,slot*.58));
+  const yFor=pct=>top+(100-pct)/100*plotH;
+  const avgY=yFor(avg).toFixed(1);
   const xTicks=[0,6,14,22,29];
+  const rangeLabel=JMONTHS[jparts(parseISO(addDays(TODAY,-29))).m-1]+' تا '+JMONTHS[jparts(parseISO(TODAY)).m-1];
   $('#trendChart').innerHTML=`
-    <div class="hint trend-chart-head"><span>۳۰ روز اخیر · ${JMONTHS[jparts(parseISO(addDays(TODAY,-29))).m-1]}</span><b class="num">میانگین ${fa(avg)}٪</b></div>
-    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;direction:ltr" role="img" aria-label="روند روزانه عادت‌ها">
-      ${[0,.25,.5,.75,1].map(fr=>`<line x1="${P}" x2="${W-P}" y1="${H-P-fr*(H-2*P)}" y2="${H-P-fr*(H-2*P)}" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/><text x="${P-6}" y="${H-P-fr*(H-2*P)+4}" font-size="10" fill="var(--muted)" text-anchor="end">${fa(Math.round(fr*100))}٪</text>`).join('')}
-      <line class="trend-average" x1="${P}" x2="${W-P}" y1="${avgY}" y2="${avgY}" stroke="var(--accent)" stroke-width="1" stroke-dasharray="4 4" opacity=".65"/>
-      <polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="${coords.map(c=>c.join(',')).join(' ')}"/>
-      ${coords.map((c,i)=>`<g data-act="trendDay" data-d="${pts[i].d}" data-p="${Math.round(pts[i].pct)}" style="cursor:pointer"><circle cx="${c[0]}" cy="${c[1]}" r="10" fill="transparent"/><circle cx="${c[0]}" cy="${c[1]}" r="4" fill="var(--card)" stroke="var(--accent)" stroke-width="2"><title>${jd(pts[i].d)} — ${fa(Math.round(pts[i].pct))}٪</title></circle></g>`).join('')}
-      ${xTicks.map(i=>`<text x="${coords[i][0]}" y="${H-6}" font-size="10" fill="var(--muted)" text-anchor="middle">${fa(jparts(parseISO(pts[i].d)).d)}</text>`).join('')}
+    <div class="hint trend-chart-head"><span>۳۰ روز اخیر · ${rangeLabel}</span><b class="num">میانگین روزهای برنامه‌ریزی‌شده ${fa(avg)}٪</b></div>
+    <div class="trend-chart-sub"><span>${fa(pts.reduce((a,x)=>a+x.done,0))} انجام از ${fa(pts.reduce((a,x)=>a+x.total,0))} برنامه</span>${bestDay?`<span>بهترین روز: ${jd(bestDay.d)} · ${fa(Math.round(bestDay.pct))}٪</span>`:''}</div>
+    <div class="habit-trend-scroll">
+    <svg class="habit-trend-svg" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;direction:ltr" role="img" aria-label="نمودار ستونی پیشرفت روزانه عادت‌ها در ۳۰ روز اخیر">
+      ${[0,.25,.5,.75,1].map(fr=>{const y=yFor(fr*100);return `<line class="habit-trend-grid" x1="${left}" x2="${W-right}" y1="${y}" y2="${y}"/><text class="habit-trend-axis num" x="${left-8}" y="${y+4}" text-anchor="end">${fa(Math.round(fr*100))}٪</text>`;}).join('')}
+      <line class="habit-trend-average" x1="${left}" x2="${W-right}" y1="${avgY}" y2="${avgY}"/>
+      <text class="habit-trend-average-label" x="${W-right}" y="${+avgY-6}" text-anchor="end">میانگین ${fa(avg)}٪</text>
+      ${pts.map((x,i)=>{
+        const cx=left+i*slot+slot/2,bx=cx-barW/2;
+        const bh=x.total?Math.max(3,x.pct/100*plotH):2,by=x.total?yFor(x.pct):H-bottom-2;
+        const label=jd(x.d)+' — '+(x.total?fa(x.done)+' از '+fa(x.total)+' عادت، '+fa(Math.round(x.pct))+'٪':'بدون عادت برنامه‌ریزی‌شده');
+        return `<g class="habit-trend-point ${x.total===0?'no-schedule':''} ${x.d===TODAY?'is-today':''}" data-act="trendDay" data-d="${x.d}" data-p="${Math.round(x.pct)}" data-done="${x.done}" data-total="${x.total}" tabindex="0" role="button" aria-label="${esc(label)}"><rect class="habit-trend-hit" x="${left+i*slot}" y="${top}" width="${slot}" height="${plotH}" fill="transparent"/><rect class="habit-trend-bar" x="${bx}" y="${by}" width="${barW}" height="${bh}" rx="4"><title>${esc(label)}</title></rect>${x.total===0?`<line class="habit-trend-empty" x1="${bx}" x2="${bx+barW}" y1="${H-bottom-2}" y2="${H-bottom-2}"/>`:''}</g>`;
+      }).join('')}
+      ${xTicks.map(i=>`<text class="habit-trend-date num" x="${left+i*slot+slot/2}" y="${H-12}" text-anchor="middle">${fa(jparts(parseISO(pts[i].d)).d)}</text>`).join('')}
     </svg>
-    <div class="hint">روی هر نقطه بزن تا اون روز رو ببینی.</div>`;
+    </div>
+    <div class="trend-chart-footer"><span><i class="trend-key done"></i> درصد انجام عادت‌های برنامه‌ریزی‌شده</span><span><i class="trend-key unscheduled"></i> بدون برنامه</span><span id="trendDayDetail" class="trend-day-detail" aria-live="polite">روی هر ستون بزن تا جزئیات آن روز را ببینی.</span></div>`;
   const medals=['#f0b429','#c0c8d4','#d08a4e','#8fa6c2'];
   const best=hsAll.map(h=>({h,s:habitStatsRange(h.id,mr.first,mr.last)})).filter(x=>x.s.tot>0).sort((a,b)=>b.s.pct-a.s.pct).slice(0,4);
   $('#bestHabits').innerHTML=best.map((x,i)=>`<div class="best-habit-row" style="--medal:${medals[i]||'#8fa6c2'}">
@@ -321,3 +333,9 @@ function renderHabits(){
     }).join('')||'<div class="empty">عادتی نیست</div>'}</div>`;
   }
 }
+
+/* Keyboard activation for the SVG trend points. */
+document.addEventListener('keydown',e=>{
+  const point=e.target.closest&&e.target.closest('[data-act="trendDay"]');
+  if(point&&(e.key==='Enter'||e.key===' ')){e.preventDefault();point.dispatchEvent(new MouseEvent('click',{bubbles:true}));}
+});

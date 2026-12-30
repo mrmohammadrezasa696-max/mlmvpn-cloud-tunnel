@@ -6,6 +6,25 @@ function weeklyDone(t,ws){
   if(!ds.length)return taskDoneOn(t,ws);
   return ds.some(di=>taskDoneOn(t,addDays(ws,di)));
 }
+/* One shared monthly-goal model is used by Week, Month and Goals. */
+function activeMonthlyGoals(){return S.goals.filter(g=>g.type==='ماهانه'&&!g.archived);}
+function monthlyGoalPct(g){return g&&g.target?Math.max(0,Math.min(100,Math.round((g.count||0)/g.target*100))):0;}
+function goalWeekSelected(gid,ws){return !!(S.goalWeeks&&S.goalWeeks[gid]&&S.goalWeeks[gid][ws]);}
+function toggleGoalWeek(gid,ws){
+  if(!S.goalWeeks)S.goalWeeks={};
+  if(!S.goalWeeks[gid])S.goalWeeks[gid]={};
+  const next=!goalWeekSelected(gid,ws);
+  if(next)S.goalWeeks[gid][ws]=true;else delete S.goalWeeks[gid][ws];
+  if(!Object.keys(S.goalWeeks[gid]).length)delete S.goalWeeks[gid];
+  return next;
+}
+function goalWeeksInRange(gid,from,to){
+  const out=[];
+  if(!S.goalWeeks||!S.goalWeeks[gid])return out;
+  let d=weekStart(from),guard=0;
+  while(d<=to&&guard<60){if(goalWeekSelected(gid,d))out.push(d);d=addDays(d,7);guard++;}
+  return out;
+}
 function wkChipHtml(t,d){
   const on=taskDoneOn(t,d);
   const lbl=t.rep==='روزانه'?'روزانه':(t.sub||catOf(t.cat).n);
@@ -96,12 +115,14 @@ function renderWeek(){
       <button type="button" class="del" data-act="delTask" data-id="${esc(t.id)}" title="حذف کار هفتگی" aria-label="حذف ${esc(t.t)}">${ic('x','sm')}</button></div>
     </div>`;
   }).join(''):'<div class="empty">برای این هفته کار هفتگی‌ای ثبت نشده — با «کار جدید» اضافه کن</div>';
-  if(!S.goalWeeks)S.goalWeeks={};
-  const monthly=S.goals.filter(g=>g.type==='ماهانه'&&!g.archived);
+  const monthly=activeMonthlyGoals();
+  const selectedMonthly=monthly.filter(g=>goalWeekSelected(g.id,ws)).length;
   $('#monthGoalsWeek').innerHTML=monthly.length?monthly.map(g=>{
-    const on=!!(S.goalWeeks[g.id]&&S.goalWeeks[g.id][ws]);
-    return `<div class="item"><div style="flex:1"><div class="t">${esc(g.t)}</div><div class="sub2 num">${fa(g.count||0)} از ${fa(g.target||1)} ${esc(g.unit||'')}</div></div>
-    <button class="${on?'btn sm':'btn ghost sm'}" data-act="goalWeekToggle" data-id="${esc(g.id)}">${on?'این هفته':'+ این هفته'}</button></div>`;
+    const on=goalWeekSelected(g.id,ws),pct=monthlyGoalPct(g);
+    return `<div class="item monthly-goal-item ${on?'is-connected':''}">
+      <div class="monthly-goal-main"><div class="t">${esc(g.t)}</div><div class="sub2 num">${fa(g.count||0)} از ${fa(g.target||1)} ${esc(g.unit||'')} · ${fa(pct)}٪</div><div class="pbar monthly-goal-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="پیشرفت ${esc(g.t)}"><i style="width:${pct}%"></i></div></div>
+      <div class="chips monthly-goal-actions"><button class="btn ghost sm" data-act="goalCount" data-id="${esc(g.id)}" data-delta="-1" aria-label="کاهش پیشرفت ${esc(g.t)}">−</button><button class="btn ghost sm" data-act="goalCount" data-id="${esc(g.id)}" data-delta="1" aria-label="افزایش پیشرفت ${esc(g.t)}">＋۱</button><button class="${on?'btn sm':'btn ghost sm'}" data-act="goalWeekToggle" data-id="${esc(g.id)}" data-week="${ws}" aria-pressed="${on?'true':'false'}">${on?'✓ این هفته':'+ این هفته'}</button></div>
+    </div>`;
   }).join(''):'<div class="empty">هدف ماهانه‌ای نداری</div>';
   const daily=S.tasks.filter(t=>t.rep==='روزانه');
   let dDone=0,dTot=0;
@@ -109,7 +130,7 @@ function renderWeek(){
   const wDone=wkAll.filter(t=>weeklyDone(t,ws)).length;
   const remDone=S.reminders.filter(r=>r.done).length;
   const sumBar=(label,done,tot,color)=>`<div class="sumrow"><span class="sumlbl">${label}</span><span class="pbar sumbar"><i style="width:${tot?done/tot*100:0}%;background:${color}"></i></span><span class="hint num">${fa(done)} / ${fa(tot)}</span></div>`;
-  let sumHtml=sumBar('کارهای روزانه',dDone,dTot,'#3ba770')+sumBar('کارهای هفتگی',wDone,wkAll.length,'#6ea8dd')+sumBar('یادم باشه',remDone,S.reminders.length,'#4db6ac');
+  let sumHtml=sumBar('کارهای روزانه',dDone,dTot,'#3ba770')+sumBar('کارهای هفتگی',wDone,wkAll.length,'#6ea8dd')+sumBar('یادم باشه',remDone,S.reminders.length,'#4db6ac')+sumBar('اهداف ماهانه انتخاب‌شده',selectedMonthly,monthly.length,'#a97c50');
   effCats().forEach(c=>{
     const m=catMinutes(c.id,ws,we);
     sumHtml+=`<div class="rowline"><span>ساعت ${esc(c.n)}</span><b class="num">${faDur(m)}</b></div>`;
@@ -117,7 +138,7 @@ function renderWeek(){
   sumHtml+=`<div class="rowline"><span>کل ساعت‌ها</span><b class="num">${faDur(rangeMinutes(ws,we))}</b></div>`;
   sumHtml+=`<div class="rowline"><span>روزهای فعال</span><b class="num">${fa(activeDays(ws,TODAY,d=>histEntry(d).totalMin>0))} / ۷</b></div>`;
   $('#weekSummaryCard').innerHTML=sumHtml;
-  const su=S.weekJournal[ws]||'';
+  const su=journalDraftValue('week',ws);
   if(document.activeElement!==$('#weekJournalText'))$('#weekJournalText').value=su;
 }
 

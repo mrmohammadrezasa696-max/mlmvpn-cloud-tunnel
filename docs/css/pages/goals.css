@@ -18,3 +18,62 @@
 #v-goals .quickrow2 .btn{min-height:var(--ctrl-h-md)}
 #v-goals .empty{padding:var(--sp-5) var(--sp-3)}
 @media (prefers-reduced-motion:reduce){#v-goals .goalcard:hover{transform:none}}
+
+/* Goals: tactile cards, percentage progress, three display states and drag feedback. */
+#v-goals #goalsWrap{gap:14px}
+#v-goals .goalcard{position:relative;padding:18px;border:1px solid var(--border-color);border-radius:18px;background:linear-gradient(145deg,var(--surface-main),color-mix(in srgb,var(--surface-secondary) 52%,var(--surface-main)));box-shadow:var(--shadow-card);transition:transform var(--dur-micro) var(--ease),box-shadow var(--dur-micro) var(--ease),border-color var(--dur-micro) var(--ease)}
+#v-goals .goalcard:hover{transform:translateY(-2px);border-color:var(--border-focus);box-shadow:var(--shadow-pop)}
+#v-goals .goalhead{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#v-goals .goal-drag-handle{cursor:grab;touch-action:none;flex:none;padding:5px;border-radius:7px;color:var(--muted)}
+#v-goals .goal-drag-handle:active{cursor:grabbing}
+#v-goals .goal-title{display:flex;flex:1;min-width:150px;flex-direction:column;gap:5px}
+#v-goals .goal-title .gt{font-weight:700;font-size:16px;line-height:1.55;overflow-wrap:anywhere}
+#v-goals .goal-badges{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#v-goals .goal-month-chip{background:var(--info-soft);color:var(--info-text);border:1px solid color-mix(in srgb,var(--info-text) 25%,transparent)}
+#v-goals .goal-header-meta{max-width:220px;line-height:1.6}
+#v-goals .goal-actions{display:flex;align-items:center;gap:5px;margin-inline-start:auto}
+#v-goals .goal-actions .iconbtn{width:34px;height:34px;min-width:34px;border:1px solid transparent}
+#v-goals .goal-minimize-btn{color:var(--muted)}
+#v-goals .goalmeta{margin-top:10px;color:var(--muted);line-height:1.8}
+#v-goals .goal-progress{margin-top:12px;padding:10px 11px;border:1px solid var(--border-subtle);border-radius:12px;background:color-mix(in srgb,var(--surface-secondary) 70%,transparent)}
+#v-goals .goal-progress .sec-h{gap:8px}
+#v-goals .goal-percent{color:var(--accent);font-weight:800;font-size:13px}
+#v-goals .goalcard .pbar{height:11px;margin-top:7px;background:var(--surface-secondary);box-shadow:inset 0 1px 2px color-mix(in srgb,var(--ink) 8%,transparent)}
+#v-goals .goalcard .pbar i{position:relative;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3,var(--accent2)))!important;box-shadow:0 0 10px color-mix(in srgb,var(--accent) 25%,transparent);transition:width var(--dur-tab) var(--ease)}
+#v-goals .goalcard .pbar i::after{content:"";position:absolute;inset:1px 4px auto;height:2px;border-radius:999px;background:color-mix(in srgb,var(--card) 45%,transparent)}
+#v-goals .goalcard.is-minimized{padding:10px 14px;background:var(--surface-main)}
+#v-goals .goalcard.is-minimized .goalhead{flex-wrap:nowrap}
+#v-goals .goalcard.is-minimized .goal-title{min-width:0}
+#v-goals .goalcard.is-minimized .goal-title .gt{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-goals .goalcard.is-minimized .goal-header-meta,#v-goals .goalcard.is-minimized .goal-badges .chip:not(.goal-month-chip){display:none}
+#v-goals .goalcard.is-minimized .goal-actions .iconbtn:not(.goal-minimize-btn){display:none}
+#v-goals .goalcard.is-minimized .goal-actions{margin-inline-start:0}
+#v-goals .goal-month-panel{margin-top:12px;border-color:var(--border-subtle);background:var(--surface-secondary)}
+#v-goals .goal-quick-form{margin-top:12px;padding:10px;border:1px dashed color-mix(in srgb,var(--accent) 35%,var(--border-color));border-radius:12px;background:color-mix(in srgb,var(--accent) 5%,var(--surface-secondary))}
+#v-goals .goal-sub-form{margin-top:10px}
+#v-goals .goal-quick-form input{min-width:160px}
+#v-goals .subrow{border-radius:11px}
+#v-goals .subrow.nested{margin-inline-start:18px}
+#v-goals .goal-placeholder{border:1px dashed var(--accent);border-radius:18px;background:color-mix(in srgb,var(--accent) 7%,transparent)}
+#v-goals .goal-drag-clone{pointer-events:none;opacity:.96}
+#v-week .monthly-goal-item,#v-month .monthly-goal-item{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px;border:1px solid var(--border-color);border-radius:13px;background:var(--surface-secondary)}
+#v-week .monthly-goal-item.is-connected,#v-month .monthly-goal-item.is-connected{border-color:color-mix(in srgb,var(--accent) 45%,var(--border-color))}
+#v-week .monthly-goal-main,#v-month .monthly-goal-main{flex:1;min-width:180px}
+#v-week .monthly-goal-bar,#v-month .monthly-goal-bar{height:7px;margin-top:7px}
+#v-week .monthly-goal-actions,#v-month .monthly-goal-actions{flex:none}
+#v-month .month-goal-item{align-items:flex-start}
+#v-month .month-goal-weeks{display:flex;flex:1 0 100%;gap:6px;flex-wrap:wrap;padding-top:8px;border-top:1px dashed var(--border-subtle)}
+#v-month .month-goal-weeks .fpill{min-height:32px;padding:4px 9px;font-size:11px}
+@media(max-width:640px){
+ #v-goals .goalcard{padding:14px}
+ #v-goals .goalhead{gap:7px}
+ #v-goals .goal-title{min-width:120px}
+ #v-goals .goal-header-meta{order:5;max-width:none;flex-basis:100%;margin-inline-start:42px}
+ #v-goals .goal-actions{gap:2px}
+ #v-goals .goal-actions .iconbtn{width:32px;height:32px;min-width:32px}
+ #v-goals .goalcard.is-minimized .goal-header-meta{display:none}
+ #v-goals .goal-quick-form{flex-wrap:wrap}
+ #v-week .monthly-goal-item,#v-month .monthly-goal-item{gap:8px;padding:10px}
+ #v-week .monthly-goal-main,#v-month .monthly-goal-main{min-width:140px}
+}
+@media(prefers-reduced-motion:reduce){#v-goals .goalcard,#v-goals .goalcard .pbar i{transition:none}}

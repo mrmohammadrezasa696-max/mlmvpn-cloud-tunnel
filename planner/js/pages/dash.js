@@ -57,37 +57,84 @@ function renderDash(){
   tiles.push({label:'کل ساعت‌ها',val:fmtHM(totAll)});
   $('#levelTiles').innerHTML=tiles.map(t=>`<div class="tile ${t.cat?'clickable':''}" ${t.cat?`data-act="openCat" data-id="${esc(t.cat)}" title="دیدن ساعت‌های ${esc(catOf(t.cat).n)}"`:''}>
     <div class="tl">${esc(t.label)}</div><div class="tv num">${t.val}</div></div>`).join('');
-  const urg=S.goals.filter(g=>g.deadline).map(g=>{
-      const sg=(g.subs||[]).find(s=>!s.done)||(g.subs||[])[0]||{t:''};
-      return{t:g.t,sub:sg.t,date:g.deadline};
-    }).sort((a,b)=>a.date<b.date?-1:1).slice(0,4);
+  const goalTasks=S.tasks.filter(t=>t.goalId&&t.rep==='موقت'&&!t.done&&t.date).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+  const linkedGoals=new Set(goalTasks.map(t=>t.goalId));
+  const deadlines=S.goals.filter(g=>g.deadline&&!g.archived&&!linkedGoals.has(g.id)).sort((a,b)=>a.deadline<b.deadline?-1:1);
+  const urg=[
+    ...goalTasks.map(t=>({kind:'task',task:t,goal:S.goals.find(g=>g.id===t.goalId),date:t.date})),
+    ...deadlines.map(g=>({kind:'deadline',goal:g,date:g.deadline}))
+  ];
   $('#urgentList').innerHTML=urg.length?urg.map(u=>{
     const days=Math.round((parseISO(u.date)-parseISO(TODAY))/864e5);
     const cls=days<=2?'hot':days<=7?'warm':'';
+    if(u.kind==='task'){
+      const goalName=u.goal?u.goal.t:'هدف';
+      return `<div class="urgrow ${cls} urgent-goal-task" data-act="urgentTask" data-id="${esc(u.task.id)}" title="رفتن به کار در ${jd(u.date)}">
+        <span class="urgent-icon">${ic('target','sm')}</span>
+        <div class="urgent-copy"><div class="hint">${esc(goalName)}</div><div class="t">${esc(u.task.t)}</div></div>
+        <span class="urgent-date num">${days<0?'گذشت':days===0?'امروز':fa(days)+' روز مونده'}<br>${jd(u.date)}</span>
+      </div>`;
+    }
+    const sg=(u.goal.subs||[]).find(s=>!s.done)||(u.goal.subs||[])[0]||{t:''};
     return `<div class="urgrow ${cls}" data-act="gotoGoals">
-      <span><span class="ic sm">${IC.clock}</span></span>
-      <div style="flex:1"><div class="hint">${esc(u.t)}</div><div style="font-weight:700">${esc(u.sub)}</div></div>
-      <span class="num" style="font-size:12.5px;color:var(--muted)">${days<0?'گذشت':days===0?'امروز':fa(days)+' روز مونده'} · ${jd(u.date)}</span>
+      <span class="urgent-icon">${ic('clock','sm')}</span>
+      <div class="urgent-copy"><div class="hint">${esc(u.goal.t)}</div><div class="t">${esc(sg.t||u.goal.t)}</div></div>
+      <span class="urgent-date num">${days<0?'گذشت':days===0?'امروز':fa(days)+' روز مونده'} · ${jd(u.date)}</span>
     </div>`;
-  }).join(''):'<div class="empty">ددلاین نزدیکی نداری</div>';
+  }).join(''):'<div class="empty">کار سریع هدف‌دار یا ددلاین نزدیکی نداری</div>';
   const scName=catOf(sc).n;
   $('#streak28Title').textContent='استریک '+scName+' ( ۲۸ روز اخیر )';
+  const restDays=S.restDays||{};
+  const activeOn=d=>!restDays[d]&&((histEntry(d).min[sc]||0)>0||dayXP(d)>0);
   let s28='';let onCount28=0;
-  for(let off=27;off>=0;off--){const d=addDays(TODAY,-off);const on=(histEntry(d).min[sc]||0)>0||dayXP(d)>0;if(on)onCount28++;s28+=`<div class="cell28 ${on?'on':''}${d===TODAY?' today':''}" title="${jd(d)}"></div>`;}
-  $('#streak28').innerHTML=s28;
-  const sSum=$('#streak28Summary');if(sSum)sSum.textContent='روزهای فعال در ۲۸ روز اخیر: '+fa(onCount28)+' · استریک فعلی '+scName+': '+fa(catStreak(sc))+' روز';
-  let hy='';
-  for(let w=51;w>=0;w--){
-    hy+='<div class="col">';
-    for(let i=0;i<7;i++){
-      const d=addDays(weekStart(TODAY),i-w*7);
-      let cl='';
-      if(UI.heatMode==='hours'){const m=histEntry(d).totalMin;cl=m===0?'':m<60?'l1':m<150?'l2':m<280?'l3':'l4';}
-      else{const x=dayXP(d);cl=x===0?'':x<30?'l1':x<70?'l2':x<120?'l3':'l4';}
-      hy+=`<div class="sq ${cl}${d===TODAY?' today':''}" title="${jd(d)} — ${faDur(histEntry(d).totalMin)}"></div>`;
-    }
-    hy+='</div>';
+  for(let off=27;off>=0;off--){
+    const d=addDays(TODAY,-off),rest=!!restDays[d],on=activeOn(d);
+    if(on)onCount28++;
+    const state=rest?'روز آزاد':on?'روز فعال':'بدون فعالیت';
+    s28+=`<div class="cell28 ${on?'on':''} ${rest?'rest':''}${d===TODAY?' today':''}" data-date="${d}" title="${jd(d)} — ${state}" aria-label="${jd(d)} — ${state}"></div>`;
   }
+  $('#streak28').innerHTML=s28;
+  let currentStreak=0,cursor=TODAY;
+  if(!restDays[cursor]&&!activeOn(cursor))cursor=addDays(cursor,-1);
+  for(let guard=0;guard<365;guard++){
+    if(restDays[cursor]){cursor=addDays(cursor,-1);continue;}
+    if(!activeOn(cursor))break;
+    currentStreak++;cursor=addDays(cursor,-1);
+  }
+  const sSum=$('#streak28Summary');if(sSum)sSum.textContent='روزهای فعال در ۲۸ روز اخیر: '+fa(onCount28)+' · استریک فعلی '+scName+': '+fa(currentStreak)+' روز (روز آزاد نادیده گرفته می‌شود)';
+  const heatStart=addDays(TODAY,-364),gridStart=weekStart(heatStart);
+  let heatTotal=0,heatActive=0,heatRest=0,bestHeat={d:heatStart,m:0};
+  for(let off=364;off>=0;off--){
+    const d=addDays(TODAY,-off),e=histEntry(d),m=e.totalMin||0;
+    heatTotal+=m;if(m>0)heatActive++;if(restDays[d])heatRest++;
+    if(m>bestHeat.m)bestHeat={d,m};
+  }
+  const heatSummary=$('#heatYearSummary');
+  if(heatSummary)heatSummary.innerHTML=`
+    <div class="heat-metric"><span>زمان یک سال</span><b class="num">${faDur(heatTotal)}</b></div>
+    <div class="heat-metric"><span>روز فعال</span><b class="num">${fa(heatActive)}</b></div>
+    <div class="heat-metric"><span>روز آزاد</span><b class="num">${fa(heatRest)}</b></div>
+    <div class="heat-metric heat-best"><span>بهترین روز</span><b class="num">${bestHeat.m?faDur(bestHeat.m):'—'}</b><small>${bestHeat.m?jd(bestHeat.d):'داده‌ای ثبت نشده'}</small></div>`;
+  let hy='<div class="hm-layout"><div class="hm-weekdays" aria-hidden="true">'+JDAYS.map(n=>`<span>${n.slice(0,1)}</span>`).join('')+'</div><div class="hm-grid">';
+  let previousMonth=null;
+  for(let w=0;w<53;w++){
+    const first=addDays(gridStart,w*7),fm=jparts(parseISO(first));
+    const monthLabel=w===0||fm.m!==previousMonth?JMONTHS[fm.m-1]:'';previousMonth=fm.m;
+    hy+='<div class="col"><span class="hm-month">'+monthLabel+'</span><div class="hm-days">';
+    for(let i=0;i<7;i++){
+      const d=addDays(first,i),inRange=d>=heatStart&&d<=TODAY,rest=inRange&&!!restDays[d];
+      const m=inRange?histEntry(d).totalMin:0,x=inRange?dayXP(d):0;
+      let cl='';
+      if(inRange){
+        if(UI.heatMode==='hours')cl=m===0?'':m<60?'l1':m<150?'l2':m<280?'l3':'l4';
+        else cl=x===0?'':x<30?'l1':x<70?'l2':x<120?'l3':'l4';
+      }
+      const detail=!inRange?'خارج از بازه‌ی یک سال':jd(d)+' — '+faDur(m)+(UI.heatMode==='tasks'?' · '+fa(x)+' XP':'')+(rest?' · روز آزاد':'');
+      hy+=`<span class="sq ${cl} ${rest?'rest':''} ${!inRange?'future':''}${d===TODAY?' today':''}" data-date="${d}" title="${esc(detail)}" aria-label="${esc(detail)}"></span>`;
+    }
+    hy+='</div></div>';
+  }
+  hy+='</div></div>';
   $('#heatYear').innerHTML=hy;
   document.querySelectorAll('[data-act="heatMode"]').forEach(b=>b.classList.toggle('on',b.dataset.m===UI.heatMode));
   applyDashLayout();

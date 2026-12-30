@@ -102,14 +102,14 @@
 
     <div class="card dash-w7" data-wid="urgent">
       <div class="sec-t" style="font-size:16px"><span id="dashIcon4"></span> کارهای فوری</div>
-      <div id="urgentList"></div>
+      <div id="urgentList" class="urgent-list" aria-live="polite"></div>
     </div>
 
     <div class="card dash-w12" data-wid="streak">
       <div class="sec-t" style="font-size:16px"><span id="dashIcon5"></span> <span id="streak28Title">استریک (۲۸ روز اخیر)</span></div>
       <div class="streakflex" id="streak28"></div>
       <div class="hint" id="streak28Summary" style="margin-top:8px"></div>
-      <div class="legend"><span><i style="background:#86c79a"></i> روز فعال</span><span><i style="background:#24344d;border:1px solid var(--line)"></i> روز آزاد</span></div>
+      <div class="legend streak-legend"><span><i class="legend-active"></i> روز فعال</span><span><i class="legend-rest"></i> روز آزاد</span><span><i class="legend-idle"></i> بدون فعالیت</span></div>
     </div>
 
     <div class="card dash-w12" data-wid="heat">
@@ -120,9 +120,10 @@
           <button class="btn ghost sm" data-act="heatMode" data-m="tasks">کارهای انجام‌شده</button>
         </span>
       </div>
+      <div class="heat-summary" id="heatYearSummary"></div>
       <div class="hm" id="heatYear" style="margin-top:12px"></div>
-      <div class="legend"><span>کم</span><span><i class="sq" style="display:inline-block"></i></span><span><i class="sq l1" style="display:inline-block"></i></span><span><i class="sq l2" style="display:inline-block"></i></span><span><i class="sq l3" style="display:inline-block"></i></span><span><i class="sq l4" style="display:inline-block"></i></span><span>زیاد</span></div>
-      <div class="hint" style="margin-top:4px">رنگ: ساعت‌ها یا کارهای انجام‌شده، هر کدوم بیشتر</div>
+      <div class="legend heat-legend"><span>کم</span><span><i class="sq" style="display:inline-block"></i></span><span><i class="sq l1" style="display:inline-block"></i></span><span><i class="sq l2" style="display:inline-block"></i></span><span><i class="sq l3" style="display:inline-block"></i></span><span><i class="sq l4" style="display:inline-block"></i></span><span>زیاد</span><span><i class="legend-rest"></i> روز آزاد</span></div>
+      <div class="hint" style="margin-top:4px">روی هر خانه تاریخ، زمان و امتیاز را ببین. هر ستون یک هفته است.</div>
     </div>
   </div>
 </section>
@@ -145,9 +146,10 @@
       </div>
       <input type="date" id="dayDateInput" style="display:none">
       <div class="sec-t" style="font-size:14px;margin-top:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span><span id="todayListIcon"></span> کارهای امروز</span><span id="todayStatus" class="day-status-slot"></span></div>
-      <div class="quickrow">
+      <div class="quickrow today-quickrow">
         <button class="quickbtn" data-act="quickAdd" title="افزودن"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 10 4 15 9 20"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></svg></span></button>
         <input id="quickTaskInput" placeholder="＋ کار سریع... (Enter بزن)">
+        <select id="quickGoalSel" aria-label="اتصال کار سریع به هدف"><option value="">بدون هدف</option></select>
       </div>
       <div id="todayList"></div>
     </div>
@@ -288,6 +290,7 @@
         <span class="chip" data-act="journalPrompt" data-target="week" data-prompt="هفته‌ی بعد بهترش می‌کنم:">＋ هفته‌ی بعد بهترش می‌کنم</span>
       </div>
       <textarea class="ta" id="weekJournalText" placeholder="این هفته..."></textarea>
+      <div class="journal-save-row"><span class="hint">تا وقتی ذخیره نکنی، در دفترچه ثبت نمی‌شود.</span><button class="btn sm" type="button" data-act="saveWeekJournal">ذخیره‌ی ژورنال هفته در دفترچه</button></div>
     </div>
   </div>
 </section>
@@ -341,6 +344,7 @@
         <span class="chip" data-act="journalPrompt" data-target="month" data-prompt="ماه بعد می‌خوام:">＋ ماه بعد می‌خوام</span>
       </div>
       <textarea class="ta" id="monthJournalText" placeholder="این ماه..."></textarea>
+      <div class="journal-save-row"><span class="hint">جمع‌بندی فقط با این دکمه در گزارش‌های دفترچه ذخیره می‌شود.</span><button class="btn sm" type="button" data-act="saveMonthJournal">ذخیره‌ی جمع‌بندی ماه</button></div>
     </div>
   </div>
 </section>
@@ -356,6 +360,7 @@
         <span class="chips" style="margin:0">
           <button class="iconbtn" data-act="goalSort" data-by="progress" title="مرتب‌سازی بر اساس پیشرفت"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span></button>
           <button class="iconbtn" data-act="goalSort" data-by="deadline" title="مرتب‌سازی بر اساس ددلاین"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 9 5-5 5 5"/><path d="m7 15 5 5 5-5"/></svg></span></button>
+          <button class="iconbtn" data-act="goalSort" data-by="manual" title="ترتیب دستی؛ با دسته‌ی هر هدف جابه‌جا کن"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="19" r="1"/></svg></span></button>
           <select id="goalStatusSel" style="padding:6px 9px">
             <option>فعال</option><option>همه</option><option>تموم شده</option><option>آرشیو شده</option>
           </select>
@@ -413,9 +418,10 @@
     <div class="card">
       <div class="sec-h">
         <span class="sec-t" style="margin:0;font-size:16px"><span id="roadHeadIcon"></span> نقشه راه</span>
-        <button class="btn sm" data-act="phaseNewOpen">＋ فاز جدید</button>
+        <span class="chips" style="margin:0"><button class="btn ghost sm" type="button" data-act="roadMode" id="roadModeBtn">حالت گام‌به‌گام</button><button class="btn sm" data-act="phaseNewOpen">＋ فاز جدید</button></span>
       </div>
       <div class="hint" style="margin-top:6px">کارهای کل و فازهای مسیر یادگیری</div>
+      <div class="road-overall" id="roadOverall"></div>
       <div class="stack" id="roadWrap" style="margin-top:12px"></div>
     </div>
   </div>
@@ -467,21 +473,27 @@
       <div class="sec-h">
         <span class="sec-t" style="margin:0;font-size:16px"><span id="journalHeadIcon"></span> دفترچه‌ی من</span>
       </div>
-      <div class="hint" style="margin-top:6px">یادداشت روزانه، ژورنال هفته و جمع‌بندی ماه؛ همه اینجا</div>
-      <input id="journalSearch" dir="auto" placeholder="جستجو در دفترچه..." style="width:100%;margin-top:10px">
+      <div class="hint" style="margin-top:6px">گزارش‌های هفته و ماه جدا از نوشته‌های روزانه نگه‌داری می‌شوند.</div>
+      <div class="notebook-tabs" role="tablist" aria-label="بخش‌های دفترچه">
+        <button type="button" class="fpill" role="tab" data-act="journalTab" data-tab="reports" aria-controls="journalReportsPanel" aria-selected="false">گزارش‌ها <span class="num" id="reportCount">۰</span></button>
+        <button type="button" class="fpill on" role="tab" data-act="journalTab" data-tab="journals" aria-controls="journalJournalsPanel" aria-selected="true">ژورنال‌ها <span class="num" id="journalCount">۰</span></button>
+      </div>
+      <input id="journalSearch" dir="auto" placeholder="جستجو در ژورنال‌ها..." style="width:100%;margin-top:10px">
       <div class="jfilters" id="journalTypeFilters"></div>
       <div class="jfilters" id="journalCatFilters" style="margin-top:2px"></div>
       <div class="jfilters" id="journalTagFilters" style="margin-top:2px"></div>
+    <div class="hint notebook-form-hint" id="journalFormHint"></div>
     <form class="f card" id="journalForm" style="margin-top:10px">
-      <input id="jDate" type="date">
-      <select id="jType"><option>روزانه</option><option>هفتگی</option><option>ماهانه</option></select>
-      <input id="jText" dir="auto" placeholder="متن نوشته..." style="flex:1;min-width:180px">
+      <input id="jDate" type="date" aria-label="تاریخ نوشته">
+      <select id="jType" aria-label="نوع نوشته"><option>روزانه</option></select>
+      <input id="jText" dir="auto" placeholder="متن نوشته‌ی روزانه..." style="flex:1;min-width:180px">
       <input id="jCats" dir="auto" placeholder="دسته‌ها (با ویرگول)" style="flex:1;min-width:140px">
       <input id="jTags" dir="auto" placeholder="تگ‌ها (با ویرگول)" style="flex:1;min-width:140px">
       <button class="btn sm" type="submit">ثبت نوشته</button>
       <button class="btn ghost sm" type="button" id="journalCancelEdit" data-act="journalCancelEdit" hidden>لغو ویرایش</button>
     </form>
-      <div id="journalList"></div>
+      <div id="journalReportsPanel" role="tabpanel" hidden><div id="reportList"></div></div>
+      <div id="journalJournalsPanel" role="tabpanel"><div id="journalList"></div></div>
     </div>
   </div>
 </section>
@@ -1082,6 +1094,7 @@
 </div>
 
 <div id="toast"></div>
+<div id="statsTooltip" class="stats-tooltip" role="tooltip" hidden></div>
 
 <div class="overlay" id="dashCustomModal">
   <div class="modalcard" style="width:min(480px,100%)">

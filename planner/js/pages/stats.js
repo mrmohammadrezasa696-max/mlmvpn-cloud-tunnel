@@ -39,18 +39,23 @@ function statsChartHTML(bucketData,cats,maxB,total){
   const ticks=[0,1,2,3,4].map(i=>Math.round(maxB*i/4));
   const minWidth=Math.max(240,bucketData.length*30);
   const chartLabel=esc('نمودار ساعت‌های دسته‌ها در بازه‌ی انتخابی؛ مجموع '+faDur(total));
-  return `<div class="stats-chart-layout">
+  return `<div class="stats-chart-heading"><div><span class="stats-chart-kicker">تحلیل زمان</span><h3>توزیع ساعت‌ها بر اساس دسته</h3></div><span class="stats-chart-total num">${faDur(total)}</span></div>
+  <div class="stats-chart-layout">
     <div class="chart-y-axis num" aria-hidden="true">${ticks.map(v=>`<span>${fmtHM(v)}</span>`).join('')}</div>
     <div class="chart-plot">
       <div class="chart-scroll" style="--chart-min-width:${minWidth}px">
-        <div class="stackchart chart-board" role="img" aria-label="${chartLabel}">
-          ${bucketData.map(b=>`<div class="chart-col" title="${esc(b.label)}: ${esc(faDur(b.tot))}">
-            <div class="chart-stack">${cats.map(c=>b.seg[c.id]?`<span class="seg chart-seg" data-tip="${esc(b.label)} · ${esc(c.n)}: ${esc(faDur(b.seg[c.id]))}" style="height:${(b.seg[c.id]/maxB*100).toFixed(2)}%;--seg-color:${esc(c.c)}" title="${esc(b.label)} · ${esc(c.n)}: ${esc(faDur(b.seg[c.id]))}"></span>`:'').join('')||'<span class="chart-zero" aria-hidden="true"></span>'}</div>
-          </div>`).join('')}
+        <div class="stackchart chart-board" role="group" aria-label="${chartLabel}">
+          ${bucketData.map(b=>{
+            const breakdown=cats.filter(c=>b.seg[c.id]>0).map(c=>c.n+': '+faDur(b.seg[c.id])).join(' · ')||'بدون فعالیت';
+            const columnTip=b.label+' — '+faDur(b.tot)+(breakdown?' · '+breakdown:'');
+            return `<div class="chart-col" tabindex="0" role="img" data-chart-tip="${esc(columnTip)}" aria-label="${esc(columnTip)}" title="${esc(columnTip)}">
+            <div class="chart-stack">${cats.map(c=>b.seg[c.id]?`<span class="seg chart-seg" tabindex="0" role="img" data-chart-tip="${esc(b.label)} · ${esc(c.n)}: ${esc(faDur(b.seg[c.id]))}" data-tip="${esc(b.label)} · ${esc(c.n)}: ${esc(faDur(b.seg[c.id]))}" style="height:${(b.seg[c.id]/maxB*100).toFixed(2)}%;--seg-color:${esc(c.c)}" title="${esc(b.label)} · ${esc(c.n)}: ${esc(faDur(b.seg[c.id]))}" aria-label="${esc(b.label)}، ${esc(c.n)}، ${esc(faDur(b.seg[c.id]))}"></span>`:'').join('')||'<span class="chart-zero" aria-hidden="true"></span>'}</div>
+          </div>`;
+          }).join('')}
         </div>
         <div class="chart-labels">${bucketData.map((b,i)=>`<div class="chart-label num ${bucketData.length>14&&i%2?'chart-label-minor':''}" ${bucketData.length>14&&i%2?'aria-hidden="true"':''} title="${esc(b.label)}">${b.label}</div>`).join('')}</div>
       </div>
-      ${bucketData.length>14?'<div class="chart-scroll-note">برای دیدن همه‌ی بازه‌ها، نمودار را جابه‌جا کنید.</div>':''}
+      ${bucketData.length>14?'<div class="chart-scroll-note">برای دیدن همه‌ی بازه‌ها، نمودار را جابه‌جا کنید. با Tab هم می‌توان جزئیات هر ستون را خواند.</div>':'<div class="chart-scroll-note">نشانگر ماوس یا کلید Tab را روی ستون‌ها بگذار تا جزئیات را به‌صورت خوانا ببینند.</div>'}
     </div>
   </div>`;
 }
@@ -59,7 +64,12 @@ function statsYearCardHTML(c,weeks,yearDays){
   const mins=yearDays.map(x=>histEntry(x).min[c.id]||0);
   const mx=Math.max(1,...mins);
   const totalY=mins.reduce((a,b)=>a+b,0);
+  const activeY=mins.filter(x=>x>0).length;
+  const bestIndex=mins.indexOf(Math.max(...mins));
+  const bestDay=bestIndex>=0&&mins[bestIndex]>0?yearDays[bestIndex]:null;
+  const restY=yearDays.filter(x=>S.restDays&&S.restDays[x]).length;
   const streak=catStreak(c.id);
+  const summary=c.n+'؛ '+faDur(totalY)+' در '+fa(activeY)+' روز فعال؛ '+fa(restY)+' روز آزاد';
   const weekHtml=weeks.map(wk=>{
     const firstInWk=wk.find(x=>jparts(parseISO(x)).d===1);
     const mLabel=firstInWk?JMONTHS[jparts(parseISO(firstInWk)).m-1]:'';
@@ -68,7 +78,9 @@ function statsYearCardHTML(c,weeks,yearDays){
       <div class="heatmap-days">${wk.map(x=>{
         const mm=histEntry(x).min[c.id]||0;
         const level=mm?Math.max(22,Math.round(28+62*mm/mx)):0;
-        return `<span class="ycell ${mm?'has-time':''} ${x===TODAY?'is-today':''}" data-date="${x}" data-min="${mm}" style="--heat:${level}%" title="${esc(jd(x))} · ${esc(c.n)}: ${esc(faDur(mm))}" aria-label="${esc(jd(x))} · ${esc(c.n)}: ${esc(faDur(mm))}"></span>`;
+        const rest=!!(S.restDays&&S.restDays[x]);
+        const tip=jd(x)+' · '+c.n+': '+faDur(mm)+(rest?' · روز آزاد':'')+(x===TODAY?' · امروز':'');
+        return `<span class="ycell ${mm?'has-time':''} ${rest?'rest':''} ${x===TODAY?'is-today':''}" data-date="${x}" data-min="${mm}" data-chart-tip="${esc(tip)}" style="--heat:${level}%" title="${esc(tip)}" aria-label="${esc(tip)}"></span>`;
       }).join('')}</div>
     </div>`;
   }).join('');
@@ -79,16 +91,18 @@ function statsYearCardHTML(c,weeks,yearDays){
     </div>
     <div class="stats-year-meta">
       ${streak?`<span class="chip soon num stats-streak-chip">${ic('flame','sm')} ${fa(streak)} روز پیاپی</span>`:''}
-      <span class="chip ok">امروز</span>
+      <span class="chip ok">${fa(activeY)} روز فعال</span>
+      <span class="chip">${fa(restY)} روز آزاد</span>
       <span class="hint">هر خونه یک روز</span>
     </div>
+    ${bestDay?`<div class="stats-year-best"><span>بهترین روز</span><b class="num">${jd(bestDay)} · ${faDur(mins[bestIndex])}</b></div>`:''}
     <div class="heatmap-body">
       <div class="heatmap-weekdays" aria-hidden="true">${JDAYS.map(n=>`<span>${n.slice(0,1)}</span>`).join('')}</div>
-      <div class="heatmap-scroll"><div class="heatmap-grid" role="img" aria-label="${esc(c.n)}؛ هیتمپ یک‌ساله">${weekHtml}</div></div>
+      <div class="heatmap-scroll"><div class="heatmap-grid" role="group" tabindex="0" data-chart-tip="${esc(summary)}" aria-label="${esc(summary)}؛ هیتمپ یک‌ساله">${weekHtml}</div></div>
     </div>
     <div class="heatmap-footer">
       <span>کم</span><span class="heatmap-scale" aria-hidden="true"><i class="heat-level-1"></i><i class="heat-level-2"></i><i class="heat-level-3"></i><i class="heat-level-4"></i></span><span>زیاد</span>
-      <span class="heatmap-today-key"><i></i>امروز</span>
+      <span class="heatmap-today-key"><i></i>امروز</span><span class="heatmap-rest-key"><i></i>روز آزاد</span>
     </div>
   </article>`;
 }
@@ -171,7 +185,8 @@ function renderStats(){
         <div class="stats-calendar-grid">${Array.from({length:wIdxOf(mr2.first)},()=>'<span class="stats-calendar-filler"></span>').join('')}${mr2.days.map(d=>{
           const mm=histEntry(d).min[c.id]||0;
           const level=mm?Math.max(18,Math.round(22+38*mm/monthMax)):0;
-          return `<span class="stats-calendar-day ${mm?'has-time':''} ${d===TODAY?'is-today':''}" data-date="${d}" data-min="${mm}" style="--day-strength:${level}%" title="${esc(jd(d))} · ${esc(faDur(mm))}" aria-label="${esc(jd(d))} · ${esc(faDur(mm))}"><span class="num">${fa(jparts(parseISO(d)).d)}</span>${mm?`<span class="stats-calendar-time num">${fmtHM(mm)}</span>`:''}</span>`;
+          const dayTip=jd(d)+' · '+c.n+': '+faDur(mm)+(d===TODAY?' · امروز':'');
+          return `<span class="stats-calendar-day ${mm?'has-time':''} ${d===TODAY?'is-today':''}" tabindex="0" role="img" data-date="${d}" data-min="${mm}" data-chart-tip="${esc(dayTip)}" style="--day-strength:${level}%" title="${esc(dayTip)}" aria-label="${esc(dayTip)}"><span class="num">${fa(jparts(parseISO(d)).d)}</span>${mm?`<span class="stats-calendar-time num">${fmtHM(mm)}</span>`:''}</span>`;
         }).join('')}</div>
       </div>`;
     }
@@ -184,7 +199,8 @@ function renderStats(){
         <div class="stats-details-title">تفکیک زیرشاخه‌ها <span class="hint">سهم از زمان این ماه</span></div>
         ${rows.length?rows.map(([sn,sm])=>{
           const share=Math.max(1,Math.round(sm/totS*100));
-          return `<div class="stats-subcategory"><div class="stats-subcategory-head"><span>${esc(sn)}</span><b class="num">${faDur(sm)}</b><span class="stats-subcategory-pct num">${fa(share)}٪</span></div><div class="pbar stats-subcategory-track"><i style="width:${(sm/totS*100).toFixed(2)}%"></i></div></div>`;
+          const subTip=sn+' · '+faDur(sm)+' · '+fa(share)+'٪ از زمان این ماه';
+          return `<div class="stats-subcategory" data-chart-tip="${esc(subTip)}" tabindex="0" role="img" aria-label="${esc(subTip)}"><div class="stats-subcategory-head"><span>${esc(sn)}</span><b class="num">${faDur(sm)}</b><span class="stats-subcategory-pct num">${fa(share)}٪</span></div><div class="pbar stats-subcategory-track"><i style="width:${(sm/totS*100).toFixed(2)}%"></i></div></div>`;
         }).join(''):'<div class="hint stats-empty-inline">این ماه فعالیتی برای زیرشاخه‌ها ثبت نشده</div>'}
       </div>`;
     }
@@ -216,3 +232,51 @@ document.addEventListener('change',e=>{
   renderStats();
 });
 /* پومودورو — نمای جدید */
+
+/* A single fixed tooltip keeps chart information readable inside scroll containers. */
+(function(){
+  let active=null;
+  const tooltip=()=>document.getElementById('statsTooltip');
+  function place(target,x,y){
+    const tip=tooltip();if(!tip)return;
+    const rect=target.getBoundingClientRect(),px=Number.isFinite(x)?x:rect.left+rect.width/2,py=Number.isFinite(y)?y:rect.top;
+    const tw=tip.offsetWidth||220,th=tip.offsetHeight||44;
+    let left=Math.max(8,Math.min(window.innerWidth-tw-8,px-tw/2));
+    let top=py-th-12;
+    if(top<8)top=rect.bottom+10;
+    top=Math.max(8,Math.min(window.innerHeight-th-8,top));
+    tip.style.left=left+'px';tip.style.top=top+'px';
+  }
+  function show(target,x,y){
+    const tip=tooltip(),text=target&&target.dataset?target.dataset.chartTip:'';
+    if(!tip||!text||!target.closest||!target.closest('#v-stats'))return;
+    if(active&&active!==target)active.removeAttribute('aria-describedby');
+    active=target;tip.textContent=text;tip.hidden=false;target.setAttribute('aria-describedby','statsTooltip');place(target,x,y);
+  }
+  function hide(target){
+    const tip=tooltip();if(!tip)return;
+    if(target&&active&&target!==active&&active.contains(target))return;
+    if(active)active.removeAttribute('aria-describedby');active=null;tip.hidden=true;
+  }
+  document.addEventListener('pointerover',e=>{
+    const target=e.target.closest&&e.target.closest('[data-chart-tip]');
+    if(target)show(target,e.clientX,e.clientY);
+  });
+  document.addEventListener('pointermove',e=>{if(active)place(active,e.clientX,e.clientY);});
+  document.addEventListener('pointerout',e=>{
+    const target=e.target.closest&&e.target.closest('[data-chart-tip]');
+    if(target&&(!e.relatedTarget||!target.contains(e.relatedTarget)))hide(target);
+  });
+  document.addEventListener('focusin',e=>{const target=e.target.closest&&e.target.closest('[data-chart-tip]');if(target)show(target);});
+  document.addEventListener('focusout',e=>{const target=e.target.closest&&e.target.closest('[data-chart-tip]');if(target)hide(target);});
+  document.addEventListener('scroll',()=>hide(),true);
+  document.addEventListener('keydown',e=>{
+    const grid=e.target.closest&&e.target.closest('.heatmap-grid');
+    if(!grid||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
+    const cells=[...grid.querySelectorAll('.ycell')];if(!cells.length)return;
+    e.preventDefault();let index=cells.indexOf(e.target);if(index<0)index=0;
+    const delta=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:e.key==='ArrowUp'?-7:7;
+    index=Math.max(0,Math.min(cells.length-1,index+delta));
+    cells.forEach(c=>c.tabIndex=-1);cells[index].tabIndex=0;cells[index].focus();show(cells[index]);
+  });
+})();

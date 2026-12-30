@@ -55,8 +55,15 @@ document.addEventListener('click',async e=>{
     if(act==='quickAdd'){
       const inp=$('#quickTaskInput');const v=inp.value.trim();if(!v)return;
       const subs0=subList('study');
-      S.tasks.push({id:'t'+Date.now(),t:v,cat:'study',sub:subs0.includes('کلاس‌ها')?'کلاس‌ها':(subs0[0]||''),min:60,xp:12,pri:'متوسط',rep:'موقت',date:SEL,done:false});
-      inp.value='';toast('کار سریع اضافه شد');save();return;
+      const goal=$('#quickGoalSel')&&$('#quickGoalSel').value?S.goals.find(g=>g.id===$('#quickGoalSel').value&&!g.archived):null;
+      S.tasks.push({id:'t'+Date.now()+'-'+Math.random().toString(36).slice(2,7),t:v,cat:goal?(goal.cat||'study'):'study',sub:goal?catOf(goal.cat||'study').n:(subs0.includes('کلاس‌ها')?'کلاس‌ها':(subs0[0]||'')),min:goal?30:60,xp:goal?8:12,pri:'متوسط',rep:'موقت',date:SEL,done:false,goalId:goal?goal.id:null,goalTask:!!goal,source:goal?'goal':undefined});
+      inp.value='';if($('#quickGoalSel'))$('#quickGoalSel').value='';
+      toast(goal?'کار سریع هدف‌دار به امروز و کارهای فوری اضافه شد':'کار سریع اضافه شد');save();return;
+    }
+    if(act==='urgentTask'){
+      const task=S.tasks.find(t=>t.id===el.dataset.id);
+      if(!task)return;
+      SEL=task.date||TODAY;CUR='today';renderAll();window.scrollTo({top:0,behavior:(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth')});return;
     }
     if(act==='taskNow'){
       const t=S.tasks.find(x=>x.id===el.dataset.id);
@@ -116,8 +123,11 @@ document.addEventListener('click',async e=>{
       if(!S.restDays)S.restDays={};
       S.restDays[SEL]=!S.restDays[SEL];
       if(!S.restDays[SEL])delete S.restDays[SEL];
-      toast(S.restDays[SEL]?'امروز روز آزاده':'روز آزاد برداشته شد');
-      save();return;
+      save();
+      renderToday();renderDash();
+      const restBtn=$('#restDayBtn');if(restBtn)restBtn.setAttribute('aria-pressed',String(!!S.restDays[SEL]));
+      toast(S.restDays[SEL]?'امروز روز آزاده؛ استریک به‌روز شد':'روز آزاد برداشته شد؛ استریک به‌روز شد');
+      return;
     }
     if(act==='resetDay'){
       if(!await askConfirm('چک‌این امروز (خواب، ستاره، یادداشت، عادت‌ها) ریست بشه؟'))return;
@@ -277,32 +287,39 @@ document.addEventListener('click',async e=>{
       if(!undone.length){toast('کار ناتموم هفتگی‌ای برای انتقال نیست');return;}
       openConfirm('این '+fa(undone.length)+' کار ناتموم رو می‌خوای به هفته‌ی بعد منتقل کنی؟',()=>{
         const nxt=addDays(ws,7);
-        undone.forEach(t=>{t.week=nxt;});
-        toast(fa(undone.length)+' کار به هفته‌ی بعد منتقل شد');
+        undone.forEach(t=>{t.week=nxt;t.transferredFrom=ws;t.transferredAt=TODAY;});
         save();
+        /* Re-render the visible week as well as the next-week model. */
+        renderWeek();
+        toast(fa(undone.length)+' کار از این هفته خارج و به هفته‌ی بعد منتقل شد');
       });
       return;
     }
     if(act==='confirmYes'){closeModalById('confirmModal');if(CONFIRM_FN){const f=CONFIRM_FN;CONFIRM_FN=null;f();}return;}
     if(act==='goalWeekToggle'){
-      if(!S.goalWeeks)S.goalWeeks={};
-      const ws=addDays(weekStart(TODAY),(UI.weekOff||0)*7);
-      if(!S.goalWeeks[el.dataset.id])S.goalWeeks[el.dataset.id]={};
-      S.goalWeeks[el.dataset.id][ws]=!S.goalWeeks[el.dataset.id][ws];
-      if(!S.goalWeeks[el.dataset.id][ws])delete S.goalWeeks[el.dataset.id][ws];
-      save();return;
+      const ws=el.dataset.week||addDays(weekStart(TODAY),(UI.weekOff||0)*7);
+      const on=toggleGoalWeek(el.dataset.id,ws);
+      save();
+      toast(on?'هدف برای این هفته انتخاب شد':'هدف از این هفته جدا شد');return;
     }
     if(act==='journalPrompt'){
-      const ta=el.dataset.target==='month'?$('#monthJournalText'):$('#weekJournalText');
+      const kind=el.dataset.target==='month'?'month':'week';
+      const ta=kind==='month'?$('#monthJournalText'):$('#weekJournalText');
       if(!ta)return;
       const p=el.dataset.prompt;
       ta.value+=(ta.value&&!ta.value.endsWith('\n')?'\n':'')+p+' ';
+      setJournalDraft(kind,ta.value);
       ta.focus();
-      if(el.dataset.target==='month'){S.monthJournal[jalaliMonthOffset(TODAY,UI.monthOff||0).first]=ta.value;}
-      else{S.weekJournal[addDays(weekStart(TODAY),(UI.weekOff||0)*7)]=ta.value;}
-      localStorage.setItem(KEY,JSON.stringify(S));
       return;
     }
+    if(act==='saveWeekJournal'){savePeriodJournal('week');return;}
+    if(act==='saveMonthJournal'){savePeriodJournal('month');return;}
+    if(act==='journalTab'){
+      const tab=el.dataset.tab==='reports'?'reports':'journals';
+      if(UI.journalTab!==tab){resetJournalForm();UI.journalType='همه';UI.journalCat='همه‌ی دسته‌ها';UI.journalTag='همه';UI.journalSearch='';}
+      UI.journalTab=tab;renderJournal();return;
+    }
+    if(act==='openNotebookReports'){UI.journalTab='reports';CUR='journal';renderAll();window.scrollTo({top:0,behavior:'auto'});return;}
     if(act==='calDayGo'){SEL=el.dataset.d;CUR='today';renderAll();window.scrollTo({top:0,behavior:(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth')});return;}
     if(act==='monthPrev'){UI.monthOff=(UI.monthOff||0)-1;const mv=$('#v-month');if(mv){mv.classList.remove('mdir-next');mv.classList.add('mdir-prev');}renderMonth();setTimeout(()=>{const m2=$('#v-month');if(m2)m2.classList.remove('mdir-prev');},280);return;}
     if(act==='monthNext'){UI.monthOff=(UI.monthOff||0)+1;const mv=$('#v-month');if(mv){mv.classList.remove('mdir-prev');mv.classList.add('mdir-next');}renderMonth();setTimeout(()=>{const m2=$('#v-month');if(m2)m2.classList.remove('mdir-next');},280);return;}
@@ -323,8 +340,17 @@ document.addEventListener('click',async e=>{
     }
     if(act==='goalCollapse'){
       const id=el.dataset.id;
+      if(!Array.isArray(UI.goalMinimized))UI.goalMinimized=[];
+      UI.goalMinimized=UI.goalMinimized.filter(x=>x!==id);
       if(UI.openGoals.includes(id))UI.openGoals=UI.openGoals.filter(x=>x!==id);
       else UI.openGoals.push(id);
+      renderGoals();return;
+    }
+    if(act==='goalMinimize'){
+      const id=el.dataset.id;
+      if(!Array.isArray(UI.goalMinimized))UI.goalMinimized=[];
+      if(UI.goalMinimized.includes(id))UI.goalMinimized=UI.goalMinimized.filter(x=>x!==id);
+      else UI.goalMinimized.push(id);
       renderGoals();return;
     }
     if(act==='goalCheckAll'){
@@ -402,7 +428,12 @@ document.addEventListener('click',async e=>{
     if(act==='habitIconPick'){UI.habitModalIcon=el.dataset.ic;renderHabitIconGrid();return;}
     if(act==='hmPerDay'){UI.habitModalPerDay=el.dataset.v;renderHabitPerDaySeg();return;}
     if(act==='hmTimeToggle'){const w=$('#hmTimeWrap');w.style.display=w.style.display==='none'?'inline':'none';return;}
-    if(act==='trendDay'){toast(jd(el.dataset.d)+' — '+fa(el.dataset.p)+'٪');return;}
+    if(act==='trendDay'){
+      const detail=$('#trendDayDetail');
+      const text=el.dataset.total==='0'?jd(el.dataset.d)+' — بدون عادت برنامه‌ریزی‌شده':jd(el.dataset.d)+' — '+fa(el.dataset.done)+' از '+fa(el.dataset.total)+' عادت انجام‌شده · '+fa(el.dataset.p)+'٪';
+      if(detail)detail.textContent=text;else toast(text);
+      return;
+    }
 
     if(act==='libTypeFilter'){UI.libType=el.dataset.f;renderLibrary();return;}
     if(act==='libAddOpen'){openLibModal(null);return;}
@@ -439,6 +470,24 @@ document.addEventListener('click',async e=>{
       if(UI.roadOpen.includes(i))UI.roadOpen=UI.roadOpen.filter(x=>x!==i);
       else UI.roadOpen.push(i);
       renderRoad();return;
+    }
+    if(act==='roadMode'){
+      UI.roadMode=UI.roadMode==='steps'?'full':'steps';
+      if(UI.roadMode==='steps')UI.roadStep=roadCurrentIndex();
+      renderRoad();return;
+    }
+    if(act==='roadStepPrev'||act==='roadStepNext'){
+      const steps=roadFlatSteps(),current=roadCurrentIndex();
+      UI.roadStep=Math.max(0,Math.min(steps.length-1,current+(act==='roadStepNext'?1:-1)));
+      renderRoad();return;
+    }
+    if(act==='roadStepDone'){
+      const steps=roadFlatSteps(),current=roadCurrentIndex(),step=steps[current];
+      if(!step)return;
+      step.it.done=!step.it.done;save();
+      if(!step.it.done&&current<steps.length-1)UI.roadStep=current+1;
+      else if(step.it.done)UI.roadStep=Math.min(steps.length-1,current+1);
+      renderRoad();toast(step.it.done?'گام انجام شد؛ مسیر به‌روز شد':'گام به حالت انجام‌نشده بازگشت');return;
     }
     if(act==='wkTableAddRow'){
       ttEnsure();
@@ -748,12 +797,8 @@ $('#dayNote').addEventListener('change',e=>{
   if(!S.notes[SEL])S.notes[SEL]={r:0,sl:'',tx:''};
   S.notes[SEL].tx=e.target.value;save();
 });
-$('#weekJournalText').addEventListener('change',e=>{
-  S.weekJournal[addDays(weekStart(TODAY),(UI.weekOff||0)*7)]=e.target.value;save();
-});
-$('#monthJournalText').addEventListener('change',e=>{
-  S.monthJournal[jalaliMonthOffset(TODAY,UI.monthOff||0).first]=e.target.value;save();
-});
+$('#weekJournalText').addEventListener('input',e=>setJournalDraft('week',e.target.value));
+$('#monthJournalText').addEventListener('input',e=>setJournalDraft('month',e.target.value));
 $('#exportBtn').addEventListener('click',()=>{
   const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
   const a=document.createElement('a');
