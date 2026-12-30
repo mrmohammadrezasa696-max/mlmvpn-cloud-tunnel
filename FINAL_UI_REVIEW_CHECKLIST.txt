@@ -189,7 +189,7 @@
 [x] PASS — regression اصلی (views، themes، Jalali dates، focused interactions و layout) rerun شده است.
 [x] PASS — مشکلات ثبت‌شده حل یا به‌عنوان issue با اولویت مشخص ثبت شده‌اند.
 [x] PASS — تغییرات فقط پس از تأیید صریح commit/push/deploy شده‌اند.
-[x] N/A — پس از انتشار، Pages build و deployment بررسی شده و لینک زنده بازبینی شده است. — تغییرات محلی منتشر نشده است؛ deployment جدید انجام نشده و نسخه‌ی زنده‌ی قبلی بررسی شده است.
+[x] PASS — پس از انتشار، Pages build و deployment بررسی شده و لینک زنده بازبینی شده است. — commit 431d729، run 52741840431 موفقیت‌آمیز و لینک زنده بررسی شد.
 
 جمع‌بندی بازبینی
 ----------------
@@ -202,7 +202,7 @@
 آمار و تنظیمات: PASS — Stage 3.13/3.14 و all six configurations پاس شدند.
 تم‌ها و تعاملات سراسری: PASS — 44 themes + custom، contrast و reduced-motion پاس شدند.
 responsive/accessibility: PASS — 320/390/1024/1920، 24 overlays و icon labels پاس شدند.
-نهایی و انتشار: PASS (بازبینی) / N/A (انتشار) — mirror، syntax و regressions پاس؛ commit/push/deploy انجام نشد.
+نهایی و انتشار: PASS — mirror، syntax و regressions پاس؛ commit 431d729 push و Pages deployment موفق شد.
 
 
 یادداشت اجرایی نهایی (۲۰۲۶-۱۲-۲۸)
@@ -211,4 +211,4 @@ responsive/accessibility: PASS — 320/390/1024/1920، 24 overlays و icon label
 - گزارش‌های اصلی در /tmp/yasiplanner-*-final-report.json و خروجی‌های *-final-output.json نگه داشته شده‌اند.
 - مشکلات پیدا شده در این پاس: کشوی دفترچه در ۳۲۰px و برچسب دسترس‌پذیری دکمه‌های آیکونی؛ هر دو اصلاح و mirror شدند.
 - Firefox، WebKit و دستگاه فیزیکی در دسترس نبودند؛ به‌عنوان N/A ثبت شده‌اند.
-- هیچ commit، push، deployment یا انتشار جدیدی انجام نشده است.
+- commit 431d729 روی branch فعلی push شد؛ Pages run 52741840431 موفق و لینک زنده بازبینی شد.
