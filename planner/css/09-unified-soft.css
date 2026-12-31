@@ -1,0 +1,141 @@
+/* Unified soft presentation layer.
+   Loaded after the page styles so every view shares the same quiet surfaces,
+   readable controls and clear active states. Data, actions and saved themes
+   intentionally remain untouched. */
+:root{
+  --fs-body:15px;
+  --fs-small:13px;
+  --fs-caption:12px;
+  --fs-title:17px;
+  --lh-body:1.8;
+  --lh-compact:1.65;
+  --r-card:18px;
+  --r-btn:12px;
+  --r-inp:12px;
+  --unified-card-shadow:0 1px 0 color-mix(in srgb,var(--glass-brd) 65%,transparent),0 10px 28px -22px var(--shc);
+  --unified-pop-shadow:0 18px 44px -24px var(--shc),0 4px 14px -10px var(--shc);
+}
+body{font-size:var(--fs-body);line-height:var(--lh-body)}
+
+/* Shell: quieter navigation, a recognizable brand and a clear active item. */
+#sidebar{
+  background:color-mix(in srgb,var(--surface-main) 94%,transparent);
+  border-color:var(--border-subtle);
+  box-shadow:var(--unified-pop-shadow);
+}
+.sb-head,.sb-foot{border-color:var(--border-subtle)}
+.sb-head .logo .ic,.brandhero .logo .ic{
+  display:inline-grid;place-items:center;width:36px;height:36px;
+  border-radius:12px;background:var(--surface-active);color:var(--soft-accent);
+}
+.sb-head .logo .ic svg,.brandhero .logo .ic svg{width:20px;height:20px}
+.brandhero .logo{font-weight:700}
+.headactions .headbtn{background:var(--surface-main);border-color:var(--border-subtle);box-shadow:none}
+.side-nav .tab{
+  position:relative;justify-content:flex-start;border-color:transparent;
+  background:transparent;color:var(--muted);box-shadow:none;backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+.side-nav .tab:hover{background:var(--surface-secondary);color:var(--ink)}
+body .side-nav .tab.on{
+  background:var(--surface-active);color:var(--ink);
+  border-color:color-mix(in srgb,var(--accent) 28%,var(--border-color));
+  box-shadow:none;
+}
+.side-nav .tab.on::before{
+  content:"";position:absolute;inset-inline-start:0;top:25%;bottom:25%;width:3px;
+  border-radius:var(--r-full);background:var(--accent);
+}
+.side-nav .tab .ic{color:inherit}
+body .tabsbar .tab.on{
+  background:var(--accent);
+  color:var(--accent-ink,#fff);border-color:transparent;box-shadow:var(--shadow-btn);
+}
+body .tabsbar .tab.on .ic{color:inherit}
+
+/* Search is a shared surface, not a separate visual system. */
+.search-dock .herosearch{
+  background:var(--surface-main);border-color:var(--border-color);
+  border-radius:14px;box-shadow:var(--unified-card-shadow);
+}
+.search-dock .herosearch input{color:var(--ink);font-size:var(--fs-body)}
+.search-dock .herosearch input::placeholder{color:var(--muted);opacity:1}
+.search-dock .herosearch .btn.sm{color:var(--muted)}
+
+/* Cards and type: soft depth without sacrificing contrast. */
+.card,.review-card{
+  background:var(--surface-main);border-color:var(--border-subtle);
+  border-radius:var(--r-card);box-shadow:var(--unified-card-shadow);
+}
+.sec-h{gap:10px}
+.sec-t{font-weight:600;color:var(--ink)}
+.sec-t .ic{color:var(--soft-page-accent,var(--accent))}
+.hint,.sub2{font-size:12px;line-height:1.75}
+.t{font-size:var(--fs-body)}
+.empty{
+  padding:24px 16px;line-height:1.9;color:var(--muted);
+  background:color-mix(in srgb,var(--surface-secondary) 58%,var(--surface-main));
+  border-color:color-mix(in srgb,var(--border-color) 72%,transparent);
+}
+
+/* Buttons: primary actions have one strong, consistent hierarchy. */
+.btn,.iconbtn,.headbtn,.fpill,.quickbtn,.appbtn,.themechip,.tabtile,.habitchip,.jp-day,.jp-nav{
+  border-radius:var(--r-btn);
+}
+.btn:not(.ghost):not(.green):not(.danger):not(.yellow){
+  background:var(--accent);
+  color:var(--accent-ink,#fff);border-color:transparent;
+  box-shadow:0 7px 18px -14px var(--shc);
+}
+.btn.ghost{
+  background:var(--surface-main);color:var(--ink);
+  border:1px solid var(--border-color);box-shadow:none;
+}
+.btn.on{background:var(--ink);color:var(--card);border-color:transparent}
+.btn.green{background:var(--success-soft);color:var(--success-text);border-color:color-mix(in srgb,var(--success) 32%,var(--border-color))}
+.btn.danger{background:var(--danger-soft);color:var(--danger-text);border-color:color-mix(in srgb,var(--danger) 32%,var(--border-color))}
+.btn.yellow{background:var(--warning-soft);color:var(--warning-text);border-color:color-mix(in srgb,var(--warning) 32%,var(--border-color))}
+.fpill.on,.habitchip.on,.tabtile.sel,.appbtn.sel,.quickbtn,.review-filter.on{
+  background:var(--accent);
+  color:var(--accent-ink,#fff);border-color:transparent;
+}
+
+/* Forms use the same surface and focus language everywhere. */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),select,textarea{
+  background-color:var(--surface-main);border-color:var(--border-color);
+  box-shadow:inset 0 1px 2px color-mix(in srgb,var(--shc) 10%,transparent);
+}
+input:focus,select:focus,textarea:focus{border-color:var(--border-focus);box-shadow:var(--focus-ring)}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+.modalcard{background:color-mix(in srgb,var(--surface-main) 96%,transparent);border-color:var(--border-color);box-shadow:var(--unified-pop-shadow)}
+/* The search icon is a quiet affordance, never a primary filled button. */
+body .search-dock .herosearch .btn.sm[data-act="heroSearchBtn"]{
+  background:transparent;color:var(--muted);border:0;box-shadow:none;
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+body .search-dock .herosearch .btn.sm[data-act="heroSearchBtn"]:hover{background:var(--surface-secondary);color:var(--ink);transform:none}
+
+/* Repeated content tiles stay calm; the dashboard hero gets the only accent wash. */
+.tile,.stat,.heat-metric{
+  background:color-mix(in srgb,var(--surface-secondary) 62%,var(--surface-main));
+  border-color:var(--border-subtle);
+}
+.dashbox,.review-stat{background:var(--surface-main);border-color:var(--border-subtle)}
+#v-dash [data-wid="hero"]{
+  background:linear-gradient(145deg,var(--surface-main),var(--surface-active));
+  border-color:color-mix(in srgb,var(--accent) 24%,var(--border-color));
+}
+#v-today .tkcard{background:var(--surface-main);border-color:var(--border-subtle)}
+#v-today .tkcard.expanded{background:var(--surface-active)}
+.review-item{background:var(--surface-main);border-color:var(--border-subtle)}
+.review-item.is-done{background:var(--surface-secondary)}
+
+@media(max-width:640px){
+  .card,.review-card{padding:16px;border-radius:16px}
+  .sec-h{gap:8px}
+  .empty{padding:20px 12px}
+  .side-nav .tab{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+  .side-nav .tab,.btn,.iconbtn,.headbtn,.tab,.fpill,.quickbtn,.appbtn,.themechip,.tabtile,.habitchip{transition:none!important;transform:none!important}
+}

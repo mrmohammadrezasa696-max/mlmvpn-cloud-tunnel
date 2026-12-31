@@ -140,7 +140,7 @@ function renderFinance(){
     const spent=mtx.filter(t=>t.ty==='out'&&t.cat===b.cat).reduce((a,t)=>a+t.amt,0);
     const pct=b.cap?Math.min(100,Math.round(spent/b.cap*100)):0;
     return `<div style="padding:7px 2px;border-bottom:1px dashed var(--line)"><div class="sec-h"><span style="font-weight:600">${esc(b.cat)}</span><span class="hint num" style="margin:0">${faNum(spent)} از ${faNum(b.cap)} · ${fa(pct)}٪</span><button class="del" data-act="finBudgetDel" data-i="${i}" aria-label="حذف بودجه ${esc(b.cat)}">${ic('x','sm')}</button></div><div class="pbar" style="height:6px;margin-top:5px"><i style="width:${pct}%;background:${pct>=100?'var(--danger)':pct>=75?'var(--warning)':'var(--success)'}"></i></div></div>`;
-  }).join(''):'<div class="empty"><div style="margin-bottom:6px"><span class="ic" style="width:34px;height:34px">${IC.target}</span></div>هنوز بودجه‌ای تعریف نشده<br><span class="hint">برای هر دسته یه سقف خرج ماهانه بذار تا کنترل دستت باشه</span></div>';
+  }).join(''):`<div class="empty"><div style="margin-bottom:6px"><span class="ic" style="width:34px;height:34px">${ic('target')}</span></div>هنوز بودجه‌ای تعریف نشده<br><span class="hint">برای هر دسته یه سقف خرج ماهانه بذار تا کنترل دستت باشه</span></div>`;
   const tf=UI.finTxFilter||'همه';
   const tq=(UI.finTxSearch||'').trim();
   $('#finTxFilters').innerHTML=[['همه','همه'],['in','درآمد'],['out','خرج']].map(([v,l])=>`<button class="fpill ${tf===v?'on':''}" data-act="finTxFilter" data-f="${esc(v)}">${esc(l)}</button>`).join('');
