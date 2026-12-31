@@ -32,6 +32,7 @@
 <link rel="stylesheet" href="css/09-unified-soft.css">
 <link rel="stylesheet" href="css/pages/university.css">
 <link rel="stylesheet" href="css/pages/timeblocks.css">
+<link rel="stylesheet" href="css/pages/leitner.css">
 
 </head>
 <body data-theme="cappuccino">
@@ -670,6 +671,11 @@
   <div class="review-shell" id="reviewRoot"></div>
 </section>
 
+<!-- ═══ جعبه لایتنر کارتی: سؤال، جواب و مرور ═══ -->
+<section class="view leitner-view" id="v-leitner" style="display:none" hidden>
+  <div class="leitner-shell" id="leitnerRoot"></div>
+</section>
+
 <!-- ═══ زبان: برنامه، واژگان، مهارت و آزمون ═══ -->
 <section class="view" id="v-language" style="display:none" hidden>
   <div class="lang-shell">
@@ -1240,6 +1246,27 @@
   </form>
 </div>
 
+<!-- ═══ کارت تکی و افزودن دسته‌ای لایتنر ═══ -->
+<div class="overlay leitner-overlay" id="leitnerCardModal">
+  <form class="modalcard leitner-modalcard" id="leitnerCardForm">
+    <div class="mtitle"><span id="leitnerCardModalTitle">کارت تازه</span><button type="button" class="del" data-leitner-act="closeCard" data-act="closeModal" data-m="leitnerCardModal" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="fld"><label for="ltQuestion">سوال</label><textarea id="ltQuestion" rows="3" placeholder="روی کارت" required autocomplete="off"></textarea></div>
+    <div class="fld"><label for="ltAnswer">جواب</label><textarea id="ltAnswer" rows="3" placeholder="پشت کارت" required autocomplete="off"></textarea></div>
+    <div class="fld"><label for="ltCategory">درس</label><input id="ltCategory" list="leitnerCategoryOptions" placeholder="مثلاً زبان انگلیسی" autocomplete="off"><datalist id="leitnerCategoryOptions"></datalist></div>
+    <div class="leitner-modal-actions"><button type="submit" class="btn">ذخیره</button><button type="submit" class="btn ghost" data-leitner-act="saveNext">ذخیره و بعدی</button><button type="button" class="btn ghost" data-leitner-act="closeCard" data-act="closeModal" data-m="leitnerCardModal">لغو</button></div>
+  </form>
+</div>
+
+<div class="overlay leitner-overlay" id="leitnerBulkModal">
+  <form class="modalcard leitner-modalcard" id="leitnerBulkForm">
+    <div class="mtitle"><span>چند کارت با هم</span><button type="button" class="del" data-leitner-act="closeBulk" data-act="closeModal" data-m="leitnerBulkModal" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="fld"><label for="ltBulkCategory">درس</label><input id="ltBulkCategory" list="leitnerCategoryOptions" placeholder="مثلاً ساختارها" autocomplete="off"></div>
+    <div class="fld"><label for="ltBulkCards">کارت‌ها</label><textarea id="ltBulkCards" rows="8" placeholder="هر خط یه کارت&#10;سوال &gt; جواب" required></textarea></div>
+    <p class="hint leitner-form-hint">هر خط یه کارت؛ سؤال و جواب با &gt; جدا. خط‌های بدون &gt; حساب نمی‌شوند.</p>
+    <div class="leitner-modal-actions"><button type="button" class="btn ghost" data-leitner-act="closeBulk" data-act="closeModal" data-m="leitnerBulkModal">لغو</button><button type="submit" class="btn">افزودن</button></div>
+  </form>
+</div>
+
 <div id="toast"></div>
 <div id="statsTooltip" class="stats-tooltip" role="tooltip" hidden></div>
 
@@ -1418,6 +1445,7 @@
 <script src="js/pages/language.js"></script>
 <script src="js/pages/personal-tabs.js"></script>
 <script src="js/pages/review.js"></script>
+<script src="js/pages/leitner.js"></script>
 <script src="js/pages/university.js"></script>
 <script src="js/pages/timeblocks.js"></script>
 <script src="js/components/modals.js"></script>

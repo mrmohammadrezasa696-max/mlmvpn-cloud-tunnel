@@ -6,6 +6,7 @@ const SEED={
   habits:[],ttRows:[],timetable:{},
   university:{courses:[]},
   timeline:{workDays:[0,1,2,3,4],nightStart:'22:00',nightEnd:'06:00'},
+  leitner:{cards:[],categories:[],reviewLog:[]},
   finance:{
     accounts:[{id:'main',name:'حساب اصلی',bal:0,icon:'landmark',primary:true}],
     tx:[],debts:[],budgets:[],trend:[],
@@ -160,6 +161,10 @@ function normalizeState(data){
   ['log','notes','habitsLog','restDays','timetable','subsExtra','deletedSubs','weekJournal','monthJournal','goalWeeks'].forEach(k=>{if(!data[k]||typeof data[k]!=='object'||Array.isArray(data[k]))data[k]=DEF0[k]||{};});
   if(!data.university||typeof data.university!=='object'||Array.isArray(data.university))data.university={courses:[]};
   if(!Array.isArray(data.university.courses))data.university.courses=[];
+  if(!data.leitner||typeof data.leitner!=='object'||Array.isArray(data.leitner))data.leitner=JSON.parse(JSON.stringify(DEF0.leitner));
+  else{
+    ['cards','categories','reviewLog'].forEach(k=>{if(!Array.isArray(data.leitner[k]))data.leitner[k]=[];});
+  }
   if(!data.timeline||typeof data.timeline!=='object'||Array.isArray(data.timeline))data.timeline=JSON.parse(JSON.stringify(DEF0.timeline));
   else{
     if(!Array.isArray(data.timeline.workDays))data.timeline.workDays=[...DEF0.timeline.workDays];
