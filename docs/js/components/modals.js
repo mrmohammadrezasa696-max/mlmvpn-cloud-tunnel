@@ -78,7 +78,8 @@ function cdMove(targetDate){
   (UI.cdItems||[]).filter(i=>i.checked).forEach(i=>{
     if(i.kind==='rem'){const r=(S.reminders||[]).find(x=>x.id===i.id);if(r)r.date=targetDate;}
     else{const t=S.tasks.find(x=>x.id===i.id);if(!t)return;
-      if(t.rep==='موقت')t.date=targetDate;
+      if(t.universityKind){t.date=targetDate;t.done=false;t.doneDate=null;}
+      else if(t.rep==='موقت')t.date=targetDate;
       else{const cp=Object.assign({},t,{id:'t'+Date.now()+Math.random().toString(36).slice(2,6),rep:'موقت',date:targetDate,done:false,doneDate:null});S.tasks.push(cp);}}
   });
 }

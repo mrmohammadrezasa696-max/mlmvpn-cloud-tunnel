@@ -4,6 +4,7 @@ const SEED={
   theme:'cappuccino',appearance:'auto',
   tasks:[],reminders:[],alerts:[],goals:[],journal:[],library:[],roadmap:[],
   habits:[],ttRows:[],timetable:{},
+  university:{courses:[]},
   finance:{
     accounts:[{id:'main',name:'حساب اصلی',bal:0,icon:'landmark',primary:true}],
     tx:[],debts:[],budgets:[],trend:[],
@@ -156,6 +157,8 @@ function normalizeState(data){
   const DEF0=JSON.parse(JSON.stringify(SEED));
   ['tasks','reminders','goals','habits','library','roadmap','ttRows','journal','reviewTopics'].forEach(k=>{if(!Array.isArray(data[k]))data[k]=DEF0[k]||[];});
   ['log','notes','habitsLog','restDays','timetable','subsExtra','deletedSubs','weekJournal','monthJournal','goalWeeks'].forEach(k=>{if(!data[k]||typeof data[k]!=='object'||Array.isArray(data[k]))data[k]=DEF0[k]||{};});
+  if(!data.university||typeof data.university!=='object'||Array.isArray(data.university))data.university={courses:[]};
+  if(!Array.isArray(data.university.courses))data.university.courses=[];
   data.settings=Object.assign({},DEF0.settings,(data.settings&&typeof data.settings==='object'&&!Array.isArray(data.settings))?data.settings:{});
   if(Object.prototype.hasOwnProperty.call(data.settings,'layout'))data.settings.layout=normalizeLayoutSettings(data.settings.layout);
   if(!data.finance||typeof data.finance!=='object'||Array.isArray(data.finance))data.finance=DEF0.finance;

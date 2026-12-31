@@ -5,6 +5,7 @@ function tasksOnCal(d){
   ts.forEach(t=>lines.push(t.t));
   if(S.reminders.some(r=>r.date===d&&!r.done))lines.unshift('یادم باشه');
   if(S.goals.some(g=>g.deadline===d))lines.unshift('ددلاین هدف');
+  if(typeof universityClassesOnDate==='function')lines.push(...universityClassesOnDate(d).map(c=>c.label));
   return lines;
 }
 
@@ -32,7 +33,7 @@ function histDetailHtml(d){
   const dayReminders=(S.reminders||[]).filter(r=>r.date===d);
   const wi=wIdxOf(d);
   ttEnsure();
-  const ttItems=[];(S.ttRows||[]).forEach((rr,si)=>{const v=S.timetable[wi+':'+si];if(v)ttItems.push({v,time:rr.time});});
+  const ttItems=[];(S.ttRows||[]).forEach((rr,si)=>{const raw=S.timetable[wi+':'+si];if(raw){const v=typeof universityTimetableLabel==='function'?universityTimetableLabel(raw):raw;ttItems.push({v,time:rr.time});}});
   const rrow=(t,done,chip)=>`<div style="display:flex;align-items:center;gap:9px;padding:7px 2px;border-bottom:1px dashed var(--line)">
     <span style="width:20px;height:20px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:11px;${done?'background:#2e9e62;color:#fff':'border:1.5px solid var(--muted);color:var(--muted)'}">${done?ic('check','sm'):''}</span>
     <span style="flex:1;${done?'':'color:var(--muted)'}">${esc(t)}</span>${chip?`<span class="chip">${esc(chip)}</span>`:''}</div>`;
@@ -75,7 +76,7 @@ function gregParts(d){
 function monthCellLines(d){
   const lines=[];
   const types=UI.monthTypes||{routine:true,task:true,goal:true};
-  const dayTasks=tasksForDate(d);
+  const dayTasks=tasksForDate(d).filter(t=>!t.universityKind||t.date===d||(t.done&&t.doneDate===d));
   if(types.routine){
     dayTasks.filter(t=>t.rep==='روزانه').forEach(t=>lines.push({t:t.t,done:taskDoneOn(t,d),kind:'routine'}));
   }
@@ -83,6 +84,7 @@ function monthCellLines(d){
     dayTasks.filter(t=>t.rep==='هفتگی').forEach(t=>lines.push({t:t.t,done:taskDoneOn(t,d),kind:'week'}));
     dayTasks.filter(t=>t.rep==='موقت').forEach(t=>lines.push({t:t.t,done:taskDoneOn(t,d),kind:'temp'}));
     S.reminders.filter(r=>r.date===d).forEach(r=>lines.push({t:r.t,done:!!r.done,kind:'rem'}));
+    if(typeof universityClassesOnDate==='function')universityClassesOnDate(d).forEach(c=>lines.push({t:c.label,done:false,kind:'class',time:c.time}));
   }
   if(types.goal){
     S.goals.filter(g=>g.deadline===d&&!g.archived).forEach(g=>{
@@ -132,7 +134,7 @@ function renderMonth(){
     const isOpen=UI.calOpen&&UI.calOpen.has(d);
     const show=isOpen?lines:lines.slice(0,2);
     const hiddenCount=Math.max(0,lines.length-show.length);
-    const kindOrder=['routine','week','temp','rem','goal'];
+    const kindOrder=['routine','week','temp','rem','class','goal'];
     const kinds=kindOrder.filter(k=>lines.some(l=>l.kind===k));
     const dots=inMonth&&lines.length?`<span class="caldots" aria-hidden="true">${kinds.map(k=>`<i class="caldot kind-${k}"></i>`).join('')}</span>`:'';
     const moreBtn=inMonth&&hiddenCount?`<button type="button" class="calmore" data-act="calMore" data-d="${esc(d)}">+${fa(hiddenCount)} مورد دیگر</button>`:'';

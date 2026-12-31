@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="css/pages/personal-tabs.css">
 <link rel="stylesheet" href="css/pages/review.css">
 <link rel="stylesheet" href="css/09-unified-soft.css">
+<link rel="stylesheet" href="css/pages/university.css">
 
 </head>
 <body data-theme="cappuccino">
@@ -157,6 +158,14 @@
         <select id="quickGoalSel" aria-label="اتصال کار سریع به هدف"><option value="">بدون هدف</option></select>
       </div>
       <div id="todayList"></div>
+    </div>
+
+    <div class="card" id="todayUniversityClasses" hidden>
+      <div class="sec-h">
+        <span class="sec-t" style="margin:0;font-size:15px"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 10.9a1 1 0 0 0 0-1.8L12.8 5.2a2 2 0 0 0-1.6 0L2.6 9.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.6 0Z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span> کلاس‌های امروز</span>
+        <button class="btn ghost sm" data-act="gotoTab" data-id="university">برنامه‌ی دانشگاه</button>
+      </div>
+      <div id="todayClassList" style="margin-top:8px"></div>
     </div>
 
     <div class="card">
@@ -352,6 +361,12 @@
       <div class="journal-save-row"><span class="hint">جمع‌بندی فقط با این دکمه در گزارش‌های دفترچه ذخیره می‌شود.</span><button class="btn sm" type="button" data-act="saveMonthJournal">ذخیره‌ی جمع‌بندی ماه</button></div>
     </div>
   </div>
+</section>
+
+
+<!-- ═══ دانشگاه: درس‌ها، تکالیف، امتحان‌ها و کلاس‌ها ═══ -->
+<section class="view university-view" id="v-university" style="display:none" hidden>
+  <div class="uni-shell" id="universityRoot"></div>
 </section>
 
 
@@ -1268,6 +1283,46 @@
 </div>
 
 
+<!-- ═══ دانشگاه: فرم‌های واقعی ═══ -->
+<div class="overlay university-modal" id="universityCourseModal">
+  <form class="modalcard" id="universityCourseForm">
+    <div class="mtitle"><span>درس جدید</span><button type="button" class="del" data-uni-act="close" data-modal="universityCourseModal" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <div class="fld"><label for="uniCourseName">نام درس</label><input id="uniCourseName" type="text" required autocomplete="off" placeholder="مثلاً ریاضی ۲"></div>
+    <div class="uni-form-grid">
+      <div class="fld"><label for="uniCourseCode">کد درس <span class="hint">(اختیاری)</span></label><input id="uniCourseCode" type="text" autocomplete="off" placeholder="مثلاً MATH-201"></div>
+      <div class="fld"><label for="uniCourseCredits">تعداد واحد <span class="hint">(اختیاری)</span></label><input id="uniCourseCredits" type="number" min="0" step="0.5" placeholder="۳"></div>
+    </div>
+    <div class="fld"><label for="uniCourseInstructor">استاد <span class="hint">(اختیاری)</span></label><input id="uniCourseInstructor" type="text" autocomplete="off" placeholder="نام استاد"></div>
+    <div class="fld uni-color-field"><label for="uniCourseColor">رنگ درس</label><input id="uniCourseColor" type="color" value="#c4b5fd" aria-label="رنگ درس"></div>
+    <div class="uni-modal-actions"><button type="submit" class="btn uni-primary">ذخیره</button><button type="button" class="btn uni-secondary" data-uni-act="close" data-modal="universityCourseModal">انصراف</button><button type="button" class="btn uni-danger-btn" id="uniCourseDelete" data-uni-act="deleteCourse" data-id="" hidden>حذف درس</button></div>
+  </form>
+</div>
+
+<div class="overlay university-modal" id="universityItemModal">
+  <form class="modalcard" id="universityItemForm">
+    <div class="mtitle"><span id="uniItemModalTitle">ثبت مورد جدید</span><button type="button" class="del" data-uni-act="close" data-modal="universityItemModal" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <input type="hidden" id="uniItemType" value="assignment">
+    <div class="uni-type-switch" role="group" aria-label="نوع مورد دانشگاهی"><button type="button" class="on" data-uni-act="itemType" data-type="assignment" aria-pressed="true">تکلیف</button><button type="button" data-uni-act="itemType" data-type="project" aria-pressed="false">پروژه</button><button type="button" data-uni-act="itemType" data-type="exam" aria-pressed="false">امتحان</button></div>
+    <div class="fld"><label for="uniItemTitle">عنوان</label><input id="uniItemTitle" type="text" required autocomplete="off" placeholder="مثلاً تمرین فصل سوم"></div>
+    <div class="fld"><label for="uniItemCourse">درس</label><select id="uniItemCourse"><option value="">بدون درس</option></select></div>
+    <div class="fld"><label for="uniItemDate" id="uniItemDateLabel">تاریخ تحویل</label><input id="uniItemDate" type="date" required></div>
+    <div class="fld"><label for="uniItemPriority">اولویت <span class="hint">(اختیاری)</span></label><select id="uniItemPriority"><option value="">بدون اولویت</option><option value="کم">کم</option><option value="متوسط">متوسط</option><option value="مهم">مهم</option></select></div>
+    <div class="uni-grade-fields" id="uniExamFields" hidden style="display:none"><div class="fld"><label for="uniItemGrade">نمره <span class="hint">(اختیاری)</span></label><input id="uniItemGrade" type="number" min="0" step="0.01" placeholder="—"></div><div class="fld"><label for="uniItemGradeMax">از</label><input id="uniItemGradeMax" type="number" min="0.1" step="0.01" value="20"></div></div>
+    <div class="fld"><label for="uniItemNotes">یادداشت <span class="hint">(اختیاری)</span></label><textarea id="uniItemNotes" rows="3" placeholder="یادداشت یا توضیح اضافه"></textarea></div>
+    <div class="uni-modal-actions"><button type="submit" class="btn uni-primary">ذخیره</button><button type="button" class="btn uni-secondary" data-uni-act="close" data-modal="universityItemModal">انصراف</button><button type="button" class="btn uni-danger-btn" id="uniItemDelete" data-uni-act="deleteItem" data-id="" hidden>حذف مورد</button></div>
+  </form>
+</div>
+
+<div class="overlay university-modal" id="universityScheduleModal">
+  <form class="modalcard" id="universityScheduleForm">
+    <div class="mtitle"><span>کلاس این خانه</span><button type="button" class="del" data-uni-act="close" data-modal="universityScheduleModal" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <p class="uni-modal-help" id="uniScheduleCellLabel"></p>
+    <div class="fld"><label for="uniScheduleCourse">درس</label><select id="uniScheduleCourse"><option value="">بدون کلاس</option></select></div>
+    <div class="hint">اگر درسی وجود ندارد، اول از بخش «درس‌ها» یک درس بساز.</div>
+    <div class="uni-modal-actions"><button type="submit" class="btn uni-primary">ذخیره</button><button type="button" class="btn uni-secondary" data-uni-act="close" data-modal="universityScheduleModal">انصراف</button><button type="button" class="btn uni-danger-btn" data-uni-act="clearScheduleCell">حذف کلاس</button></div>
+  </form>
+</div>
+
 <script>document.addEventListener('DOMContentLoaded',function(){try{var secs=window.__secs;if(!secs||!secs.length){secs=[...document.querySelectorAll('section[id^="v-"]')];window.__secs=secs;}function actId(){try{return 'v-'+CUR;}catch(e){return 'v-dash';}}function guard(){var act=actId();var w=document.querySelector('.wrap');secs.forEach(function(v){try{var on=v.id===act;try{v.classList.toggle('on',on);}catch(e){}try{v.style.setProperty('display',on?'block':'none','important');}catch(e){}v.hidden=!on;if(w){if(on){if(v.parentNode!==w)w.appendChild(v);}else if(v.parentNode)v.parentNode.removeChild(v);}}catch(e){}});}window.__guardViews=guard;guard();new MutationObserver(guard).observe(document.querySelector('.wrap')||document.body,{childList:true});}catch(e){}});</script>
 
 
@@ -1299,6 +1354,7 @@
 <script src="js/pages/language.js"></script>
 <script src="js/pages/personal-tabs.js"></script>
 <script src="js/pages/review.js"></script>
+<script src="js/pages/university.js"></script>
 <script src="js/components/modals.js"></script>
 <script src="js/components/pomo.js"></script>
 <script src="js/core/events.js"></script>

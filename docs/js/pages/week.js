@@ -25,6 +25,9 @@ function goalWeeksInRange(gid,from,to){
   while(d<=to&&guard<60){if(goalWeekSelected(gid,d))out.push(d);d=addDays(d,7);guard++;}
   return out;
 }
+function universityClassChip(c,d){
+  return `<div class="wkchip uni-week-class" data-act="weekGoDay" data-d="${esc(d)}" title="${esc(c.label+' · '+c.time)}">${esc(c.label)}<span class="cl num">${esc(c.time)}</span></div>`;
+}
 function wkChipHtml(t,d){
   const on=taskDoneOn(t,d);
   const lbl=t.rep==='روزانه'?'روزانه':(t.sub||catOf(t.cat).n);
@@ -55,13 +58,14 @@ function renderWeek(){
       const wk=S.tasks.filter(t=>weekMatches(t,ws)&&weeklyDays(t).includes(i));
       const temp=S.tasks.filter(t=>t.rep==='موقت'&&t.date===d);
       const rems=S.reminders.filter(r=>r.date===d&&!r.done);
+      const uniClasses=typeof universityClassesOnDate==='function'?universityClassesOnDate(d):[];
       const open=UI.weekListOpen.includes(d);
       const dayState=dayProgress(d);
       html+=`<div class="dayacc day-status-${dayState.status}" data-day-status="${esc(d)}">
         <div class="dayacch" data-act="weekDayToggle" data-d="${esc(d)}">
           <span>${jwd(d)} <span class="num">${fa(jparts(parseISO(d)).d)} ${JMONTHS[jparts(parseISO(d)).m-1]}</span></span>
           ${dayStatusBadge(d)}
-          <span class="hint num" style="margin-inline-start:auto">روتین‌ها ${fa(dailyDone)} از ${fa(daily.length)}${temp.length||rems.length?' · موقت '+(temp.length+rems.length):''} ${open?ic('chevU','sm'):ic('chevD','sm')}</span>
+          <span class="hint num" style="margin-inline-start:auto">روتین‌ها ${fa(dailyDone)} از ${fa(daily.length)}${temp.length||rems.length?' · موقت '+(temp.length+rems.length):''}${uniClasses.length?' · کلاس '+fa(uniClasses.length):''} ${open?ic('chevU','sm'):ic('chevD','sm')}</span>
         </div>`;
       if(open){
         html+='<div class="dayaccb">';
@@ -76,6 +80,10 @@ function renderWeek(){
           html+='<div class="hint" style="font-weight:600;margin:10px 0 4px">یادم باشه</div>';
           html+=rems.map(r=>`<div class="item" style="padding:6px 8px;cursor:pointer" data-act="weekGoDay" data-d="${esc(d)}"><span class="dotc" style="background:#e8a13c"></span><span>${esc(r.t)}</span><span class="chips"><span class="chip soon">موقت</span></span></div>`).join('');
         }
+        if(uniClasses.length){
+          html+='<div class="hint" style="font-weight:600;margin:10px 0 4px">کلاس‌های این روز</div>';
+          html+=uniClasses.map(c=>`<div class="item uni-week-class" style="padding:6px 8px;cursor:pointer" data-act="weekGoDay" data-d="${esc(d)}"><span class="dotc" style="background:${esc(c.color)}"></span><span>${esc(c.label)}</span><span class="chips"><span class="chip soon num">${esc(c.time)}</span></span></div>`).join('');
+        }
         html+=`<div style="text-align:left;margin-top:8px"><button class="btn ghost sm" data-act="weekGoDay" data-d="${esc(d)}">برو به این روز ${ic('chevR','sm')}</button></div>`;
         html+='</div>';
       }
@@ -89,11 +97,13 @@ function renderWeek(){
       const daily=S.tasks.filter(t=>t.rep==='روزانه');
       const wk=S.tasks.filter(t=>weekMatches(t,ws)&&weeklyDays(t).includes(i));
       const temp=S.tasks.filter(t=>t.rep==='موقت'&&t.date===d);
+      const uniClasses=typeof universityClassesOnDate==='function'?universityClassesOnDate(d):[];
       const dayState=dayProgress(d);
       html+=`<div class="wcol day-status-${dayState.status} ${d===TODAY?'today':''}" data-day-status="${esc(d)}"><div class="wcolh">${jwd(d)}<span class="num">${fa(jparts(parseISO(d)).d)} ${JMONTHS[jparts(parseISO(d)).m-1]}</span>${dayStatusBadge(d,true)}</div>`;
       html+=daily.map(t=>wkChipHtml(t,d)).join('');
       html+=wk.map(t=>wkChipHtml(t,d)).join('');
       html+=temp.map(t=>wkChipHtml(t,d)).join('');
+      html+=uniClasses.map(c=>universityClassChip(c,d)).join('');
       html+='</div>';
     }
     html+='</div>';

@@ -45,11 +45,13 @@ function tasksForDate(d){
       const days=Array.isArray(t.days)&&t.days.length?t.days:(t.day!=null&&t.day>=0?[t.day]:[]);
       return (!t.week||t.week===weekStart(d))&&days.includes(wi);
     }
+    if(t.universityKind&&t.rep==='موقت')return t.date===d||(t.done&&t.doneDate===d)||(!t.done&&t.date&&t.date<d);
     if(t.rep==='موقت')return t.date===d||(!t.done&&t.date&&t.date<d);
     return false;
   });
 }
 function taskDoneOn(t,d){
+  if(t.universityKind&&t.rep==='موقت')return !!t.done&&(!t.doneDate||d===t.date||d===t.doneDate);
   if(t.rep==='موقت')return t.done&&(!t.doneDate||t.doneDate===d);
   return isAwarded(d,'task:'+t.id);
 }

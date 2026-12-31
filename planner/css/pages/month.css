@@ -44,12 +44,14 @@
 #v-month .cal .cd .tt2{border-inline-start:2px solid var(--border-color);padding-inline-start:var(--sp-1);margin-top:1px}
 #v-month .cal .cd .tt2.kind-routine{border-inline-start-color:var(--success)}
 #v-month .cal .cd .tt2.kind-week,#v-month .cal .cd .tt2.kind-temp,#v-month .cal .cd .tt2.kind-rem{border-inline-start-color:var(--info)}
+#v-month .cal .cd .tt2.kind-class{border-inline-start-color:var(--page-accent)}
 #v-month .cal .cd .tt2.kind-goal{border-inline-start-color:var(--warning)}
 #v-month .cal .cd.open{overflow:visible}
 #v-month .caldots{display:flex;gap:4px;align-items:center;margin-top:auto;padding-top:var(--sp-1)}
 #v-month .caldot{width:7px;height:7px;border-radius:50%;flex:none}
 #v-month .caldot.kind-routine{background:var(--success)}
 #v-month .caldot.kind-week,#v-month .caldot.kind-temp,#v-month .caldot.kind-rem{background:var(--info)}
+#v-month .caldot.kind-class{background:var(--page-accent)}
 #v-month .caldot.kind-goal{background:var(--warning)}
 #v-month .calmore{margin-top:var(--sp-1);align-self:flex-start;border:0;background:transparent;color:color-mix(in srgb,var(--page-accent) 68%,var(--ink) 32%);font-family:inherit;font-size:var(--fs-micro);font-weight:var(--fw-card);line-height:var(--lh-caption);padding:2px var(--sp-1);border-radius:var(--r-xs);cursor:pointer}
 #v-month .calmore:hover{background:var(--page-accent-soft)}

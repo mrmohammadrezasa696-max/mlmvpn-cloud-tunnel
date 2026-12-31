@@ -38,7 +38,11 @@ document.addEventListener('click',async e=>{
     if(act==='catNext'){UI.catOff=(UI.catOff||0)+1;renderCatModal();return;}
     if(act==='closeModal'){closeModalById(el.dataset.m);return;}
     if(act==='openTaskNew'){openTaskModal(null);return;}
-    if(act==='editTask'){openTaskModal(el.dataset.id);return;}
+    if(act==='editTask'){
+      const task=S.tasks.find(x=>x.id===el.dataset.id);
+      if(task&&window.UniversityTab&&UniversityTab.isUniversityTask(task)){UniversityTab.openItemEditor(task.id);return;}
+      openTaskModal(el.dataset.id);return;
+    }
     if(act==='tmAlertToggle'){const w=$('#tmTimeWrap');w.style.display=w.style.display==='none'?'inline':'none';return;}
     if(act==='taskExpand'){
       const id=el.dataset.id,fullMode=S.todayMode!=='compact';
@@ -277,6 +281,7 @@ document.addEventListener('click',async e=>{
     if(act==='wkEdit'){
       const t=S.tasks.find(x=>x.id===el.dataset.id);
       if(!t)return;
+      if(window.UniversityTab&&UniversityTab.isUniversityTask(t)){UniversityTab.openItemEditor(t.id);return;}
       if(t.rep==='هفتگی')openWeeklyModal(t.id);else openTaskModal(t.id);
       return;
     }
@@ -515,9 +520,11 @@ document.addEventListener('click',async e=>{
       ttEnsure();
       const k=el.dataset.d+':'+el.dataset.s;
       const cur=S.timetable[k]||'';
-      const v=await askPrompt('درس این خانه:',cur);
+      const currentLabel=typeof universityTimetableLabel==='function'?universityTimetableLabel(cur):cur;
+      const v=await askPrompt('درس این خانه:',currentLabel);
       if(v===null)return;
-      if(v.trim())S.timetable[k]=v.trim();else delete S.timetable[k];
+      const next=typeof universityTimetableInput==='function'?universityTimetableInput(v,cur):v.trim();
+      if(next)S.timetable[k]=next;else delete S.timetable[k];
       save();return;
     }
     if(act==='histPage'){

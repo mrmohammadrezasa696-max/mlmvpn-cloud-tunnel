@@ -16,8 +16,10 @@ function renderTable(){
   S.ttRows.forEach((r,si)=>{
     html+=`<div class="tm2 num" data-act="wkTableTime" data-i="${si}" title="تغییر ساعت">${esc(r.time)} <button class="del" data-act="ttDelRow" data-i="${si}" title="حذف ردیف" style="margin-inline-start:3px;padding:1px 5px">${ic('x','sm')}</button></div>`;
     for(let d=0;d<7;d++){
-      const v=S.timetable[d+':'+si]||'';
-      html+=`<div class="slot2 ${v?'filled':''}" ${v?`style="background:${ttColor(v)}"`:''} data-act="wkTableCell" data-d="${esc(d)}" data-s="${si}">${esc(v||'—')}</div>`;
+      const raw=S.timetable[d+':'+si]||'';
+      const v=typeof universityTimetableLabel==='function'?universityTimetableLabel(raw):raw;
+      const linkedColor=typeof universityTimetableColor==='function'?universityTimetableColor(raw):null;
+      html+=`<div class="slot2 ${v?'filled':''}" ${v?`style="background:${esc(linkedColor||ttColor(v))}"`:''} data-act="wkTableCell" data-d="${esc(d)}" data-s="${si}">${esc(v||'—')}</div>`;
     }
   });
   html+='</div>';

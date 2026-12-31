@@ -73,6 +73,11 @@ function renderToday(){
   $('#dayPill').setAttribute('aria-label','انتخاب تاریخ، '+jd(SEL));
   const dayDate=$('#dayDateInput');if(dayDate)dayDate.value=SEL;
   $('#todayList').innerHTML=td.length?td.map(taskCardHtml).join(''):'<div class="empty">برای این روز کاری نیست — استراحت هم بخشی از پلنه</div>';
+  const uniClasses=typeof universityClassesOnDate==='function'?universityClassesOnDate(SEL):[];
+  const uniClassCard=$('#todayUniversityClasses');
+  if(uniClassCard)uniClassCard.hidden=!uniClasses.length;
+  const uniClassList=$('#todayClassList');
+  if(uniClassList)uniClassList.innerHTML=uniClasses.map(c=>`<div class="item uni-today-class"><span class="dotc" style="background:${esc(c.color)}"></span><span><span class="t">${esc(c.label)}</span><span class="sub2 num">${esc(c.time)}</span></span><span class="chip soon">کلاس</span></div>`).join('');
   const rems=S.reminders.filter(r=>!r.done);
   const old=rems.filter(r=>r.date&&r.date<SEL);
   $('#remOldBanner').innerHTML=old.length?`<div class="oldbanner">${ic('bell','sm')} <span>${fa(old.length)} مورد از روزهای قبل مونده</span></div>`:'';
