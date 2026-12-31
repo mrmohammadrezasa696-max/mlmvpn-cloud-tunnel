@@ -156,5 +156,7 @@ function endTour(){
   const c=$('#tourCard');if(c)c.style.display='none';
   try{localStorage.setItem('yasi-tour-done','1');}catch(e){}
 }
-setTimeout(()=>{try{if(!localStorage.getItem('yasi-tour-done'))startTour();}catch(e){}},700);
+/* The guide is opt-in. Auto-starting it changed CUR after the initial render,
+   which made a fresh visit look as though the planner was still loading. */
+
 /* مدل کارت‌های عادت‌ها */
