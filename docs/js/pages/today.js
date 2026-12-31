@@ -19,6 +19,7 @@ function taskCardHtml(t){
         <span class="t ${on?'done':''}">${esc(t.t)}</span>
         ${t.pri?priChip(t.pri):''}
         <span class="chip cat">${esc(t.sub||catOf(t.cat).n)}</span>
+        ${typeof tbTaskTime==='function'&&tbTaskTime(t)?`<span class="chip tb-task-time num">${esc(tbTaskTime(t))}</span>`:''}
         ${t.link&&/^https?:\/\//i.test(t.link)?`<a class="chip" href="${esc(t.link)}" target="_blank" rel="noopener">لینک</a>`:''}
         ${delayed?'<span class="chip urgent">عقب‌افتاده</span>':''}
       </div>
@@ -137,6 +138,7 @@ function renderToday(){
   $('#noteSelChips').innerHTML=selChips.join(' ');
   $('#tagsPanel').style.display=UI.showTags?'block':'none';
   $('#catsPanel').style.display=UI.showCats?'block':'none';
+  if(typeof renderTodayTimeline==='function')renderTodayTimeline();
 }
 /* ── مودال ساعت دسته (عکس ۳) ── */
 

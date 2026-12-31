@@ -30,10 +30,11 @@ function universityClassChip(c,d){
 }
 function wkChipHtml(t,d){
   const on=taskDoneOn(t,d);
-  const lbl=t.rep==='روزانه'?'روزانه':(t.sub||catOf(t.cat).n);
+  const time=typeof tbTaskTime==='function'?tbTaskTime(t):'';
+  const lbl=time||(t.rep==='روزانه'?'روزانه':(t.sub||catOf(t.cat).n));
   const col=t.rep==='روزانه'?'#3ba770':t.rep==='هفتگی'?'#7a6ff0':'#e0526e';
   const priCls=t.pri==='مهم'?'pri-hi':t.pri==='متوسط'?'pri-md':'pri-lo';
-  return `<div class="wkchip ${priCls} ${on?'done':''}" data-act="wkEdit" data-id="${esc(t.id)}">${esc(t.t)}<span class="cl" style="color:${col}">${esc(lbl)}</span></div>`;
+  return `<div class="wkchip ${priCls} ${on?'done':''}" data-act="wkEdit" data-id="${esc(t.id)}">${esc(t.t)}<span class="cl ${time?'num':''}" style="color:${col}">${esc(lbl)}</span></div>`;
 }
 function renderWeek(){
   $('#weekListIcon').innerHTML=ic('cal');
@@ -47,8 +48,12 @@ function renderWeek(){
   $('#weekRangePill').innerHTML=`<span class="ic sm">${IC.cal}</span> <span class="num">${jd(ws)} تا ${jd(we)}</span>${UI.weekOff===0?' <span class="chip urgent">این هفته</span>':''}`;
   $('#weekViewTableBtn').className=UI.weekView==='table'?'btn sm':'btn ghost sm';
   $('#weekViewListBtn').className=UI.weekView==='list'?'btn sm':'btn ghost sm';
+  const weekTimelineBtn=$('#weekViewTimelineBtn');if(weekTimelineBtn)weekTimelineBtn.className=UI.weekView==='timeline'?'btn sm':'btn ghost sm';
   const wrap=$('#weekGridWrap');
-  if(UI.weekView==='list'){
+  if(UI.weekView==='timeline'&&typeof tbBoardHtml==='function'){
+    const dates=Array.from({length:7},(_,i)=>addDays(ws,i));
+    wrap.innerHTML=tbBoardHtml(dates,{compact:true});
+  }else if(UI.weekView==='list'){
     if(!Array.isArray(UI.weekListOpen))UI.weekListOpen=[TODAY];
     let html='';
     for(let i=0;i<7;i++){
@@ -70,11 +75,11 @@ function renderWeek(){
       if(open){
         html+='<div class="dayaccb">';
         html+='<div class="hint" style="font-weight:600;margin-bottom:4px">روتین‌ها</div>';
-        html+=daily.map(t=>`<div class="item" style="padding:6px 8px"><span class="dotc" style="background:${t.pri==='مهم'?'#e0526e':t.pri==='متوسط'?'#e8a13c':'#6ea8dd'}"></span><span class="${taskDoneOn(t,d)?'done':''}">${esc(t.t)}</span><span class="chips"><span class="chip">روزانه</span></span></div>`).join('');
+        html+=daily.map(t=>`<div class="item" style="padding:6px 8px"><span class="dotc" style="background:${t.pri==='مهم'?'#e0526e':t.pri==='متوسط'?'#e8a13c':'#6ea8dd'}"></span><span class="${taskDoneOn(t,d)?'done':''}">${esc(typeof tbTaskLabel==='function'?tbTaskLabel(t):t.t)}</span><span class="chips"><span class="chip">روزانه</span></span></div>`).join('');
         const dayTasks=[...wk.map(t=>({t,kind:'هفتگی'})),...temp.map(t=>({t,kind:'موقت'}))];
         if(dayTasks.length){
           html+='<div class="hint" style="font-weight:600;margin:10px 0 4px">کارهای این روز</div>';
-          html+=dayTasks.map(x=>`<div class="item" style="padding:6px 8px;cursor:pointer" data-act="wkEdit" data-id="${esc(x.t.id)}"><span class="dotc" style="background:${x.kind==='هفتگی'?'#7a6ff0':'#e0526e'}"></span><span class="${taskDoneOn(x.t,d)?'done':''}">${esc(x.t.t)}</span><span class="chips"><span class="chip">${x.kind}</span></span></div>`).join('');
+          html+=dayTasks.map(x=>`<div class="item" style="padding:6px 8px;cursor:pointer" data-act="wkEdit" data-id="${esc(x.t.id)}"><span class="dotc" style="background:${x.kind==='هفتگی'?'#7a6ff0':'#e0526e'}"></span><span class="${taskDoneOn(x.t,d)?'done':''}">${esc(typeof tbTaskLabel==='function'?tbTaskLabel(x.t):x.t.t)}</span><span class="chips"><span class="chip">${x.kind}</span></span></div>`).join('');
         }
         if(rems.length){
           html+='<div class="hint" style="font-weight:600;margin:10px 0 4px">یادم باشه</div>';
@@ -119,7 +124,7 @@ function renderWeek(){
     const dayOpts=`<option value="-1" ${!ds.length?'selected':''}>آزاد</option>`+JDAYS.map((n,idx)=>`<option value="${idx}" ${ds.length===1&&ds[0]===idx?'selected':''}>${n}</option>`).join('');
     return `<div class="item">
       <div class="chk ${on?'on':''}" data-act="taskDay" data-id="${esc(t.id)}" data-d="${esc(dFor)}">${ic('check')}</div>
-      <div style="flex:1;cursor:pointer" data-act="wkEdit" data-id="${esc(t.id)}"><div class="t ${on?'done':''}">${esc(t.t)}</div><div class="sub2 num">${fa(t.min||0)} دقیقه${t.goalId?' · متصل به هدف':''}</div></div>
+      <div style="flex:1;cursor:pointer" data-act="wkEdit" data-id="${esc(t.id)}"><div class="t ${on?'done':''}">${esc(typeof tbTaskLabel==='function'?tbTaskLabel(t):t.t)}</div><div class="sub2 num">${fa(t.min||0)} دقیقه${t.goalId?' · متصل به هدف':''}</div></div>
       <div class="chips"><span class="chip cat">${esc(t.sub||catOf(t.cat).n)}</span>
       <select data-act-ch="assignDay" data-id="${esc(t.id)}" aria-label="اختصاص ${esc(t.t)} به روز" style="padding:3px 7px;font-size:12px">${dayOpts}</select>
       <button type="button" class="del" data-act="delTask" data-id="${esc(t.id)}" title="حذف کار هفتگی" aria-label="حذف ${esc(t.t)}">${ic('x','sm')}</button></div>

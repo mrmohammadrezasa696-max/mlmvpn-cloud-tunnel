@@ -24,6 +24,7 @@ function renderTable(){
   });
   html+='</div>';
   $('#ttWrap').innerHTML=S.ttRows.length?html:'<div class="empty">هنوز ردیفی اضافه نشده؛ با «افزودن ردیف» شروع کن.</div>';
+  if(typeof renderTableTimeline==='function')renderTableTimeline();
 }
 
 /* ── تاریخچه ── */

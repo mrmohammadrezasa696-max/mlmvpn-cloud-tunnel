@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="css/pages/review.css">
 <link rel="stylesheet" href="css/09-unified-soft.css">
 <link rel="stylesheet" href="css/pages/university.css">
+<link rel="stylesheet" href="css/pages/timeblocks.css">
 
 </head>
 <body data-theme="cappuccino">
@@ -151,13 +152,40 @@
         <button class="btn ghost sm" data-act="dayNext" title="روز بعد"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
       </div>
       <input type="date" id="dayDateInput" style="display:none">
-      <div class="sec-t" style="font-size:14px;margin-top:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span><span id="todayListIcon"></span> کارهای امروز</span><span id="todayStatus" class="day-status-slot"></span></div>
+      <div class="today-view-switch" role="group" aria-label="نماى امروز">
+        <button type="button" class="on" data-tb-act="mode" data-mode="timeline" aria-pressed="true"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01"/></svg></span> تایم‌لاین</button>
+        <button type="button" data-tb-act="mode" data-mode="list" aria-pressed="false"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span> فهرست</button>
+      </div>
       <div class="quickrow today-quickrow">
         <button class="quickbtn" data-act="quickAdd" title="افزودن"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 10 4 15 9 20"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></svg></span></button>
         <input id="quickTaskInput" placeholder="＋ کار سریع... (Enter بزن)">
         <select id="quickGoalSel" aria-label="اتصال کار سریع به هدف"><option value="">بدون هدف</option></select>
       </div>
-      <div id="todayList"></div>
+      <div id="todayListSection">
+        <div class="sec-t" style="font-size:14px;margin-top:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span><span id="todayListIcon"></span> کارهای امروز</span><span id="todayStatus" class="day-status-slot"></span></div>
+        <div id="todayList"></div>
+      </div>
+      <div id="todayTimelinePanel" class="today-timeline-panel" hidden>
+        <div class="tb-toolbar">
+          <div class="tb-toolbar-main">
+            <button type="button" class="btn ghost sm" data-tb-act="prev" aria-label="دوره قبل"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button type="button" class="btn ghost sm" data-tb-act="today">امروز</button>
+            <button type="button" class="btn ghost sm" data-tb-act="next" aria-label="دوره بعد"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
+          <div class="tb-view segmented" role="group" aria-label="نمای تقویم">
+            <button type="button" class="on" data-tb-act="scheduleView" data-view="day" aria-pressed="true">روز</button>
+            <button type="button" data-tb-act="scheduleView" data-view="week" aria-pressed="false">هفته</button>
+          </div>
+          <div class="tb-toolbar-actions">
+            <button type="button" class="btn ghost sm" data-tb-act="settings" title="تنظیمات تایم‌لاین"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 10 3v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/></svg> تنظیمات</button>
+            <button type="button" class="btn sm" data-tb-act="newBlock">＋ بلاک تازه</button>
+          </div>
+        </div>
+        <div class="tb-panel-title"><span id="todayTimelineTitle">تایم‌لاین روز</span><span class="hint">روی خانه‌ی خالی بزن تا ساعت و کار همان‌جا ثبت شود.</span></div>
+        <div id="todayCategorySummary" class="tb-summary"></div>
+        <div id="todayTimeline"></div>
+        <div id="todayUnscheduled" class="tb-unscheduled"></div>
+      </div>
     </div>
 
     <div class="card" id="todayUniversityClasses" hidden>
@@ -264,7 +292,8 @@
       </div>
       <div style="display:flex;justify-content:flex-start;gap:6px;margin-top:12px">
         <button class="btn ghost sm" data-act="weekViewList" id="weekViewListBtn">فهرست</button>
-        <button class="btn sm" data-act="weekViewTable" id="weekViewTableBtn">جدول</button>
+        <button class="btn ghost sm" data-act="weekViewTable" id="weekViewTableBtn">جدول</button>
+        <button class="btn ghost sm" data-tb-act="weekTimeline" id="weekViewTimelineBtn">تایم‌لاین</button>
       </div>
       <div id="weekGridWrap"></div>
     </div>
@@ -688,6 +717,10 @@
       <div class="scrollx" style="margin-top:12px"><div id="ttWrap"></div></div>
       <div class="hint" style="margin-top:10px">روی هر خانه بزن تا درس رو انتخاب کنی، روی ساعتِ ردیف تا تغییرش بدی</div>
     </div>
+    <div class="card">
+      <div class="tb-sync-head"><div><b>تایم‌لاین هماهنگ با کارها</b><span class="hint">بلاک‌ها همین تسک‌های پلنر هستند؛ تغییر ساعت یا تیک در همه‌ی نماها دیده می‌شود.</span></div></div>
+      <div id="tableTimelineWrap"></div>
+    </div>
   </div>
 </section>
 
@@ -1109,6 +1142,7 @@
     </div>
     <div class="fld"><label>لینک (اختیاری)</label><input id="tmLink" placeholder="https://..."></div>
     <div class="fld"><label>زمان (دقیقه)</label><input id="tmMin" type="number" min="5" step="5" value="60"></div>
+    <div class="fld"><label>ساعت شروع و پایان (اختیاری)</label><div class="tb-inline-times"><input id="tmStart" type="time" aria-label="ساعت شروع کار"><input id="tmEnd" type="time" aria-label="ساعت پایان کار"></div><div class="hint">با ثبت هر دو ساعت، همین کار به تایم‌لاین هم اضافه می‌شود.</div></div>
     <div class="fld">
       <label>ساعت یادآور (اختیاری)</label>
       <button class="btn ghost sm" type="button" data-act="tmAlertToggle"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span> انتخاب ساعت</button>
@@ -1323,6 +1357,36 @@
   </form>
 </div>
 
+<!-- ═══ بلوک‌های زمان و تنظیمات تایم‌لاین ═══ -->
+<div class="overlay timeblock-modal" id="timeBlockModal">
+  <form class="modalcard tb-modalcard" id="timeBlockForm">
+    <div class="mtitle"><span id="tbModalTitle">بلاک تازه</span><button type="button" class="del" data-tb-act="closeBlock" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="fld"><label for="tbTitle">عنوان</label><input id="tbTitle" placeholder="مثلاً: مطالعه‌ی فصل سوم" autocomplete="off"></div>
+    <div class="fld"><label>تاریخ</label><button type="button" class="tb-date-trigger" id="tbDateTrigger" data-tb-act="pickDate"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span id="tbDateLabel">انتخاب تاریخ</span></button><input type="date" id="tbDate" style="display:none" tabindex="-1" aria-hidden="true"></div>
+    <div class="tb-time-grid">
+      <div class="fld"><label for="tbStart">از</label><div class="tb-time-stepper"><button type="button" data-tb-act="stepTime" data-target="tbStart" data-delta="-15" aria-label="کاهش ساعت شروع">−</button><input id="tbStart" type="text" inputmode="numeric" maxlength="5" placeholder="09:00" dir="ltr" autocomplete="off" value="09:00" aria-label="ساعت شروع"><button type="button" data-tb-act="stepTime" data-target="tbStart" data-delta="15" aria-label="افزایش ساعت شروع">＋</button></div></div>
+      <div class="fld"><label for="tbEnd">تا</label><div class="tb-time-stepper"><button type="button" data-tb-act="stepTime" data-target="tbEnd" data-delta="-15" aria-label="کاهش ساعت پایان">−</button><input id="tbEnd" type="text" inputmode="numeric" maxlength="5" placeholder="10:00" dir="ltr" autocomplete="off" value="10:00" aria-label="ساعت پایان"><button type="button" data-tb-act="stepTime" data-target="tbEnd" data-delta="15" aria-label="افزایش ساعت پایان">＋</button></div></div>
+    </div>
+    <div class="hint tb-duration-hint" id="tbDurationHint"></div>
+    <div class="fld"><label>دسته‌بندی</label><div class="tb-cat-chips" id="tbCatChips"></div><input type="hidden" id="tbCat" value="study"><div id="tbSubWrap" class="tb-sub-wrap" hidden><label for="tbSub">زیرشاخه</label><select id="tbSub"></select></div></div>
+    <div class="fld"><label for="tbRep">تکرار</label><select id="tbRep"><option value="موقت">یک‌بار</option><option value="روزانه">هر روز</option><option value="هفتگی">هر هفته</option></select></div>
+    <div class="fld" id="tbDaysWrap" hidden><label>روزهای تکرار</label><div class="tb-days" id="tbDays"></div></div>
+    <div class="tb-reminder-row"><label class="tb-check-label"><input type="checkbox" id="tbReminderChk"> یادآور برای این بلاک</label><span id="tbReminderTimeWrap" hidden><input type="time" id="tbReminderTime" aria-label="ساعت یادآور"></span></div>
+    <div class="tb-modal-actions"><button type="submit" class="btn sm">ذخیره</button><button type="button" class="btn ghost sm" data-tb-act="closeBlock">انصراف</button><button type="button" class="btn ghost sm tb-delete" id="tbDeleteBlock" data-tb-act="deleteBlock" hidden>حذف بلاک</button></div>
+  </form>
+</div>
+
+<div class="overlay timeblock-modal" id="timelineSettingsModal">
+  <form class="modalcard tb-modalcard" id="timelineSettingsForm">
+    <div class="mtitle"><span>تنظیمات تایم‌لاین</span><button type="button" class="del" data-tb-act="closeSettings" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <p class="hint">روزهای کاری برای نمایش و تکرار پیش‌فرض استفاده می‌شوند؛ کارهای روزهای دیگر حذف یا مخفی نمی‌شوند.</p>
+    <div class="fld"><label>روزهای کاری</label><div class="tb-days" id="tsWorkDays"></div></div>
+    <div class="tb-time-grid"><div class="fld"><label for="tsNightStart">شروع ساعت شب</label><input type="time" id="tsNightStart" value="22:00"></div><div class="fld"><label for="tsNightEnd">پایان ساعت شب</label><input type="time" id="tsNightEnd" value="06:00"></div></div>
+    <div class="hint">در نمای فشرده، ساعت‌های شب جمع می‌شوند و با دکمه‌ی بالای تایم‌لاین قابل نمایش‌اند.</div>
+    <div class="tb-modal-actions"><button type="submit" class="btn sm">ذخیره‌ی تنظیمات</button><button type="button" class="btn ghost sm" data-tb-act="closeSettings">انصراف</button></div>
+  </form>
+</div>
+
 <script>document.addEventListener('DOMContentLoaded',function(){try{var secs=window.__secs;if(!secs||!secs.length){secs=[...document.querySelectorAll('section[id^="v-"]')];window.__secs=secs;}function actId(){try{return 'v-'+CUR;}catch(e){return 'v-dash';}}function guard(){var act=actId();var w=document.querySelector('.wrap');secs.forEach(function(v){try{var on=v.id===act;try{v.classList.toggle('on',on);}catch(e){}try{v.style.setProperty('display',on?'block':'none','important');}catch(e){}v.hidden=!on;if(w){if(on){if(v.parentNode!==w)w.appendChild(v);}else if(v.parentNode)v.parentNode.removeChild(v);}}catch(e){}});}window.__guardViews=guard;guard();new MutationObserver(guard).observe(document.querySelector('.wrap')||document.body,{childList:true});}catch(e){}});</script>
 
 
@@ -1355,6 +1419,7 @@
 <script src="js/pages/personal-tabs.js"></script>
 <script src="js/pages/review.js"></script>
 <script src="js/pages/university.js"></script>
+<script src="js/pages/timeblocks.js"></script>
 <script src="js/components/modals.js"></script>
 <script src="js/components/pomo.js"></script>
 <script src="js/core/events.js"></script>

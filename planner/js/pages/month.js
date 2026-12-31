@@ -50,8 +50,8 @@ function histDetailHtml(d){
     </div>
     <div style="margin-top:10px" class="num">ارزیابی: ${starSummary(stars,'ارزیابی '+jd(d))}</div>
     <div class="sec-t" style="font-size:13px;margin-top:14px">تسک‌های روتین</div>
-    ${routines.length?routines.map(t=>rrow(t.t,taskDoneOn(t,d),t.sub||catOf(t.cat).n)).join(''):'<div class="hint">روتینی برای این روز نیست</div>'}
-    ${oneOff.length?`<div class="sec-t" style="font-size:13px;margin-top:14px">کارهای موقت</div>`+oneOff.map(t=>rrow(t.t,taskDoneOn(t,d),'موقت')).join(''):''}
+    ${routines.length?routines.map(t=>rrow(typeof tbTaskLabel==='function'?tbTaskLabel(t):t.t,taskDoneOn(t,d),t.sub||catOf(t.cat).n)).join(''):'<div class="hint">روتینی برای این روز نیست</div>'}
+    ${oneOff.length?`<div class="sec-t" style="font-size:13px;margin-top:14px">کارهای موقت</div>`+oneOff.map(t=>rrow(typeof tbTaskLabel==='function'?tbTaskLabel(t):t.t,taskDoneOn(t,d),'موقت')).join(''):''}
     ${dayReminders.length?`<div class="sec-t" style="font-size:13px;margin-top:14px">یادم باشه</div>`+dayReminders.map(r=>rrow(r.t,!!r.done,'یادم باشه')).join(''):''}
     ${[...ghostIds].map(g=>rrow('(تسک حذف شده: '+g+')',true,'')).join('')}
     ${ttItems.length?`<div class="sec-t" style="font-size:13px;margin-top:14px">کارهای برنامه هفتگی</div>`+ttItems.map(x=>rrow(x.v,true,x.time)).join(''):''}
@@ -78,11 +78,11 @@ function monthCellLines(d){
   const types=UI.monthTypes||{routine:true,task:true,goal:true};
   const dayTasks=tasksForDate(d).filter(t=>!t.universityKind||t.date===d||(t.done&&t.doneDate===d));
   if(types.routine){
-    dayTasks.filter(t=>t.rep==='روزانه').forEach(t=>lines.push({t:t.t,done:taskDoneOn(t,d),kind:'routine'}));
+    dayTasks.filter(t=>t.rep==='روزانه').forEach(t=>lines.push({t:t.t,done:taskDoneOn(t,d),kind:'routine',time:typeof tbTaskTime==='function'?tbTaskTime(t):''}));
   }
   if(types.task){
-    dayTasks.filter(t=>t.rep==='هفتگی').forEach(t=>lines.push({t:t.t,done:taskDoneOn(t,d),kind:'week'}));
-    dayTasks.filter(t=>t.rep==='موقت').forEach(t=>lines.push({t:t.t,done:taskDoneOn(t,d),kind:'temp'}));
+    dayTasks.filter(t=>t.rep==='هفتگی').forEach(t=>lines.push({t:t.t,done:taskDoneOn(t,d),kind:'week',time:typeof tbTaskTime==='function'?tbTaskTime(t):''}));
+    dayTasks.filter(t=>t.rep==='موقت').forEach(t=>lines.push({t:t.t,done:taskDoneOn(t,d),kind:'temp',time:typeof tbTaskTime==='function'?tbTaskTime(t):''}));
     S.reminders.filter(r=>r.date===d).forEach(r=>lines.push({t:r.t,done:!!r.done,kind:'rem'}));
     if(typeof universityClassesOnDate==='function')universityClassesOnDate(d).forEach(c=>lines.push({t:c.label,done:false,kind:'class',time:c.time}));
   }
@@ -144,7 +144,7 @@ function renderMonth(){
     html+=`<div class="cd ${d===TODAY?'td':''} ${inMonth?'':'filler'} ${wIdxOf(d)===6?'fri':''} ${isOpen?'open':''} ${dayState?'day-status-'+dayState.status:''}" data-act="calDayGo" data-d="${esc(d)}" ${dayState?`data-day-status="${esc(d)}"`:''} style="cursor:pointer"${cellTitle?` title="${cellTitle}"`:''}>
       <div class="n num"><span class="daynum">${fa(jparts(parseISO(d)).d)}</span><span class="gregnum2">${fa(parseISO(d).getDate())}</span></div>
       ${dayState?`<div class="day-status-mini-row">${dayStatusBadge(d,true)}</div>`:''}
-      ${show.map(l=>`<span class="tt2 kind-${l.kind} ${l.done?'done':''}">${esc(l.t)}</span>`).join('')}
+      ${show.map(l=>`<span class="tt2 kind-${l.kind} ${l.done?'done':''}">${esc(l.t)}${l.time?` <small class="cal-time num">${esc(l.time)}</small>`:''}</span>`).join('')}
       ${dots}${moreBtn}${lessBtn}
     </div>`;
   }
@@ -198,6 +198,7 @@ document.addEventListener('change',e=>{
   if(e.target.id==='weekJumpDate'&&e.target.value){
     const diff=Math.round((parseISO(weekStart(e.target.value))-parseISO(weekStart(TODAY)))/6048e5);
     UI.weekOff=diff;
+    SEL=addDays(weekStart(TODAY),(UI.weekOff||0)*7);
     renderWeek();
   }
 });

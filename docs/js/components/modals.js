@@ -124,6 +124,8 @@ function openTaskModal(id){
   $('#tmWeeklyChk').checked=!!(t&&t.rep==='هفتگی');
   $('#tmLink').value=t?(t.link||''):'';
   $('#tmMin').value=t?(t.min||60):60;
+  $('#tmStart').value=t?(t.start||''):'';
+  $('#tmEnd').value=t?(t.end||''):'';
   $('#tmTimeWrap').style.display=(t&&t.alertTime)?'inline':'none';
   $('#tmTime').value=t?(t.alertTime||''):'';
   $('#tmXp').value=t?xpForTask(t):15;
