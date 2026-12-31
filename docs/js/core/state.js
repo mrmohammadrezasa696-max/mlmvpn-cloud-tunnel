@@ -154,7 +154,7 @@ function stripDemoData(data){
 function normalizeState(data){
   if(!data||typeof data!=='object'||Array.isArray(data))data={};
   const DEF0=JSON.parse(JSON.stringify(SEED));
-  ['tasks','reminders','goals','habits','library','roadmap','ttRows','journal'].forEach(k=>{if(!Array.isArray(data[k]))data[k]=DEF0[k]||[];});
+  ['tasks','reminders','goals','habits','library','roadmap','ttRows','journal','reviewTopics'].forEach(k=>{if(!Array.isArray(data[k]))data[k]=DEF0[k]||[];});
   ['log','notes','habitsLog','restDays','timetable','subsExtra','deletedSubs','weekJournal','monthJournal','goalWeeks'].forEach(k=>{if(!data[k]||typeof data[k]!=='object'||Array.isArray(data[k]))data[k]=DEF0[k]||{};});
   data.settings=Object.assign({},DEF0.settings,(data.settings&&typeof data.settings==='object'&&!Array.isArray(data.settings))?data.settings:{});
   if(Object.prototype.hasOwnProperty.call(data.settings,'layout'))data.settings.layout=normalizeLayoutSettings(data.settings.layout);

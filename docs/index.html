@@ -28,6 +28,7 @@
 <link rel="stylesheet" href="css/08-appearance.css">
 <link rel="stylesheet" href="css/pages/language.css">
 <link rel="stylesheet" href="css/pages/personal-tabs.css">
+<link rel="stylesheet" href="css/pages/review.css">
 
 </head>
 <body data-theme="cappuccino">
@@ -619,6 +620,11 @@
   <div class="pt-shell" id="freshRoot"></div>
 </section>
 
+<!-- ═══ مرور و آزمون: جعبه‌ی لایتنر مبحث‌ها ═══ -->
+<section class="view review-view" id="v-review" style="display:none" hidden>
+  <div class="review-shell" id="reviewRoot"></div>
+</section>
+
 <!-- ═══ زبان: برنامه، واژگان، مهارت و آزمون ═══ -->
 <section class="view" id="v-language" style="display:none" hidden>
   <div class="lang-shell">
@@ -1162,6 +1168,28 @@
   </form>
 </div>
 
+<!-- ═══ ایجاد یا ویرایش مبحث مرور ═══ -->
+<div class="overlay" id="reviewEditModal">
+  <form class="modalcard review-modalcard" id="reviewEditForm" data-review-form="edit">
+    <div class="mtitle"><span id="reviewModalTitle">مبحث جدید</span><button type="button" class="del" data-act="closeModal" data-m="reviewEditModal" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <div class="fld"><label for="reviewTitle">مبحث</label><input id="reviewTitle" type="text" required autocomplete="off" placeholder="مثلاً مدار منطقی فصل سوم"></div>
+    <div class="review-form-grid">
+      <div class="fld"><label for="reviewType">نوع</label><select id="reviewType"><option value="مرور">مرور</option><option value="آزمون">آزمون</option></select></div>
+      <div class="fld"><label for="reviewCategory">دسته</label><select id="reviewCategory"><option value="">بدون دسته</option><option value="کنکور ارشد">کنکور ارشد</option><option value="کنکور دکترا">کنکور دکترا</option><option value="رزیدنتی">رزیدنتی</option><option value="آزمون بزرگ">آزمون بزرگ</option><option value="عمومی">عمومی</option></select></div>
+    </div>
+    <div class="fld"><label for="reviewDate">تاریخ</label><input id="reviewDate" type="date"></div>
+    <div class="review-quick-dates" aria-label="فاصله‌های سریع تاریخ">
+      <button type="button" class="btn ghost sm" data-review-act="formInterval" data-days="1">۱ روز</button>
+      <button type="button" class="btn ghost sm" data-review-act="formInterval" data-days="30">۳۰ روز</button>
+      <button type="button" class="btn ghost sm" data-review-act="formInterval" data-days="49">۷ هفته</button>
+      <button type="button" class="btn ghost sm" data-review-act="formInterval" data-days="210">۳۰ هفته</button>
+      <button type="button" class="btn ghost sm" data-review-act="formInterval" data-days="300">۱۰ ماه</button>
+    </div>
+    <div class="fld"><label for="reviewNote">یادداشت <span class="hint">(اختیاری)</span></label><textarea id="reviewNote" rows="3" placeholder="اختیاری"></textarea></div>
+    <div class="modal-actions"><button class="btn" type="submit">ذخیره</button><button class="btn ghost" type="button" data-act="closeModal" data-m="reviewEditModal">لغو</button></div>
+  </form>
+</div>
+
 <div id="toast"></div>
 <div id="statsTooltip" class="stats-tooltip" role="tooltip" hidden></div>
 
@@ -1269,6 +1297,7 @@
 <script src="js/pages/settings.js"></script>
 <script src="js/pages/language.js"></script>
 <script src="js/pages/personal-tabs.js"></script>
+<script src="js/pages/review.js"></script>
 <script src="js/components/modals.js"></script>
 <script src="js/components/pomo.js"></script>
 <script src="js/core/events.js"></script>

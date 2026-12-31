@@ -2,7 +2,7 @@
 const TABS=[
   {id:'dash',n:'داشبورد',ic:'dashboard'},{id:'today',n:'امروز',ic:'calCheck'},{id:'wellness',n:'حالم',ic:'smile'},{id:'week',n:'هفته',ic:'calRange'},{id:'month',n:'ماه',ic:'calDays'},{id:'fresh',n:'کارهای تازه‌ی ماه',ic:'sparkle'},
   {id:'language',n:'زبان',ic:'bookOpen'},
-  {id:'goals',n:'اهداف',ic:'target'},{id:'habits',n:'عادت‌ها',ic:'repeat'},{id:'library',n:'کتابخانه',ic:'bookOpen'},{id:'road',n:'مسیر',ic:'route'},{id:'table',n:'برنامه هفتگی',ic:'table'},
+  {id:'goals',n:'اهداف',ic:'target'},{id:'review',n:'مرور و آزمون',ic:'repeat'},{id:'habits',n:'عادت‌ها',ic:'repeat'},{id:'library',n:'کتابخانه',ic:'bookOpen'},{id:'road',n:'مسیر',ic:'route'},{id:'table',n:'برنامه هفتگی',ic:'table'},
   {id:'history',n:'تاریخچه',ic:'history'},{id:'mind',n:'تخلیه‌ی ذهن',ic:'bulb'},{id:'finance',n:'مالی',ic:'wallet'},{id:'journal',n:'دفترچه',ic:'notebook'},{id:'stats',n:'آمار',ic:'chart'},{id:'settings',n:'تنظیمات',ic:'sliders'},
 ];
 let CUR='dash';
