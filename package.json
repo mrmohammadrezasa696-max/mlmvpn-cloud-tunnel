@@ -1,0 +1,25 @@
+{
+  "name": "yasiplanner",
+  "version": "3.0.0",
+  "description": "یاسی‌پلن — پلنر شخصی فارسی، محلی و بدون ساخت (local-first, no-build Persian planner)",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node planner/tests/run.cjs",
+    "test:smoke": "node planner/tests/smoke.test.cjs",
+    "test:state": "node planner/tests/state.test.cjs",
+    "test:xss": "node planner/tests/xss.test.cjs",
+    "test:perf": "node planner/tests/perf.test.cjs",
+    "test:a11y": "node planner/tests/a11y.test.cjs",
+    "serve": "node planner/tests/serve.cjs",
+    "sync:docs": "node scripts/sync-docs.cjs",
+    "sync:docs:check": "node scripts/sync-docs.cjs --check",
+    "verify": "npm test && npm run sync:docs:check"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

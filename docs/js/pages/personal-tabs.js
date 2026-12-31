@@ -36,7 +36,7 @@
     IC.copy='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="13" height="13" x="9" y="9" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
   }
 
-  function state(){
+  function ptState(){
     if(typeof S==='undefined'||!S)return null;
     if(!S.wellness||typeof S.wellness!=='object'||Array.isArray(S.wellness))S.wellness={days:{}};
     if(!S.wellness.days||typeof S.wellness.days!=='object'||Array.isArray(S.wellness.days))S.wellness.days={};
@@ -57,7 +57,7 @@
     return Number.isFinite(n)?n:fallback;
   }
   function day(date,create){
-    const s=state();if(!s)return {gratitude:['','','']};
+    const s=ptState();if(!s)return {gratitude:['','','']};
     const days=s.wellness.days;
     if(!days[date]&&create)days[date]={};
     const d=days[date]||{};
@@ -88,11 +88,11 @@
     let duration=b-a;if(duration<0)duration+=24*60;
     return faDur(duration);
   }
-  function openModal(mid){const m=document.getElementById(mid);if(m)m.classList.add('open');}
-  function closeModal(mid){if(typeof closeModalById==='function')closeModalById(mid);else{const m=document.getElementById(mid);if(m)m.classList.remove('open');}}
+  function ptOpenModal(mid){const m=document.getElementById(mid);if(m)m.classList.add('open');}
+  function ptCloseModal(mid){if(typeof closeModalById==='function')closeModalById(mid);else{const m=document.getElementById(mid);if(m)m.classList.remove('open');}}
   function goWellness(){if(typeof CUR!=='undefined')CUR='wellness';renderWellness();}
   function renderWellness(){
-    const s=state();const root=document.getElementById('wellnessRoot');if(!s||!root)return;
+    const s=ptState();const root=document.getElementById('wellnessRoot');if(!s||!root)return;
     const date=(typeof UI!=='undefined'&&UI.wellnessDate)||TODAY;
     const d=day(date,false),water=Math.max(0,numberValue(d.water,0)),goal=Math.max(1,Math.min(30,numberValue(d.waterGoal,8)));
     const glasses=Math.max(goal,water,1);
@@ -136,7 +136,7 @@
   }
 
   function renderWellnessHistory(){
-    const s=state(),list=document.getElementById('wellnessHistoryList');if(!s||!list)return;
+    const s=ptState(),list=document.getElementById('wellnessHistoryList');if(!s||!list)return;
     const rows=Object.keys(s.wellness.days).filter(date=>hasWellness(s.wellness.days[date])).sort((a,b)=>String(b).localeCompare(String(a)));
     list.innerHTML=rows.length?rows.map(date=>{
       const d=s.wellness.days[date]||{};
@@ -144,7 +144,7 @@
     }).join(''):'<div class="empty pt-empty">هنوز حال روزی ثبت نشده است.</div>';
   }
 
-  function mindItems(){const s=state();return s&&Array.isArray(s.mindDump.items)?s.mindDump.items:[];}
+  function mindItems(){const s=ptState();return s&&Array.isArray(s.mindDump.items)?s.mindDump.items:[];}
   function mindFiltered(){
     const status=UI.mindStatus||'unsorted',category=UI.mindCategory||'all';
     return mindItems().slice().sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||''))).filter(item=>{
@@ -156,7 +156,7 @@
     });
   }
   function renderMindDump(){
-    const s=state(),root=document.getElementById('mindRoot');if(!s||!root)return;
+    const s=ptState(),root=document.getElementById('mindRoot');if(!s||!root)return;
     const items=mindItems(),status=UI.mindStatus||'unsorted',category=UI.mindCategory||'all',rows=mindFiltered();
     const sorted=items.filter(i=>i.sorted&&!i.done).length,done=items.filter(i=>i.done).length;
     root.innerHTML=`
@@ -206,7 +206,7 @@
     return monthKey(Math.floor(total/12),((total%12)+12)%12+1);
   }
   function viewedMonth(){return shiftMonth(monthKey(currentMonthParts().y,currentMonthParts().m),Number(UI.freshMonthOffset)||0);}
-  function monthLabel(key){const p=String(key||'').split('-').map(Number);return p[1]>=1&&p[1]<=12?JMONTHS[p[1]-1]+' '+fa(p[0]):'ماه نامعلوم';}
+  function ptMonthLabel(key){const p=String(key||'').split('-').map(Number);return p[1]>=1&&p[1]<=12?JMONTHS[p[1]-1]+' '+fa(p[0]):'ماه نامعلوم';}
   function taskMonth(task){
     if(task&&typeof task.month==='string'&&/^\d{4}-\d{2}$/.test(task.month))return task.month;
     if(task&&task.date){try{const j=jparts(parseISO(task.date));return monthKey(j.y,j.m);}catch(e){}}
@@ -216,10 +216,10 @@
     const current=currentMonthParts(),base=monthKey(current.y,current.m),values=[];
     for(let d=-12;d<=12;d++)values.push(shiftMonth(base,d));
     if(selected&&!values.includes(selected))values.push(selected);
-    return values.map(key=>`<option value="${key}" ${key===selected?'selected':''}>${monthLabel(key)}</option>`).join('');
+    return values.map(key=>`<option value="${key}" ${key===selected?'selected':''}>${ptMonthLabel(key)}</option>`).join('');
   }
   function renderFreshTasks(){
-    const s=state(),root=document.getElementById('freshRoot');if(!s||!root)return;
+    const s=ptState(),root=document.getElementById('freshRoot');if(!s||!root)return;
     const key=viewedMonth(),all=s.freshTasks,rows=all.filter(t=>taskMonth(t)===key).sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
     const done=rows.filter(t=>t.done).length,total=rows.length,percent=total?Math.round(done/total*100):0;
     root.innerHTML=`
@@ -227,7 +227,7 @@
         <div class="pt-title-group"><span class="pt-title-icon">${ic('sparkle')}</span><div><h2>کارهای تازه‌ی ماه</h2><p class="pt-subtitle">کارهایی که تا حالا نکرده‌ای و می‌خواهی امتحان کنی.</p></div></div>
         <div class="pt-month-nav">
           <button type="button" class="iconbtn" data-pt-act="freshPrev" aria-label="ماه قبل" title="ماه قبل">${ic('chevR','sm')}</button>
-          <button type="button" class="pt-month-label" data-pt-act="freshCurrent" title="بازگشت به ماه جاری"><strong>${monthLabel(key)}</strong><span>${Number(UI.freshMonthOffset)===0?'این ماه':'بازگشت به این ماه'}</span></button>
+          <button type="button" class="pt-month-label" data-pt-act="freshCurrent" title="بازگشت به ماه جاری"><strong>${ptMonthLabel(key)}</strong><span>${Number(UI.freshMonthOffset)===0?'این ماه':'بازگشت به این ماه'}</span></button>
           <button type="button" class="iconbtn" data-pt-act="freshNext" aria-label="ماه بعد" title="ماه بعد">${ic('chevL','sm')}</button>
         </div>
         <div class="pt-fresh-stats">
@@ -242,7 +242,7 @@
         </form>
         <div class="pt-fresh-list">
           ${rows.length?rows.map(task=>`<article class="pt-fresh-task ${task.done?'is-done':''}">
-            <div class="pt-fresh-task-main"><button type="button" class="pt-check ${task.done?'on':''}" data-pt-act="freshToggle" data-id="${esc(task.id)}" aria-label="${task.done?'بازگشت به انجام‌نشده':'علامت به‌عنوان انجام‌شده'}" aria-pressed="${task.done?'true':'false'}">${task.done?ic('check','sm'):''}</button><div><div class="pt-fresh-title">${esc(task.title)}</div><div class="pt-hint">${monthLabel(taskMonth(task))}${task.done?' · انجام‌شده':''}</div></div></div>
+            <div class="pt-fresh-task-main"><button type="button" class="pt-check ${task.done?'on':''}" data-pt-act="freshToggle" data-id="${esc(task.id)}" aria-label="${task.done?'بازگشت به انجام‌نشده':'علامت به‌عنوان انجام‌شده'}" aria-pressed="${task.done?'true':'false'}">${task.done?ic('check','sm'):''}</button><div><div class="pt-fresh-title">${esc(task.title)}</div><div class="pt-hint">${ptMonthLabel(taskMonth(task))}${task.done?' · انجام‌شده':''}</div></div></div>
             <div class="pt-item-actions">
               <button type="button" class="iconbtn" data-pt-act="freshEdit" data-id="${esc(task.id)}" aria-label="ویرایش" title="ویرایش">${ic('edit','sm')}</button>
               <button type="button" class="iconbtn" data-pt-act="freshMove" data-id="${esc(task.id)}" aria-label="انتقال به ماه بعد" title="انتقال به ماه بعد">${ic('arrowLeft','sm')}</button>
@@ -254,20 +254,20 @@
   }
 
   function findMind(idValue){return mindItems().find(i=>String(i.id)===String(idValue));}
-  function findFresh(idValue){const s=state();return s?s.freshTasks.find(t=>String(t.id)===String(idValue)):null;}
+  function findFresh(idValue){const s=ptState();return s?s.freshTasks.find(t=>String(t.id)===String(idValue)):null;}
   function editMind(idValue){
     const item=findMind(idValue);if(!item)return;
     UI.mindEditing=String(item.id);
     const text=document.getElementById('mindEditText'),cat=document.getElementById('mindEditCategory'),done=document.getElementById('mindEditDone');
     if(text)text.value=item.text||'';if(cat)cat.value=item.category||'';if(done)done.checked=!!item.done;
-    openModal('mindEditModal');setTimeout(()=>{if(text)text.focus();},60);
+    ptOpenModal('mindEditModal');setTimeout(()=>{if(text)text.focus();},60);
   }
   function editFresh(idValue){
     const item=findFresh(idValue);if(!item)return;
     UI.freshEditing=String(item.id);
     const title=document.getElementById('freshEditTitle'),month=document.getElementById('freshEditMonth');
     if(title)title.value=item.title||'';if(month)month.innerHTML=monthOptions(taskMonth(item));
-    openModal('freshEditModal');setTimeout(()=>{if(title)title.focus();},60);
+    ptOpenModal('freshEditModal');setTimeout(()=>{if(title)title.focus();},60);
   }
   function updateField(target){
     const field=target.dataset.ptField;if(!field||typeof S==='undefined'||!S)return false;
@@ -289,7 +289,7 @@
   });
   document.addEventListener('submit',e=>{
     const form=e.target&&e.target.closest?e.target.closest('[data-pt-form]'):null;if(!form)return;
-    e.preventDefault();const kind=form.dataset.ptForm,s=state();if(!s)return;
+    e.preventDefault();const kind=form.dataset.ptForm,s=ptState();if(!s)return;
     if(kind==='mind-add'){
       const input=form.querySelector('input'),text=input?input.value.trim():'';if(!text){toast('اول یک فکر بنویس');return;}
       s.mindDump.items.push({id:id('mind-'),text,category:UI.mindDraftCategory||'',sorted:false,done:false,date:TODAY,createdAt:new Date().toISOString()});
@@ -303,24 +303,24 @@
       const text=document.getElementById('mindEditText'),cat=document.getElementById('mindEditCategory'),done=document.getElementById('mindEditDone');
       const value=text?text.value.trim():'';if(!value){toast('متن نمی‌تواند خالی باشد');return;}
       item.text=value;item.category=cat?cat.value:'';item.sorted=!!item.category||!!item.done;item.done=done?done.checked:false;item.doneAt=item.done?(item.doneAt||new Date().toISOString()):null;
-      UI.mindEditing=null;UI.mindStatus='all';UI.mindCategory='all';closeModal('mindEditModal');save();toast('تغییرات ذخیره شد');
+      UI.mindEditing=null;UI.mindStatus='all';UI.mindCategory='all';ptCloseModal('mindEditModal');save();toast('تغییرات ذخیره شد');
     }else if(kind==='fresh-edit'){
       const item=findFresh(UI.freshEditing);if(!item)return;
       const title=document.getElementById('freshEditTitle'),month=document.getElementById('freshEditMonth');
       const value=title?title.value.trim():'';if(!value){toast('عنوان نمی‌تواند خالی باشد');return;}
       const nextMonth=month?month.value:taskMonth(item);if(nextMonth!==taskMonth(item)){item.done=false;item.doneAt=null;}
-      item.title=value;item.month=nextMonth;UI.freshEditing=null;closeModal('freshEditModal');save();toast('تغییرات ذخیره شد');
+      item.title=value;item.month=nextMonth;UI.freshEditing=null;ptCloseModal('freshEditModal');save();toast('تغییرات ذخیره شد');
     }
   });
 
   document.addEventListener('click',async e=>{
     const el=e.target&&e.target.closest?e.target.closest('[data-pt-act]'):null;if(!el)return;
-    const act=el.dataset.ptAct,s=state();if(!s)return;
+    const act=el.dataset.ptAct,s=ptState();if(!s)return;
     try{
       if(act==='wellnessMood'){day(UI.wellnessDate||TODAY,true).mood=el.dataset.value;save();}
       else if(act==='wellnessToday'){UI.wellnessDate=TODAY;goWellness();}
-      else if(act==='wellnessHistory'){renderWellnessHistory();openModal('wellnessHistoryModal');}
-      else if(act==='wellnessOpenDate'){UI.wellnessDate=el.dataset.date||TODAY;closeModal('wellnessHistoryModal');goWellness();}
+      else if(act==='wellnessHistory'){renderWellnessHistory();ptOpenModal('wellnessHistoryModal');}
+      else if(act==='wellnessOpenDate'){UI.wellnessDate=el.dataset.date||TODAY;ptCloseModal('wellnessHistoryModal');goWellness();}
       else if(act==='wellnessWater'){
         const d=day(UI.wellnessDate||TODAY,true),n=Math.max(1,numberValue(el.dataset.index,1)),current=Math.max(0,numberValue(d.water,0));
         d.water=current===n?n-1:n;save();

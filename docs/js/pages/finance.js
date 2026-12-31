@@ -109,9 +109,9 @@ function renderFinance(){
       <div class="accitem-name"><div>${esc(a.name)}</div></div>
       <b class="num accitem-balance">${faMoney(a.bal||0)}</b>
       <span class="chips accitem-actions">
-        <button class="iconbtn${a.primary?' fin-amber':''}" data-act="finAccPrimary" data-id="${esc(a.id)}" title="حساب اصلی">${ic('star')}</button>
-        <button class="iconbtn" data-act="finAccEdit" data-id="${esc(a.id)}" title="ویرایش"><span class="ic">${IC.edit}</span></button>
-        <button class="iconbtn" data-act="finAccDel" data-id="${esc(a.id)}" title="حذف"><span class="ic">${IC.trash}</span></button>
+        <button type="button" class="iconbtn${a.primary?' fin-amber':''}" data-act="finAccPrimary" data-id="${esc(a.id)}" title="حساب اصلی">${ic('star')}</button>
+        <button type="button" class="iconbtn" data-act="finAccEdit" data-id="${esc(a.id)}" title="ویرایش"><span class="ic">${IC.edit}</span></button>
+        <button type="button" class="iconbtn" data-act="finAccDel" data-id="${esc(a.id)}" title="حذف"><span class="ic">${IC.trash}</span></button>
       </span>
     </div></div>`).join('')||'<div class="empty">حسابی نیست</div>';
   const inMonth=d=>{const j=jparts(parseISO(d));return j.y===mr.year&&j.m===mr.month;};
@@ -139,11 +139,11 @@ function renderFinance(){
   $('#finBudgetList').innerHTML=budgets.length?budgets.map((b,i)=>{
     const spent=mtx.filter(t=>t.ty==='out'&&t.cat===b.cat).reduce((a,t)=>a+t.amt,0);
     const pct=b.cap?Math.min(100,Math.round(spent/b.cap*100)):0;
-    return `<div style="padding:7px 2px;border-bottom:1px dashed var(--line)"><div class="sec-h"><span style="font-weight:600">${esc(b.cat)}</span><span class="hint num" style="margin:0">${faNum(spent)} از ${faNum(b.cap)} · ${fa(pct)}٪</span><button class="del" data-act="finBudgetDel" data-i="${i}" aria-label="حذف بودجه ${esc(b.cat)}">${ic('x','sm')}</button></div><div class="pbar" style="height:6px;margin-top:5px"><i style="width:${pct}%;background:${pct>=100?'var(--danger)':pct>=75?'var(--warning)':'var(--success)'}"></i></div></div>`;
+    return `<div style="padding:7px 2px;border-bottom:1px dashed var(--line)"><div class="sec-h"><span style="font-weight:600">${esc(b.cat)}</span><span class="hint num" style="margin:0">${faNum(spent)} از ${faNum(b.cap)} · ${fa(pct)}٪</span><button type="button" class="del" data-act="finBudgetDel" data-i="${i}" aria-label="حذف بودجه ${esc(b.cat)}">${ic('x','sm')}</button></div><div class="pbar" style="height:6px;margin-top:5px"><i style="width:${pct}%;background:${pct>=100?'var(--danger)':pct>=75?'var(--warning)':'var(--success)'}"></i></div></div>`;
   }).join(''):`<div class="empty"><div style="margin-bottom:6px"><span class="ic" style="width:34px;height:34px">${ic('target')}</span></div>هنوز بودجه‌ای تعریف نشده<br><span class="hint">برای هر دسته یه سقف خرج ماهانه بذار تا کنترل دستت باشه</span></div>`;
   const tf=UI.finTxFilter||'همه';
   const tq=(UI.finTxSearch||'').trim();
-  $('#finTxFilters').innerHTML=[['همه','همه'],['in','درآمد'],['out','خرج']].map(([v,l])=>`<button class="fpill ${tf===v?'on':''}" data-act="finTxFilter" data-f="${esc(v)}">${esc(l)}</button>`).join('');
+  $('#finTxFilters').innerHTML=[['همه','همه'],['in','درآمد'],['out','خرج']].map(([v,l])=>`<button type="button" class="fpill ${tf===v?'on':''}" data-act="finTxFilter" data-f="${esc(v)}">${esc(l)}</button>`).join('');
   let list=mtx.slice().sort((a,b)=>a.date<b.date?1:-1);
   if(tf!=='همه')list=list.filter(t=>t.ty===tf);
   if(tq)list=list.filter(t=>(t.t+' '+t.cat+' '+(t.desc||'')).includes(tq));
@@ -161,7 +161,7 @@ function renderFinance(){
       <span class="txico" style="background:${t.ty==='in'?'#2e9e62':'#d9534f'}">${t.ty==='in'?ic('trendUp'):ic('trendDown')}</span>
       <div style="flex:1;min-width:0"><div style="font-weight:600">${esc(t.cat)}<span class="hint" style="font-weight:400"> · ${esc(t.t)}</span></div><div class="sub2 num">${jd(t.date)} · ${esc(finAccName(t.account))}</div></div>
       <b class="num ${t.ty==='in'?'fin-inc':'fin-out'}">${t.ty==='in'?'+':'−'}${faNum(t.amt)}</b>
-      <span class="chips" style="margin:0"><button class="iconbtn" data-act="finTxEdit" data-id="${esc(t.id)}" title="ویرایش"><span class="ic">${IC.edit}</span></button><button class="iconbtn" data-act="finDelTx" data-id="${esc(t.id)}" title="حذف"><span class="ic">${IC.trash}</span></button></span>
+      <span class="chips" style="margin:0"><button type="button" class="iconbtn" data-act="finTxEdit" data-id="${esc(t.id)}" title="ویرایش"><span class="ic">${IC.edit}</span></button><button type="button" class="iconbtn" data-act="finDelTx" data-id="${esc(t.id)}" title="حذف"><span class="ic">${IC.trash}</span></button></span>
     </div>`).join('')}</div></div>`;
   }).join(''):'<div class="empty">تراکنشی در این ماه نیست</div>';
   const txPager=$('#finTxPagination');
@@ -178,7 +178,7 @@ function renderFinance(){
     <div class="stat"><div class="big num fin-amber">${faNum(debtTot)}</div><div class="lbl">بدهی من (باید بدم)</div></div>
     <div class="stat"><div class="big num ${claimTot-debtTot>=0?'fin-inc':'fin-out'}">${faNum(claimTot-debtTot)}</div><div class="lbl">خالص</div></div>`;
   const df=UI.debtFilter||'باز';
-  $('#debtFilterPills').innerHTML=['باز','تسویه شده','همه'].map(x=>`<button class="fpill ${df===x?'on':''}" data-act="debtFilter" data-f="${esc(x)}">${x}</button>`).join('');
+  $('#debtFilterPills').innerHTML=['باز','تسویه شده','همه'].map(x=>`<button type="button" class="fpill ${df===x?'on':''}" data-act="debtFilter" data-f="${esc(x)}">${x}</button>`).join('');
   const dlist=debts.filter(d=>df==='همه'?true:df==='باز'?remOf(d)>0:remOf(d)===0);
   $('#debtList').innerHTML=dlist.length?dlist.map(d=>{
     const rem=remOf(d);
@@ -193,14 +193,14 @@ function renderFinance(){
       <div style="display:flex;gap:10px;align-items:flex-start">
         <div class="chk ${settled?'on':''}" data-act="finDebtSettle" data-id="${esc(d.id)}" title="تسویه سریع">${ic('check')}</div>
         <div style="flex:1;min-width:0">
-          <div class="sec-h"><span style="font-weight:700">${esc(d.who)}</span><span class="chip ${d.type==='بدهی'?'soon':'ok'}">${d.type==='بدهی'?'بدهی':'طلب'}</span><span class="chips" style="margin:0"><button class="iconbtn" data-act="finDebtEdit" data-id="${esc(d.id)}" title="ویرایش"><span class="ic">${IC.edit}</span></button><button class="iconbtn" data-act="finDebtDel" data-id="${esc(d.id)}" title="حذف"><span class="ic">${IC.trash}</span></button></span></div>
+          <div class="sec-h"><span style="font-weight:700">${esc(d.who)}</span><span class="chip ${d.type==='بدهی'?'soon':'ok'}">${d.type==='بدهی'?'بدهی':'طلب'}</span><span class="chips" style="margin:0"><button type="button" class="iconbtn" data-act="finDebtEdit" data-id="${esc(d.id)}" title="ویرایش"><span class="ic">${IC.edit}</span></button><button type="button" class="iconbtn" data-act="finDebtDel" data-id="${esc(d.id)}" title="حذف"><span class="ic">${IC.trash}</span></button></span></div>
           ${d.t?`<div style="font-size:13px;margin-top:2px">${esc(d.t)}</div>`:''}
           <div class="hint num" style="margin-top:2px">${jd(d.date||TODAY)}${due} · ${esc(finAccName(d.account))}</div>
           <div class="pbar" style="height:6px;margin-top:8px"><i style="width:${pct}%;background:${d.type==='بدهی'?'#e8a13c':'#2e9e62'}"></i></div>
           <div class="hint num" style="margin-top:4px">پرداخت‌شده ${faNum(d.paid||0)} از ${faNum(d.amt)} · ${fa(pct)}٪</div>
         </div>
         <div style="text-align:left;flex:none"><b class="num" style="font-size:15px">${faNum(rem)}</b><div class="hint" style="font-size:10.5px">تومان مانده</div>
-        ${!settled?`<button class="btn ghost sm" data-act="finDebtPay" data-id="${esc(d.id)}" style="margin-top:6px">ثبت پرداخت</button>`:'<span class="chip ok" style="margin-top:6px">تسویه شد</span>'}
+        ${!settled?`<button type="button" class="btn ghost sm" data-act="finDebtPay" data-id="${esc(d.id)}" style="margin-top:6px">ثبت پرداخت</button>`:'<span class="chip ok" style="margin-top:6px">تسویه شد</span>'}
         </div>
       </div></div>`;
   }).join(''):'<div class="empty">قرضی در این فیلتر نیست</div>';

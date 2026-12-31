@@ -22,9 +22,9 @@ function renderCatModal(){
       ${tile(fmtHM(mx),'بیشترین')}
     </div>
     <div style="display:flex;align-items:center;gap:10px;justify-content:center;margin:14px 0 8px">
-      <button class="btn ghost sm" data-act="catPrev" aria-label="ماه قبل">${ic('chevR')}</button>
+      <button type="button" class="btn ghost sm" data-act="catPrev" aria-label="ماه قبل">${ic('chevR')}</button>
       <b class="num date-pick-label" data-act="datePick" data-date-input="catJumpDate" title="انتخاب ماه تقویم">${JMONTHS[mr.month-1]} ${fa(mr.year)}</b>
-      <button class="btn ghost sm" data-act="catNext" aria-label="ماه بعد">${ic('chevL')}</button>
+      <button type="button" class="btn ghost sm" data-act="catNext" aria-label="ماه بعد">${ic('chevL')}</button>
     </div>
     <div class="calgrid">
       ${JDAYS.map(n=>`<div class="ch">${n.slice(0,2)}</div>`).join('')}
@@ -67,7 +67,7 @@ function renderCloseDay(){
     <span style="width:20px;height:20px;border-radius:6px;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:12px;${i.checked?'background:var(--accent);color:var(--accent-ink,#fff)':'border:1.5px solid var(--muted);color:transparent'}">${ic('check','sm')}</span>
     <span style="flex:1;font-weight:700">${i.label}</span>
     <span class="chip">${i.chip}</span>
-    <button class="iconbtn" data-act="cdDoneItem" data-id="${esc(i.id)}" data-kind="${i.kind}" title="انجام شد" style="color:#2e9e62">${ic('check')}</button>
+    <button type="button" class="iconbtn" data-act="cdDoneItem" data-id="${esc(i.id)}" data-kind="${i.kind}" title="انجام شد" style="color:#2e9e62">${ic('check')}</button>
   </div>`;
   const g1=(UI.cdItems||[]).filter(i=>!i.rec),g2=(UI.cdItems||[]).filter(i=>i.rec);
   $('#cdList').innerHTML=(g1.map(cdRow).join('')+(g2.length?`<div class="hint" style="margin:12px 0 2px">کارهای تکراری (خودشان دوباره می‌آیند)</div>`+g2.map(cdRow).join(''):''))||'<div class="empty">کار ناتمامی نداری — آفرین!</div>';

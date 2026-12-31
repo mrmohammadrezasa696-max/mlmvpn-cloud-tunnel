@@ -69,7 +69,13 @@ function langAddIdeaFromVocab(v,category){
   if(idea){idea.category=category||idea.category||'';}else d.ideas.push({id:langUid('li'),languageId:v.languageId,vocabId:v.id,title:v.word,content:v.translation||'',category:category||'',used:false,createdAt:TODAY});
   langState.skillView='ideas';langCloseModal('langIdeaVocabModal');save();renderLanguage();toast('لغت به ایده‌پردازی اضافه شد');
 }
-function langField(label,control,extra){return `<div class="fld ${extra||''}"${extra?` data-field-group="${esc(extra)}"`:''}><label>${label}</label>${control}</div>`;}
+/* The label is linked to its control so screen readers announce it.
+   The control id is read out of the markup that was passed in. */
+function langField(label,control,extra){
+  const idm=String(control||'').match(/\bid="([^"]+)"/);
+  const forAttr=idm?` for="${idm[1]}"`:'';
+  return `<div class="fld ${extra||''}"${extra?` data-field-group="${esc(extra)}"`:''}><label${forAttr}>${label}</label>${control}</div>`;
+}
 function langInput(id,name,type,value,extra){return `<input id="${id}" name="${name}" type="${type||'text'}" value="${esc(value==null?'':value)}" ${extra||''}>`;}
 function langTextArea(id,name,value,extra){return `<textarea id="${id}" name="${name}" rows="3" ${extra||''}>${esc(value==null?'':value)}</textarea>`;}
 function langSelect(id,name,options,value,extra){return `<select id="${id}" name="${name}" ${extra||''}>${options.map(o=>{const v=typeof o==='string'?o:o.value;const n=typeof o==='string'?o:o.n;return `<option value="${esc(v)}" ${v===value?'selected':''}>${esc(n)}</option>`;}).join('')}</select>`;}

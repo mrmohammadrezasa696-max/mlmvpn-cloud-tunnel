@@ -94,7 +94,7 @@ function renderHabitsTable(){
   const hsAll=effHabits();
   const f=UI.habitFilter||'همه';
   const hs=f==='همه'?hsAll:hsAll.filter(h=>(h.freq||'روزانه')===f);
-  $('#habitFilters').innerHTML=['همه','روزانه','هفتگی'].map(x=>`<button class="fpill ${f===x?'on':''}" data-act="habitFilter" data-f="${esc(x)}">${x}</button>`).join('');
+  $('#habitFilters').innerHTML=['همه','روزانه','هفتگی'].map(x=>`<button type="button" class="fpill ${f===x?'on':''}" data-act="habitFilter" data-f="${esc(x)}">${x}</button>`).join('');
   const mr=jalaliMonthOffset(TODAY,UI.habitMonthOff||0);
   $('#habitMonthLabel').textContent=JMONTHS[mr.month-1]+' '+fa(mr.year);
   const habitMonthJump=$('#habitMonthJumpDate');if(habitMonthJump)habitMonthJump.value=mr.first;
@@ -326,7 +326,7 @@ function renderHabits(){
         <div style="display:flex;gap:4px;margin-top:10px">${weekDots}</div>
         <div class="hint num" style="margin-top:8px">این ماه: ${fa(ms.done)}/${fa(ms.tot)} · ${fa(ms.pct)}٪</div>
         <div class="pbar" style="margin-top:5px"><i style="width:${ms.pct}%"></i></div>
-        ${schedToday?`<button class="btn ${on?'':'ghost'} sm" data-act="habitToday" data-id="${esc(h.id)}" data-d="${TODAY}" style="width:100%;margin-top:10px">${on?'انجام شد':'ثبت امروز'}</button>`:'<div class="hint" style="margin-top:10px">امروز نوبتش نیست</div>'}
+        ${schedToday?`<button type="button" class="btn ${on?'':'ghost'} sm" data-act="habitToday" data-id="${esc(h.id)}" data-d="${TODAY}" style="width:100%;margin-top:10px">${on?'انجام شد':'ثبت امروز'}</button>`:'<div class="hint" style="margin-top:10px">امروز نوبتش نیست</div>'}
       </div>`;
     }).join('')||'<div class="empty">عادتی نیست</div>'}</div>`;
   }

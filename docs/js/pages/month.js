@@ -23,7 +23,7 @@ function histDetailHtml(d){
   const cats=effCats().filter(c=>!S.chartCats||S.chartCats.includes(c.id));
   const tiles=cats.map(c=>{const m=e.min[c.id]||0;return `<div class="tile" style="text-align:center;padding:10px 4px"><div class="hint" style="font-size:11px">${esc(c.n)}</div><div class="num" style="font-weight:700;font-size:16px;color:${m?'#2e9e62':'var(--muted)'}">${m?faDur(m):'۰'}</div></div>`;}).join('');
   const log=S.log[d]||{};
-  const known=new Set(S.tasks.map(t=>t.id));
+  const known=new Set(taskIndex().byId.keys());
   const ghostIds=new Set();
   Object.keys(log.awards||{}).forEach(k=>{if(k.startsWith('task:')&&!known.has(k.slice(5)))ghostIds.add(k.slice(5));});
   Object.keys(log.taskCredit||{}).forEach(id=>{if(!known.has(id))ghostIds.add(id);});
@@ -41,7 +41,7 @@ function histDetailHtml(d){
     <div style="display:flex;align-items:center;gap:8px">
       <b>${jwd(d)} <span class="num">${jd(d)}</span></b>
       ${dayStatusBadge(d,true)}
-      <button class="btn ghost sm" data-act="histDayGo" data-d="${esc(d)}" style="margin-inline-start:auto">مشاهده در امروز ${ic('arrowLeft','sm')}</button>
+      <button type="button" class="btn ghost sm" data-act="histDayGo" data-d="${esc(d)}" style="margin-inline-start:auto">مشاهده در امروز ${ic('arrowLeft','sm')}</button>
     </div>
     <div class="tiles" style="grid-template-columns:repeat(3,1fr);margin-top:10px">${tiles}</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
@@ -117,12 +117,12 @@ function renderMonth(){
   const tf=$('#monthTypeFilters');
   if(tf){
     const allOn=UI.monthTypes.routine&&UI.monthTypes.task&&UI.monthTypes.goal;
-    const pill=(key,label)=>`<button class="fpill ${UI.monthTypes[key]?'on':''}" data-act="monthTypeToggle" data-t="${key}">${UI.monthTypes[key]?ic('check','sm'):ic('circle','sm')} ${label}</button>`;
-    tf.innerHTML=`<button class="fpill ${allOn?'on':''}" data-act="monthTypeAll">همه</button>`+pill('routine','روتین')+pill('task','کارها')+pill('goal','اهداف');
+    const pill=(key,label)=>`<button type="button" class="fpill ${UI.monthTypes[key]?'on':''}" data-act="monthTypeToggle" data-t="${key}">${UI.monthTypes[key]?ic('check','sm'):ic('circle','sm')} ${label}</button>`;
+    tf.innerHTML=`<button type="button" class="fpill ${allOn?'on':''}" data-act="monthTypeAll">همه</button>`+pill('routine','روتین')+pill('task','کارها')+pill('goal','اهداف');
   }
   const df=$('#monthDoneFilters');
   if(df){
-    df.innerHTML=[['all','همه'],['done','انجام‌شده'],['undone','انجام‌نشده']].map(([v,l])=>`<button class="fpill ${(UI.monthDone||'all')===v?'on':''}" data-act="monthDoneFilter" data-f="${esc(v)}">${esc(l)}</button>`).join('');
+    df.innerHTML=[['all','همه'],['done','انجام‌شده'],['undone','انجام‌نشده']].map(([v,l])=>`<button type="button" class="fpill ${(UI.monthDone||'all')===v?'on':''}" data-act="monthDoneFilter" data-f="${esc(v)}">${esc(l)}</button>`).join('');
   }
   const lead=wIdxOf(mr.first);
   const totalCells=Math.ceil((lead+mr.days.length)/7)*7;
@@ -149,7 +149,7 @@ function renderMonth(){
     </div>`;
   }
   $('#calendar2').innerHTML=html;
-  const daily=S.tasks.filter(t=>t.rep==='روزانه');
+  const daily=dailyTasks();
   let dDone=0,dTot=0;
   mr.days.forEach(d=>{if(d>TODAY)return;daily.forEach(t=>{dTot++;if(taskDoneOn(t,d))dDone++;});});
   const wkInMonth=S.tasks.filter(t=>t.rep==='هفتگی'&&weeklyDays(t).some(di=>{
@@ -175,7 +175,7 @@ function renderMonth(){
     const pct=monthlyGoalPct(g),connected=goalWeeksInRange(g.id,mr.first,mr.last).length;
     return `<div class="item monthly-goal-item month-goal-item">
       <div class="monthly-goal-main"><div class="t">${esc(g.t)}</div><div class="sub2 num">${fa(g.count||0)} از ${fa(g.target||1)} ${esc(g.unit||'')} · ${fa(pct)}٪ · ${fa(connected)} هفته متصل</div><div class="pbar monthly-goal-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="پیشرفت ${esc(g.t)}"><i style="width:${pct}%"></i></div></div>
-      <div class="chips monthly-goal-actions"><button class="btn ghost sm" data-act="goalCount" data-id="${esc(g.id)}" data-delta="-1" aria-label="کاهش پیشرفت ${esc(g.t)}">−</button><button class="btn sm" data-act="goalCount" data-id="${esc(g.id)}" data-delta="1" aria-label="افزایش پیشرفت ${esc(g.t)}">＋۱</button></div>
+      <div class="chips monthly-goal-actions"><button type="button" class="btn ghost sm" data-act="goalCount" data-id="${esc(g.id)}" data-delta="-1" aria-label="کاهش پیشرفت ${esc(g.t)}">−</button><button type="button" class="btn sm" data-act="goalCount" data-id="${esc(g.id)}" data-delta="1" aria-label="افزایش پیشرفت ${esc(g.t)}">＋۱</button></div>
       <div class="month-goal-weeks" aria-label="هفته‌های متصل به ${esc(g.t)}">${monthWeeks.map((ws,i)=>{const on=goalWeekSelected(g.id,ws);return `<button type="button" class="fpill ${on?'on':''}" data-act="goalWeekToggle" data-id="${esc(g.id)}" data-week="${ws}" aria-pressed="${on?'true':'false'}" title="${jd(ws)} تا ${jd(addDays(ws,6))}">${on?ic('check','sm'):''} هفته‌ی ${fa(i+1)}</button>`;}).join('')}</div>
     </div>`;
   }).join(''):'<div class="empty">هدفی برای این ماه نداری</div>';

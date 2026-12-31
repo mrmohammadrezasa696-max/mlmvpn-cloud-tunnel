@@ -1,9 +1,33 @@
 
 const $=s=>{const el=document.querySelector(s);if(el)return el;try{const secs=toggleViews._s||[];for(let i=0;i<secs.length;i++){const f=secs[i].querySelector(s);if(f)return f;}}catch(e){}return null;};
+/* Null-safe readers. `$('#x').value` throws when the element is absent, which
+   turned a missing control into a broken page instead of a skipped update. */
+const $el=(s,root=document)=>root.querySelector(s);
+const $v=(s,root=document)=>{const el=root.querySelector(s);return el?el.value:'';};
+const $text=(s,root=document)=>{const el=root.querySelector(s);return el?(el.textContent||'').trim():'';};
+/* Only allow real CSS colours into inline styles. */
+const cssColor=v=>{const s=String(v==null?'':v).trim();return /^#[0-9a-fA-F]{3,8}$/.test(s)?s:'#999';};
 const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const faNum=n=>Number(n||0).toLocaleString('fa-IR');
 const iso=d=>{const p=new Date(d);return p.getFullYear()+'-'+String(p.getMonth()+1).padStart(2,'0')+'-'+String(p.getDate()).padStart(2,'0');};
-const parseISO=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,b-1,c);};
+/* Strict ISO date parser. `new Date(y, m-1, d)` silently rolls over impossible
+   dates (2024-13-45 became 2025-02-14), which corrupted imported data.
+   Anything that is not a real calendar date now yields an Invalid Date. */
+const parseISO=s=>{
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s==null?'':s).trim());
+  if(!m)return new Date(NaN);
+  const y=+m[1],mo=+m[2],d=+m[3];
+  if(mo<1||mo>12||d<1||d>31)return new Date(NaN);
+  const dt=new Date(y,mo-1,d);
+  if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d)return new Date(NaN);
+  return dt;
+};
+/* True when the value is a real YYYY-MM-DD calendar date. */
+const validDate=s=>!isNaN(parseISO(s).getTime());
+/* Single source of truth for record ids. `Date.now()` alone repeats when two
+   records are created inside the same millisecond, which merged their logs. */
+let _uidSeq=0;
+const uid=(prefix='id')=>`${prefix}-${Date.now().toString(36)}-${(_uidSeq++).toString(36)}-${Math.random().toString(36).slice(2,6)}`;
 const addDays=(s,n)=>{const d=parseISO(s);d.setDate(d.getDate()+n);return iso(d);};
 const todayISO=()=>iso(new Date());
 const TODAY=todayISO();
