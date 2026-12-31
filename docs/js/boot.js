@@ -55,11 +55,37 @@ const RENDER_ORDER=[
 ];
 
 const renderErrors=[];
+
+/* A view that fails to render looks like an empty view to the person
+   using the app, and the error used to disappear into the console. The
+   user is told instead — but only once in a while, so a broken view does
+   not turn into a stream of messages while the app is being used. */
+let renderReportTimer=null;
+let renderReportPending=false;
+function renderFailureReporter(names){
+  if(typeof names==='string')names=[names];
+  renderReportPending=true;
+  if(renderReportTimer)return;
+  renderReportTimer=setTimeout(()=>{
+    renderReportTimer=null;
+    if(!renderReportPending)return;
+    renderReportPending=false;
+    const list=(names&&names.length)?names:[];
+    try{
+      if(typeof toast==='function'){
+        toast('بعضی بخش‌ها نمایش داده نشد — یک بکاپ JSON بگیر و صفحه را دوباره باز کن');
+      }
+    }catch(e){}
+  },4000);
+}
+if(typeof window!=='undefined')window.renderFailureReporter=renderFailureReporter;
+
 const safeRender=(name,fn)=>{
   try{fn();}
   catch(e){
     renderErrors.push(name);
     try{console.error('[render]',name,e);}catch(_){}
+    try{renderFailureReporter(name);}catch(_){}
   }
 };
 

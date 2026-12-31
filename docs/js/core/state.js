@@ -172,6 +172,35 @@ function safeMerge(base,incoming){
   }
   return base;
 }
+/* Repairs the fields of a finance record that a renderer depends on.
+
+   The date has to be a real ISO day, and the amount has to be a number.
+   A record that cannot be repaired is dropped rather than kept in a shape
+   that would break the finance view. */
+function normalizeFinanceTx(list){
+  if(!Array.isArray(list))return [];
+  const out=[];
+  for(let i=0;i<list.length;i+=1){
+    const row=list[i];
+    if(!row||typeof row!=='object'||Array.isArray(row))continue;
+    const date=validDate(row.date)?String(row.date):TODAY;
+    const amt=Number(row.amt);
+    const fixed={
+      ...row,
+      id:String(row.id||('fin'+i+'-'+Math.random().toString(36).slice(2,8))),
+      t:typeof row.t==='string'?row.t:'تراکنش',
+      cat:typeof row.cat==='string'&&row.cat?row.cat:'سایر',
+      ty:row.ty==='in'?'in':'out',
+      amt:Number.isFinite(amt)?amt:0,
+      date,
+      account:typeof row.account==='string'&&row.account?row.account:'main',
+    };
+    if(typeof fixed.desc!=='string')fixed.desc='';
+    out.push(fixed);
+  }
+  return out;
+}
+
 /* A finance account list must stay an array of account objects. A backup with
    `accounts:{main:5}` used to replace the array with a number and silently
    destroy every stored balance. */
@@ -238,6 +267,11 @@ function normalizeState(data){
   ['tx','debts','budgets','trend'].forEach(k=>{if(!Array.isArray(data.finance[k]))data.finance[k]=DEF0.finance[k]||[];});
   data.finance.accounts=normalizeAccounts(data.finance.accounts);
   if(!data.finance.accounts.length)data.finance.accounts=JSON.parse(JSON.stringify(DEF0.finance.accounts));
+  /* A backup can carry a date the calendar cannot read. Such a record
+     would break the finance view, so the fields that a renderer relies
+     on are repaired here. */
+  data.finance.tx=normalizeFinanceTx(data.finance.tx);
+  data.finance.debts=normalizeFinanceTx(data.finance.debts);
   if(!data.language||typeof data.language!=='object'||Array.isArray(data.language))data.language={};
   ['languages','vocab','grammar','topics','goals','tasks','resources','records','mocks','ideas'].forEach(k=>{if(!Array.isArray(data.language[k]))data.language[k]=[];});
   if(!data.wellness||typeof data.wellness!=='object'||Array.isArray(data.wellness))data.wellness=DEF0.wellness;
