@@ -22,6 +22,7 @@
     wellnessDate:TODAY,
     mindStatus:'unsorted',
     mindCategory:'all',
+    mindDraftCategory:'ideas',
     mindEditing:null,
     freshMonthOffset:0,
     freshEditing:null,
@@ -165,8 +166,8 @@
           <input id="mindAddInput" type="text" placeholder="چی به ذهنت رسید؟" autocomplete="off" aria-label="متن جدید تخلیه‌ی ذهن">
           <button class="btn" type="submit">${ic('plus','sm')} افزودن</button>
         </form>
-        <div class="pt-category-filters" aria-label="فیلتر دسته‌بندی">
-          ${MIND_CATEGORIES.map(c=>`<button type="button" class="pt-filter-chip ${category===c.value?'on':''}" data-pt-act="mindCategory" data-value="${c.value}">${c.label} <span class="num">${fa(items.filter(i=>i.category===c.value).length)}</span></button>`).join('')}
+        <div class="pt-category-filters" aria-label="دسته‌بندی کار جدید">
+          ${MIND_CATEGORIES.map(c=>`<button type="button" class="pt-filter-chip ${UI.mindDraftCategory===c.value?'on':''}" data-pt-act="mindDraftCategory" data-value="${c.value}">${c.label}</button>`).join('')}
         </div>
         <div class="pt-mind-stats">
           <button type="button" class="pt-stat-card ${status==='sorted'&&category==='all'?'on':''}" data-pt-act="mindStatus" data-value="sorted"><span class="pt-stat-mark">${ic('check','sm')}</span><strong class="num">${fa(sorted)}</strong><span>مرتب‌شده</span></button>
@@ -192,7 +193,7 @@
             </div>
           </article>`).join(''):'<div class="empty pt-empty">در این فیلتر چیزی نیست. یک فکر تازه بنویس یا فیلتر را تغییر بده.</div>'}
         </div>
-        <div class="pt-hint pt-mind-help">برای مرتب‌کردن، روی ویرایش بزن و یک دسته انتخاب کن.</div>
+        <div class="pt-hint pt-mind-help">دسته‌ی کار جدید را از ردیف بالا انتخاب کن؛ برای مرتب‌کردن، روی ویرایش بزن.</div>
       </div>`;
   }
 
@@ -291,7 +292,7 @@
     e.preventDefault();const kind=form.dataset.ptForm,s=state();if(!s)return;
     if(kind==='mind-add'){
       const input=form.querySelector('input'),text=input?input.value.trim():'';if(!text){toast('اول یک فکر بنویس');return;}
-      s.mindDump.items.push({id:id('mind-'),text,category:'',sorted:false,done:false,date:TODAY,createdAt:new Date().toISOString()});
+      s.mindDump.items.push({id:id('mind-'),text,category:UI.mindDraftCategory||'',sorted:false,done:false,date:TODAY,createdAt:new Date().toISOString()});
       UI.mindStatus='unsorted';UI.mindCategory='all';if(input)input.value='';save();toast('به تخلیه‌ی ذهن اضافه شد');
     }else if(kind==='fresh-add'){
       const input=form.querySelector('input'),title=input?input.value.trim():'';if(!title){toast('اول عنوان کار را بنویس');return;}
@@ -327,6 +328,7 @@
         const d=day(UI.wellnessDate||TODAY,true),value=await askPrompt('هدف روزانه‌ی آب را بر حسب لیوان وارد کن:',d.waterGoal||8);if(value===null)return;
         const goal=Math.round(numberValue(value,0));if(goal<1||goal>30){toast('هدف باید بین ۱ تا ۳۰ لیوان باشد');return;}d.waterGoal=goal;save();
       }else if(act==='mindStatus'){UI.mindStatus=el.dataset.value||'all';UI.mindCategory='all';renderMindDump();}
+      else if(act==='mindDraftCategory'){UI.mindDraftCategory=el.dataset.value;document.querySelectorAll('[data-pt-act="mindDraftCategory"]').forEach(b=>b.classList.toggle('on',b.dataset.value===UI.mindDraftCategory));}
       else if(act==='mindCategory'){const value=el.dataset.value;UI.mindCategory=UI.mindCategory===value?'all':value;UI.mindStatus='all';renderMindDump();}
       else if(act==='mindToggle'){const item=findMind(el.dataset.id);if(item){item.done=!item.done;item.sorted=item.sorted||item.done;item.doneAt=item.done?new Date().toISOString():null;save();}}
       else if(act==='mindEdit')editMind(el.dataset.id);
