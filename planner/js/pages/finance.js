@@ -94,6 +94,7 @@ function finMaterializeRepeats(){
   const cur=jparts(parseISO(TODAY));
   const known=finRepKeyIndex();
   F.repTpl.forEach(tpl=>{
+    if(!validDate(tpl.date))return;
     const st=jparts(parseISO(tpl.date));
     const off=(cur.y-st.y)*12+(cur.m-st.m);
     for(let i=1;i<=off&&i<36;i++){
@@ -163,7 +164,12 @@ function renderFinance(){
         <button type="button" class="iconbtn" data-act="finAccDel" data-id="${esc(a.id)}" title="حذف"><span class="ic">${IC.trash}</span></button>
       </span>
     </div></div>`).join('')||'<div class="empty">حسابی نیست</div>';
-  const inMonth=d=>{const j=jparts(parseISO(d));return j.y===mr.year&&j.m===mr.month;};
+  /* A date that the calendar cannot read would break the whole view, so
+     it is treated as "not in this month" rather than being parsed. */
+  const inMonth=d=>{
+    if(!validDate(d))return false;
+    const j=jparts(parseISO(d));return j.y===mr.year&&j.m===mr.month;
+  };
   const mtx=F.tx.filter(t=>inMonth(t.date));
   const inc=mtx.filter(t=>t.ty==='in').reduce((a,t)=>a+t.amt,0);
   const exp=mtx.filter(t=>t.ty==='out').reduce((a,t)=>a+t.amt,0);
@@ -178,7 +184,7 @@ function renderFinance(){
   for(let i=5;i>=0;i--)tMonths.push(jalaliMonthOffset(TODAY,endOff-i));
   $('#finTrendLabel').textContent='· '+JMONTHS[tMonths[0].month-1]+' تا '+JMONTHS[tMonths[5].month-1]+' '+fa(mr.year);
   const tData=tMonths.map(mm=>{
-    const tt=F.tx.filter(t=>{const j=jparts(parseISO(t.date));return j.y===mm.year&&j.m===mm.month;});
+    const tt=F.tx.filter(t=>{if(!validDate(t.date))return false;const j=jparts(parseISO(t.date));return j.y===mm.year&&j.m===mm.month;});
     return{mm,inc:tt.filter(t=>t.ty==='in').reduce((a,t)=>a+t.amt,0),exp:tt.filter(t=>t.ty==='out').reduce((a,t)=>a+t.amt,0)};
   });
   const tMax=Math.max(1,...tData.flatMap(x=>[x.inc,x.exp]));

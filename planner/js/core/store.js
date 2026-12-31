@@ -40,6 +40,80 @@
     } catch (e) { /* ignore */ }
   }
 
+  /* The last value this tab wrote. Used to notice that another tab has
+     changed the stored state in the meantime. */
+  let lastWritten = null;
+
+  /* Merges two versions of the state.
+
+     `stored` is what the other tab wrote and `local` is what this tab is
+     holding. Every list of records is merged by id: a record that only
+     one side knows about is kept, and a record that both sides have keeps
+     the local copy, because that is the one the user just changed. */
+  function mergeStates(stored, local) {
+    const out = {};
+    Object.keys(stored || {}).forEach(function (key) { out[key] = stored[key]; });
+    Object.keys(local || {}).forEach(function (key) {
+      const mine = local[key];
+      const theirs = out[key];
+      if (!Array.isArray(mine) || !Array.isArray(theirs)) {
+        out[key] = mine;
+        return;
+      }
+      const seen = new Set();
+      const merged = [];
+      mine.forEach(function (row) {
+        const id = row && typeof row === 'object' ? row.id : null;
+        if (id !== null && id !== undefined) seen.add(String(id));
+        merged.push(row);
+      });
+      theirs.forEach(function (row) {
+        const id = row && typeof row === 'object' ? row.id : null;
+        if (id === null || id === undefined) { merged.push(row); return; }
+        if (seen.has(String(id))) return;
+        seen.add(String(id));
+        merged.push(row);
+      });
+      out[key] = merged;
+    });
+    return out;
+  }
+
+  /* Reloads the stored state when another tab has changed it.
+
+     The planner keeps everything in localStorage, so two tabs of the same
+     app share one copy of the data. Without this, whichever tab wrote
+     last simply replaced the other one, and a task added in one tab could
+     disappear. The stored state is read again and the in-memory state is
+     refreshed from it before anything is written back. */
+  function refreshFromStorage() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw === null || raw === lastWritten) return false;
+      const stored = JSON.parse(raw);
+      if (!stored || typeof stored !== 'object' || Array.isArray(stored)) return false;
+      if (typeof normalizeState === 'function' && typeof stripDemoData === 'function') {
+        const fresh = stripDemoData(normalizeState(stored));
+        if (typeof S !== 'undefined') {
+          /* The records of this tab that the other tab has never seen are
+             merged in, so a change made here is not lost. A record that
+             exists in both places keeps the newer copy — the one this tab
+             is holding, because that is the one the user just changed. */
+          const before = S;
+          const merged = mergeStates(fresh, before);
+          Object.keys(S).forEach(function (key) { delete S[key]; });
+          Object.keys(merged).forEach(function (key) { S[key] = merged[key]; });
+        }
+      }
+      lastWritten = raw;
+      try { if (typeof invalidateTaskIndex === 'function') invalidateTaskIndex(); } catch (e) { /* ignore */ }
+      try { if (typeof invalidateHist === 'function') invalidateHist(); } catch (e) { /* ignore */ }
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
   /* The actual write. Returns true when the browser accepted it. */
   function writeNow() {
     if (timer !== null) {
@@ -48,7 +122,12 @@
     }
     pending = false;
     try {
-      localStorage.setItem(KEY, JSON.stringify(S));
+      /* Another tab may have written since the last save. Reading the
+         stored state first keeps that change instead of overwriting it. */
+      refreshFromStorage();
+      const payload = JSON.stringify(S);
+      lastWritten = payload;
+      localStorage.setItem(KEY, payload);
       lastError = null;
       return true;
     } catch (e) {
@@ -56,6 +135,19 @@
       return false;
     }
   }
+
+  /* Another tab wrote to the same storage. The state in this tab is
+     brought up to date so the two tabs do not fight over the data. */
+  function onStorageChange(event) {
+    if (!event || event.key !== KEY) return;
+    if (!refreshFromStorage()) return;
+    try { if (typeof renderAll === 'function') renderAll(); } catch (e) { /* ignore */ }
+  }
+  try {
+    if (typeof window !== 'undefined' && window.addEventListener) {
+      window.addEventListener('storage', onStorageChange);
+    }
+  } catch (e) { /* ignore */ }
 
   /* Schedules a write. A burst of calls results in a single write. */
   function writeSoon() {
@@ -96,6 +188,7 @@
   window.PlannerStore = {
     writeNow: writeNow,
     writeSoon: writeSoon,
+    refreshFromStorage: refreshFromStorage,
     flush: flush,
     hasPending: hasPending,
     lastError: function () { return lastError; },

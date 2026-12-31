@@ -169,6 +169,11 @@ runner.test('generated ids are unique even inside the same millisecond', async (
 runner.test('toggling a task twice leaves no leftover XP award', async () => {
   await withApp(async ({ evalApp }) => {
     const result = evalApp(`(() => {
+      /* Any write that is still waiting from an earlier step is flushed
+         first, so it cannot land after this test has changed the state. */
+      if (typeof PlannerStore !== 'undefined' && PlannerStore && typeof PlannerStore.flush === 'function') {
+        PlannerStore.flush();
+      }
       S.tasks = []; S.log = {};
       const t = { id: 'q1', t: 'x', cat: 'study', min: 30, date: TODAY, done: false };
       S.tasks.push(t);

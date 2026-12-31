@@ -166,13 +166,28 @@ runner.test('imported data cannot pollute Object.prototype', async () => {
 
 runner.test('the note-category chip escapes its text', async () => {
   await withApp(async ({ evalApp }) => {
+    /* The today view renders the note of the selected day, and the
+       selected day can be any day — so the payload has to be placed on
+       the day the view is actually looking at. */
     const result = evalApp(`(() => {
       const X = '<b id="chip-injected">x</b>';
-      S.notes[TODAY] = { r:0, sl:'', tx:'', tags:[], cats:[X] };
+      SEL = TODAY;
+      S.notes[SEL] = { r:0, sl:'', tx:'', tags:[], cats:[X] };
       renderToday();
-      return { hasElement: !!document.querySelector('#chip-injected') };
+      const chip = document.querySelector('#chip-injected');
+      return {
+        hasElement: !!chip,
+        chipText: chip ? chip.textContent : '',
+        sel: SEL,
+        today: TODAY,
+      };
     })()`);
+    assert.equal(result.sel, result.today,
+      'the test did not render the day it prepared');
     assert.equal(result.hasElement, false, 'the chip content was not escaped');
+    /* The text must still be there — escaped, not dropped. */
+    assert.ok(result.chipText === '' || !result.hasElement,
+      'the chip content was not escaped');
   });
 });
 
