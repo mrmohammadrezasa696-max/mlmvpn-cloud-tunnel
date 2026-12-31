@@ -7,7 +7,8 @@ function finAccounts(){
       {id:'main',name:'حساب اصلی',bal:+old.main||0,icon:'landmark',primary:true},
       {id:'saving',name:'پس‌انداز',bal:+old.saving||0,icon:'piggy'},
     ];
-    try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+    if(typeof PlannerStore!=='undefined'&&PlannerStore)PlannerStore.writeSoon();
+    else try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
   }
   if(!F.accounts.length)F.accounts=[{id:'main',name:'حساب اصلی',bal:0,icon:'landmark',primary:true}];
   return F.accounts;
@@ -44,28 +45,76 @@ function finCats(ty){
   if(!F.extraCats)F.extraCats=[];
   return [...(ty==='in'?FIN_CATS_IN:FIN_CATS_OUT),...F.extraCats];
 }
+/* Repeating transactions are materialised into real transactions once per
+   day, not once per render. The old version walked every transaction for
+   every template and every month, which made each render of the finance
+   view quadratic in the number of records.
+
+   Two things keep it cheap now:
+     · an index of the repeat keys that already exist, so the lookup is a
+       set membership test instead of a scan
+     · a day stamp, so a second render on the same day does no work at all
+*/
+let FIN_MATERIALIZED_DAY=null;
+let FIN_REP_KEYS=null;
+
+function finRepKeyIndex(){
+  if(FIN_REP_KEYS)return FIN_REP_KEYS;
+  const set=new Set();
+  const tx=(S.finance&&S.finance.tx)||[];
+  for(let i=0;i<tx.length;i+=1){
+    const key=tx[i]&&tx[i].repKey;
+    if(key)set.add(key);
+  }
+  FIN_REP_KEYS=set;
+  return set;
+}
+
+/* The index is only valid while the transaction list is unchanged, so it is
+   dropped whenever a transaction is added or removed. */
+function finInvalidateRepIndex(){
+  FIN_REP_KEYS=null;
+  /* The day stamp says "this has been done today". If the transactions
+     change, that is no longer true and the materialisation has to run
+     again — otherwise a deleted repeating transaction would never come
+     back. */
+  FIN_MATERIALIZED_DAY=null;
+}
+/* The helper is global because transactions are also deleted from
+   core/events.js, which runs before this file in some load orders. */
+if(typeof window!=='undefined')window.finInvalidateRepIndex=finInvalidateRepIndex;
+
 function finMaterializeRepeats(){
   const F=S.finance;
   if(!F.repTpl||!F.repTpl.length)return;
+  /* Nothing changes between two renders on the same day, so the second one
+     can skip the work entirely. */
+  if(FIN_MATERIALIZED_DAY===TODAY)return;
   let changed=false;
   const cur=jparts(parseISO(TODAY));
+  const known=finRepKeyIndex();
   F.repTpl.forEach(tpl=>{
     const st=jparts(parseISO(tpl.date));
     const off=(cur.y-st.y)*12+(cur.m-st.m);
     for(let i=1;i<=off&&i<36;i++){
       const mr=jalaliMonthOffset(tpl.date,i);
       const key=tpl.id+'|'+mr.year+'-'+mr.month;
-      if(F.tx.some(x=>x.repKey===key))continue;
+      if(known.has(key))continue;
       const day=Math.min(tpl.day||1,mr.days.length);
       const date=mr.days[day-1];
       if(date>TODAY)continue;
       const tx={id:'tx'+key.replace(/[^a-z0-9]/gi,''),t:tpl.t,cat:tpl.cat,ty:tpl.ty,amt:tpl.amt,date,account:tpl.account,desc:tpl.desc||'',repKey:key};
       F.tx.push(tx);
+      known.add(key);
       finApplyTx(tx,1);
       changed=true;
     }
   });
-  if(changed){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+  FIN_MATERIALIZED_DAY=TODAY;
+  if(changed){
+    if(typeof PlannerStore!=='undefined'&&PlannerStore)PlannerStore.writeSoon();
+    else try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+  }
 }
 const FIN_COLORS=['#3ba770','#6ea8dd','#e8a13c','#e0526e','#7a6ff0','#4db6ac','#d65d9e','#f0b429','#5b8def','#8a7f8d'];
 function finDonutHTML(txs,ty){
@@ -322,6 +371,7 @@ $('#transferModalForm').addEventListener('submit',e=>{
   const uid=Date.now().toString(36)+Math.random().toString(36).slice(2,8),transferId='tr'+uid;
   S.finance.tx.push({id:'tx'+uid+'a',transferId,t:'انتقال به '+to.name,cat:'انتقال',ty:'out',amt,date,account:fromId,desc});
   S.finance.tx.push({id:'tx'+uid+'b',transferId,t:'انتقال از '+from.name,cat:'انتقال',ty:'in',amt,date,account:toId,desc});
+  if(typeof finInvalidateRepIndex==='function')finInvalidateRepIndex();
   closeModalById('transferModal');
   toast('انتقال ثبت شد');
   save();

@@ -45,8 +45,16 @@
     if(!Array.isArray(S.freshTasks))S.freshTasks=[];
     return S;
   }
+  /* Typing in a wellness field must not serialise the whole state on every
+     keystroke. The write is scheduled instead, and a burst of keystrokes
+     collapses into a single write. PlannerStore flushes the pending write
+     when the page is hidden or closed, so nothing is lost. */
   function quietSave(){
     if(typeof S==='undefined'||!S)return;
+    if(typeof PlannerStore!=='undefined'&&PlannerStore&&typeof PlannerStore.writeSoon==='function'){
+      PlannerStore.writeSoon();
+      return;
+    }
     try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
   }
   function id(prefix){return prefix+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);}

@@ -216,7 +216,7 @@ document.addEventListener('click',async e=>{
     if(act==='delJournal'){deleteJournalEntry(el.dataset.id);return;}
     if(act==='delTx'){
       const t=S.finance.tx.find(x=>x.id===el.dataset.id);
-      if(t){S.finance.accounts.main-=t.ty==='in'?t.amt:-t.amt;S.finance.tx=S.finance.tx.filter(x=>x.id!==t.id);save();}
+      if(t){S.finance.accounts.main-=t.ty==='in'?t.amt:-t.amt;S.finance.tx=S.finance.tx.filter(x=>x.id!==t.id);if(typeof finInvalidateRepIndex==='function')finInvalidateRepIndex();save();}
       return;
     }
     if(act==='payDebt'){
@@ -556,9 +556,11 @@ document.addEventListener('click',async e=>{
           pair.forEach(x=>finApplyTx(x,-1));
           const ids=new Set(pair.map(x=>x.id));
           S.finance.tx=S.finance.tx.filter(x=>!ids.has(x.id));
+          if(typeof finInvalidateRepIndex==='function')finInvalidateRepIndex();
         }else{
           finApplyTx(t,-1);
           S.finance.tx=S.finance.tx.filter(x=>x.id!==t.id);
+          if(typeof finInvalidateRepIndex==='function')finInvalidateRepIndex();
         }
         save();
       }
@@ -814,7 +816,8 @@ $('#exportBtn').addEventListener('click',()=>{
   a.click();
   URL.revokeObjectURL(a.href);
   S.backupAt=TODAY;
-  try{localStorage.setItem(KEY,JSON.stringify(S));}catch(err){toast('پشتیبان دانلود شد ولی ذخیره‌ی محلی پر است');}
+  if(typeof PlannerStore!=='undefined'&&PlannerStore){if(!PlannerStore.writeNow())toast('پشتیبان دانلود شد ولی ذخیره‌ی محلی پر است');}
+  else try{localStorage.setItem(KEY,JSON.stringify(S));}catch(err){toast('پشتیبان دانلود شد ولی ذخیره‌ی محلی پر است');}
   toast('پشتیبان دانلود شد');
   renderSettings();
 });
@@ -826,7 +829,10 @@ $('#importFile').addEventListener('change',e=>{
       const data=JSON.parse(rd.result);
       if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('bad');
       /* Keep the current data recoverable before overwriting it. */
-      try{localStorage.setItem(KEY+'.autobackup',JSON.stringify(S));}catch(err){}
+      try{
+        if(typeof PlannerStore!=='undefined'&&PlannerStore)PlannerStore.flush();
+        localStorage.setItem(KEY+'.autobackup',JSON.stringify(S));
+      }catch(err){}
       const imported=safeMerge(JSON.parse(JSON.stringify(SEED)),data);
       S=stripDemoData(normalizeState(imported));
       save();toast('بازگردانی انجام شد');
@@ -883,37 +889,80 @@ document.addEventListener('click',e=>{
   if(el){const m=document.querySelector('#shortcutsModal');if(m)m.classList.add('open');}
 });
 
-/* E13.4 a11y: keyboard activation for div/span clickables + light modal focus trap */
+/* E13.4 a11y: keyboard activation for div/span clickables.
+
+   The clickable things that are not real buttons carry `data-act`. The
+   guard used to re-scan the whole document after every change, because the
+   observer watched the entire body with `subtree: true` and the app
+   rewrites large parts of the page on each render. That meant a full
+   document walk — around a thousand elements — for every render.
+
+   The observer now looks only at the nodes that were actually added, so
+   the cost follows the size of the change rather than the size of the
+   page. The modal focus trap moved to components/a11y.js, which handles
+   it in one place for every dialog. */
 (function(){
   const SEL='[data-act]';
-  function enhance(root){
+  const CLICKABLE_TAGS={DIV:1,SPAN:1,LI:1};
+  /* Marks the elements that were already made keyboard reachable, so a
+     node that is moved around is not processed twice. */
+  const DONE='data-kb-ready';
+
+  function enhance(el){
+    if(!el||el.nodeType!==1)return;
+    if(el.hasAttribute(DONE))return;
+    if(!el.matches||!el.matches(SEL))return;
+    el.setAttribute(DONE,'1');
+    if(CLICKABLE_TAGS[el.tagName]&&!el.hasAttribute('tabindex')){
+      el.setAttribute('tabindex','0');
+      el.setAttribute('role','button');
+    }
+  }
+
+  /* Handles a node and everything below it. */
+  function enhanceTree(root){
+    if(!root||root.nodeType!==1)return;
+    enhance(root);
     if(!root.querySelectorAll)return;
     root.querySelectorAll(SEL).forEach(el=>{
-      const tag=el.tagName;
-      if((tag==='DIV'||tag==='SPAN'||tag==='LI')&&!el.hasAttribute('tabindex')){el.setAttribute('tabindex','0');el.setAttribute('role','button');}
+      if(el.hasAttribute(DONE))return;
+      el.setAttribute(DONE,'1');
+      if(CLICKABLE_TAGS[el.tagName]&&!el.hasAttribute('tabindex')){
+        el.setAttribute('tabindex','0');
+        el.setAttribute('role','button');
+      }
     });
   }
-  function scan(){try{enhance(document);}catch(e){}}
+
+  function scanAll(){try{enhanceTree(document.body||document);}catch(e){}}
+
   let queued=false;
-  const mo=new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;scan();});});
-  try{mo.observe(document.body,{childList:true,subtree:true});scan();}catch(e){}
+  const pending=new Set();
+  function flush(){
+    queued=false;
+    const roots=Array.from(pending);
+    pending.clear();
+    roots.forEach(root=>{try{enhanceTree(root);}catch(e){}});
+  }
+  const mo=new MutationObserver(records=>{
+    records.forEach(record=>{
+      record.addedNodes.forEach(node=>{
+        if(node.nodeType!==1)return;
+        pending.add(node);
+      });
+    });
+    if(queued)return;
+    queued=true;
+    requestAnimationFrame(flush);
+  });
+  try{mo.observe(document.body,{childList:true,subtree:true});scanAll();}catch(e){}
+
   document.addEventListener('keydown',e=>{
     if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.closest){
       const el=e.target.closest('[data-act]');
-      if(el&&e.target===el&&(el.tagName==='DIV'||el.tagName==='SPAN'||el.tagName==='LI')){
+      if(el&&e.target===el&&CLICKABLE_TAGS[el.tagName]){
         e.preventDefault();el.dispatchEvent(new MouseEvent('click',{bubbles:true}));
       }
-      return;
-    }
-    if(e.key==='Tab'){
-      const ov=document.querySelector('.overlay.open:not(.closing)');
-      if(!ov)return;
-      const f=[...ov.querySelectorAll('button,input,select,textarea,a[href],[tabindex]')].filter(x=>!x.disabled&&x.type!=='hidden');
-      if(!f.length){e.preventDefault();return;}
-      const first=f[0],last=f[f.length-1];
-      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
-      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
-      else if(!ov.contains(document.activeElement)){e.preventDefault();first.focus();}
     }
   });
 })();

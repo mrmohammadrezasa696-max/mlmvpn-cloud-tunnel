@@ -259,18 +259,24 @@ S=stripDemoData(normalizeState(S));
    browser storage is full — the caller can then warn the user instead of
    pretending the data was saved. */
 const save=(scope)=>{
-  let ok=true;
   /* Every mutation ends in save(), so this is the one place that has to
      invalidate the derived caches (task index, history cache). */
   try{if(typeof invalidateTaskIndex==='function')invalidateTaskIndex();}catch(e){}
   try{if(typeof invalidateHist==='function')invalidateHist();}catch(e){}
-  try{localStorage.setItem(KEY,JSON.stringify(S));}
-  catch(e){
-    ok=false;
-    try{console.error('storage write failed',e);}catch(_){}
-    try{
-      if(typeof toast==='function')toast('ذخیره نشد — حافظه‌ی مرورگر پر است؛ یک بکاپ JSON بگیر');
-    }catch(_){}
+  /* The write goes through PlannerStore so that a full browser storage is
+     reported the same way everywhere. */
+  let ok=true;
+  if(typeof PlannerStore!=='undefined'&&PlannerStore&&typeof PlannerStore.writeNow==='function'){
+    ok=PlannerStore.writeNow();
+  }else{
+    try{localStorage.setItem(KEY,JSON.stringify(S));}
+    catch(e){
+      ok=false;
+      try{console.error('storage write failed',e);}catch(_){}
+      try{
+        if(typeof toast==='function')toast('ذخیره نشد — حافظه‌ی مرورگر پر است؛ یک بکاپ JSON بگیر');
+      }catch(_){}
+    }
   }
   if(typeof renderScope==='function')renderScope(scope||'all');
   else renderAll();
