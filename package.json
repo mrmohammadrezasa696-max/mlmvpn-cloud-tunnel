@@ -11,6 +11,7 @@
     "test:xss": "node planner/tests/xss.test.cjs",
     "test:perf": "node planner/tests/perf.test.cjs",
     "test:a11y": "node planner/tests/a11y.test.cjs",
+    "test:dialog-a11y": "node planner/tests/dialog-a11y.test.cjs",
     "serve": "node planner/tests/serve.cjs",
     "sync:docs": "node scripts/sync-docs.cjs",
     "sync:docs:check": "node scripts/sync-docs.cjs --check",

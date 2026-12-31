@@ -1,6 +1,74 @@
+<div dir="rtl">
 
+# یاسی‌پلن (YasiPlanner)
 
----
+یک پلنر شخصی فارسی، **کاملاً محلی**، بدون سرور، بدون حساب کاربری و بدون مرحلهٔ build.
 
-# mlmvpn-cloud-tunnel
-MLMVPN GitHub Tunnel — auto-managed, disposable cloud sessions. Safe to delete; it will be recreated automatically.
+همه‌ی داده‌ها در `localStorage` مرورگر خودِ شما می‌ماند. هیچ‌چیز به جایی فرستاده نمی‌شود.
+اپ آفلاین کار می‌کند و می‌توانید مستقیم `planner/index.html` را باز کنید.
+
+## ویژگی‌ها
+
+**۲۳ بخش** در یک اپ:
+
+| | | |
+|---|---|---|
+| امروز | هفته | ماه |
+| داشبورد | اهداف | عادت‌ها |
+| یادآورها | هشدارها | دفترچهٔ من |
+| آمار | تاریخچه | مالی |
+| کتابخانه | جدول | تنظیمات |
+| زبان | مرور | Leitner |
+| دانشگاه | سلامت | تایم‌لاین |
+
+**درون‌بُری‌های دیگر:** تقویم جلالی، ۴۴ تم با هشدار کنتراست، سازندهٔ تم، حالت بدون ساخت،
+پشتیبان‌گیری/بازیابی JSON، و رابط کاملاً راست‌به‌چپ فارسی.
+
+## شروع سریع
+
+```bash
+# فقط برای تست‌ها لازم است
+npm install
+npm test
+```
+
+برای استفاده: `planner/index.html` را در مرورگر باز کنید. همین.
+
+## ساختار
+
+```
+planner/    منبع اصلی و تنها مرجع کد
+docs/       کپی تولیدشده برای GitHub Pages — دستی ویرایش نکنید
+scripts/    ابزارهای همگام‌سازی
+```
+
+`docs/` با `npm run sync:docs` از روی `planner/` ساخته می‌شود، پس هیچ‌وقت از هم جدا نمی‌افتند.
+
+## استقرار
+
+| مقصد | آدرس |
+|---|---|
+| Vercel | <https://mlmvpn-cloud-tunnel.vercel.app> |
+| GitHub Pages | <https://mrmohammadrezasa696-max.github.io/mlmvpn-cloud-tunnel/> |
+
+جزئیات: [DEPLOYMENT.md](DEPLOYMENT.md)
+
+## مشارکت
+
+[CONTRIBUTING.md](CONTRIBUTING.md) را بخوانید. خلاصه:
+
+```bash
+npm install
+npm run verify      # تست‌ها + بررسی همگامی docs/
+```
+
+## گزارش بازرسی
+
+[گزارش بازرسی کامل کدبیس](AUDIT_REPORT.md) — بازرسی از صفر تا صد، یافته‌ها و وضعیت رفع آن‌ها.
+
+## مجوز
+
+کد تحت [MIT](LICENSE). فونت‌های فارسی (Vazirmatn، Estedad، Sahel، Shabnam) تحت
+SIL Open Font License 1.1.
+
+</div>

@@ -21,5 +21,10 @@ mkdir -p _site
 cp -R planner/. _site/
 rm -rf _site/tests
 
+# Ship the legal and community documents next to the app.
+for doc in LICENSE CONTRIBUTING.md SECURITY.md; do
+  [ -f "$doc" ] && cp "$doc" _site/
+done
+
 echo "==> Copied planner/ into _site/"
 ls -1 _site | head -20
