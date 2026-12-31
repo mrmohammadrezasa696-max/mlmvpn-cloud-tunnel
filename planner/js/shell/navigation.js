@@ -1,9 +1,9 @@
 /* E7 extraction (verbatim move from inline script; behavior unchanged) */
 const TABS=[
-  {id:'dash',n:'داشبورد',ic:'dashboard'},{id:'today',n:'امروز',ic:'calCheck'},{id:'week',n:'هفته',ic:'calRange'},{id:'month',n:'ماه',ic:'calDays'},
+  {id:'dash',n:'داشبورد',ic:'dashboard'},{id:'today',n:'امروز',ic:'calCheck'},{id:'wellness',n:'حالم',ic:'smile'},{id:'week',n:'هفته',ic:'calRange'},{id:'month',n:'ماه',ic:'calDays'},{id:'fresh',n:'کارهای تازه‌ی ماه',ic:'sparkle'},
   {id:'language',n:'زبان',ic:'bookOpen'},
   {id:'goals',n:'اهداف',ic:'target'},{id:'habits',n:'عادت‌ها',ic:'repeat'},{id:'library',n:'کتابخانه',ic:'bookOpen'},{id:'road',n:'مسیر',ic:'route'},{id:'table',n:'برنامه هفتگی',ic:'table'},
-  {id:'history',n:'تاریخچه',ic:'history'},{id:'finance',n:'مالی',ic:'wallet'},{id:'journal',n:'دفترچه',ic:'notebook'},{id:'stats',n:'آمار',ic:'chart'},{id:'settings',n:'تنظیمات',ic:'sliders'},
+  {id:'history',n:'تاریخچه',ic:'history'},{id:'mind',n:'تخلیه‌ی ذهن',ic:'bulb'},{id:'finance',n:'مالی',ic:'wallet'},{id:'journal',n:'دفترچه',ic:'notebook'},{id:'stats',n:'آمار',ic:'chart'},{id:'settings',n:'تنظیمات',ic:'sliders'},
 ];
 let CUR='dash';
 let UI={libType:'همه',libSearch:'',histFilter:'همه روزها',histPage:0,histPageSize:3,histOpen:[],finOff:0,finTxFilter:'همه',finTxSearch:'',finTxPage:0,finTxPageSize:10,finTrendOff:0,debtFilter:'باز',journalType:'همه',journalCat:'همه‌ی دسته‌ها',journalTag:'همه',journalSearch:'',journalTab:'journals',statsRange:'هفته',statsOff:0,statsCatOpen:[],roadOpen:null,weekOff:0,weekView:'table',weekListOpen:null,monthOff:0,monthTypes:null,monthDone:'all',habitMonthOff:0,habitFilter:'همه',goalType:'همه',goalStatus:'فعال',goalSort:'deadline',goalSortDir:1,openGoals:[],openSubs:[],openInit:false,habitModalIcon:'star',habitModalPerDay:'یک بار در روز',heatMode:'hours',calOpen:new Set(),weekDayDetail:null,expanded:new Set(),collapsed:new Set(),showTags:false,showCats:false,diaryFilter:'همه',diaryCat:'همه‌ی دسته‌ها',diarySearch:'',catOff:0,catModal:null};

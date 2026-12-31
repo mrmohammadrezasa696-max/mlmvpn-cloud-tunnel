@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="css/07-global-soft.css">
 <link rel="stylesheet" href="css/08-appearance.css">
 <link rel="stylesheet" href="css/pages/language.css">
+<link rel="stylesheet" href="css/pages/personal-tabs.css">
 
 </head>
 <body data-theme="cappuccino">
@@ -603,6 +604,21 @@
 
 
 
+<!-- ═══ حالم: حال، آب، خواب و شکرگزاری ═══ -->
+<section class="view pt-view" id="v-wellness" style="display:none" hidden>
+  <div class="pt-shell" id="wellnessRoot"></div>
+</section>
+
+<!-- ═══ تخلیه‌ی ذهن ═══ -->
+<section class="view pt-view" id="v-mind" style="display:none" hidden>
+  <div class="pt-shell" id="mindRoot"></div>
+</section>
+
+<!-- ═══ کارهای تازه‌ی ماه ═══ -->
+<section class="view pt-view" id="v-fresh" style="display:none" hidden>
+  <div class="pt-shell" id="freshRoot"></div>
+</section>
+
 <!-- ═══ زبان: برنامه، واژگان، مهارت و آزمون ═══ -->
 <section class="view" id="v-language" style="display:none" hidden>
   <div class="lang-shell">
@@ -1111,6 +1127,41 @@
   </aside>
 </div>
 
+<!-- ═══ تاریخچه‌ی حال ═══ -->
+<div class="overlay" id="wellnessHistoryModal">
+  <div class="modalcard" style="width:min(560px,100%)">
+    <div class="mtitle"><span>تاریخچه‌ی حالم</span><button type="button" class="del" data-act="closeModal" data-m="wellnessHistoryModal" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <div id="wellnessHistoryList"></div>
+  </div>
+</div>
+
+<!-- ═══ ویرایش فکر یا یادداشت ═══ -->
+<div class="overlay" id="mindEditModal">
+  <form class="modalcard" id="mindEditForm" data-pt-form="mind-edit">
+    <div class="mtitle"><span>مرتب‌کردن فکر</span><button type="button" class="del" data-act="closeModal" data-m="mindEditModal" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <div class="fld"><label for="mindEditText">متن</label><textarea id="mindEditText" rows="4" required></textarea></div>
+    <div class="fld"><label for="mindEditCategory">دسته‌بندی</label><select id="mindEditCategory">
+      <option value="">بدون دسته (مرتب‌نشده)</option>
+      <option value="ideas">ایده‌ها</option>
+      <option value="thoughts">افکار</option>
+      <option value="later">کارهای بعداً</option>
+      <option value="notes">یادداشت آزاد</option>
+    </select><div class="hint" style="margin-top:5px">انتخاب دسته یعنی فکر مرتب شده است.</div></div>
+    <label class="pt-check-line" style="display:flex;align-items:center;gap:8px;color:var(--ink);font-size:13px"><input type="checkbox" id="mindEditDone" style="width:18px;height:18px"> انجام‌شده</label>
+    <div class="modal-actions" style="display:flex;gap:8px;margin-top:16px"><button class="btn" type="submit">ذخیره</button><button class="btn ghost" type="button" data-act="closeModal" data-m="mindEditModal">انصراف</button></div>
+  </form>
+</div>
+
+<!-- ═══ ویرایش کار تازه‌ی ماه ═══ -->
+<div class="overlay" id="freshEditModal">
+  <form class="modalcard" id="freshEditForm" data-pt-form="fresh-edit">
+    <div class="mtitle"><span>ویرایش کار تازه</span><button type="button" class="del" data-act="closeModal" data-m="freshEditModal" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <div class="fld"><label for="freshEditTitle">عنوان</label><input id="freshEditTitle" type="text" required></div>
+    <div class="fld"><label for="freshEditMonth">ماه</label><select id="freshEditMonth"></select><div class="hint" style="margin-top:5px">اگر ماه را عوض کنی، وضعیت انجام‌شدن برای ماه جدید خالی می‌شود.</div></div>
+    <div class="modal-actions" style="display:flex;gap:8px;margin-top:16px"><button class="btn" type="submit">ذخیره</button><button class="btn ghost" type="button" data-act="closeModal" data-m="freshEditModal">انصراف</button></div>
+  </form>
+</div>
+
 <div id="toast"></div>
 <div id="statsTooltip" class="stats-tooltip" role="tooltip" hidden></div>
 
@@ -1217,6 +1268,7 @@
 <script src="js/pages/stats.js"></script>
 <script src="js/pages/settings.js"></script>
 <script src="js/pages/language.js"></script>
+<script src="js/pages/personal-tabs.js"></script>
 <script src="js/components/modals.js"></script>
 <script src="js/components/pomo.js"></script>
 <script src="js/core/events.js"></script>

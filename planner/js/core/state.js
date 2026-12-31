@@ -16,6 +16,9 @@ const SEED={
   language:{
     languages:[],vocab:[],grammar:[],topics:[],goals:[],tasks:[],resources:[],records:[],mocks:[],ideas:[],
   },
+  wellness:{days:{}},
+  mindDump:{items:[]},
+  freshTasks:[],
 };
 const KEY='yasi-planner-v3';
 /* Appearance preferences are kept separate from planner records. Missing
@@ -159,6 +162,11 @@ function normalizeState(data){
   ['tx','debts','budgets','trend'].forEach(k=>{if(!Array.isArray(data.finance[k]))data.finance[k]=DEF0.finance[k]||[];});
   if(!data.language||typeof data.language!=='object'||Array.isArray(data.language))data.language={};
   ['languages','vocab','grammar','topics','goals','tasks','resources','records','mocks','ideas'].forEach(k=>{if(!Array.isArray(data.language[k]))data.language[k]=[];});
+  if(!data.wellness||typeof data.wellness!=='object'||Array.isArray(data.wellness))data.wellness=DEF0.wellness;
+  if(!data.wellness.days||typeof data.wellness.days!=='object'||Array.isArray(data.wellness.days))data.wellness.days={};
+  if(!data.mindDump||typeof data.mindDump!=='object'||Array.isArray(data.mindDump))data.mindDump={items:[]};
+  if(!Array.isArray(data.mindDump.items))data.mindDump.items=[];
+  if(!Array.isArray(data.freshTasks))data.freshTasks=[];
   if('period' in data)delete data.period;
   if('cards' in data)delete data.cards;
   return data;
