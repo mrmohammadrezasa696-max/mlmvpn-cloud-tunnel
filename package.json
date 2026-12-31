@@ -12,9 +12,14 @@
     "test:perf": "node planner/tests/perf.test.cjs",
     "test:a11y": "node planner/tests/a11y.test.cjs",
     "test:dialog-a11y": "node planner/tests/dialog-a11y.test.cjs",
+    "test:typing-cost": "node planner/tests/typing-cost.test.cjs",
+    "test:repeat-cost": "node planner/tests/repeat-cost.test.cjs",
+    "test:keyboard-guard": "node planner/tests/keyboard-guard.test.cjs",
+    "test:escaping": "node planner/tests/escaping.test.cjs",
     "serve": "node planner/tests/serve.cjs",
     "sync:docs": "node scripts/sync-docs.cjs",
     "sync:docs:check": "node scripts/sync-docs.cjs --check",
+    "audit:innerhtml": "node scripts/audit-innerhtml.cjs",
     "verify": "npm test && npm run sync:docs:check"
   },
   "devDependencies": {
