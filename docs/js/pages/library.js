@@ -6,7 +6,7 @@ function libNormStatus(s){return s==='می‌خوام'?'می‌خوام ببین
 function renderLibrary(){
   $('#libHeadIcon').innerHTML=ic('book');
   const types=['همه','کتاب','پادکست','فیلم'];
-  $('#libTypeFilters').innerHTML=types.map(t=>`<button class="fpill ${UI.libType===t?'on':''}" data-act="libTypeFilter" data-f="${esc(t)}">${t==='همه'?'همه':ic(libTypeIcon(t),'sm')+' '+t} <span class="num">${fa(t==='همه'?S.library.length:S.library.filter(l=>(l.type||'').includes(t)).length)}</span></button>`).join('');
+  $('#libTypeFilters').innerHTML=types.map(t=>`<button type="button" class="fpill ${UI.libType===t?'on':''}" data-act="libTypeFilter" data-f="${esc(t)}">${t==='همه'?'همه':ic(libTypeIcon(t),'sm')+' '+t} <span class="num">${fa(t==='همه'?S.library.length:S.library.filter(l=>(l.type||'').includes(t)).length)}</span></button>`).join('');
   const doneBooks=S.library.filter(l=>(l.type||'').includes('کتاب')&&libNormStatus(l.status)==='تمام شد').length;
   const reading=S.library.filter(l=>libNormStatus(l.status)==='در حال انجام').length;
   $('#libStatsLine').textContent='امسال '+fa(doneBooks)+' کتاب · الان می‌خونی '+fa(reading);
@@ -25,8 +25,8 @@ function renderLibrary(){
           ${l.creator?`<div class="hint">${esc(l.creator)}</div>`:''}
         </div>
         <span class="chips" style="margin:0">
-          <button class="iconbtn" data-act="libEdit" data-id="${esc(l.id)}" title="ویرایش"><span class="ic">${IC.edit}</span></button>
-          <button class="iconbtn" data-act="delLib" data-id="${esc(l.id)}" title="حذف"><span class="ic">${IC.trash}</span></button>
+          <button type="button" class="iconbtn" data-act="libEdit" data-id="${esc(l.id)}" title="ویرایش"><span class="ic">${IC.edit}</span></button>
+          <button type="button" class="iconbtn" data-act="delLib" data-id="${esc(l.id)}" title="حذف"><span class="ic">${IC.trash}</span></button>
         </span>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px">
@@ -39,8 +39,8 @@ function renderLibrary(){
       </div>
       ${l.total?`<div class="pbar" style="margin-top:8px"><i style="width:${prog}%"></i></div>`:''}
       ${l.note?`<div class="hint" style="margin-top:6px">${esc(l.note)}</div>`:''}
-      ${eps.length?`<div style="margin-top:8px">${eps.map((e,ei)=>`<div class="subgoal" style="padding:5px 2px"><span class="chk ${e.done?'on':''}" data-act="libEpToggle" data-id="${esc(l.id)}" data-i="${ei}">${ic('check')}</span><span class="${e.done?'done':''}" style="flex:1">${e.t}</span><button class="del" data-act="libEpDel" data-id="${esc(l.id)}" data-i="${ei}" aria-label="حذف قسمت ${esc(e.t)}">${ic('x','sm')}</button></div>`).join('')}</div>`:''}
-      ${((l.type||'').includes('پادکست')||(l.type||'').includes('فیلم'))?`<button class="btn ghost sm" data-act="libEpAdd" data-id="${esc(l.id)}" style="width:100%;margin-top:8px;border-style:dashed">＋ افزودن قسمت‌ها</button>`:''}
+      ${eps.length?`<div style="margin-top:8px">${eps.map((e,ei)=>`<div class="subgoal" style="padding:5px 2px"><span class="chk ${e.done?'on':''}" data-act="libEpToggle" data-id="${esc(l.id)}" data-i="${ei}">${ic('check')}</span><span class="${e.done?'done':''}" style="flex:1">${e.t}</span><button type="button" class="del" data-act="libEpDel" data-id="${esc(l.id)}" data-i="${ei}" aria-label="حذف قسمت ${esc(e.t)}">${ic('x','sm')}</button></div>`).join('')}</div>`:''}
+      ${((l.type||'').includes('پادکست')||(l.type||'').includes('فیلم'))?`<button type="button" class="btn ghost sm" data-act="libEpAdd" data-id="${esc(l.id)}" style="width:100%;margin-top:8px;border-style:dashed">＋ افزودن قسمت‌ها</button>`:''}
     </div>`;
   }).join(''):'<div class="empty">موردی در این فیلتر نیست — با «افزودن» اضافه کن</div>';
 }

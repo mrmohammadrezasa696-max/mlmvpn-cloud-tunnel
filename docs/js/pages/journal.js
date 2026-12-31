@@ -113,7 +113,7 @@ function upsertDayJournal(){
 function renderDiary(){
   $('#diaryTitleIcon').innerHTML=ic('book');
   const filters=['همه','روزانه','هفتگی','ماهانه'];
-  $('#diaryFilters').innerHTML=filters.map(f=>`<button class="btn ghost sm ${UI.diaryFilter===f?'on':''}" data-act="diaryFilter" data-f="${esc(f)}">${f}</button>`).join('');
+  $('#diaryFilters').innerHTML=filters.map(f=>`<button type="button" class="btn ghost sm ${UI.diaryFilter===f?'on':''}" data-act="diaryFilter" data-f="${esc(f)}">${f}</button>`).join('');
   const allCats=['همه‌ی دسته‌ها'];
   effCats().forEach(c=>{allCats.push(c.n);c.subs.forEach(s=>{if(!allCats.includes(s))allCats.push(s);});});
   $('#diaryCats').innerHTML=allCats.map(cn=>`<span class="chip ${UI.diaryCat===cn?'sel':''}" data-act="diaryCat" data-c="${esc(cn)}">${esc(cn)}</span>`).join('');
@@ -183,17 +183,17 @@ function renderJournal(){
   if(!types.includes(UI.journalType))UI.journalType='همه';
   $('#journalTypeFilters').innerHTML=types.map(t=>{
     const n=t==='همه'?source.length:source.filter(e=>e.type===t).length;
-    return `<button class="fpill ${UI.journalType===t?'on':''}" data-act="journalTypeFilter" data-f="${esc(t)}">${t} <span class="num">${fa(n)}</span></button>`;
+    return `<button type="button" class="fpill ${UI.journalType===t?'on':''}" data-act="journalTypeFilter" data-f="${esc(t)}">${t} <span class="num">${fa(n)}</span></button>`;
   }).join('');
   const allCats=['همه‌ی دسته‌ها'];
   source.forEach(e=>(e.cats||[]).forEach(c=>{if(!allCats.includes(c))allCats.push(c);}));
   effCats().forEach(c=>{if(!allCats.includes(c.n))allCats.push(c.n);});
   if(!allCats.includes(UI.journalCat))UI.journalCat='همه‌ی دسته‌ها';
-  $('#journalCatFilters').innerHTML=allCats.map(cn=>`<button class="fpill ${UI.journalCat===cn?'on':''}" data-act="journalCatFilter" data-c="${esc(cn)}">${esc(cn)}</button>`).join('');
+  $('#journalCatFilters').innerHTML=allCats.map(cn=>`<button type="button" class="fpill ${UI.journalCat===cn?'on':''}" data-act="journalCatFilter" data-c="${esc(cn)}">${esc(cn)}</button>`).join('');
   const allTags=['همه'];
   source.forEach(e=>(e.tags||[]).forEach(t=>{if(!allTags.includes(t))allTags.push(t);}));
   if(!allTags.includes(UI.journalTag))UI.journalTag='همه';
-  $('#journalTagFilters').innerHTML=allTags.map(t=>`<button class="fpill ${UI.journalTag===t?'on':''}" data-act="journalTagFilter" data-t="${esc(t)}">${t==='همه'?'همه‌ی تگ‌ها':esc(t)}</button>`).join('');
+  $('#journalTagFilters').innerHTML=allTags.map(t=>`<button type="button" class="fpill ${UI.journalTag===t?'on':''}" data-act="journalTagFilter" data-t="${esc(t)}">${t==='همه'?'همه‌ی تگ‌ها':esc(t)}</button>`).join('');
   const q=(UI.journalSearch||'').trim();
   let list=source;
   if(UI.journalType&&UI.journalType!=='همه')list=list.filter(e=>e.type===UI.journalType);

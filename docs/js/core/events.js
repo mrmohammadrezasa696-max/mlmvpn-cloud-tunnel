@@ -813,7 +813,8 @@ $('#exportBtn').addEventListener('click',()=>{
   a.download='yasi-planner-backup.json';
   a.click();
   URL.revokeObjectURL(a.href);
-  S.backupAt=TODAY;localStorage.setItem(KEY,JSON.stringify(S));
+  S.backupAt=TODAY;
+  try{localStorage.setItem(KEY,JSON.stringify(S));}catch(err){toast('پشتیبان دانلود شد ولی ذخیره‌ی محلی پر است');}
   toast('پشتیبان دانلود شد');
   renderSettings();
 });
@@ -824,7 +825,9 @@ $('#importFile').addEventListener('change',e=>{
     try{
       const data=JSON.parse(rd.result);
       if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('bad');
-      const imported=Object.assign(JSON.parse(JSON.stringify(SEED)),data);
+      /* Keep the current data recoverable before overwriting it. */
+      try{localStorage.setItem(KEY+'.autobackup',JSON.stringify(S));}catch(err){}
+      const imported=safeMerge(JSON.parse(JSON.stringify(SEED)),data);
       S=stripDemoData(normalizeState(imported));
       save();toast('بازگردانی انجام شد');
     }catch(err){toast('فایل پشتیبان معتبر نیست');}

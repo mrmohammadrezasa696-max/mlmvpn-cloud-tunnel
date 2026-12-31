@@ -4,7 +4,15 @@ const subList=catId=>catOf(catId).subs||[];
 /* History contains only explicit logs saved by the user. No synthetic demo
    history is generated for a blank planner. */
 const HIST_BASE={};
+/* histEntry() is called hundreds of times per render (totalXP walks 365 days,
+   the dashboards walk 365 more). It used to deep-clone a template on every
+   call; the result is cached per day and the cache is dropped whenever the
+   day log changes. */
+const histCache=new Map();
+function invalidateHist(){histCache.clear();}
 function histEntry(d){
+  const cached=histCache.get(d);
+  if(cached)return cached;
   const base=HIST_BASE[d]?JSON.parse(JSON.stringify(HIST_BASE[d])):{min:{},sleep:0,stars:0,xp:0,note:''};
   const l=S.log[d];
   if(l){
@@ -12,6 +20,7 @@ function histEntry(d){
     if(l.awards)base.xp+=Object.values(l.awards).reduce((a,b)=>a+b,0);
   }
   base.totalMin=Object.values(base.min).reduce((a,b)=>a+b,0);
+  histCache.set(d,base);
   return base;
 }
 const dayXP=d=>histEntry(d).xp;
@@ -30,30 +39,104 @@ const LV_NAMES=['تازه‌کار','کوشا','مصمم','پیشرو','مشتا
 function lvl(){const x=totalXP();let n=1,need=LV_STEP,base=0;while(x>=base+need&&n<50){base+=need;n++;need=Math.min(need*2,2000);}return{n,p:x-base,need,name:LV_NAMES[Math.min(n-1,LV_NAMES.length-1)]};}
 
 /* ── XP / دقیقه روی لاگ روزانه ── */
+/* Any mutation of the task list must drop the cached index. */
+function setTasks(list){S.tasks=Array.isArray(list)?list:[];invalidateTaskIndex();invalidateHist();}
 function ensureLog(d){if(!S.log[d])S.log[d]={awards:{},minutesByCat:{}};if(!S.log[d].awards)S.log[d].awards={};if(!S.log[d].minutesByCat)S.log[d].minutesByCat={};if(!S.log[d].taskSpent)S.log[d].taskSpent={};if(!S.log[d].taskCredit)S.log[d].taskCredit={};return S.log[d];}
-function award(d,key,pts){const l=ensureLog(d);if(pts>0)l.awards[key]=pts;else delete l.awards[key];}
-function addMinutes(d,cid,min){const l=ensureLog(d);l.minutesByCat[cid]=Math.max(0,(l.minutesByCat[cid]||0)+min);}
+function award(d,key,pts){const l=ensureLog(d);if(pts>0)l.awards[key]=pts;else delete l.awards[key];invalidateHist();}
+function addMinutes(d,cid,min){const l=ensureLog(d);l.minutesByCat[cid]=Math.max(0,(l.minutesByCat[cid]||0)+min);invalidateHist();}
 const isAwarded=(d,key)=>!!(S.log[d]&&S.log[d].awards&&S.log[d].awards[key]);
 function xpForTask(t){return t.xp||(Math.round((t.min||60)/8)+(t.pri==='مهم'?8:t.pri==='متوسط'?4:0));}
 
 /* ── تسک‌ها ── */
+/* Task index.
+   The week and month views used to scan the whole task list once per day
+   (49 full passes for a week, 31 for a month), which made a planner with a
+   few hundred records feel frozen. The index groups tasks once and turns
+   those lookups into a map read.
+   The index is rebuilt lazily whenever the task list changes. */
+let taskIndexCache=null;
+let taskIndexStamp=-1;
+function invalidateTaskIndex(){taskIndexCache=null;}
+function buildTaskIndex(){
+  const idx={daily:[],weekly:[],byDate:new Map(),byId:new Map(),all:[]};
+  const tasks=Array.isArray(S.tasks)?S.tasks:[];
+  for(const t of tasks){
+    idx.all.push(t);
+    if(t&&t.id)idx.byId.set(t.id,t);
+    if(!t)continue;
+    if(t.rep==='روزانه'){idx.daily.push(t);continue;}
+    if(t.rep==='هفتگی'){
+      idx.weekly.push(t);
+      const days=Array.isArray(t.days)&&t.days.length?t.days:(t.day!=null&&t.day>=0?[t.day]:[]);
+      for(const di of days){
+        const key='w'+(t.week||'')+':'+di;
+        if(!idx.byDate.has(key))idx.byDate.set(key,[]);
+        idx.byDate.get(key).push(t);
+      }
+      continue;
+    }
+    if(t.rep==='موقت'&&t.date){
+      if(!idx.byDate.has(t.date))idx.byDate.set(t.date,[]);
+      idx.byDate.get(t.date).push(t);
+    }
+  }
+  return idx;
+}
+function taskIndex(){
+  const stamp=S.tasks?S.tasks.length:-1;
+  if(taskIndexCache&&taskIndexStamp===stamp&&taskIndexCache.taskRef===S.tasks)return taskIndexCache;
+  const built=buildTaskIndex();
+  built.taskRef=S.tasks;
+  taskIndexCache=built;
+  taskIndexStamp=stamp;
+  return built;
+}
+/* Daily (recurring) tasks, grouped once instead of per render. */
+function dailyTasks(){return taskIndex().daily;}
+/* Weekly tasks scheduled on weekday index `di` of week starting `ws`. */
+function weeklyTasksOn(ws,di){
+  const idx=taskIndex();
+  const key='w'+(ws||'')+':'+di;
+  return idx.byDate.get(key)||[];
+}
+/* One-off tasks dated `d`. */
+function tasksOnDate(d){
+  const idx=taskIndex();
+  return idx.byDate.get(d)||[];
+}
 function tasksForDate(d){
   const wi=wIdxOf(d);
-  return S.tasks.filter(t=>{
-    if(t.rep==='روزانه')return true;
-    if(t.rep==='هفتگی'){
-      const days=Array.isArray(t.days)&&t.days.length?t.days:(t.day!=null&&t.day>=0?[t.day]:[]);
-      return (!t.week||t.week===weekStart(d))&&days.includes(wi);
-    }
-    if(t.universityKind&&t.rep==='موقت')return t.date===d||(t.done&&t.doneDate===d)||(!t.done&&t.date&&t.date<d);
-    if(t.rep==='موقت')return t.date===d||(!t.done&&t.date&&t.date<d);
-    return false;
-  });
+  const idx=taskIndex();
+  const out=[];
+  for(const t of idx.daily)out.push(t);
+  const wk=idx.byDate.get('w'+(S.tasksWeek||'')+':'+wi);
+  /* Weekly tasks are stored per week; the exact week key is only known by
+     the task itself, so fall back to the index when a direct match is absent. */
+  if(wk)for(const t of wk)out.push(t);
+  for(const t of idx.weekly){
+    if(out.indexOf(t)!==-1)continue;
+    const days=Array.isArray(t.days)&&t.days.length?t.days:(t.day!=null&&t.day>=0?[t.day]:[]);
+    if((!t.week||t.week===weekStart(d))&&days.includes(wi))out.push(t);
+  }
+  for(const t of idx.byDate.get(d)||[]){
+    if(t.rep!=='موقت')continue;
+    if(t.date===d||(!t.done&&t.date&&t.date<d))out.push(t);
+  }
+  return out;
 }
 function taskDoneOn(t,d){
   if(t.universityKind&&t.rep==='موقت')return !!t.done&&(!t.doneDate||d===t.date||d===t.doneDate);
   if(t.rep==='موقت')return t.done&&(!t.doneDate||t.doneDate===d);
   return isAwarded(d,'task:'+t.id);
+}
+/* taskDoneOn() was called once per task per render, and each call walked the
+   day log again. The day's award map is now read once and reused. */
+function taskDoneMap(d){
+  const l=S.log&&S.log[d];
+  const awards=l&&l.awards?l.awards:null;
+  return {
+    awarded(id){return awards?!!awards['task:'+id]:false;},
+  };
 }
 /* Day status is derived from the current day items, never from XP or a saved color. */
 function dayProgress(d){
@@ -91,7 +174,7 @@ function toggleTask(t,d,quiet){
     if(isAwarded(d,key)){const cr=(l.taskCredit&&l.taskCredit[t.id])||0;addMinutes(d,t.cat,-cr);if(l.taskCredit)l.taskCredit[t.id]=0;award(d,key,0);}
     else{const credit=Math.max(0,(t.min||0)-spent);addMinutes(d,t.cat,credit);l.taskCredit[t.id]=credit;award(d,key,xpForTask(t));}
   }
-  save();
+  save('task');
 }
 function adjustSpent(id,delta){
   const t=S.tasks.find(x=>x.id===id);if(!t)return;
@@ -104,7 +187,7 @@ function adjustSpent(id,delta){
     addMinutes(SEL,t.cat,realDelta);
     l.taskCredit[id]=Math.max(0,(l.taskCredit[id]||0)+realDelta);
   }
-  save();
+  save('task');
 }
 const priChip=p=>p==='مهم'?'<span class="chip pri-hi">مهم</span>':p==='متوسط'?'<span class="chip pri-md">متوسط</span>':'<span class="chip pri-lo">کم</span>';
 const repDot=r=>r==='روزانه'?'#a97c50':r==='هفتگی'?'#7a6ff0':'#e0526e';

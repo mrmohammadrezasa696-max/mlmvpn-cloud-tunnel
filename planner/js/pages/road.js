@@ -43,14 +43,14 @@ function renderRoad(){
         ${ph.range?`<span class="chip num">${esc(ph.range)}</span>`:''}
         <span class="hint num" style="margin:0">${fa(done)}/${fa(items.length)} · ${fa(pct)}٪</span>
         <span style="margin-inline-start:auto;display:flex;gap:6px">
-          <button class="iconbtn" data-act="phaseEdit" data-i="${pi}" title="ویرایش"><span class="ic">${IC.edit}</span></button>
-          <button class="iconbtn" data-act="delPhase" data-i="${pi}" title="حذف"><span class="ic">${IC.trash}</span></button>
-          <button class="chevbtn${open?' open':''}" data-act="roadCollapse" data-i="${pi}" aria-expanded="${open?'true':'false'}" aria-label="${open?'جمع‌کردن':'بازکردن'} فاز ${esc(ph.t)}">${ic('chevD')}</button>
+          <button type="button" class="iconbtn" data-act="phaseEdit" data-i="${pi}" title="ویرایش"><span class="ic">${IC.edit}</span></button>
+          <button type="button" class="iconbtn" data-act="delPhase" data-i="${pi}" title="حذف"><span class="ic">${IC.trash}</span></button>
+          <button type="button" class="chevbtn${open?' open':''}" data-act="roadCollapse" data-i="${pi}" aria-expanded="${open?'true':'false'}" aria-label="${open?'جمع‌کردن':'بازکردن'} فاز ${esc(ph.t)}">${ic('chevD')}</button>
         </span>
       </div>
       ${ph.desc?`<div class="hint" style="margin:4px 0">${esc(ph.desc)}</div>`:''}
       <div class="pbar road-phase-bar" role="progressbar" aria-label="پیشرفت فاز ${esc(ph.t)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" style="margin:6px 0 8px"><i style="width:${pct}%"></i></div>
-      ${open?items.map((it,ii)=>`<div class="subgoal ${stepMode&&current===steps.findIndex(x=>x.pi===pi&&x.ii===ii)?'road-current-item':''}" data-act="roadItem" data-p="${pi}" data-i="${ii}"><span class="chk ${it.done?'on':''}">${ic('check')}</span><span class="${it.done?'done':''}">${esc(it.t)}</span>${stepMode&&current===steps.findIndex(x=>x.pi===pi&&x.ii===ii)?'<span class="chip soon">قدم فعلی</span>':''}<button class="del" data-act="delRoadItem" data-p="${pi}" data-i="${ii}" aria-label="حذف قدم ${esc(it.t)}" style="margin-inline-start:auto">${ic('x','sm')}</button></div>`).join(''):''}
+      ${open?items.map((it,ii)=>`<div class="subgoal ${stepMode&&current===steps.findIndex(x=>x.pi===pi&&x.ii===ii)?'road-current-item':''}" data-act="roadItem" data-p="${pi}" data-i="${ii}"><span class="chk ${it.done?'on':''}">${ic('check')}</span><span class="${it.done?'done':''}">${esc(it.t)}</span>${stepMode&&current===steps.findIndex(x=>x.pi===pi&&x.ii===ii)?'<span class="chip soon">قدم فعلی</span>':''}<button type="button" class="del" data-act="delRoadItem" data-p="${pi}" data-i="${ii}" aria-label="حذف قدم ${esc(it.t)}" style="margin-inline-start:auto">${ic('x','sm')}</button></div>`).join(''):''}
       ${open?`<form class="f" data-roadform2="${pi}" style="border:none;padding-top:8px"><input placeholder="قدم تازه..." data-roadinput2 style="flex:1;min-width:150px"><button class="btn ghost sm" type="submit">＋</button></form>`:''}
     </div>`;
   }).join('')||'<div class="empty">فازی نیست — با «فاز جدید» شروع کن</div>';
@@ -108,7 +108,7 @@ function roadReorderByOrder(order){
 /* E13.4: drag-to-reorder roadmap phases by the grip handle (pointer, mouse+touch) */
 (function(){
   let drag=null;
-  function cleanup(){
+  function roadCleanup(){
     if(!drag)return;
     if(drag.clone&&drag.clone.parentNode)drag.clone.parentNode.removeChild(drag.clone);
     if(drag.ph&&drag.ph.parentNode)drag.ph.parentNode.removeChild(drag.ph);
@@ -140,14 +140,14 @@ function roadReorderByOrder(order){
       if(e.clientY<rr.top+rr.height/2)list.insertBefore(drag.ph,over);else list.insertBefore(drag.ph,over.nextSibling);
     }
   });
-  function commit(){
+  function roadCommit(){
     if(!drag)return;
     const row=drag.row,ph=drag.ph,list=row.parentNode;
     if(list&&ph&&ph.parentNode===list)list.insertBefore(row,ph);
     const order=list?[...list.querySelectorAll('.road-drag-handle')].map(x=>+x.dataset.i):[];
-    cleanup();
+    roadCleanup();
     if(order.length&&roadReorderByOrder(order))renderRoad();
   }
-  document.addEventListener('pointerup',commit);
-  document.addEventListener('pointercancel',commit);
+  document.addEventListener('pointerup',roadCommit);
+  document.addEventListener('pointercancel',roadCommit);
 })();

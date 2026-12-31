@@ -18,15 +18,15 @@
     universityScheduleCell:null,
   });
 
-  function uid(prefix){return (prefix||'u')+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);}
+  function uniUid(prefix){return (prefix||'u')+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);}
   function safeColor(value){return typeof value==='string'&&/^#[0-9a-f]{6}$/i.test(value)?value:COLORS[0];}
-  function state(){
+  function uniState(){
     if(typeof S==='undefined'||!S)return null;
     if(!S.university||typeof S.university!=='object'||Array.isArray(S.university))S.university={courses:[]};
     if(!Array.isArray(S.university.courses))S.university.courses=[];
     S.university.courses=S.university.courses.map(course=>{
       if(!course||typeof course!=='object'||Array.isArray(course))return null;
-      if(!course.id)course.id=uid('c');
+      if(!course.id)course.id=uniUid('c');
       course.id=String(course.id);
       course.name=typeof course.name==='string'?course.name.trim():'';
       if(!course.name)return null;
@@ -42,21 +42,21 @@
     if(!S.timetable||typeof S.timetable!=='object'||Array.isArray(S.timetable))S.timetable={};
     return S;
   }
-  function courses(){const s=state();return s?s.university.courses:[];}
+  function courses(){const s=uniState();return s?s.university.courses:[];}
   function courseById(id){return courses().find(c=>String(c.id)===String(id))||null;}
   function isUniversityTask(task){return !!task&&KINDS.includes(task.universityKind);}
   function items(kind){
-    const s=state();if(!s)return[];
+    const s=uniState();if(!s)return[];
     return s.tasks.filter(task=>isUniversityTask(task)&&(!kind||task.universityKind===kind));
   }
   function findItem(id){return items().find(task=>String(task.id)===String(id))||null;}
-  function validDate(value){
+  function uniValidDate(value){
     const text=String(value||'');
     if(!/^\d{4}-\d{2}-\d{2}$/.test(text))return false;
     const parsed=parseISO(text);
     return !isNaN(parsed.getTime())&&iso(parsed)===text;
   }
-  function itemDate(task){return task&&validDate(task.date)?task.date:'';}
+  function itemDate(task){return task&&uniValidDate(task.date)?task.date:'';}
   function courseName(task){
     const linked=task&&task.courseId?courseById(task.courseId):null;
     if(linked)return linked.name;
@@ -69,7 +69,7 @@
     if(!text||!Number.isFinite(Number(text)))return null;
     return Number(text);
   }
-  function formatNumber(value){
+  function uniFormatNumber(value){
     if(value===null||value===undefined||value==='')return '—';
     return fa(String(value).replace('.', '٫'));
   }
@@ -77,17 +77,17 @@
   function gradeMax(task){const value=numeric(task&&task.gradeMax);return value>0?value:20;}
   function gradeLabel(task){
     const value=grade(task);if(value===null)return 'نمره ثبت نشده';
-    return formatNumber(value)+' از '+formatNumber(gradeMax(task));
+    return uniFormatNumber(value)+' از '+uniFormatNumber(gradeMax(task));
   }
   function averageGrade(){
     const values=items('exam').map(grade).filter(value=>value!==null);
     if(!values.length)return null;
     return values.reduce((sum,value)=>sum+value,0)/values.length;
   }
-  function dateLabel(date){try{return jd(date);}catch(e){return date;}}
-  function shortDate(date){try{const j=jparts(parseISO(date));return fa(j.d)+' '+JMONTHS[j.m-1];}catch(e){return date;}}
-  function relativeLabel(date){
-    if(!validDate(date))return '';
+  function uniDateLabel(date){try{return jd(date);}catch(e){return date;}}
+  function uniShortDate(date){try{const j=jparts(parseISO(date));return fa(j.d)+' '+JMONTHS[j.m-1];}catch(e){return date;}}
+  function uniRelativeLabel(date){
+    if(!uniValidDate(date))return '';
     const diff=Math.round((parseISO(date)-parseISO(TODAY))/86400000);
     if(diff<0)return fa(Math.abs(diff))+' روز عقب';
     if(diff===0)return 'امروز';
@@ -101,9 +101,9 @@
       return ad.localeCompare(bd)||String(a.createdAt||'').localeCompare(String(b.createdAt||''));
     });
   }
-  function openModal(id){const modal=document.getElementById(id);if(modal)modal.classList.add('open');}
-  function closeModal(id){if(typeof closeModalById==='function')closeModalById(id);else{const modal=document.getElementById(id);if(modal)modal.classList.remove('open');}}
-  function setValue(selector,value){
+  function uniOpenModal(id){const modal=document.getElementById(id);if(modal)modal.classList.add('open');}
+  function uniCloseModal(id){if(typeof closeModalById==='function')closeModalById(id);else{const modal=document.getElementById(id);if(modal)modal.classList.remove('open');}}
+  function uniSetValue(selector,value){
     const el=$(selector);if(!el)return;
     if(el.matches('input,textarea,select'))el.value=value==null?'':value;
     else el.textContent=value==null?'':value;
@@ -139,7 +139,7 @@
     return linked?COURSE_PREFIX+linked.id:text;
   }
   function classesOnDate(date){
-    const s=state();if(!s||!validDate(date))return[];
+    const s=uniState();if(!s||!uniValidDate(date))return[];
     const day=wIdxOf(date);
     return (s.ttRows||[]).map((row,index)=>{
       const raw=s.timetable&&s.timetable[day+':'+index];
@@ -149,76 +149,76 @@
   }
 
   function openCourseEditor(id){
-    const s=state();if(!s)return;
+    const s=uniState();if(!s)return;
     const course=id?courseById(id):null;
     UI.universityEditingCourse=course?String(course.id):null;
-    setValue('#universityCourseModal .mtitle>span',course?'ویرایش درس':'درس جدید');
+    uniSetValue('#universityCourseModal .mtitle>span',course?'ویرایش درس':'درس جدید');
     const form=$('#universityCourseForm');if(!form)return;
     form.reset();
-    setValue('#uniCourseName',course?course.name:'');
-    setValue('#uniCourseCode',course?course.code:'');
-    setValue('#uniCourseCredits',course&&course.credits!=null?course.credits:'');
-    setValue('#uniCourseInstructor',course?course.instructor:'');
-    setValue('#uniCourseColor',course?course.color:COLORS[0]);
+    uniSetValue('#uniCourseName',course?course.name:'');
+    uniSetValue('#uniCourseCode',course?course.code:'');
+    uniSetValue('#uniCourseCredits',course&&course.credits!=null?course.credits:'');
+    uniSetValue('#uniCourseInstructor',course?course.instructor:'');
+    uniSetValue('#uniCourseColor',course?course.color:COLORS[0]);
     const del=$('#uniCourseDelete');if(del){del.hidden=!course;del.dataset.id=course?String(course.id):'';}
-    openModal('universityCourseModal');
+    uniOpenModal('universityCourseModal');
     if(window.syncPolishUI)window.syncPolishUI();
     setTimeout(()=>{const input=$('#uniCourseName');if(input)input.focus();},60);
   }
   function syncItemForm(){
     const type=KINDS.includes(UI.universityItemType)?UI.universityItemType:'assignment';
     UI.universityItemType=type;
-    setValue('#uniItemType',type);
+    uniSetValue('#uniItemType',type);
     const exam=type==='exam';
     const fields=$('#uniExamFields');if(fields){fields.hidden=!exam;fields.style.display=exam?'grid':'none';}
-    setValue('#uniItemDateLabel',exam?'تاریخ امتحان':'تاریخ تحویل');
+    uniSetValue('#uniItemDateLabel',exam?'تاریخ امتحان':'تاریخ تحویل');
     document.querySelectorAll('[data-uni-act="itemType"]').forEach(button=>{
       const on=button.dataset.type===type;
       button.classList.toggle('on',on);button.setAttribute('aria-pressed',String(on));
     });
     const editing=UI.universityEditingItem?findItem(UI.universityEditingItem):null;
-    setValue('#uniItemModalTitle',(editing?'ویرایش ':'ثبت ')+(KIND_LABEL[type]||'مورد'));
+    uniSetValue('#uniItemModalTitle',(editing?'ویرایش ':'ثبت ')+(KIND_LABEL[type]||'مورد'));
   }
   function openItemEditor(id,type){
-    const s=state();if(!s)return;
+    const s=uniState();if(!s)return;
     const item=id?findItem(id):null;
     const kind=item?item.universityKind:(KINDS.includes(type)?type:'assignment');
     UI.universityEditingItem=item?String(item.id):null;
     UI.universityItemType=kind;
-    setValue('#uniItemModalTitle',item?'ویرایش '+(KIND_LABEL[kind]||'مورد'):'ثبت مورد جدید');
+    uniSetValue('#uniItemModalTitle',item?'ویرایش '+(KIND_LABEL[kind]||'مورد'):'ثبت مورد جدید');
     const form=$('#universityItemForm');if(!form)return;
     form.reset();
-    setValue('#uniItemTitle',item?item.t:'');
+    uniSetValue('#uniItemTitle',item?item.t:'');
     fillCourseSelect($('#uniItemCourse'),item?item.courseId:'');
-    setValue('#uniItemDate',item?itemDate(item):TODAY);
-    setValue('#uniItemNotes',item?item.desc||'':'');
-    setValue('#uniItemPriority',item?item.pri||'':'');
-    setValue('#uniItemGrade',item?grade(item):'');
-    setValue('#uniItemGradeMax',item?gradeMax(item):20);
+    uniSetValue('#uniItemDate',item?itemDate(item):TODAY);
+    uniSetValue('#uniItemNotes',item?item.desc||'':'');
+    uniSetValue('#uniItemPriority',item?item.pri||'':'');
+    uniSetValue('#uniItemGrade',item?grade(item):'');
+    uniSetValue('#uniItemGradeMax',item?gradeMax(item):20);
     const del=$('#uniItemDelete');if(del){del.hidden=!item;del.dataset.id=item?String(item.id):'';}
     syncItemForm();
-    openModal('universityItemModal');
+    uniOpenModal('universityItemModal');
     if(window.syncPolishUI)window.syncPolishUI();
     setTimeout(()=>{const input=$('#uniItemTitle');if(input)input.focus();},60);
   }
   function openScheduleCell(day,index){
-    const s=state();if(!s)return;
+    const s=uniState();if(!s)return;
     const row=Number(index),d=Number(day);
     if(!s.ttRows[row]||d<0||d>6)return;
     UI.universityScheduleCell={day:d,row};
     const raw=s.timetable&&s.timetable[d+':'+row]||'';
     UI.universityScheduleCell.raw=raw;
     fillScheduleCourseSelect(raw);
-    setValue('#uniScheduleCellLabel',JDAYS[d]+' · '+(s.ttRows[row].time||'بدون ساعت'));
-    openModal('universityScheduleModal');
+    uniSetValue('#uniScheduleCellLabel',JDAYS[d]+' · '+(s.ttRows[row].time||'بدون ساعت'));
+    uniOpenModal('universityScheduleModal');
   }
 
-  function statCard(label,value,key){
+  function uniStatCard(label,value,key){
     return `<div class="uni-stat" data-uni-stat="${key}"><strong class="num">${value}</strong><span>${esc(label)}</span></div>`;
   }
   function courseRow(course){
     const related=items().filter(task=>String(task.courseId)===String(course.id)).length;
-    const meta=[course.code?`<span>${esc(course.code)}</span>`:'',course.credits!=null?`<span class="num">${formatNumber(course.credits)} واحد</span>`:'',course.instructor?`<span>${esc(course.instructor)}</span>`:''].filter(Boolean).join('');
+    const meta=[course.code?`<span>${esc(course.code)}</span>`:'',course.credits!=null?`<span class="num">${uniFormatNumber(course.credits)} واحد</span>`:'',course.instructor?`<span>${esc(course.instructor)}</span>`:''].filter(Boolean).join('');
     return `<article class="uni-course-row">
       <span class="uni-course-dot" style="--uni-course-color:${esc(course.color)}"></span>
       <div class="uni-course-main"><div class="uni-course-name">${esc(course.name)}</div><div class="uni-course-meta">${meta||'<span>بدون جزئیات</span>'}<span>${fa(related)} مورد دانشگاهی</span></div></div>
@@ -230,19 +230,19 @@
     const exam=task.universityKind==='exam';
     return `<article class="uni-item-row ${done?'is-done':''} ${overdue?'is-overdue':''}">
       <button type="button" class="uni-check ${done?'on':''}" data-uni-act="toggleItem" data-id="${esc(task.id)}" aria-label="${done?'بازگرداندن':'انجام شد'} ${esc(task.t)}" aria-pressed="${done?'true':'false'}">${done?ic('check','sm'):''}</button>
-      <div class="uni-item-main"><div class="uni-item-title">${esc(task.t)}</div><div class="uni-item-meta"><span class="uni-chip">${esc(KIND_LABEL[task.universityKind])}</span><span class="uni-chip">${esc(courseName(task))}</span><span class="uni-chip ${overdue?'uni-overdue':''}">${ic('cal','sm')} ${date?esc(dateLabel(date)):'بدون تاریخ'}</span></div>${task.desc?`<div class="uni-item-note">${esc(task.desc)}</div>`:''}</div>
-      <div class="uni-item-side">${exam?`<strong class="uni-grade num">${esc(gradeLabel(task))}</strong>`:''}<span class="uni-relative ${overdue?'uni-overdue':''}">${esc(relativeLabel(date))}</span><div class="uni-row-actions"><button type="button" class="iconbtn" data-uni-act="editItem" data-id="${esc(task.id)}" aria-label="ویرایش ${esc(task.t)}" title="ویرایش">${ic('edit','sm')}</button><button type="button" class="iconbtn uni-danger" data-uni-act="deleteItem" data-id="${esc(task.id)}" aria-label="حذف ${esc(task.t)}" title="حذف">${ic('trash','sm')}</button></div></div>
+      <div class="uni-item-main"><div class="uni-item-title">${esc(task.t)}</div><div class="uni-item-meta"><span class="uni-chip">${esc(KIND_LABEL[task.universityKind])}</span><span class="uni-chip">${esc(courseName(task))}</span><span class="uni-chip ${overdue?'uni-overdue':''}">${ic('cal','sm')} ${date?esc(uniDateLabel(date)):'بدون تاریخ'}</span></div>${task.desc?`<div class="uni-item-note">${esc(task.desc)}</div>`:''}</div>
+      <div class="uni-item-side">${exam?`<strong class="uni-grade num">${esc(gradeLabel(task))}</strong>`:''}<span class="uni-relative ${overdue?'uni-overdue':''}">${esc(uniRelativeLabel(date))}</span><div class="uni-row-actions"><button type="button" class="iconbtn" data-uni-act="editItem" data-id="${esc(task.id)}" aria-label="ویرایش ${esc(task.t)}" title="ویرایش">${ic('edit','sm')}</button><button type="button" class="iconbtn uni-danger" data-uni-act="deleteItem" data-id="${esc(task.id)}" aria-label="حذف ${esc(task.t)}" title="حذف">${ic('trash','sm')}</button></div></div>
     </article>`;
   }
   function upcomingRow(task){
     const date=itemDate(task);
-    return `<button type="button" class="uni-upcoming-row" data-uni-act="editItem" data-id="${esc(task.id)}"><span class="uni-upcoming-icon">${ic(task.universityKind==='exam'?'gradCap':'bookOpen','sm')}</span><span class="uni-upcoming-main"><strong>${esc(task.t)}</strong><small>${esc(KIND_LABEL[task.universityKind])} · ${esc(courseName(task))}</small></span><span class="uni-upcoming-date num">${date?esc(shortDate(date)):'—'}<small>${esc(relativeLabel(date))}</small></span></button>`;
+    return `<button type="button" class="uni-upcoming-row" data-uni-act="editItem" data-id="${esc(task.id)}"><span class="uni-upcoming-icon">${ic(task.universityKind==='exam'?'gradCap':'bookOpen','sm')}</span><span class="uni-upcoming-main"><strong>${esc(task.t)}</strong><small>${esc(KIND_LABEL[task.universityKind])} · ${esc(courseName(task))}</small></span><span class="uni-upcoming-date num">${date?esc(uniShortDate(date)):'—'}<small>${esc(uniRelativeLabel(date))}</small></span></button>`;
   }
   function emptyState(text,action,label,type){
     return `<div class="uni-empty"><span>${ic('bookOpen','sm')}</span><p>${esc(text)}</p>${action?`<button type="button" class="btn uni-primary sm" data-uni-act="${action}"${type?` data-type="${type}"`:''}>${ic('plus','sm')} ${esc(label)}</button>`:''}</div>`;
   }
   function scheduleGrid(){
-    const s=state();if(!s)return'';
+    const s=uniState();if(!s)return'';
     const rows=Array.isArray(s.ttRows)?s.ttRows:[];
     if(!rows.length)return emptyState('جدول هنوز خالی است. یک بازه‌ی ساعت اضافه کن و درس‌ها را در خانه‌ها بگذار.','scheduleAddRow','افزودن بازه‌ی ساعت');
     let html='<div class="uni-schedule-scroll"><div class="uni-schedule-grid"><div class="uni-schedule-head">ساعت</div>'+JDAYS.map(day=>`<div class="uni-schedule-head">${esc(day)}</div>`).join('');
@@ -258,7 +258,7 @@
   }
 
   function renderUniversity(){
-    const s=state(),root=$('#universityRoot');if(!s||!root)return;
+    const s=uniState(),root=$('#universityRoot');if(!s||!root)return;
     const all=items(),assignments=all.filter(task=>task.universityKind!=='exam'),exams=items('exam');
     const pendingAssignments=assignments.filter(task=>task.universityKind==='assignment'&&!task.done).length;
     const pendingProjects=assignments.filter(task=>task.universityKind==='project'&&!task.done).length;
@@ -272,7 +272,7 @@
       <div class="uni-shell">
         <section class="uni-card uni-hero">
           <div class="uni-hero-head"><div class="uni-title-group"><span class="uni-title-icon">${ic('gradCap')}</span><div><span class="uni-eyebrow">ترم تحصیلی</span><h1>دانشگاه</h1><p>درس‌ها، تکالیف و امتحان‌ها در یک برنامه.</p></div></div><div class="uni-hero-actions"><button type="button" class="btn uni-primary sm" data-uni-act="newCourse">${ic('plus','sm')} درس جدید</button><button type="button" class="btn uni-secondary sm" data-uni-act="newItem" data-type="assignment">${ic('plus','sm')} تکلیف یا پروژه</button><button type="button" class="btn uni-secondary sm" data-uni-act="newItem" data-type="exam">${ic('plus','sm')} امتحان</button></div></div>
-          <div class="uni-stats">${statCard('درس',fa(courses().length),'courses')}${statCard('تکلیف',fa(pendingAssignments),'assignments')}${statCard('پروژه',fa(pendingProjects),'projects')}${statCard('میانگین نمره',average===null?'—':formatNumber(average.toFixed(1)),'average')}</div>
+          <div class="uni-stats">${uniStatCard('درس',fa(courses().length),'courses')}${uniStatCard('تکلیف',fa(pendingAssignments),'assignments')}${uniStatCard('پروژه',fa(pendingProjects),'projects')}${uniStatCard('میانگین نمره',average===null?'—':uniFormatNumber(average.toFixed(1)),'average')}</div>
           <div class="uni-next">${next?`<span class="uni-next-label">${ic('clock','sm')} بعدی</span>${upcomingRow(next)}`:'<span class="uni-next-label">برنامه‌ات را بساز</span><span class="uni-next-empty">اولین درس، تکلیف یا امتحان را اضافه کن.</span>'}</div>
         </section>
 
@@ -304,7 +304,7 @@
   }
 
   async function deleteCourse(id){
-    const s=state(),course=courseById(id);if(!s||!course)return;
+    const s=uniState(),course=courseById(id);if(!s||!course)return;
     const linked=s.tasks.filter(task=>isUniversityTask(task)&&String(task.courseId)===String(course.id));
     const cells=Object.keys(s.timetable||{}).filter(key=>String(s.timetable[key])===COURSE_PREFIX+course.id);
     const message=linked.length||cells.length?`درس «${course.name}» و ${fa(linked.length)} مورد دانشگاهی و ${fa(cells.length)} خانه‌ی کلاسی مرتبط حذف شوند؟`:'درس «'+course.name+'» حذف شود؟';
@@ -312,13 +312,13 @@
     s.tasks=s.tasks.filter(task=>!(isUniversityTask(task)&&String(task.courseId)===String(course.id)));
     Object.keys(s.timetable||{}).forEach(key=>{if(String(s.timetable[key])===COURSE_PREFIX+course.id)delete s.timetable[key];});
     s.university.courses=s.university.courses.filter(c=>String(c.id)!==String(course.id));
-    UI.universityEditingCourse=null;closeModal('universityCourseModal');save();toast('درس حذف شد');
+    UI.universityEditingCourse=null;uniCloseModal('universityCourseModal');save();toast('درس حذف شد');
   }
   async function deleteItem(id){
-    const s=state(),item=findItem(id);if(!s||!item)return;
+    const s=uniState(),item=findItem(id);if(!s||!item)return;
     if(!await askConfirm('«'+item.t+'» از دانشگاه و برنامه‌ی پلنر حذف شود؟'))return;
     s.tasks=s.tasks.filter(task=>String(task.id)!==String(item.id));
-    UI.universityEditingItem=null;closeModal('universityItemModal');save();toast('مورد دانشگاهی حذف شد');
+    UI.universityEditingItem=null;uniCloseModal('universityItemModal');save();toast('مورد دانشگاهی حذف شد');
   }
   function toggleItem(id){
     const item=findItem(id);if(!item)return;
@@ -326,7 +326,7 @@
     toast(item.done?'انجام شد':'به لیست بازگردانده شد');
   }
   async function addScheduleRow(){
-    const s=state();if(!s)return;
+    const s=uniState();if(!s)return;
     const value=await askPrompt('ساعت (مثلاً 08:00-09:30):','08:00-09:30');
     if(value===null)return;
     const time=value.trim();if(!time){toast('ساعت را وارد کن');return;}
@@ -334,31 +334,31 @@
     s.ttRows.push({time});save();toast('بازه‌ی ساعت اضافه شد');
   }
   async function editScheduleRow(index){
-    const s=state();if(!s||!s.ttRows[index])return;
+    const s=uniState();if(!s||!s.ttRows[index])return;
     const value=await askPrompt('ساعت (مثلاً 08:00-09:30):',s.ttRows[index].time);
     if(value===null||!value.trim())return;
     s.ttRows[index].time=value.trim();save();toast('ساعت به‌روزرسانی شد');
   }
   async function deleteScheduleRow(index){
-    const s=state();if(!s||!s.ttRows[index])return;
+    const s=uniState();if(!s||!s.ttRows[index])return;
     if(!await askConfirm('ردیف «'+s.ttRows[index].time+'» و خانه‌های آن حذف شوند؟'))return;
     s.ttRows.splice(index,1);
     const next={};Object.keys(s.timetable||{}).forEach(key=>{const parts=key.split(':'),day=Number(parts[0]),row=Number(parts[1]);if(row===index)return;next[day+':'+(row>index?row-1:row)]=s.timetable[key];});
     s.timetable=next;save();toast('ردیف حذف شد');
   }
   function saveScheduleCell(){
-    const s=state(),cell=UI.universityScheduleCell;if(!s||!cell||!s.ttRows[cell.row])return;
+    const s=uniState(),cell=UI.universityScheduleCell;if(!s||!cell||!s.ttRows[cell.row])return;
     const select=$('#uniScheduleCourse'),value=select?select.value:'';
     let next='';
     if(value==='__custom__')next=cell.raw||'';
     else if(value)next=COURSE_PREFIX+value;
     const key=cell.day+':'+cell.row;
     if(next)s.timetable[key]=next;else delete s.timetable[key];
-    UI.universityScheduleCell=null;closeModal('universityScheduleModal');save();toast('کلاس این خانه ثبت شد');
+    UI.universityScheduleCell=null;uniCloseModal('universityScheduleModal');save();toast('کلاس این خانه ثبت شد');
   }
   function clearScheduleCell(){
-    const s=state(),cell=UI.universityScheduleCell;if(!s||!cell)return;
-    delete s.timetable[cell.day+':'+cell.row];UI.universityScheduleCell=null;closeModal('universityScheduleModal');save();toast('کلاس از این خانه برداشته شد');
+    const s=uniState(),cell=UI.universityScheduleCell;if(!s||!cell)return;
+    delete s.timetable[cell.day+':'+cell.row];UI.universityScheduleCell=null;uniCloseModal('universityScheduleModal');save();toast('کلاس از این خانه برداشته شد');
   }
 
   document.addEventListener('click',async event=>{
@@ -380,14 +380,14 @@
       else if(act==='scheduleTime')await editScheduleRow(Number(el.dataset.i));
       else if(act==='scheduleDeleteRow')await deleteScheduleRow(Number(el.dataset.i));
       else if(act==='clearScheduleCell')clearScheduleCell();
-      else if(act==='close')closeModal(el.dataset.modal);
+      else if(act==='close')uniCloseModal(el.dataset.modal);
     }catch(error){console.error(error);toast('انجام نشد؛ دوباره تلاش کن');}
   });
 
   document.addEventListener('submit',event=>{
     const form=event.target;if(!form)return;
     if(form.id==='universityCourseForm'){
-      event.preventDefault();const s=state();if(!s)return;
+      event.preventDefault();const s=uniState();if(!s)return;
       const name=$('#uniCourseName').value.trim();
       if(!name){toast('نام درس را بنویس');return;}
       const duplicate=courses().find(c=>c.name===name&&String(c.id)!==String(UI.universityEditingCourse||''));
@@ -397,14 +397,14 @@
       const data={name,code:$('#uniCourseCode').value.trim(),instructor:$('#uniCourseInstructor').value.trim(),credits,color:safeColor($('#uniCourseColor').value)};
       const existing=UI.universityEditingCourse?courseById(UI.universityEditingCourse):null;
       if(existing){Object.assign(existing,data);s.tasks.forEach(task=>{if(isUniversityTask(task)&&String(task.courseId)===String(existing.id))task.sub=existing.name;});}
-      else s.university.courses.push({id:uid('c'),...data});
-      UI.universityEditingCourse=null;closeModal('universityCourseModal');save();toast(existing?'درس به‌روزرسانی شد':'درس اضافه شد');return;
+      else s.university.courses.push({id:uniUid('c'),...data});
+      UI.universityEditingCourse=null;uniCloseModal('universityCourseModal');save();toast(existing?'درس به‌روزرسانی شد':'درس اضافه شد');return;
     }
     if(form.id==='universityItemForm'){
-      event.preventDefault();const s=state();if(!s)return;
+      event.preventDefault();const s=uniState();if(!s)return;
       const title=$('#uniItemTitle').value.trim(),date=$('#uniItemDate').value;
       if(!title){toast('عنوان را بنویس');return;}
-      if(!validDate(date)){toast('تاریخ را درست انتخاب کن');return;}
+      if(!uniValidDate(date)){toast('تاریخ را درست انتخاب کن');return;}
       const type=KINDS.includes(UI.universityItemType)?UI.universityItemType:'assignment';
       const courseId=$('#uniItemCourse').value||'',linked=courseId?courseById(courseId):null;
       const gradeText=$('#uniItemGrade').value.trim(),maxText=$('#uniItemGradeMax').value.trim();
@@ -413,8 +413,8 @@
       const existing=UI.universityEditingItem?findItem(UI.universityEditingItem):null;
       const data={t:title,desc:$('#uniItemNotes').value.trim(),cat:'study',sub:linked?linked.name:'دانشگاه',pri:$('#uniItemPriority').value||'',rep:'موقت',date,universityKind:type,courseId:linked?String(linked.id):'',grade:type==='exam'?gradeValue:null,gradeMax:type==='exam'?(maxValue||20):20};
       if(existing){Object.assign(existing,data);existing.updatedAt=new Date().toISOString();}
-      else s.tasks.push({id:uid('u'),done:false,doneDate:null,min:60,xp:12,createdAt:new Date().toISOString(),...data});
-      UI.universityEditingItem=null;closeModal('universityItemModal');save();toast(existing?'تغییرات ذخیره شد':'مورد دانشگاهی اضافه شد');return;
+      else s.tasks.push({id:uniUid('u'),done:false,doneDate:null,min:60,xp:12,createdAt:new Date().toISOString(),...data});
+      UI.universityEditingItem=null;uniCloseModal('universityItemModal');save();toast(existing?'تغییرات ذخیره شد':'مورد دانشگاهی اضافه شد');return;
     }
     if(form.id==='universityScheduleForm'){
       event.preventDefault();saveScheduleCell();
@@ -423,8 +423,8 @@
 
   window.renderUniversity=renderUniversity;
   window.UniversityTab={
-    render:renderUniversity,state,courses,items,findItem,isUniversityTask,openCourseEditor,openItemEditor,openScheduleCell,
-    timetableLabel,timetableColor,timetableInput,classesOnDate,validDate,averageGrade,
+    render:renderUniversity,uniState,courses,items,findItem,isUniversityTask,openCourseEditor,openItemEditor,openScheduleCell,
+    timetableLabel,timetableColor,timetableInput,classesOnDate,uniValidDate,averageGrade,
   };
   window.universityTimetableLabel=timetableLabel;
   window.universityTimetableColor=timetableColor;

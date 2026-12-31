@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>یاسی‌پلن · پلنر من</title>
+<!-- Deployed automatically to Vercel on every push to main. -->
 <link rel="stylesheet" href="css/01-tokens.css">
 <link rel="stylesheet" href="css/02-themes.css">
 <link rel="stylesheet" href="css/03-components.css">
@@ -37,6 +38,8 @@
 
 </head>
 <body data-theme="cappuccino">
+<!-- Screen-reader-only page title; the visual app title lives in the header. -->
+<h1 class="sr-only">یاسی‌پلن — پلنر شخصی</h1>
 <aside id="sidebar" aria-label="ناوبری اصلی">
   <div class="sb-head"><span class="logo" style="font-weight:700;font-size:17px"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="sb-brand">پلنر من</span></span></div>
   <nav id="sideNav" class="side-nav"></nav>
@@ -46,7 +49,7 @@
 <header class="top">
   <div class="topin">
     <div class="toprow">
-      <button id="sbBurger" class="headbtn" data-act="sbOpen" aria-label="بازکردن منوی ناوبری" title="منو"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <button type="button" id="sbBurger" class="headbtn" data-act="sbOpen" aria-label="بازکردن منوی ناوبری" title="منو"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       <div class="brandhero">
         <div class="logo">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
@@ -54,8 +57,8 @@
         </div>
       </div>
       <div class="headactions" style="margin-inline-start:auto;display:flex">
-        <button class="headbtn" data-act="headGuide"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></span> راهنما</button>
-        <button class="headbtn" data-act="headThemes"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r=".6" fill="currentColor"/><circle cx="12" cy="7.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="10" r=".6" fill="currentColor"/><path d="M12 21a3 3 0 0 0 3-3h2a4 4 0 0 0 4-4"/></svg></span> رنگ‌ها</button>
+        <button type="button" class="headbtn" data-act="headGuide"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></span> راهنما</button>
+        <button type="button" class="headbtn" data-act="headThemes"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r=".6" fill="currentColor"/><circle cx="12" cy="7.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="10" r=".6" fill="currentColor"/><path d="M12 21a3 3 0 0 0 3-3h2a4 4 0 0 0 4-4"/></svg></span> رنگ‌ها</button>
       </div>
     </div>
     <nav class="tabsbar" id="tabsBar"></nav>
@@ -64,7 +67,7 @@
 <div class="search-dock">
   <div class="herosearch">
     <input id="heroSearch" placeholder="جستجو..." aria-label="جستجو">
-    <button class="btn sm" data-act="heroSearchBtn" title="جستجو"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></button>
+    <button type="button" class="btn sm" data-act="heroSearchBtn" title="جستجو"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></button>
   </div>
   <div id="heroResults"></div>
 </div>
@@ -76,13 +79,14 @@
 <!-- ═══ هفته ═══ -->
 <!-- ═══ هفته ═══ -->
 <section class="view" id="v-dash" style="display:none" hidden>
-  <div class="dash-tools"><button class="btn ghost sm" data-act="dashCustomize">شخصی‌سازی داشبورد</button></div>
+  <h2 class="sr-only">داشبورد</h2>
+  <div class="dash-tools"><button type="button" class="btn ghost sm" data-act="dashCustomize">شخصی‌سازی داشبورد</button></div>
   <div class="stack">
     <div class="card dash-w12" data-wid="hero">
       <div class="sec-h">
         <span class="sec-t" style="margin:0;font-size:16px"><span id="dashIcon1"></span> امروز در یک نگاه</span>
         <span id="dashDayStatus" class="day-status-slot"></span>
-        <button class="btn ghost sm" data-act="gotoToday">برو به امروز <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
+        <button type="button" class="btn ghost sm" data-act="gotoToday">برو به امروز <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
       </div>
       <div class="dashgrid" style="margin-top:14px">
         <div class="ringwrap" id="dashRing"></div>
@@ -98,7 +102,7 @@
     <div class="card dash-w5" data-wid="remind">
       <div class="sec-h">
         <span class="sec-t" style="margin:0;font-size:16px;cursor:pointer" data-act="gotoToday"><span id="dashIcon2"></span> یادم باشه</span>
-        <button class="btn ghost sm" data-act="gotoToday">همه <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
+        <button type="button" class="btn ghost sm" data-act="gotoToday">همه <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
       </div>
       <div id="dashRemind" style="margin-top:6px"></div>
     </div>
@@ -125,8 +129,8 @@
       <div class="sec-h">
         <span class="sec-t" style="margin:0;font-size:16px"><span id="dashIcon6"></span> هیتمپ سالانه</span>
         <span class="chips" style="margin:0">
-          <button class="btn ghost sm" data-act="heatMode" data-m="hours">ساعت‌ها</button>
-          <button class="btn ghost sm" data-act="heatMode" data-m="tasks">کارهای انجام‌شده</button>
+          <button type="button" class="btn ghost sm" data-act="heatMode" data-m="hours">ساعت‌ها</button>
+          <button type="button" class="btn ghost sm" data-act="heatMode" data-m="tasks">کارهای انجام‌شده</button>
         </span>
       </div>
       <div class="heat-summary" id="heatYearSummary"></div>
@@ -139,27 +143,28 @@
 
 <!-- ═══ امروز ═══ -->
 <section class="view on" id="v-today" style="display:block">
+  <h2 class="sr-only">امروز</h2>
   <div class="stack">
     <div class="card">
       <div class="sec-h">
         <span class="sec-t" style="margin:0;font-size:16px"><span id="todayIcon"></span> امروز</span>
         <span class="chips" style="margin:0">
-          <button class="btn ghost sm" data-act="todayMode" id="todayModeBtn">حالت فشرده</button>
-          <button class="btn sm" data-act="openTaskNew">＋ کار جدید</button>
+          <button type="button" class="btn ghost sm" data-act="todayMode" id="todayModeBtn">حالت فشرده</button>
+          <button type="button" class="btn sm" data-act="openTaskNew">＋ کار جدید</button>
         </span>
       </div>
       <div class="daybar">
-        <button class="btn ghost sm" data-act="dayPrev" title="روز قبل"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
-        <button class="daypill" data-act="dayPick" id="dayPill" aria-label="انتخاب تاریخ"></button>
-        <button class="btn ghost sm" data-act="dayNext" title="روز بعد"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button type="button" class="btn ghost sm" data-act="dayPrev" title="روز قبل"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button type="button" class="daypill" data-act="dayPick" id="dayPill" aria-label="انتخاب تاریخ"></button>
+        <button type="button" class="btn ghost sm" data-act="dayNext" title="روز بعد"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
       </div>
-      <input type="date" id="dayDateInput" style="display:none">
+      <input type="date" id="dayDateInput" style="display:none" tabindex="-1" aria-hidden="true">
       <div class="today-view-switch" role="group" aria-label="نماى امروز">
         <button type="button" class="on" data-tb-act="mode" data-mode="timeline" aria-pressed="true"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01"/></svg></span> تایم‌لاین</button>
         <button type="button" data-tb-act="mode" data-mode="list" aria-pressed="false"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span> فهرست</button>
       </div>
       <div class="quickrow today-quickrow">
-        <button class="quickbtn" data-act="quickAdd" title="افزودن"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 10 4 15 9 20"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></svg></span></button>
+        <button type="button" class="quickbtn" data-act="quickAdd" title="افزودن"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 10 4 15 9 20"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></svg></span></button>
         <input id="quickTaskInput" placeholder="＋ کار سریع... (Enter بزن)">
         <select id="quickGoalSel" aria-label="اتصال کار سریع به هدف"><option value="">بدون هدف</option></select>
       </div>
@@ -193,7 +198,7 @@
     <div class="card" id="todayUniversityClasses" hidden>
       <div class="sec-h">
         <span class="sec-t" style="margin:0;font-size:15px"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 10.9a1 1 0 0 0 0-1.8L12.8 5.2a2 2 0 0 0-1.6 0L2.6 9.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.6 0Z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span> کلاس‌های امروز</span>
-        <button class="btn ghost sm" data-act="gotoTab" data-id="university">برنامه‌ی دانشگاه</button>
+        <button type="button" class="btn ghost sm" data-act="gotoTab" data-id="university">برنامه‌ی دانشگاه</button>
       </div>
       <div id="todayClassList" style="margin-top:8px"></div>
     </div>
@@ -215,7 +220,7 @@
     <div class="card">
       <div class="sec-h">
         <span class="sec-t" style="margin:0;font-size:15px"><span id="alertIcon"></span> یادآورها <span class="hint">ساعت یادآوری فقط روی همین برنامه ثبت می‌شه</span></span>
-        <button class="btn ghost sm" data-act="openAlert">＋ یادآور جدید</button>
+        <button type="button" class="btn ghost sm" data-act="openAlert">＋ یادآور جدید</button>
       </div>
       <div id="alertList" style="margin-top:8px"></div>
     </div>
@@ -223,7 +228,7 @@
     <div class="card">
       <div class="sec-h">
         <span class="sec-t" style="margin:0;font-size:15px"><span id="deadlineIcon"></span> دددلاین‌های اهداف</span>
-        <button class="btn ghost sm" data-act="gotoGoals">همه <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
+        <button type="button" class="btn ghost sm" data-act="gotoGoals">همه <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
       </div>
       <div id="deadlineList" style="margin-top:6px"></div>
     </div>
@@ -231,7 +236,7 @@
     <div class="card">
       <div class="sec-h">
         <span class="sec-t" style="margin:0;font-size:15px"><span id="habitTodayIcon"></span> عادت‌های امروز <span class="hint" id="habitTodayCount"></span></span>
-        <button class="btn ghost sm" data-act="gotoHabits">همه <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
+        <button type="button" class="btn ghost sm" data-act="gotoHabits">همه <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
       </div>
       <div id="restBanner"></div>
       <div class="habitchips" id="habitToday"></div>
@@ -252,8 +257,8 @@
       <div style="font-weight:600;font-size:13.5px">یادداشت روزانه</div>
       <textarea class="ta" id="dayNote" placeholder="هر چی می‌خوای بنویسی..." style="margin-top:8px"></textarea>
       <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
-        <button class="btn ghost sm" data-act="toggleTagsPanel"># تگ</button>
-        <button class="btn ghost sm" data-act="toggleCatsPanel">دسته</button>
+        <button type="button" class="btn ghost sm" data-act="toggleTagsPanel"># تگ</button>
+        <button type="button" class="btn ghost sm" data-act="toggleCatsPanel">دسته</button>
         <span id="noteSelChips"></span>
       </div>
       <div id="tagsPanel" style="display:none;margin-top:10px">
@@ -267,11 +272,11 @@
         <div class="hint">این یادداشت برای کدام دسته‌هاست؟</div>
         <div class="notecat" id="noteCats"></div>
       </div>
-      <button class="btn ghost sm" data-act="diaryOpen" style="margin-top:12px"><span id="diaryBtnIcon"></span> حفظ‌شده در دفترچه‌ی من (همه‌ی نوشته‌ها) <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
+      <button type="button" class="btn ghost sm" data-act="diaryOpen" style="margin-top:12px"><span id="diaryBtnIcon"></span> حفظ‌شده در دفترچه‌ی من (همه‌ی نوشته‌ها) <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
       <div class="actionrow">
-        <button class="btn green" data-act="closeDay" id="closeDayBtn" style="flex:1">روز رو ببند</button>
-        <button class="btn yellow" data-act="restDay" id="restDayBtn" style="flex:1">روز آزاد</button>
-        <button class="btn ghost" data-act="resetDay" style="flex:1">ریست <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.7 9.7 0 0 0-6.7 2.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+        <button type="button" class="btn green" data-act="closeDay" id="closeDayBtn" style="flex:1">روز رو ببند</button>
+        <button type="button" class="btn yellow" data-act="restDay" id="restDayBtn" style="flex:1">روز آزاد</button>
+        <button type="button" class="btn ghost" data-act="resetDay" style="flex:1">ریست <svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.7 9.7 0 0 0-6.7 2.7L3 8"/><path d="M3 3v5h5"/></svg></button>
       </div>
     </div>
 
@@ -280,22 +285,23 @@
 
 <!-- ═══ فلش‌کارت ═══ -->
 <section class="view" id="v-week" style="display:none" hidden>
+  <h2 class="sr-only">هفته</h2>
   <div class="stack">
     <div class="card">
       <div class="daybar" style="margin-top:0">
-        <button class="btn ghost sm" data-act="weekPrev" title="هفته قبل"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button type="button" class="btn ghost sm" data-act="weekPrev" title="هفته قبل"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
         <div class="daypill" id="weekRangePill" data-act="datePick" data-date-input="weekJumpDate" title="انتخاب تاریخ برای پرش به هفته"></div>
-        <button class="btn ghost sm" data-act="weekNext" title="هفته بعد"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
-        <button class="btn ghost sm" data-act="weekThis">این هفته</button>
+        <button type="button" class="btn ghost sm" data-act="weekNext" title="هفته بعد"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button type="button" class="btn ghost sm" data-act="weekThis">این هفته</button>
       </div>
       <div class="quickrow" style="margin:10px 0 0">
         <input type="date" id="weekJumpDate">
         <span class="hint" style="align-self:center">پرش به تاریخ...</span>
       </div>
       <div style="display:flex;justify-content:flex-start;gap:6px;margin-top:12px">
-        <button class="btn ghost sm" data-act="weekViewList" id="weekViewListBtn">فهرست</button>
-        <button class="btn ghost sm" data-act="weekViewTable" id="weekViewTableBtn">جدول</button>
-        <button class="btn ghost sm" data-tb-act="weekTimeline" id="weekViewTimelineBtn">تایم‌لاین</button>
+        <button type="button" class="btn ghost sm" data-act="weekViewList" id="weekViewListBtn">فهرست</button>
+        <button type="button" class="btn ghost sm" data-act="weekViewTable" id="weekViewTableBtn">جدول</button>
+        <button type="button" class="btn ghost sm" data-tb-act="weekTimeline" id="weekViewTimelineBtn">تایم‌لاین</button>
       </div>
       <div id="weekGridWrap"></div>
     </div>
@@ -304,8 +310,8 @@
       <div class="sec-h">
         <span class="sec-t" style="margin:0;font-size:16px"><span id="weekListIcon"></span> برنامه هفتگی</span>
         <span class="chips" style="margin:0">
-          <button class="btn yellow sm" data-act="transferWeek">انتقال ناتموم‌ها به هفته‌ی بعد <span id="transferCount"></span></button>
-          <button class="btn sm" data-act="openWeeklyNew">＋ کار جدید</button>
+          <button type="button" class="btn yellow sm" data-act="transferWeek">انتقال ناتموم‌ها به هفته‌ی بعد <span id="transferCount"></span></button>
+          <button type="button" class="btn sm" data-act="openWeeklyNew">＋ کار جدید</button>
         </span>
       </div>
       <div class="hint" style="margin:8px 0">کارهایی که این هفته باید انجام بشن. می‌تونی به روز خاصی اختصاص بدی یا آزاد بذاری.</div>
@@ -326,7 +332,7 @@
     <div class="card">
       <div class="sec-h">
         <span class="sec-t" style="margin:0;font-size:15px"><span id="weekJournalIcon"></span> ژورنال پایان هفته</span>
-        <button class="btn ghost sm" data-act="diaryOpen"><span id="weekDiaryIcon"></span> دفترچه‌ی من</button>
+        <button type="button" class="btn ghost sm" data-act="diaryOpen"><span id="weekDiaryIcon"></span> دفترچه‌ی من</button>
       </div>
       <div class="hint" style="margin:8px 0">این هفته چطور بود؟ چند خط برای خودت بنویس — دستاوردها، درس‌ها، حس‌وحالت.</div>
       <div class="notecat" style="margin-bottom:10px">
@@ -344,13 +350,14 @@
 <!-- ═══ ماه ═══ -->
 <!-- ═══ ماه ═══ -->
 <section class="view" id="v-month" style="display:none" hidden>
+  <h2 class="sr-only">ماه</h2>
   <div class="stack">
     <div class="card">
       <div class="monthctrl">
-        <button class="btn ghost sm" data-act="monthPrev" title="ماه قبل"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button type="button" class="btn ghost sm" data-act="monthPrev" title="ماه قبل"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
         <span id="monthTitle" class="date-pick-label" style="font-weight:700" data-act="datePick" data-date-input="monthJumpDate" title="انتخاب ماه"></span>
         <input type="date" id="monthJumpDate" style="display:none" tabindex="-1" aria-hidden="true">
-        <button class="btn ghost sm" data-act="monthNext" title="ماه بعد"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button type="button" class="btn ghost sm" data-act="monthNext" title="ماه بعد"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
         <span style="margin-inline-start:auto;display:flex;gap:8px;align-items:center">
           <select id="monthSel"></select>
           <select id="monthYearSel"></select>
@@ -397,6 +404,7 @@
 
 <!-- ═══ دانشگاه: درس‌ها، تکالیف، امتحان‌ها و کلاس‌ها ═══ -->
 <section class="view university-view" id="v-university" style="display:none" hidden>
+  <h2 class="sr-only">دانشگاه</h2>
   <div class="uni-shell" id="universityRoot"></div>
 </section>
 
@@ -404,18 +412,19 @@
 <!-- ═══ اهداف ═══ -->
 <!-- ═══ اهداف ═══ -->
 <section class="view" id="v-goals" style="display:none" hidden>
+  <h2 class="sr-only">اهداف</h2>
   <div class="stack">
     <div class="card">
       <div class="sec-h">
         <span class="sec-t" style="margin:0;font-size:16px"><span id="goalsHeadIcon"></span> اهداف</span>
         <span class="chips" style="margin:0">
-          <button class="iconbtn" data-act="goalSort" data-by="progress" title="مرتب‌سازی بر اساس پیشرفت"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span></button>
-          <button class="iconbtn" data-act="goalSort" data-by="deadline" title="مرتب‌سازی بر اساس ددلاین"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 9 5-5 5 5"/><path d="m7 15 5 5 5-5"/></svg></span></button>
-          <button class="iconbtn" data-act="goalSort" data-by="manual" title="ترتیب دستی؛ با دسته‌ی هر هدف جابه‌جا کن"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="19" r="1"/></svg></span></button>
+          <button type="button" class="iconbtn" data-act="goalSort" data-by="progress" title="مرتب‌سازی بر اساس پیشرفت"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span></button>
+          <button type="button" class="iconbtn" data-act="goalSort" data-by="deadline" title="مرتب‌سازی بر اساس ددلاین"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 9 5-5 5 5"/><path d="m7 15 5 5 5-5"/></svg></span></button>
+          <button type="button" class="iconbtn" data-act="goalSort" data-by="manual" title="ترتیب دستی؛ با دسته‌ی هر هدف جابه‌جا کن"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="19" r="1"/></svg></span></button>
           <select id="goalStatusSel" style="padding:6px 9px">
             <option>فعال</option><option>همه</option><option>تموم شده</option><option>آرشیو شده</option>
           </select>
-          <button class="btn sm" data-act="goalNew">＋ هدف جدید</button>
+          <button type="button" class="btn sm" data-act="goalNew">＋ هدف جدید</button>
         </span>
       </div>
       <div class="hint" style="margin-top:8px">هدف‌های بلندمدت و کوتاه‌مدت. می‌تونی برای هر هدف زیرمجموعه (مرحله) اضافه کنی.</div>
@@ -429,22 +438,23 @@
 <!-- ═══ عادت‌ها ═══ -->
 <!-- ═══ عادت‌ها ═══ -->
 <section class="view" id="v-habits" style="display:none" hidden>
+  <h2 class="sr-only">عادت‌ها</h2>
   <div class="stack">
     <div class="card habit-main-card">
       <div class="habit-title-row">
         <span class="sec-t" style="margin:0;font-size:16px"><span id="habitsHeadIcon"></span> عادت‌ها</span>
-        <button class="btn sm habit-new" data-act="habitNewOpen"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> عادت جدید</button>
+        <button type="button" class="btn sm habit-new" data-act="habitNewOpen"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> عادت جدید</button>
       </div>
       <div class="hint habit-description" style="margin-top:6px">عادت‌های روزانه با استریک. می‌تونی روزهای گذشته رو هم تیک بزنی.</div>
       <div class="habit-filter-row">
         <div class="jfilters" id="habitFilters"></div>
-        <button class="iconbtn" data-act="habitGear" title="تنظیمات عادت‌ها و دسته‌بندی‌ها"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg></span></button>
+        <button type="button" class="iconbtn" data-act="habitGear" title="تنظیمات عادت‌ها و دسته‌بندی‌ها"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg></span></button>
       </div>
       <div class="habit-month-nav">
-        <button class="btn ghost sm" data-act="habitMonthPrev" aria-label="ماه قبل عادات"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button type="button" class="btn ghost sm" data-act="habitMonthPrev" aria-label="ماه قبل عادات"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
         <b id="habitMonthLabel" class="num date-pick-label" data-act="datePick" data-date-input="habitMonthJumpDate" title="انتخاب ماه عادت‌ها"></b>
         <input type="date" id="habitMonthJumpDate" style="display:none" tabindex="-1" aria-hidden="true">
-        <button class="btn ghost sm" data-act="habitMonthNext" aria-label="ماه بعد عادات"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button type="button" class="btn ghost sm" data-act="habitMonthNext" aria-label="ماه بعد عادات"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
       </div>
       <div class="g4" id="habitStats"></div>
       <div class="hint" id="habitLegend" style="text-align:center;margin-top:10px"></div>
@@ -465,11 +475,12 @@
 <!-- ═══ مسیر ═══ -->
 <!-- ═══ نقشه راه ═══ -->
 <section class="view" id="v-road" style="display:none" hidden>
+  <h2 class="sr-only">مسیر</h2>
   <div class="stack">
     <div class="card">
       <div class="sec-h">
         <span class="sec-t" style="margin:0;font-size:16px"><span id="roadHeadIcon"></span> نقشه راه</span>
-        <span class="chips" style="margin:0"><button class="btn ghost sm" type="button" data-act="roadMode" id="roadModeBtn">حالت گام‌به‌گام</button><button class="btn sm" data-act="phaseNewOpen">＋ فاز جدید</button></span>
+        <span class="chips" style="margin:0"><button class="btn ghost sm" type="button" data-act="roadMode" id="roadModeBtn">حالت گام‌به‌گام</button><button type="button" class="btn sm" data-act="phaseNewOpen">＋ فاز جدید</button></span>
       </div>
       <div class="hint" style="margin-top:6px">کارهای کل و فازهای مسیر یادگیری</div>
       <div class="road-overall" id="roadOverall"></div>
@@ -483,20 +494,21 @@
 <!-- ═══ آمار ═══ -->
 <!-- ═══ آمار پیشرفته ═══ -->
 <section class="view" id="v-stats" style="display:none" hidden>
+  <h2 class="sr-only">آمار</h2>
   <div class="stack">
     <div class="card">
       <div class="sec-h">
         <span class="sec-t" style="margin:0;font-size:16px"><span id="statsHeadIcon"></span> ساعت هر دسته</span>
         <span class="chips" style="margin:0">
           <span class="jfilters" id="statsRangePills" style="margin:0"></span>
-          <button class="iconbtn" data-act="statsGear" title="تنظیمات"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg></span></button>
+          <button type="button" class="iconbtn" data-act="statsGear" title="تنظیمات"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg></span></button>
         </span>
       </div>
       <div style="display:flex;align-items:center;gap:10px;justify-content:center;margin:12px 0 4px">
-        <button class="btn ghost sm" data-act="statsPrev" aria-label="بازه‌ی قبلی آمار"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button type="button" class="btn ghost sm" data-act="statsPrev" aria-label="بازه‌ی قبلی آمار"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
         <b id="statsRangeTitle" class="num" style="text-align:center" data-act="datePick" data-date-input="statsJumpDate" title="انتخاب بازه‌ی آمار"></b>
         <input type="date" id="statsJumpDate" style="display:none" tabindex="-1" aria-hidden="true">
-        <button class="btn ghost sm" data-act="statsNext" aria-label="بازه‌ی بعدی آمار"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button type="button" class="btn ghost sm" data-act="statsNext" aria-label="بازه‌ی بعدی آمار"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
       </div>
       <div class="g3" id="statsTiles"></div>
       <div id="statsChart" style="margin-top:14px"></div>
@@ -519,6 +531,7 @@
 <!-- ═══ دفترچه ═══ -->
 <!-- ═══ دفترچه‌ی من (تب) ═══ -->
 <section class="view" id="v-journal" style="display:none" hidden>
+  <h2 class="sr-only">دفترچه</h2>
   <div class="stack">
     <div class="card">
       <div class="sec-h">
@@ -554,6 +567,7 @@
 <!-- ═══ تاریخچه ═══ -->
 <!-- ═══ تاریخچه ═══ -->
 <section class="view" id="v-history" style="display:none" hidden>
+  <h2 class="sr-only">تاریخچه</h2>
   <div class="stack">
     <div class="card">
       <div class="sec-h">
@@ -573,25 +587,26 @@
 <!-- ═══ مالی ═══ -->
 <!-- ═══ مالی ═══ -->
 <section class="view" id="v-finance" style="display:none" hidden>
+  <h2 class="sr-only">مالی</h2>
   <div class="stack">
     <div class="fin3">
-      <button class="btn green" data-act="finTxOpen" data-ty="in">＋ ثبت درآمد</button>
-      <button class="btn danger" data-act="finTxOpen" data-ty="out">− ثبت خرج</button>
-      <button class="btn" data-act="finTransferOpen"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3-4 4 4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span> انتقال</button>
+      <button type="button" class="btn green" data-act="finTxOpen" data-ty="in">＋ ثبت درآمد</button>
+      <button type="button" class="btn danger" data-act="finTxOpen" data-ty="out">− ثبت خرج</button>
+      <button type="button" class="btn" data-act="finTransferOpen"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3-4 4 4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span> انتقال</button>
     </div>
     <div class="card">
       <div class="sec-h">
         <span class="sec-t" style="margin:0;font-size:15px"><span id="finHeadIcon"></span> <span id="finMonthLabel" class="num" data-act="datePick" data-date-input="finMonthJumpDate" title="انتخاب ماه مالی"></span><input type="date" id="finMonthJumpDate" style="display:none" tabindex="-1" aria-hidden="true"></span>
         <span class="chips" style="margin:0">
-          <button class="btn ghost sm" data-act="finMonthPrev" aria-label="ماه قبل مالی"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+          <button type="button" class="btn ghost sm" data-act="finMonthPrev" aria-label="ماه قبل مالی"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
           <select id="finMonthSel" style="padding:6px 9px"></select>
           <select id="finYearSel" style="padding:6px 9px"></select>
-          <button class="btn ghost sm" data-act="finMonthNext" aria-label="ماه بعد مالی"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button type="button" class="btn ghost sm" data-act="finMonthNext" aria-label="ماه بعد مالی"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
         </span>
       </div>
       <div style="display:flex;align-items:center;gap:8px;margin-top:10px">
         <span class="hint" style="margin:0">حساب‌ها · مجموع: <b class="num" id="finTotalLbl"></b></span>
-        <button class="btn ghost sm" data-act="finAccNewOpen" style="margin-inline-start:auto">＋ حساب جدید</button>
+        <button type="button" class="btn ghost sm" data-act="finAccNewOpen" style="margin-inline-start:auto">＋ حساب جدید</button>
       </div>
       <div class="stack" id="finAccounts" style="margin-top:10px"></div>
       <div class="g3" id="finTiles" style="margin-top:12px"></div>
@@ -609,8 +624,8 @@
         <div class="sec-h">
           <span class="sec-t" style="margin:0;font-size:13.5px">روند ۶ ماه <span class="hint num" id="finTrendLabel"></span></span>
           <span class="chips" style="margin:0">
-            <button class="btn ghost sm" data-act="finTrendPrev" aria-label="روند قبلی مالی"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
-            <button class="btn ghost sm" data-act="finTrendNext" aria-label="روند بعدی مالی"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button type="button" class="btn ghost sm" data-act="finTrendPrev" aria-label="روند قبلی مالی"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+            <button type="button" class="btn ghost sm" data-act="finTrendNext" aria-label="روند بعدی مالی"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
           </span>
         </div>
         <div id="finTrendChart" style="margin-top:8px"></div>
@@ -620,7 +635,7 @@
     <div class="card">
       <div class="sec-h">
         <span class="sec-t" style="margin:0;font-size:15px"><span id="finBudgetIcon"></span> بودجه دسته‌ها</span>
-        <button class="btn ghost sm" data-act="finBudgetOpen"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span> تنظیم بودجه</button>
+        <button type="button" class="btn ghost sm" data-act="finBudgetOpen"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span> تنظیم بودجه</button>
       </div>
       <div id="finBudgetList" style="margin-top:8px"></div>
     </div>
@@ -639,8 +654,8 @@
       <div class="sec-h">
         <span class="sec-t" style="margin:0;font-size:15px"><span id="debtHeadIcon"></span> قرض‌ها</span>
         <span class="chips" style="margin:0">
-          <button class="btn green sm" data-act="finDebtOpen" data-ty="طلب">＋ قرض دادم</button>
-          <button class="btn yellow sm" data-act="finDebtOpen" data-ty="بدهی">− قرض گرفتم</button>
+          <button type="button" class="btn green sm" data-act="finDebtOpen" data-ty="طلب">＋ قرض دادم</button>
+          <button type="button" class="btn yellow sm" data-act="finDebtOpen" data-ty="بدهی">− قرض گرفتم</button>
         </span>
       </div>
       <div class="g3" id="debtTiles" style="margin-top:12px"></div>
@@ -654,36 +669,44 @@
 
 <!-- ═══ حالم: حال، آب، خواب و شکرگزاری ═══ -->
 <section class="view pt-view" id="v-wellness" style="display:none" hidden>
+  <h2 class="sr-only">حالم</h2>
   <div class="pt-shell" id="wellnessRoot"></div>
 </section>
 
 <!-- ═══ تخلیه‌ی ذهن ═══ -->
 <section class="view pt-view" id="v-mind" style="display:none" hidden>
+  <h2 class="sr-only">تخلیه‌ی ذهن</h2>
   <div class="pt-shell" id="mindRoot"></div>
 </section>
 
 <!-- ═══ کارهای تازه‌ی ماه ═══ -->
 <section class="view pt-view" id="v-fresh" style="display:none" hidden>
+  <h2 class="sr-only">کارهای تازه‌ی ماه</h2>
   <div class="pt-shell" id="freshRoot"></div>
 </section>
 
 <!-- ═══ مرور و آزمون: جعبه‌ی لایتنر مبحث‌ها ═══ -->
 <section class="view review-view" id="v-review" style="display:none" hidden>
+  <h2 class="sr-only">مرور و آزمون</h2>
   <div class="review-shell" id="reviewRoot"></div>
 </section>
 
 <!-- ═══ جعبه لایتنر کارتی: سؤال، جواب و مرور ═══ -->
 <section class="view leitner-view" id="v-leitner" style="display:none" hidden>
+  <h2 class="sr-only">جعبه لایتنر</h2>
   <div class="leitner-shell" id="leitnerRoot"></div>
 </section>
 
 <!-- ═══ کالری و غذا ═══ -->
-<section class="view" id="v-food" style="display:none" hidden><div class="health-shell" id="foodRoot"></div></section>
+<section class="view" id="v-food" style="display:none" hidden>
+  <h2 class="sr-only">غذا و کالری</h2><div class="health-shell" id="foodRoot"></div></section>
 <!-- ═══ وزن و اندازه‌های بدن ═══ -->
-<section class="view" id="v-body" style="display:none" hidden><div class="health-shell" id="bodyRoot"></div></section>
+<section class="view" id="v-body" style="display:none" hidden>
+  <h2 class="sr-only">وزن و بدن</h2><div class="health-shell" id="bodyRoot"></div></section>
 
 <!-- ═══ زبان: برنامه، واژگان، مهارت و آزمون ═══ -->
 <section class="view" id="v-language" style="display:none" hidden>
+  <h2 class="sr-only">زبان</h2>
   <div class="lang-shell">
     <nav class="lang-tabs" aria-label="بخش‌های زبان" role="tablist">
       <button type="button" role="tab" aria-selected="true" class="lang-tab on" data-lang-tab="plan">برنامه</button>
@@ -700,11 +723,12 @@
 <!-- ═══ کتابخانه ═══ -->
 <!-- ═══ کتابخانه من ═══ -->
 <section class="view" id="v-library" style="display:none" hidden>
+  <h2 class="sr-only">کتابخانه</h2>
   <div class="stack">
     <div class="card">
       <div class="sec-h">
         <span class="sec-t" style="margin:0;font-size:16px"><span id="libHeadIcon"></span> کتابخانه من</span>
-        <button class="btn sm" data-act="libAddOpen">＋ افزودن</button>
+        <button type="button" class="btn sm" data-act="libAddOpen">＋ افزودن</button>
       </div>
       <div class="hint" style="margin-top:6px">کتاب‌ها، پادکست‌ها و فیلم‌هایی که می‌خوای ببینی یا دیدی — با یادداشت و امتیاز</div>
       <input id="libSearch" type="search" placeholder="جستجو در کتابخانه..." aria-label="جستجو در کتابخانه" style="width:100%;margin:10px 0">
@@ -720,11 +744,12 @@
 <!-- ═══ برنامه هفتگی (جدول ثابت) ═══ -->
 <!-- ═══ برنامه هفتگی (جدول ثابت) ═══ -->
 <section class="view" id="v-table" style="display:none" hidden>
+  <h2 class="sr-only">برنامه هفتگی</h2>
   <div class="stack">
     <div class="card">
       <div class="sec-h">
         <span class="sec-t" style="margin:0;font-size:16px"><span id="ttHeadIcon"></span> برنامه هفتگی</span>
-        <button class="btn sm" data-act="wkTableAddRow">＋ افزودن ردیف</button>
+        <button type="button" class="btn sm" data-act="wkTableAddRow">＋ افزودن ردیف</button>
       </div>
       <div class="scrollx" style="margin-top:12px"><div id="ttWrap"></div></div>
       <div class="hint" style="margin-top:10px">روی هر خانه بزن تا درس رو انتخاب کنی، روی ساعتِ ردیف تا تغییرش بدی</div>
@@ -741,14 +766,15 @@
 <!-- ═══ تنظیمات ═══ -->
 <!-- ═══ تنظیمات ═══ -->
 <section class="view" id="v-settings" style="display:none" hidden>
+  <h2 class="sr-only">تنظیمات</h2>
   <div class="stack">
     <div class="hint num" style="text-align:center">نسخه 20260828-2040</div>
     <div class="card">
       <div class="sec-t" style="font-size:15px"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.2" cy="9.8" r="1" fill="currentColor" stroke="none"/><circle cx="12.4" cy="7.6" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="10.2" r="1" fill="currentColor" stroke="none"/><circle cx="8.4" cy="14.6" r="1" fill="currentColor" stroke="none"/><path d="M13.5 20.6c1.2.5 4.5.4 4.5-1.6 0-1.6-2.3-2-3.4-2.9"/></svg></span> ظاهر</div>
       <div style="display:flex;gap:10px;margin-top:12px">
-        <button class="appbtn" data-act="setAppearance" data-v="light"><div><svg class="ic" style="width:26px;height:26px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></div><div style="margin-top:5px;font-weight:600">روشن</div></button>
-        <button class="appbtn" data-act="setAppearance" data-v="dark"><div><svg class="ic" style="width:26px;height:26px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></div><div style="margin-top:5px;font-weight:600">تیره</div></button>
-        <button class="appbtn" data-act="setAppearance" data-v="auto"><div><svg class="ic" style="width:26px;height:26px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg></div><div style="margin-top:5px;font-weight:600">همراه گوشی</div></button>
+        <button type="button" class="appbtn" data-act="setAppearance" data-v="light"><div><svg class="ic" style="width:26px;height:26px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></div><div style="margin-top:5px;font-weight:600">روشن</div></button>
+        <button type="button" class="appbtn" data-act="setAppearance" data-v="dark"><div><svg class="ic" style="width:26px;height:26px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></div><div style="margin-top:5px;font-weight:600">تیره</div></button>
+        <button type="button" class="appbtn" data-act="setAppearance" data-v="auto"><div><svg class="ic" style="width:26px;height:26px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg></div><div style="margin-top:5px;font-weight:600">همراه گوشی</div></button>
       </div>
       <div class="hint" style="margin-top:10px">«همراه گوشی» یعنی هر وقت گوشی یا لپ‌تاپت تیره بود، پلنر هم تیره می‌شه. این انتخاب فقط برای همین دستگاهه.</div>
       <div id="themeWrap" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin-top:12px"></div>
@@ -766,7 +792,7 @@
     <div class="card" id="settingsCategories">
       <div class="sec-h">
         <span class="sec-t" style="margin:0;font-size:15px"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9L9.6 3.9A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span> دسته‌بندی‌ها</span>
-        <span class="chips" style="margin:0"><button class="btn ghost sm" data-act="gotoGoals">اهداف</button><button class="btn sm" data-act="setCatNew">＋ دسته جدید</button></span>
+        <span class="chips" style="margin:0"><button type="button" class="btn ghost sm" data-act="gotoGoals">اهداف</button><button type="button" class="btn sm" data-act="setCatNew">＋ دسته جدید</button></span>
       </div>
       <div class="stack" id="setCatsWrap" style="margin-top:12px;gap:8px"></div>
       <div class="rowline" style="margin-top:14px"><span>استریک روی کدام دسته؟</span>
@@ -776,8 +802,8 @@
     <div class="card">
       <div class="sec-t" style="font-size:15px"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span> مدل عادت‌ها</div>
       <div style="display:flex;gap:10px;margin-top:12px" id="habitModelWrap">
-        <button class="appbtn" data-act="setHabitModel" data-v="جدول ماه" style="text-align:right"><div style="font-weight:700"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M12 3v18"/></svg></span> جدول ماه</div><div class="hint" style="margin-top:4px">بدون روزهای ماه؛ کار این‌جا هر خونه یه تیک</div></button>
-        <button class="appbtn" data-act="setHabitModel" data-v="کارت‌ها" style="text-align:right"><div style="font-weight:700"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span> کارت‌ها</div><div class="hint" style="margin-top:4px">هر عادت یه کارت با اپیزود و استریک</div></button>
+        <button type="button" class="appbtn" data-act="setHabitModel" data-v="جدول ماه" style="text-align:right"><div style="font-weight:700"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M12 3v18"/></svg></span> جدول ماه</div><div class="hint" style="margin-top:4px">بدون روزهای ماه؛ کار این‌جا هر خونه یه تیک</div></button>
+        <button type="button" class="appbtn" data-act="setHabitModel" data-v="کارت‌ها" style="text-align:right"><div style="font-weight:700"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span> کارت‌ها</div><div class="hint" style="margin-top:4px">هر عادت یه کارت با اپیزود و استریک</div></button>
       </div>
       <div class="hint" style="margin-top:10px">این انتخاب فقط روی همین مرورگر و دستگاه ذخیره می‌شه و روی دستگاه‌های دیگه اعمال نمی‌شه.</div>
     </div>
@@ -831,22 +857,22 @@
 
 </div>
 
-<button id="pomoFab" title="پومودورو"><svg class="ic" style="width:26px;height:26px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></button>
+<button type="button" id="pomoFab" title="پومودورو"><svg class="ic" style="width:26px;height:26px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></button>
 <div id="pomoPanel">
-  <div style="display:flex;align-items:center"><span style="font-weight:700">پومودورو</span><button class="del" id="pomoClose" aria-label="بستن پنل پومودورو" style="margin-inline-start:auto"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+  <div style="display:flex;align-items:center"><span style="font-weight:700">پومودورو</span><button type="button" class="del" id="pomoClose" aria-label="بستن پنل پومودورو" style="margin-inline-start:auto"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
   <div id="pomoTime">25:00</div>
   <div id="pomoModeLabel" class="hint" style="text-align:center;font-weight:700;margin-top:2px">تمرکز</div>
   <div class="hint" style="text-align:center" id="pomoCycleLabel">دور ۱ · ۰ جلسه امروز</div>
   <div class="cyc" id="pomoDots"></div>
   <div class="pmod">
-    <button class="btn ghost sm" data-pmode="focus">تمرکز</button>
-    <button class="btn ghost sm" data-pmode="short">کوتاه</button>
-    <button class="btn ghost sm" data-pmode="long">بلند</button>
+    <button type="button" class="btn ghost sm" data-pmode="focus">تمرکز</button>
+    <button type="button" class="btn ghost sm" data-pmode="short">کوتاه</button>
+    <button type="button" class="btn ghost sm" data-pmode="long">بلند</button>
   </div>
   <div style="margin-top:8px"><div class="hint" style="margin-bottom:4px">ثبت زمان تمرکز در:</div><select id="pomoCatSel" style="width:100%"></select></div>
   <div style="display:flex;gap:8px;margin-top:10px">
-    <button class="btn sm" id="pomoStart" style="flex:1">شروع</button>
-    <button class="btn ghost sm" id="pomoReset" style="flex:1">⟲</button>
+    <button type="button" class="btn sm" id="pomoStart" style="flex:1">شروع</button>
+    <button type="button" class="btn ghost sm" id="pomoReset" style="flex:1">⟲</button>
   </div>
   <div style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px">
     <div class="hint" style="margin-bottom:6px">تنظیم زمان‌ها (دقیقه)</div>
@@ -863,19 +889,19 @@
 <div class="overlay" id="weeklyModal">
   <form class="modalcard" id="weeklyModalForm">
     <div class="mtitle"><span id="wmHead">کار هفتگی جدید</span><button class="del" type="button" data-act="closeModal" data-m="weeklyModal" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
-    <div class="fld"><label>عنوان</label><input id="wmTitle" placeholder="مثال: Unit 2-3 Statistics KhanAcademy"></div>
-    <div class="fld"><label>توضیحات</label><textarea id="wmDesc" rows="3"></textarea></div>
-    <div class="fld"><label>دسته‌بندی</label><select id="wmCatSub"></select></div>
-    <div class="fld"><label>اولویت</label><select id="wmPri"><option>بدون اولویت</option><option>کم</option><option>متوسط</option><option>مهم</option></select></div>
-    <div class="fld"><label>اختصاص به روز خاصی (اختیاری)</label>
+    <div class="fld"><label for="wmTitle">عنوان</label><input id="wmTitle" placeholder="مثال: Unit 2-3 Statistics KhanAcademy"></div>
+    <div class="fld"><label for="wmDesc">توضیحات</label><textarea id="wmDesc" rows="3"></textarea></div>
+    <div class="fld"><label for="wmCatSub">دسته‌بندی</label><select id="wmCatSub"></select></div>
+    <div class="fld"><label for="wmPri">اولویت</label><select id="wmPri"><option>بدون اولویت</option><option>کم</option><option>متوسط</option><option>مهم</option></select></div>
+    <div class="fld"><label for="wmDay">اختصاص به روز خاصی (اختیاری)</label>
       <select id="wmDay">
         <option value="">— آزاد (هر روز این هفته)</option>
         <option value="0">شنبه</option><option value="1">یکشنبه</option><option value="2">دوشنبه</option>
         <option value="3">سه‌شنبه</option><option value="4">چهارشنبه</option><option value="5">پنج‌شنبه</option><option value="6">جمعه</option>
       </select>
     </div>
-    <div class="fld"><label>متصل به هدف (اختیاری)</label><select id="wmGoal"></select></div>
-    <div class="fld"><label>لینک</label><input id="wmLink" placeholder="https://..."></div>
+    <div class="fld"><label for="wmGoal">متصل به هدف (اختیاری)</label><select id="wmGoal"></select></div>
+    <div class="fld"><label for="wmLink">لینک</label><input id="wmLink" placeholder="https://..."></div>
     <div style="display:flex;gap:8px">
       <button class="btn" type="submit">ذخیره</button>
       <button class="btn ghost" type="button" data-act="closeModal" data-m="weeklyModal">انصراف</button>
@@ -887,14 +913,14 @@
 <div class="overlay" id="goalModal">
   <form class="modalcard" id="goalModalForm">
     <div class="mtitle"><span id="gmHead">هدف جدید</span><button class="del" type="button" data-act="closeModal" data-m="goalModal" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
-    <div class="fld"><label>عنوان</label><input id="gmTitle"></div>
-    <div class="fld"><label>توضیحات</label><textarea id="gmDesc" rows="3"></textarea></div>
-    <div class="fld"><label>نوع</label><select id="gmType"><option>بلندمدت</option><option>کوتاه‌مدت</option><option>ماهانه</option></select></div>
-    <div class="fld"><label>دسته‌بندی</label><select id="gmCat"></select></div>
-    <div class="fld"><label>لینک (اختیاری)</label><input id="gmLink"></div>
-    <div class="fld"><label>مقدار هدف (اختیاری)</label><input id="gmTarget" placeholder="مثلاً: ۷۰ کیلو یا سطح C1"></div>
-    <div class="fld"><label>تاریخ شروع (اختیاری)</label><input id="gmStart" type="date"></div>
-    <div class="fld"><label>تاریخ پایان (اختیاری)</label><input id="gmDeadline" type="date"></div>
+    <div class="fld"><label for="gmTitle">عنوان</label><input id="gmTitle"></div>
+    <div class="fld"><label for="gmDesc">توضیحات</label><textarea id="gmDesc" rows="3"></textarea></div>
+    <div class="fld"><label for="gmType">نوع</label><select id="gmType"><option>بلندمدت</option><option>کوتاه‌مدت</option><option>ماهانه</option></select></div>
+    <div class="fld"><label for="gmCat">دسته‌بندی</label><select id="gmCat"></select></div>
+    <div class="fld"><label for="gmLink">لینک (اختیاری)</label><input id="gmLink"></div>
+    <div class="fld"><label for="gmTarget">مقدار هدف (اختیاری)</label><input id="gmTarget" placeholder="مثلاً: ۷۰ کیلو یا سطح C1"></div>
+    <div class="fld"><label for="gmStart">تاریخ شروع (اختیاری)</label><input id="gmStart" type="date"></div>
+    <div class="fld"><label for="gmDeadline">تاریخ پایان (اختیاری)</label><input id="gmDeadline" type="date"></div>
     <div style="display:flex;gap:8px">
       <button class="btn" type="submit">ذخیره</button>
       <button class="btn ghost" type="button" data-act="closeModal" data-m="goalModal">انصراف</button>
@@ -906,10 +932,10 @@
 <div class="overlay" id="stepModal">
   <form class="modalcard" id="stepModalForm">
     <div class="mtitle"><span>مرحله جدید</span><button class="del" type="button" data-act="closeModal" data-m="stepModal" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
-    <div class="fld"><label>عنوان</label><input id="smTitle"></div>
-    <div class="fld"><label>توضیحات</label><textarea id="smDesc" rows="3"></textarea></div>
-    <div class="fld"><label>ددلاین (اختیاری)</label><input id="smDeadline" type="date"></div>
-    <div class="fld"><label>لینک (اختیاری)</label><input id="smLink"></div>
+    <div class="fld"><label for="smTitle">عنوان</label><input id="smTitle"></div>
+    <div class="fld"><label for="smDesc">توضیحات</label><textarea id="smDesc" rows="3"></textarea></div>
+    <div class="fld"><label for="smDeadline">ددلاین (اختیاری)</label><input id="smDeadline" type="date"></div>
+    <div class="fld"><label for="smLink">لینک (اختیاری)</label><input id="smLink"></div>
     <div style="display:flex;gap:8px">
       <button class="btn" type="submit">ذخیره</button>
       <button class="btn ghost" type="button" data-act="closeModal" data-m="stepModal">انصراف</button>
@@ -922,7 +948,7 @@
   <form class="modalcard" id="habitTargetForm">
     <div class="mtitle"><span class="modal-title-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span>هدف ماهانه</span><button class="del" type="button" data-act="closeModal" data-m="habitTargetModal" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
     <div class="hint" id="htName"></div>
-    <div class="fld"><label>چند روز در ماه؟</label><input id="htDays" type="number" min="1" max="31" placeholder="خالی = خودکار"></div>
+    <div class="fld"><label for="htDays">چند روز در ماه؟</label><input id="htDays" type="number" min="1" max="31" placeholder="خالی = خودکار"></div>
     <div class="hint">خودکار یعنی مطابق برنامه‌ی عادت</div>
     <div class="modal-actions">
       <button class="btn" type="submit"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg> ذخیره</button>
@@ -935,16 +961,16 @@
 <div class="overlay" id="habitModal">
   <form class="modalcard" id="habitModalForm">
     <div class="mtitle"><span id="hmHead">عادت جدید</span><button class="del" type="button" data-act="closeModal" data-m="habitModal" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
-    <div class="fld"><label>نام</label><input id="hmName"></div>
-    <div class="fld"><label>توضیح</label><input id="hmDesc"></div>
+    <div class="fld"><label for="hmName">نام</label><input id="hmName"></div>
+    <div class="fld"><label for="hmDesc">توضیح</label><input id="hmDesc"></div>
     <div class="fld">
       <label>ساعت یادآور (اختیاری)</label>
       <button class="btn ghost sm" type="button" data-act="hmTimeToggle"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span> انتخاب ساعت</button>
-      <span id="hmTimeWrap" style="display:none;margin-inline-start:8px"><input id="hmTime" type="time"></span>
+      <span id="hmTimeWrap" style="display:none;margin-inline-start:8px"><input id="hmTime" type="time" aria-label="ساعت یادآوری"></span>
       <div class="hint" style="margin-top:4px">همین ساعت روی این تسک ذخیره می‌شه</div>
     </div>
     <div class="fld"><label>آیکون</label><div class="icongrid" id="hmIcons"></div></div>
-    <div class="fld"><label>دسته</label>
+    <div class="fld"><label for="hmGroup">دسته</label>
       <select id="hmGroup"><option>بدون گروه</option><option>روزانه</option><option>هفتگی</option><option>ماهانه</option></select>
     </div>
     <div class="fld"><label>نوبت‌های روز</label>
@@ -953,10 +979,10 @@
         <button type="button" class="fpill" data-act="hmPerDay" data-v="چند نوبت">چند نوبت</button>
       </div>
     </div>
-    <div class="fld"><label>تکرار</label>
+    <div class="fld"><label for="hmFreq">تکرار</label>
       <select id="hmFreq"><option>روزانه</option><option>هفتگی</option><option>ماهانه</option></select>
     </div>
-    <div class="fld" id="hmWeekdayField"><label>روز هفته (برای تکرار هفتگی)</label><select id="hmWeekday"><option value="0">شنبه</option><option value="1">یکشنبه</option><option value="2">دوشنبه</option><option value="3">سه‌شنبه</option><option value="4">چهارشنبه</option><option value="5">پنج‌شنبه</option><option value="6">جمعه</option></select></div>
+    <div class="fld" id="hmWeekdayField"><label for="hmWeekday">روز هفته (برای تکرار هفتگی)</label><select id="hmWeekday"><option value="0">شنبه</option><option value="1">یکشنبه</option><option value="2">دوشنبه</option><option value="3">سه‌شنبه</option><option value="4">چهارشنبه</option><option value="5">پنج‌شنبه</option><option value="6">جمعه</option></select></div>
     <div class="modal-actions">
       <button class="btn" type="submit"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg> ذخیره</button>
       <button class="btn ghost" type="button" id="hmDelete" data-act="habitDelete" data-id="" hidden>حذف عادت</button>
@@ -971,8 +997,8 @@
   <div class="modalcard" style="width:min(420px,100%)">
     <div id="confirmText" style="font-weight:600;font-size:15px;margin-bottom:18px"></div>
     <div style="display:flex;gap:8px">
-      <button class="btn" data-act="confirmYes">آره</button>
-      <button class="btn ghost" data-act="closeModal" data-m="confirmModal">انصراف</button>
+      <button type="button" class="btn" data-act="confirmYes">آره</button>
+      <button type="button" class="btn ghost" data-act="closeModal" data-m="confirmModal">انصراف</button>
     </div>
   </div>
 </div>
@@ -981,10 +1007,10 @@
 <div class="overlay" id="askModal" style="align-items:center">
   <div class="modalcard" style="width:min(440px,100%)">
     <div id="askText" style="font-weight:600;font-size:15px;margin-bottom:14px"></div>
-    <input id="askInput" type="text" style="width:100%;margin-bottom:16px" hidden>
+    <input id="askInput" type="text" style="width:100%;margin-bottom:16px" hidden aria-hidden="true" tabindex="-1">
     <div style="display:flex;gap:8px">
-      <button class="btn" id="askOk">تأیید</button>
-      <button class="btn ghost" id="askCancel">انصراف</button>
+      <button type="button" class="btn" id="askOk">تأیید</button>
+      <button type="button" class="btn ghost" id="askCancel">انصراف</button>
     </div>
   </div>
 </div>
@@ -993,19 +1019,19 @@
 <div class="overlay" id="libModal">
   <form class="modalcard" id="libModalForm">
     <div class="mtitle"><span id="lmHead">افزودن به کتابخانه</span><button class="del" type="button" data-act="closeModal" data-m="libModal" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
-    <div class="fld"><label>نوع</label><select id="lmType"><option>کتاب</option><option>پادکست</option><option>فیلم</option></select></div>
-    <div class="fld"><label>عنوان</label><input id="lmTitle" placeholder="اسم کتاب/پادکست/فیلم"></div>
-    <div class="fld"><label>نویسنده / سازنده (اختیاری)</label><input id="lmCreator"></div>
-    <div class="fld"><label>وضعیت</label><select id="lmStatus"><option>می‌خوام ببینم/بخونم</option><option>در حال انجام</option><option>تمام شد</option></select></div>
-    <div class="fld"><label>تاریخ اتمام (اختیاری)</label><input id="lmFin" type="date"></div>
+    <div class="fld"><label for="lmType">نوع</label><select id="lmType"><option>کتاب</option><option>پادکست</option><option>فیلم</option></select></div>
+    <div class="fld"><label for="lmTitle">عنوان</label><input id="lmTitle" placeholder="اسم کتاب/پادکست/فیلم"></div>
+    <div class="fld"><label for="lmCreator">نویسنده / سازنده (اختیاری)</label><input id="lmCreator"></div>
+    <div class="fld"><label for="lmStatus">وضعیت</label><select id="lmStatus"><option>می‌خوام ببینم/بخونم</option><option>در حال انجام</option><option>تمام شد</option></select></div>
+    <div class="fld"><label for="lmFin">تاریخ اتمام (اختیاری)</label><input id="lmFin" type="date"></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-      <div class="fld"><label id="lmTotalLbl">کل صفحه‌ها (اختیاری)</label><input id="lmTotal" type="number" min="0" placeholder="مثلاً ۳۲۰"></div>
-      <div class="fld"><label id="lmCurLbl">الان صفحه‌ی چندم (اختیاری)</label><input id="lmCur" type="number" min="0" placeholder="مثلاً ۱۱۰"></div>
+      <div class="fld"><label id="lmTotalLbl" for="lmTotal">کل صفحه‌ها (اختیاری)</label><input id="lmTotal" type="number" min="0" placeholder="مثلاً ۳۲۰"></div>
+      <div class="fld"><label id="lmCurLbl" for="lmCur">الان صفحه‌ی چندم (اختیاری)</label><input id="lmCur" type="number" min="0" placeholder="مثلاً ۱۱۰"></div>
     </div>
     <div class="fld"><label>امتیاز (اختیاری)</label>
       <div style="display:flex;align-items:center;gap:4px" id="lmStars"></div>
     </div>
-    <div class="fld"><label>یادداشت (اختیاری)</label><textarea id="lmNote" rows="3" placeholder="نظرت، نکته‌ها، جمله‌های خوب..."></textarea></div>
+    <div class="fld"><label for="lmNote">یادداشت (اختیاری)</label><textarea id="lmNote" rows="3" placeholder="نظرت، نکته‌ها، جمله‌های خوب..."></textarea></div>
     <div style="display:flex;gap:8px">
       <button class="btn" type="submit">ذخیره</button>
       <button class="btn ghost" type="button" data-act="closeModal" data-m="libModal">انصراف</button>
@@ -1022,14 +1048,14 @@
     <div id="cdPickRow" style="display:none;margin-top:12px;border:1px dashed var(--line);border-radius:14px;padding:10px">
       <div class="hint" style="margin-bottom:6px">انتقال به کدام روز؟</div>
       <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
-        <select id="cdDay"></select><select id="cdMonth"></select><select id="cdYear"></select>
+        <select id="cdDay" aria-label="روز"></select><select id="cdMonth" aria-label="ماه"></select><select id="cdYear" aria-label="سال"></select>
         <button class="btn sm" type="button" data-act="cdConfirmPick">انتقال</button>
       </div>
     </div>
-    <button class="btn green" id="cdMainBtn" data-act="cdTransfer" style="width:100%;margin-top:14px">انتقال به فردا</button>
+    <button type="button" class="btn green" id="cdMainBtn" data-act="cdTransfer" style="width:100%;margin-top:14px">انتقال به فردا</button>
     <div style="display:flex;gap:8px;margin-top:8px">
-      <button class="btn ghost" data-act="cdPick" style="flex:1"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg></span> به روز دیگه</button>
-      <button class="btn ghost" data-act="cdJust" style="flex:1"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span> فقط ببند</button>
+      <button type="button" class="btn ghost" data-act="cdPick" style="flex:1"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg></span> به روز دیگه</button>
+      <button type="button" class="btn ghost" data-act="cdJust" style="flex:1"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span> فقط ببند</button>
     </div>
   </div>
 </div>
@@ -1038,9 +1064,9 @@
 <div class="overlay" id="phaseModal">
   <form class="modalcard" id="phaseModalForm" style="width:min(460px,100%)">
     <div class="mtitle"><span id="phHead">فاز جدید</span><button class="del" type="button" data-act="closeModal" data-m="phaseModal" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
-    <div class="fld"><label>عنوان</label><input id="phTitle"></div>
-    <div class="fld"><label>بازه زمانی</label><input id="phRange" placeholder="مثلاً: مهر تا دی"></div>
-    <div class="fld"><label>توضیحات</label><textarea id="phDesc" rows="3"></textarea></div>
+    <div class="fld"><label for="phTitle">عنوان</label><input id="phTitle"></div>
+    <div class="fld"><label for="phRange">بازه زمانی</label><input id="phRange" placeholder="مثلاً: مهر تا دی"></div>
+    <div class="fld"><label for="phDesc">توضیحات</label><textarea id="phDesc" rows="3"></textarea></div>
     <div style="display:flex;gap:8px">
       <button class="btn" type="submit">ذخیره</button>
       <button class="btn ghost" type="button" data-act="closeModal" data-m="phaseModal">انصراف</button>
@@ -1052,12 +1078,12 @@
 <div class="overlay" id="txModal">
   <form class="modalcard" id="txModalForm">
     <div class="mtitle"><span id="fmHead">ثبت خرج</span><button class="del" type="button" data-act="closeModal" data-m="txModal" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
-    <div class="fld"><label>مبلغ (تومان)</label><input id="fmAmt" inputmode="numeric" placeholder="مثلاً ۲۰۰,۰۰۰"></div>
+    <div class="fld"><label for="fmAmt">مبلغ (تومان)</label><input id="fmAmt" inputmode="numeric" placeholder="مثلاً ۲۰۰,۰۰۰"></div>
     <div class="fld"><label>دسته‌بندی</label><div class="jfilters" id="fmCats" style="margin-top:2px"></div></div>
-    <div class="fld"><label>شرح</label><input id="fmTitle" placeholder="مثلاً: خرید هفته"></div>
-    <div class="fld"><label>حساب</label><select id="fmAccount"></select></div>
-    <div class="fld"><label>توضیحات (اختیاری)</label><input id="fmDesc"></div>
-    <div class="fld"><label>تاریخ</label><input id="fmDate" type="date"></div>
+    <div class="fld"><label for="fmTitle">شرح</label><input id="fmTitle" placeholder="مثلاً: خرید هفته"></div>
+    <div class="fld"><label for="fmAccount">حساب</label><select id="fmAccount"></select></div>
+    <div class="fld"><label for="fmDesc">توضیحات (اختیاری)</label><input id="fmDesc"></div>
+    <div class="fld"><label for="fmDate">تاریخ</label><input id="fmDate" type="date"></div>
     <label style="display:flex;gap:8px;align-items:flex-start;background:var(--soft);border-radius:13px;padding:10px 12px;font-size:12.5px;cursor:pointer">
       <input type="checkbox" id="fmRepeat" style="width:16px;height:16px;margin-top:2px">
       <span><b>هر ماه تکرار شود (هزینه ثابت)</b><br><span class="hint">مثل اجاره، اشتراک... هر ماه در همین روز خودکار ثبت می‌شه</span></span>
@@ -1073,11 +1099,11 @@
 <div class="overlay" id="transferModal">
   <form class="modalcard" id="transferModalForm">
     <div class="mtitle"><span>انتقال بین حساب‌ها</span><button class="del" type="button" data-act="closeModal" data-m="transferModal" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
-    <div class="fld"><label>مبلغ (تومان)</label><input id="trAmt" inputmode="numeric" placeholder="مثلاً ۵۰۰,۰۰۰"></div>
-    <div class="fld"><label>از حساب</label><select id="trFrom"></select></div>
-    <div class="fld"><label>به حساب</label><select id="trTo"></select></div>
-    <div class="fld"><label>توضیحات (اختیاری)</label><input id="trDesc"></div>
-    <div class="fld"><label>تاریخ</label><input id="trDate" type="date"></div>
+    <div class="fld"><label for="trAmt">مبلغ (تومان)</label><input id="trAmt" inputmode="numeric" placeholder="مثلاً ۵۰۰,۰۰۰"></div>
+    <div class="fld"><label for="trFrom">از حساب</label><select id="trFrom"></select></div>
+    <div class="fld"><label for="trTo">به حساب</label><select id="trTo"></select></div>
+    <div class="fld"><label for="trDesc">توضیحات (اختیاری)</label><input id="trDesc"></div>
+    <div class="fld"><label for="trDate">تاریخ</label><input id="trDate" type="date"></div>
     <div style="display:flex;gap:8px">
       <button class="btn" type="submit">ثبت انتقال</button>
       <button class="btn ghost" type="button" data-act="closeModal" data-m="transferModal">انصراف</button>
@@ -1089,8 +1115,8 @@
 <div class="overlay" id="accountModal">
   <form class="modalcard" id="accountModalForm">
     <div class="mtitle"><span id="acHead">حساب جدید</span><button class="del" type="button" data-act="closeModal" data-m="accountModal" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
-    <div class="fld"><label>نام حساب</label><input id="acName" placeholder="مثلاً: نقدی، بانک ملت، کیف پول"></div>
-    <div class="fld"><label>موجودی اولیه (تومان)</label><input id="acBal" inputmode="numeric" placeholder="۰"><div class="hint" style="margin-top:3px">موجودی قبل از اولین تراکنش</div></div>
+    <div class="fld"><label for="acName">نام حساب</label><input id="acName" placeholder="مثلاً: نقدی، بانک ملت، کیف پول"></div>
+    <div class="fld"><label for="acBal">موجودی اولیه (تومان)</label><input id="acBal" inputmode="numeric" placeholder="۰"><div class="hint" style="margin-top:3px">موجودی قبل از اولین تراکنش</div></div>
     <div class="fld"><label>آیکون</label><div class="icongrid2" id="acIcons"></div></div>
     <div style="display:flex;gap:8px">
       <button class="btn" type="submit">ذخیره</button>
@@ -1103,12 +1129,12 @@
 <div class="overlay" id="debtModal">
   <form class="modalcard" id="debtModalForm">
     <div class="mtitle"><span id="dbHead">قرض دادم (طلب)</span><button class="del" type="button" data-act="closeModal" data-m="debtModal" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
-    <div class="fld"><label>طرف حساب</label><input id="dbWho" placeholder="مثلاً: علی"></div>
-    <div class="fld"><label>مبلغ (تومان)</label><input id="dbAmt" inputmode="numeric" placeholder="مثلاً ۵۰۰,۰۰۰"></div>
-    <div class="fld"><label>حساب</label><select id="dbAccount"></select></div>
-    <div class="fld"><label>توضیحات (اختیاری)</label><input id="dbDesc"></div>
-    <div class="fld"><label>تاریخ</label><input id="dbDate" type="date"></div>
-    <div class="fld"><label>مهلت بازپرداخت (اختیاری)</label><input id="dbDeadline" type="date"></div>
+    <div class="fld"><label for="dbWho">طرف حساب</label><input id="dbWho" placeholder="مثلاً: علی"></div>
+    <div class="fld"><label for="dbAmt">مبلغ (تومان)</label><input id="dbAmt" inputmode="numeric" placeholder="مثلاً ۵۰۰,۰۰۰"></div>
+    <div class="fld"><label for="dbAccount">حساب</label><select id="dbAccount"></select></div>
+    <div class="fld"><label for="dbDesc">توضیحات (اختیاری)</label><input id="dbDesc"></div>
+    <div class="fld"><label for="dbDate">تاریخ</label><input id="dbDate" type="date"></div>
+    <div class="fld"><label for="dbDeadline">مهلت بازپرداخت (اختیاری)</label><input id="dbDeadline" type="date"></div>
     <div style="display:flex;gap:8px">
       <button class="btn" type="submit">ذخیره</button>
       <button class="btn ghost" type="button" data-act="closeModal" data-m="debtModal">انصراف</button>
@@ -1120,8 +1146,8 @@
 <div class="overlay" id="budgetModal">
   <form class="modalcard" id="budgetModalForm" style="width:min(440px,100%)">
     <div class="mtitle"><span>تنظیم بودجه</span><button class="del" type="button" data-act="closeModal" data-m="budgetModal" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
-    <div class="fld"><label>دسته</label><select id="bgCat"></select></div>
-    <div class="fld"><label>سقف خرج ماهانه (تومان)</label><input id="bgCap" inputmode="numeric" placeholder="مثلاً ۳,۰۰۰,۰۰۰"></div>
+    <div class="fld"><label for="bgCat">دسته</label><select id="bgCat"></select></div>
+    <div class="fld"><label for="bgCap">سقف خرج ماهانه (تومان)</label><input id="bgCap" inputmode="numeric" placeholder="مثلاً ۳,۰۰۰,۰۰۰"></div>
     <div style="display:flex;gap:8px">
       <button class="btn" type="submit">ذخیره</button>
       <button class="btn ghost" type="button" data-act="closeModal" data-m="budgetModal">انصراف</button>
@@ -1133,7 +1159,7 @@
 <!-- ═══ مودال ساعت دسته ═══ -->
 <div class="overlay" id="catModal">
   <div class="modalcard">
-    <div class="mtitle"><span id="catModalTitle"></span><button class="del" data-act="closeModal" data-m="catModal" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <div class="mtitle"><span id="catModalTitle"></span><button type="button" class="del" data-act="closeModal" data-m="catModal" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
     <div id="catModalBody"></div>
     <input type="date" id="catJumpDate" style="display:none" tabindex="-1" aria-hidden="true">
   </div>
@@ -1143,25 +1169,25 @@
 <div class="overlay" id="taskModal">
   <form class="modalcard" id="taskModalForm">
     <div class="mtitle"><span id="tmHead">کار جدید</span><button class="del" type="button" data-act="closeModal" data-m="taskModal" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
-    <div class="fld"><label>عنوان</label><input id="tmTitle" placeholder="عنوان کار"></div>
-    <div class="fld"><label>توضیحات</label><textarea id="tmDesc" rows="3"></textarea></div>
-    <div class="fld"><label>دسته‌بندی</label><select id="tmCatSub"></select></div>
-    <div class="fld"><label>اولویت</label><select id="tmPri"><option>بدون اولویت</option><option>کم</option><option>متوسط</option><option>مهم</option></select></div>
-    <div class="fld"><label>تکرار</label><select id="tmRep"><option value="روزانه">هر روز</option><option value="هفتگی">هر هفته</option><option value="موقت">یک‌بار (فقط همین روز)</option></select></div>
+    <div class="fld"><label for="tmTitle">عنوان</label><input id="tmTitle" placeholder="عنوان کار"></div>
+    <div class="fld"><label for="tmDesc">توضیحات</label><textarea id="tmDesc" rows="3"></textarea></div>
+    <div class="fld"><label for="tmCatSub">دسته‌بندی</label><select id="tmCatSub"></select></div>
+    <div class="fld"><label for="tmPri">اولویت</label><select id="tmPri"><option>بدون اولویت</option><option>کم</option><option>متوسط</option><option>مهم</option></select></div>
+    <div class="fld"><label for="tmRep">تکرار</label><select id="tmRep"><option value="روزانه">هر روز</option><option value="هفتگی">هر هفته</option><option value="موقت">یک‌بار (فقط همین روز)</option></select></div>
     <div class="fld">
       <label style="display:flex;align-items:center;gap:8px;color:var(--ink);font-size:13px"><input type="checkbox" id="tmWeeklyChk" style="width:17px;height:17px"> روتین خاصی — هر هفته تکرار شه</label>
       <div class="hint">بدون این تیک، کار فقط برای همین هفته‌ست و هفته‌ی بعد خودش میره</div>
     </div>
-    <div class="fld"><label>لینک (اختیاری)</label><input id="tmLink" placeholder="https://..."></div>
-    <div class="fld"><label>زمان (دقیقه)</label><input id="tmMin" type="number" min="5" step="5" value="60"></div>
+    <div class="fld"><label for="tmLink">لینک (اختیاری)</label><input id="tmLink" placeholder="https://..."></div>
+    <div class="fld"><label for="tmMin">زمان (دقیقه)</label><input id="tmMin" type="number" min="5" step="5" value="60"></div>
     <div class="fld"><label>ساعت شروع و پایان (اختیاری)</label><div class="tb-inline-times"><input id="tmStart" type="time" aria-label="ساعت شروع کار"><input id="tmEnd" type="time" aria-label="ساعت پایان کار"></div><div class="hint">با ثبت هر دو ساعت، همین کار به تایم‌لاین هم اضافه می‌شود.</div></div>
     <div class="fld">
       <label>ساعت یادآور (اختیاری)</label>
       <button class="btn ghost sm" type="button" data-act="tmAlertToggle"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span> انتخاب ساعت</button>
-      <span id="tmTimeWrap" style="display:none;margin-inline-start:8px"><input id="tmTime" type="time"></span>
+      <span id="tmTimeWrap" style="display:none;margin-inline-start:8px"><input id="tmTime" type="time" aria-label="ساعت"></span>
       <div class="hint" style="margin-top:4px">همین ساعت روی این تسک ذخیره می‌شه</div>
     </div>
-    <div class="fld"><label>XP</label><input id="tmXp" type="number" min="0" value="15"></div>
+    <div class="fld"><label for="tmXp">XP</label><input id="tmXp" type="number" min="0" value="15"></div>
     <div style="display:flex;gap:8px;justify-content:flex-start">
       <button class="btn" type="submit">ذخیره</button>
       <button class="btn ghost" type="button" data-act="closeModal" data-m="taskModal">انصراف</button>
@@ -1173,10 +1199,10 @@
 <div class="overlay" id="alertModal">
   <form class="modalcard" id="alertModalForm">
     <div class="mtitle"><span>یادآور جدید</span><button class="del" type="button" data-act="closeModal" data-m="alertModal" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
-    <div class="fld"><label>چی یادت بیاد؟</label><input id="amText" placeholder="مثلاً: زنگ به مامان"></div>
-    <div class="fld"><label>ساعت</label><input id="amTime" type="time"></div>
-    <div class="fld"><label>تکرار</label><select id="amRep"><option>یک‌بار</option><option>هر روز</option><option>هر هفته</option></select></div>
-    <div class="fld"><label>تاریخ</label><input id="amDate" type="date"></div>
+    <div class="fld"><label for="amText">چی یادت بیاد؟</label><input id="amText" placeholder="مثلاً: زنگ به مامان"></div>
+    <div class="fld"><label for="amTime">ساعت</label><input id="amTime" type="time"></div>
+    <div class="fld"><label for="amRep">تکرار</label><select id="amRep"><option>یک‌بار</option><option>هر روز</option><option>هر هفته</option></select></div>
+    <div class="fld"><label for="amDate">تاریخ</label><input id="amDate" type="date"></div>
     <div style="display:flex;gap:8px">
       <button class="btn" type="submit">ذخیره</button>
       <button class="btn ghost" type="button" data-act="closeModal" data-m="alertModal">انصراف</button>
@@ -1187,7 +1213,7 @@
 <!-- ═══ کشوی دفترچه‌ی من ═══ -->
 <div class="overlay drawerwrap" id="diaryDrawer">
   <aside class="drawer">
-    <div class="mtitle"><span id="diaryTitleIcon"></span> دفترچه‌ی من<button class="del" data-act="closeModal" data-m="diaryDrawer" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <div class="mtitle"><span id="diaryTitleIcon"></span> دفترچه‌ی من<button type="button" class="del" data-act="closeModal" data-m="diaryDrawer" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
     <input id="diarySearch" placeholder="جستجو در دفترچه..." style="width:100%">
     <div class="jfilters" id="diaryFilters"></div>
     <div class="notecat" id="diaryCats"></div>
@@ -1310,13 +1336,13 @@
 <div class="overlay" id="catSetModal">
   <form class="modalcard" id="catSetModalForm">
     <div class="mtitle"><span id="cmHead">دسته‌بندی جدید</span><button class="del" type="button" data-act="closeModal" data-m="catSetModal" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
-    <div class="fld"><label>نام</label><input id="cmName"></div>
-    <div class="fld"><label>شناسه (انگلیسی)</label><input id="cmSlug" dir="ltr" style="text-align:left" placeholder="study"></div>
-    <div class="fld"><label>زیرمجموعه‌ی</label><select id="cmParent"></select></div>
+    <div class="fld"><label for="cmName">نام</label><input id="cmName"></div>
+    <div class="fld"><label for="cmSlug">شناسه (انگلیسی)</label><input id="cmSlug" dir="ltr" style="text-align:left" placeholder="study"></div>
+    <div class="fld"><label for="cmParent">زیرمجموعه‌ی</label><select id="cmParent"></select></div>
     <div class="fld"><label>رنگ</label>
       <div class="swrow" id="cmColors"></div>
       <div style="display:flex;gap:8px;align-items:center;margin-top:9px">
-        <input type="color" id="cmColorPick" style="width:44px;height:34px;border:none;background:none;cursor:pointer">
+        <input type="color" id="cmColorPick" style="width:44px;height:34px;border:none;background:none;cursor:pointer" aria-label="انتخاب رنگ دسته">
         <input id="cmHex" dir="ltr" style="text-align:left;flex:1" placeholder="#3ba770">
         <span class="hint">رنگ دلخواه</span>
       </div>
@@ -1335,7 +1361,7 @@
 <!-- ═══ مودال انتخاب تم ═══ -->
 <div class="overlay" id="themesModal">
   <div class="modalcard" style="width:min(620px,100%)">
-    <div class="mtitle"><span>رنگ‌ها رو امتحان کن</span><button class="del" data-act="closeModal" data-m="themesModal" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <div class="mtitle"><span>رنگ‌ها رو امتحان کن</span><button type="button" class="del" data-act="closeModal" data-m="themesModal" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
     <div class="hint" style="margin-bottom:12px">روی هر رنگ بزن تا تم رو همون لحظه ببینی؛ برای نگه‌داشتنش دکمه پایین را بزن.</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px" id="themesGrid"></div>
     <button class="btn" data-act="themeApply" type="button" style="width:100%;margin-top:14px;min-height:46px">همین تم را نگه دار و ذخیره کن</button>
@@ -1345,7 +1371,7 @@
 <!-- ═══ مودال همه‌ی تب‌ها ═══ -->
 <div class="overlay" id="allTabsModal">
   <div class="modalcard" style="width:min(560px,100%)">
-    <div class="mtitle"><span>همه‌ی تب‌ها</span><button class="del" data-act="closeModal" data-m="allTabsModal" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <div class="mtitle"><span>همه‌ی تب‌ها</span><button type="button" class="del" data-act="closeModal" data-m="allTabsModal" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
     <input id="allTabsSearch" placeholder="پیدا کردن تب..." style="width:100%;margin-bottom:12px">
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px" id="allTabsGrid"></div>
   </div>
@@ -1355,14 +1381,14 @@
 <div id="tourCard">
   <div style="display:flex;align-items:flex-start;gap:8px">
     <div id="tourTitle" style="font-weight:700;font-size:16px"></div>
-    <button class="del" data-act="tourSkip" aria-label="بستن راهنما" style="margin-inline-start:auto"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    <button type="button" class="del" data-act="tourSkip" aria-label="بستن راهنما" style="margin-inline-start:auto"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
   </div>
   <div id="tourText" style="font-size:13.5px;line-height:1.9;margin-top:8px;color:#c9d8ea"></div>
   <div style="display:flex;align-items:center;gap:6px;margin-top:14px">
     <span id="tourDots" style="display:flex;gap:5px;align-items:center"></span>
     <span style="margin-inline-start:auto;display:flex;gap:8px">
-      <button class="btn ghost sm" data-act="tourSkip">رد کن</button>
-      <button class="btn sm" id="tourNext" data-act="tourNext">بعدی</button>
+      <button type="button" class="btn ghost sm" data-act="tourSkip">رد کن</button>
+      <button type="button" class="btn sm" id="tourNext" data-act="tourNext">بعدی</button>
     </span>
   </div>
 </div>

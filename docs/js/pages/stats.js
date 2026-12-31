@@ -111,7 +111,7 @@ function renderStats(){
   $('#statsHeadIcon').innerHTML=ic('chart');
   $('#overallHeadIcon').innerHTML=ic('chart');
   const modes=['هفته','ماه','۳ ماه','سال'];
-  $('#statsRangePills').innerHTML=modes.map(m=>`<button class="fpill ${(UI.statsRange||'هفته')===m?'on':''}" data-act="statsRange" data-f="${esc(m)}">${m}</button>`).join('');
+  $('#statsRangePills').innerHTML=modes.map(m=>`<button type="button" class="fpill ${(UI.statsRange||'هفته')===m?'on':''}" data-act="statsRange" data-f="${esc(m)}">${m}</button>`).join('');
   const rc=statsRangeCalc(UI.statsRange||'هفته',UI.statsOff||0);
   $('#statsRangeTitle').textContent=rc.title;
   const statsJump=$('#statsJumpDate');if(statsJump)statsJump.value=rc.from;
@@ -215,8 +215,8 @@ function renderStats(){
       <div class="stats-category-actions">
         <span class="hint num">${fa(activeM)} روز فعال در ${JMONTHS[mr2.month-1]}</span>
         <div class="stats-category-buttons">
-          <button class="btn ghost sm" data-act="statsCatCal" data-id="${esc(c.id)}" aria-expanded="${openCal}" aria-controls="stats-cal-${esc(c.id)}">تقویم ${openCal?ic('chevU','sm'):ic('chevD','sm')}</button>
-          <button class="btn ghost sm" data-act="statsCatSubs" data-id="${esc(c.id)}" aria-expanded="${openSubs}" aria-controls="stats-subs-${esc(c.id)}">زیرشاخه‌ها ${openSubs?ic('chevU','sm'):ic('chevD','sm')}</button>
+          <button type="button" class="btn ghost sm" data-act="statsCatCal" data-id="${esc(c.id)}" aria-expanded="${openCal}" aria-controls="stats-cal-${esc(c.id)}">تقویم ${openCal?ic('chevU','sm'):ic('chevD','sm')}</button>
+          <button type="button" class="btn ghost sm" data-act="statsCatSubs" data-id="${esc(c.id)}" aria-expanded="${openSubs}" aria-controls="stats-subs-${esc(c.id)}">زیرشاخه‌ها ${openSubs?ic('chevU','sm'):ic('chevD','sm')}</button>
         </div>
       </div>
       ${extra}
