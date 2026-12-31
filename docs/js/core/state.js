@@ -20,6 +20,8 @@ const SEED={
     languages:[],vocab:[],grammar:[],topics:[],goals:[],tasks:[],resources:[],records:[],mocks:[],ideas:[],
   },
   wellness:{days:{}},
+  food:{goal:2500,entries:[]},
+  body:{entries:[]},
   mindDump:{items:[]},
   freshTasks:[],
 };
@@ -180,6 +182,11 @@ function normalizeState(data){
   ['languages','vocab','grammar','topics','goals','tasks','resources','records','mocks','ideas'].forEach(k=>{if(!Array.isArray(data.language[k]))data.language[k]=[];});
   if(!data.wellness||typeof data.wellness!=='object'||Array.isArray(data.wellness))data.wellness=DEF0.wellness;
   if(!data.wellness.days||typeof data.wellness.days!=='object'||Array.isArray(data.wellness.days))data.wellness.days={};
+  if(!data.food||typeof data.food!=='object'||Array.isArray(data.food))data.food={goal:2500,entries:[]};
+  if(!Array.isArray(data.food.entries))data.food.entries=[];
+  data.food.goal=Math.max(1,Math.round(Number(data.food.goal)||2500));
+  if(!data.body||typeof data.body!=='object'||Array.isArray(data.body))data.body={entries:[]};
+  if(!Array.isArray(data.body.entries))data.body.entries=[];
   if(!data.mindDump||typeof data.mindDump!=='object'||Array.isArray(data.mindDump))data.mindDump={items:[]};
   if(!Array.isArray(data.mindDump.items))data.mindDump.items=[];
   if(!Array.isArray(data.freshTasks))data.freshTasks=[];

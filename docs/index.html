@@ -33,6 +33,7 @@
 <link rel="stylesheet" href="css/pages/university.css">
 <link rel="stylesheet" href="css/pages/timeblocks.css">
 <link rel="stylesheet" href="css/pages/leitner.css">
+<link rel="stylesheet" href="css/pages/health.css">
 
 </head>
 <body data-theme="cappuccino">
@@ -676,6 +677,11 @@
   <div class="leitner-shell" id="leitnerRoot"></div>
 </section>
 
+<!-- ═══ کالری و غذا ═══ -->
+<section class="view" id="v-food" style="display:none" hidden><div class="health-shell" id="foodRoot"></div></section>
+<!-- ═══ وزن و اندازه‌های بدن ═══ -->
+<section class="view" id="v-body" style="display:none" hidden><div class="health-shell" id="bodyRoot"></div></section>
+
 <!-- ═══ زبان: برنامه، واژگان، مهارت و آزمون ═══ -->
 <section class="view" id="v-language" style="display:none" hidden>
   <div class="lang-shell">
@@ -1267,6 +1273,24 @@
   </form>
 </div>
 
+<!-- ═══ تاریخچه‌ی ماهانه‌ی غذا و ویرایش ثبت ═══ -->
+<div class="overlay" id="foodHistoryModal">
+  <div class="modalcard health-history-modal" role="dialog" aria-modal="true" aria-label="تاریخچه‌ی ماهانه‌ی غذا">
+    <div class="mtitle"><span>تقویم و گزارش ماهانه‌ی غذا</span><button type="button" class="del" data-act="closeModal" data-m="foodHistoryModal" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div id="foodHistoryBody"></div>
+  </div>
+</div>
+<div class="overlay" id="foodEntryModal">
+  <form class="modalcard" id="foodEntryEditForm">
+    <div class="mtitle"><span>ویرایش غذا</span><button type="button" class="del" data-food-act="foodEditClose" data-act="closeModal" data-m="foodEntryModal" aria-label="بستن پنجره"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="fld"><label for="foodEditDate">تاریخ (جلالی)</label><input id="foodEditDate" type="date" required></div>
+    <div class="fld"><label for="foodEditMeal">وعده</label><select id="foodEditMeal"><option value="breakfast">صبحانه</option><option value="lunch">ناهار</option><option value="dinner">شام</option><option value="snack">میان‌وعده</option></select></div>
+    <div class="fld"><label for="foodEditName">نام غذا</label><input id="foodEditName" dir="auto" required></div>
+    <div class="fld"><label for="foodEditCalories">کالری</label><input id="foodEditCalories" type="number" min="1" step="1" inputmode="numeric" required></div>
+    <div class="modal-actions"><button class="btn" type="submit">ذخیره‌ی تغییرات</button><button class="btn ghost" type="button" data-food-act="foodEditClose" data-act="closeModal" data-m="foodEntryModal">لغو</button></div>
+  </form>
+</div>
+
 <div id="toast"></div>
 <div id="statsTooltip" class="stats-tooltip" role="tooltip" hidden></div>
 
@@ -1446,6 +1470,7 @@
 <script src="js/pages/personal-tabs.js"></script>
 <script src="js/pages/review.js"></script>
 <script src="js/pages/leitner.js"></script>
+<script src="js/pages/health.js"></script>
 <script src="js/pages/university.js"></script>
 <script src="js/pages/timeblocks.js"></script>
 <script src="js/components/modals.js"></script>
