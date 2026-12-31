@@ -1,3 +1,6 @@
+# Build output
+_site/
+
 # Build and package artifacts — kept out of history, released separately.
 *.zip
 

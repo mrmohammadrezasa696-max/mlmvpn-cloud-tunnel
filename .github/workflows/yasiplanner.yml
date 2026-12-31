@@ -1,0 +1,44 @@
+name: YasiPlanner checks
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check every JavaScript file parses
+        run: |
+          status=0
+          while IFS= read -r file; do
+            if ! node --check "$file"; then
+              echo "::error file=$file::syntax error"
+              status=1
+            fi
+          done < <(find planner scripts -name '*.js' -o -name '*.cjs')
+          exit $status
+
+      - name: Run the test suite
+        run: npm test
+
+      - name: Check that docs/ matches planner/
+        run: npm run sync:docs:check
