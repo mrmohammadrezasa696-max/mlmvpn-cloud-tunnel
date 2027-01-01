@@ -39,7 +39,7 @@ function renderLibrary(){
       </div>
       ${l.total?`<div class="pbar" style="margin-top:8px"><i style="width:${prog}%"></i></div>`:''}
       ${l.note?`<div class="hint" style="margin-top:6px">${esc(l.note)}</div>`:''}
-      ${eps.length?`<div style="margin-top:8px">${eps.map((e,ei)=>`<div class="subgoal" style="padding:5px 2px"><span class="chk ${e.done?'on':''}" data-act="libEpToggle" data-id="${esc(l.id)}" data-i="${ei}">${ic('check')}</span><span class="${e.done?'done':''}" style="flex:1">${e.t}</span><button type="button" class="del" data-act="libEpDel" data-id="${esc(l.id)}" data-i="${ei}" aria-label="حذف قسمت ${esc(e.t)}">${ic('x','sm')}</button></div>`).join('')}</div>`:''}
+      ${eps.length?`<div style="margin-top:8px">${eps.map((e,ei)=>`<div class="subgoal" style="padding:5px 2px"><span class="chk ${e.done?'on':''}" data-act="libEpToggle" data-id="${esc(l.id)}" data-i="${ei}" role="button" tabindex="0" aria-label="${esc((e.done?'بازگرداندن':'ثبت انجام')+' قسمت '+e.t)}" aria-pressed="${e.done?'true':'false'}">${ic('check')}</span><span class="${e.done?'done':''}" style="flex:1">${e.t}</span><button type="button" class="del" data-act="libEpDel" data-id="${esc(l.id)}" data-i="${ei}" aria-label="حذف قسمت ${esc(e.t)}">${ic('x','sm')}</button></div>`).join('')}</div>`:''}
       ${((l.type||'').includes('پادکست')||(l.type||'').includes('فیلم'))?`<button type="button" class="btn ghost sm" data-act="libEpAdd" data-id="${esc(l.id)}" style="width:100%;margin-top:8px;border-style:dashed">＋ افزودن قسمت‌ها</button>`:''}
     </div>`;
   }).join(''):'<div class="empty">موردی در این فیلتر نیست — با «افزودن» اضافه کن</div>';

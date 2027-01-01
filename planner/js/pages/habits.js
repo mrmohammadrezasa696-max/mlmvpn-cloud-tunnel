@@ -137,7 +137,7 @@ function renderHabitsTable(){
       if(!habitScheduled(h,d)){tb+='<td><div class="cell unscheduled" aria-hidden="true"><span class="cell-dot"></span></div></td>';return;}
       const on=habitDone(d,h.id);
       const fut=d>TODAY;
-      tb+=`<td><div class="cell ${on?'on':''} ${d===TODAY?'today':''} ${fut?'fut':''}" ${fut?'':`data-act="habitCell" data-d="${esc(d)}" data-id="${esc(h.id)}"`}>${on?ic('check','sm'):''}</div></td>`;
+      tb+=`<td><div class="cell ${on?'on':''} ${d===TODAY?'today':''} ${fut?'fut':''}" ${fut?'':`data-act="habitCell" data-d="${esc(d)}" data-id="${esc(h.id)}" role="button" tabindex="0" aria-label="${esc((on?'لغو انجام':'ثبت انجام')+' '+h.n+' در '+jd(d))}" aria-pressed="${on?'true':'false'}"`}>${on?ic('check','sm'):''}</div></td>`;
     });
     tb+=`<td class="habit-target-cell"><div class="habit-target" data-act="habitTargetOpen" data-id="${esc(h.id)}" title="هدف ماهانه"><div class="habit-target-meta"><span class="target-pct num">${fa(pct)}٪ ${ic('flame','sm')}</span><span class="target-count hint num">${fa(doneC)}/${fa(target)}</span></div><div class="pbar"><i style="width:${Math.min(100,pct)}%"></i></div></div></td></tr>`;
   });

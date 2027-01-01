@@ -72,7 +72,7 @@ function renderToday(){
   const old=rems.filter(r=>r.date&&r.date<SEL);
   $('#remOldBanner').innerHTML=old.length?`<div class="oldbanner">${ic('bell','sm')} <span>${fa(old.length)} مورد از روزهای قبل مونده</span></div>`:'';
   $('#remList2').innerHTML=rems.length?rems.map(r=>`<div class="item">
-    <div class="chk" data-act="rem" data-id="${esc(r.id)}">${ic('check')}</div>
+    <div class="chk" data-act="rem" data-id="${esc(r.id)}" role="button" tabindex="0" aria-label="ثبت انجام ${esc(r.t)}">${ic('check')}</div>
     <div style="flex:1"><div class="t">${esc(r.t)}</div>${r.date?`<div class="sub2 num">${jd(r.date)}</div>`:''}</div>
     <div class="chips">
       ${(!r.date||r.date!==SEL)?`<button type="button" class="btn ghost sm" data-act="remToday" data-id="${esc(r.id)}">بردن به امروز</button>`:''}

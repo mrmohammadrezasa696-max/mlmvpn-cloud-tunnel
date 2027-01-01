@@ -48,6 +48,22 @@ runner.test('clicking every tab activates exactly that section', async () => {
   });
 });
 
+runner.test('a tab tap does not capture the strip pointer', async () => {
+  await withApp(async ({ window, errors }) => {
+    const bar = window.document.querySelector('#tabsBar');
+    const button = bar.querySelector('.tab[data-act="tab"][data-id="today"]');
+    let captures = 0;
+    bar.setPointerCapture = () => { captures += 1; };
+    const pointerdown = new window.Event('pointerdown', { bubbles: true });
+    Object.assign(pointerdown, { pointerId: 1, button: 0, clientX: 100, clientY: 20 });
+    button.dispatchEvent(pointerdown);
+    assert.equal(captures, 0, 'a simple tap must not retarget its click through pointer capture');
+    button.click();
+    assert.equal(window.eval('CUR'), 'today', 'the tap did not activate the tab');
+    assert.equal(errors.length, 0, errors.join('\n'));
+  });
+});
+
 runner.test('sidebar navigation renders all tabs', async () => {
   await withApp(async ({ window, tabs }) => {
     const nav = window.document.querySelectorAll('#sideNav .tab[data-act="tab"]');

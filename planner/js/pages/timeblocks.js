@@ -139,9 +139,10 @@ function tbBlockHtml(b,layout,range,hourHeight){
   const lane=layout[b.key]||{lane:0,count:1};
   const color=String(b.color||'#7a6ff0');
   const isClass=b.kind==='class';
+  const sizeClass=height<40?'tb-block-tiny':height<56?'tb-block-short':'';
   const action=isClass?'editClass':'editBlock';
   const check=isClass?'<span class="tb-block-check uni" aria-hidden="true">'+ic('gradCap','sm')+'</span>':`<button type="button" class="tb-block-check ${b.done?'on':''}" data-tb-act="toggleBlock" data-id="${esc(b.id)}" data-date="${esc(b.date)}" aria-label="${b.done?'بازگرداندن':'انجام شد'} ${esc(b.title)}" aria-pressed="${b.done?'true':'false'}">${b.done?ic('check','sm'):''}</button>`;
-  return `<div class="tb-block ${b.done?'done':''}" tabindex="0" role="button" data-tb-act="${action}" data-id="${esc(b.id)}" data-date="${esc(b.date)}" ${isClass?`data-day="${b.day}" data-index="${b.index}"`:''} style="top:${top}px;height:${height}px;inset-inline-start:${lane.lane*100/lane.count}%;width:${100/lane.count}%;--tb-color:${esc(color)}" title="${esc(b.title+' · '+tbTimeText(b.start)+'–'+tbTimeText(b.end))}">
+  return `<div class="tb-block ${b.done?'done':''} ${sizeClass}" tabindex="0" role="button" data-tb-act="${action}" data-id="${esc(b.id)}" data-date="${esc(b.date)}" ${isClass?`data-day="${b.day}" data-index="${b.index}"`:''} style="top:${top}px;height:${height}px;inset-inline-start:${lane.lane*100/lane.count}%;width:${100/lane.count}%;--tb-color:${esc(color)}" title="${esc(b.title+' · '+tbTimeText(b.start)+'–'+tbTimeText(b.end))}">
     <div class="tb-block-card">${check}<div class="tb-block-copy"><span class="tb-block-title">${esc(b.title)}</span><span class="tb-block-time num">${fa(tbTimeText(b.start))}–${fa(tbTimeText(b.end))}</span>${height>48?`<span class="tb-block-cat">${esc(isClass?'کلاس دانشگاه':(b.task.sub||catOf(b.task.cat).n))}</span>`:''}</div></div>
   </div>`;
 }

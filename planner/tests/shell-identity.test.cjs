@@ -41,6 +41,24 @@ runner.test('identity text is editable, persisted, and rendered as plain text', 
   });
 });
 
+runner.test('moving from the identity title to its subtitle keeps the field mounted', async () => {
+  await withApp(async ({ window, evalApp, flush, errors }) => {
+    evalApp("CUR='settings';renderAll()");
+    const document = window.document;
+    const title = document.querySelector('#identityTitle');
+    const text = document.querySelector('#identityText');
+    title.value = 'پلنر اتصال';
+    title.dispatchEvent(new window.Event('input', { bubbles: true }));
+    title.dispatchEvent(new window.Event('change', { bubbles: true }));
+    assert.ok(document.querySelector('#identityText') === text, 'the subtitle was replaced on title change');
+    text.value = 'متن اتصال';
+    text.dispatchEvent(new window.Event('input', { bubbles: true }));
+    flush();
+    assert.equal(evalApp("JSON.parse(localStorage.getItem(KEY)).settings.identity.text"), 'متن اتصال');
+    assert.equal(errors.length, 0, errors.join('\n'));
+  });
+});
+
 runner.test('image settings accept local image data and reject unsafe values', async () => {
   await withApp(async ({ evalApp, errors }) => {
     const result = evalApp(`(() => {

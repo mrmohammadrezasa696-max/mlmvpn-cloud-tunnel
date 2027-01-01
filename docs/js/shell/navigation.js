@@ -86,13 +86,17 @@ function openAllTabsModal(){
     if((e.button!==undefined&&e.button!==0)||!horizontal())return;
     down={id:e.pointerId,x:e.clientX,y:e.clientY,sl:bar.scrollLeft};
     bar._dragged=false;bar._suppressClickUntil=0;
-    try{bar.setPointerCapture(e.pointerId);}catch(_){}
+    /* Do not capture on a simple tap. Pointer capture retargets the following
+       click to the nav, so delegated [data-act] handlers never see the tab. */
   });
   bar.addEventListener('pointermove',e=>{
     if(!down||e.pointerId!==down.id)return;
     const dx=e.clientX-down.x,dy=e.clientY-down.y;
     if(!bar._dragged&&Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy)){
       bar._dragged=true;bar.classList.add('is-dragging');
+      /* Capture only after a real drag; a tap must keep its button as the
+         click target for the delegated navigation handlers. */
+      try{bar.setPointerCapture(e.pointerId);}catch(_){}
     }
     if(!bar._dragged)return;
     e.preventDefault();

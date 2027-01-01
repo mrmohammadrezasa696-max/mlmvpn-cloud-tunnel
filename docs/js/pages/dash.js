@@ -36,7 +36,7 @@ function renderDash(){
     :`${ic('arrowDown','sm')} ${faDur(-diff)} کمتر از هفته‌ی قبل (${faDur(prevMin)})`;
   $('#remCountHint').textContent=rems.length?fa(rems.length)+' مورد باز':'';
   $('#dashRemind').innerHTML=rems.length?rems.slice(0,6).map(r=>`<div class="item" data-act="gotoToday" style="cursor:pointer">
-    <div class="chk" data-act="rem" data-id="${esc(r.id)}">${ic('check')}</div>
+    <div class="chk" data-act="rem" data-id="${esc(r.id)}" role="button" tabindex="0" aria-label="ثبت انجام ${esc(r.t)}">${ic('check')}</div>
     <div style="flex:1"><div class="t">${esc(r.t)}</div></div>
     ${r.date?`<span class="chip num">${jd(r.date)}</span>`:''}
   </div>`).join(''):'<div class="empty">یادآوری نداری — آرومی</div>';

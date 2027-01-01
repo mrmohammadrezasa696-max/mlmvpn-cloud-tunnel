@@ -78,7 +78,9 @@ function updateIdentityPreference(key,value,immediate){
   const next=Object.assign({},getIdentityPreferences(),{[key]:value});
   S.settings.identity=normalizeIdentitySettings(next);
   applyIdentityPreferences();
-  renderIdentitySettings(!!immediate);
+  /* Keep the controls mounted while the user moves between fields. Rebuilding
+     on `change` detaches the next field before its input event can arrive. */
+  renderIdentitySettings();
   writeIdentityPreferences(!!immediate);
 }
 function resetIdentityPreferences(){

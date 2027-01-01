@@ -79,6 +79,16 @@
 .tb-compact .tb-block-cat{display:none}
 .tb-compact .tb-day-head,.tb-compact .tb-time-head{min-height:54px}
 .tb-compact .tb-hour-label{font-size:9px}
+/* Keep title and time readable in short blocks without overlapping the next
+   hour. Very short blocks retain the title; the full range stays in title. */
+.tb-block-short .tb-block-card{padding-top:2px;padding-bottom:2px}
+.tb-block-short .tb-block-title,.tb-block-short .tb-block-time{line-height:1.2}
+.tb-block-short .tb-block-cat{display:none}
+.tb-block-tiny .tb-block-card{align-items:center;padding-top:1px;padding-bottom:1px}
+.tb-block-tiny .tb-block-check{flex-basis:16px;width:16px;height:16px}
+.tb-block-tiny .tb-block-copy{gap:0}
+.tb-block-tiny .tb-block-title{-webkit-line-clamp:1;line-height:1.1}
+.tb-block-tiny .tb-block-time,.tb-block-tiny .tb-block-cat{display:none}
 
 .tb-unscheduled{margin-top:14px}
 .tb-unscheduled-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;font-weight:var(--fw-card);font-size:var(--fs-small)}
