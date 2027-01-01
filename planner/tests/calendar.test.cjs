@@ -163,6 +163,44 @@ runner.test('an impossible date is refused rather than shifted', async () => {
   });
 });
 
+runner.test('a broken date field is refused instead of crashing the app', async () => {
+  await withApp(async ({ evalApp }) => {
+    /* The date picker reads three fields. An empty or missing field
+       arrives as an empty string, undefined or null, and a year of null
+       used to become the number zero — which then threw inside the
+       calendar helpers and took the whole page down. */
+    const broken = [
+      'jalaliToISO(NaN,1,1)',
+      'jalaliToISO(null,1,1)',
+      'jalaliToISO(undefined,1,1)',
+      "jalaliToISO('',1,1)",
+      "jalaliToISO('abc',1,1)",
+      'jalaliToISO(1405,null,1)',
+      'jalaliToISO(1405,1,null)',
+      'jalaliToISO(1405,0,1)',
+      'jalaliToISO(1405,13,1)',
+      'jalaliToISO(1405,1,0)',
+      'jalaliToISO(1405,1,32)',
+    ];
+
+    for (const code of broken) {
+      const out = evalApp(`(() => {
+        try { return String(${code}); }
+        catch (e) { return 'THREW: ' + (e && e.message); }
+      })()`);
+      assert.equal(out, 'null',
+        code + ' should be refused, but it returned ' + out);
+    }
+  });
+});
+
+runner.test('a real Jalali date still converts', async () => {
+  await withApp(async ({ evalApp }) => {
+    const out = evalApp('jalaliToISO(1405,1,1)');
+    assert.equal(out, '2026-03-21', 'the first day of Farvardin 1405 moved');
+  });
+});
+
 module.exports = runner;
 if (require.main === module) {
   runner.run().then(ok => process.exit(ok ? 0 : 1));

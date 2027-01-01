@@ -45,7 +45,31 @@ function faDur(min){min=Math.round(min||0);const h=Math.floor(min/60),m=min%60;i
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1900);}
 function jalaliMonthRange(ref){const j=jparts(parseISO(ref));let first=ref;while(jparts(parseISO(first)).d!==1)first=addDays(first,-1);let days=[first];let d=first;while(jparts(parseISO(addDays(d,1))).m===j.m){d=addDays(d,1);days.push(d);}return{first,last:d,days,year:j.y,month:j.m};}
 function jalaliMonthOffset(ref,off){const j=jparts(parseISO(ref));let first=ref;while(jparts(parseISO(first)).d!==1)first=addDays(first,-1);let f=first;const step=off>0?1:-1;for(let i=0;i<Math.abs(off);i++){let d=f;do{d=addDays(d,step);}while(jparts(parseISO(d)).d!==1);f=d;}return jalaliMonthRange(f);}
-function jalaliToISO(jy,jm,jdd){const cur=jparts(parseISO(TODAY));const delta=(jy-cur.y)*12+(jm-cur.m);const mr=jalaliMonthOffset(TODAY,delta);if(!mr||jdd<1||jdd>mr.days.length)return null;return addDays(mr.first,jdd-1);}
+/* Converts a Jalali date to an ISO day.
+
+   The year, the month and the day all have to be real numbers inside
+   their range. Without that check an empty or broken field turned into
+   NaN, which made the calendar helpers work on a date that does not
+   exist — and the format function threw on it. A date the user cannot
+   mean is refused instead of guessed. */
+function jalaliToISO(jy,jm,jdd){
+  /* An empty field arrives as an empty string and a missing one as
+     undefined or null. None of them is a date. */
+  if(jy===null||jy===undefined||jm===null||jm===undefined||jdd===null||jdd===undefined)return null;
+  if(typeof jy==='string'&&!jy.trim())return null;
+  if(typeof jm==='string'&&!jm.trim())return null;
+  if(typeof jdd==='string'&&!jdd.trim())return null;
+  const y=Number(jy),m=Number(jm),d=Number(jdd);
+  if(!Number.isInteger(y)||!Number.isInteger(m)||!Number.isInteger(d))return null;
+  if(y<1||y>9999)return null;
+  if(m<1||m>12||d<1||d>31)return null;
+  const cur=jparts(parseISO(TODAY));
+  const delta=(y-cur.y)*12+(m-cur.m);
+  const mr=jalaliMonthOffset(TODAY,delta);
+  if(!mr||!mr.days||d>mr.days.length)return null;
+  const iso=addDays(mr.first,d-1);
+  return validDate(iso)?iso:null;
+}
 
 /* ── دسته‌ها و درس‌ها ── */
 /* Keep the category names, but do not ship sample subjects. Custom subjects
