@@ -347,7 +347,13 @@ const save=(scope)=>{
       }catch(_){}
     }
   }
-  if(typeof renderScope==='function')renderScope(scope||'all');
+  /* Ordinary writes only rebuild the attached view. An explicit `all`
+     scope still asks for the complete refresh. */
+  if(scope==='all'){
+    if(typeof renderScope==='function')renderScope('all');
+    else renderAll();
+  }else if(typeof renderCurrent==='function')renderCurrent();
+  else if(typeof renderScope==='function')renderScope(scope||'all');
   else renderAll();
   return ok;
 };

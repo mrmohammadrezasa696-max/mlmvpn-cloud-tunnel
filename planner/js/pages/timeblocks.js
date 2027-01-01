@@ -294,9 +294,9 @@ document.addEventListener('click',async e=>{
   const act=el.dataset.tbAct;
   if(act==='mode'){UI.todayView=el.dataset.mode==='list'?'list':'timeline';renderToday();return;}
   if(act==='scheduleView'){UI.todayScheduleView=el.dataset.view==='week'?'week':'day';if(UI.todayScheduleView==='week')UI.weekOff=tbWeekOffset(SEL);renderToday();return;}
-  if(act==='prev'||act==='next'){tbShiftDate(act==='prev'?-1:1);renderAll();return;}
-  if(act==='today'){tbSelectDate(TODAY,true);UI.weekOff=0;renderAll();return;}
-  if(act==='selectDate'){tbSelectDate(el.dataset.date,true);UI.todayView='timeline';CUR='today';renderAll();return;}
+  if(act==='prev'||act==='next'){tbShiftDate(act==='prev'?-1:1);renderCurrent();return;}
+  if(act==='today'){tbSelectDate(TODAY,true);UI.weekOff=0;renderCurrent();return;}
+  if(act==='selectDate'){tbSelectDate(el.dataset.date,true);UI.todayView='timeline';CUR='today';renderCurrent();return;}
   if(act==='newBlock'){tbOpenEditor(null,{date:SEL});return;}
   if(act==='newAt'){tbOpenNewAt(el.dataset.date,+el.dataset.minute);return;}
   if(act==='editBlock'){tbOpenEditor(el.dataset.id,{date:el.dataset.date});return;}
@@ -325,7 +325,7 @@ document.addEventListener('click',async e=>{
     closeModalById('timeBlockModal');save();toast('بلاک حذف شد');return;
   }
   if(act==='weekTimeline'){UI.weekView='timeline';UI.weekOff=tbWeekOffset(SEL);renderWeek();return;}
-  if(act==='tableToday'){UI.todayView='timeline';UI.todayScheduleView='week';CUR='today';renderAll();return;}
+  if(act==='tableToday'){UI.todayView='timeline';UI.todayScheduleView='week';CUR='today';renderCurrent();return;}
 });
 
 document.addEventListener('keydown',e=>{

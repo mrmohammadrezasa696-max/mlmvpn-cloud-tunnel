@@ -145,7 +145,10 @@
        motion layer remembers is forgotten. Otherwise every row would
        look as though it had just arrived. */
     try { if (window.ContentMotion) window.ContentMotion.reset(); } catch (e) { /* ignore */ }
-    try { if (typeof renderAll === 'function') renderAll(); } catch (e) { /* ignore */ }
+    try {
+      if (typeof renderCurrent === 'function') renderCurrent();
+      else if (typeof renderAll === 'function') renderAll();
+    } catch (e) { /* ignore */ }
   }
   try {
     if (typeof window !== 'undefined' && window.addEventListener) {

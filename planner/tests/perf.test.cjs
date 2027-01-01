@@ -108,6 +108,38 @@ runner.test('a scoped render does far less work than a full render', async () =>
   });
 });
 
+runner.test('tab changes and ordinary saves render only the attached view', async () => {
+  await withApp(async ({ evalApp, errors }) => {
+    const result = evalApp(`(() => {
+      const names = RENDER_ORDER.filter(n => !['renderTabs','renderHeader','renderPomo'].includes(n));
+      const calls = [];
+      const originals = {};
+      names.forEach(n => {
+        if (typeof window[n] !== 'function') return;
+        originals[n] = window[n];
+        window[n] = function () {
+          calls.push(n);
+          return originals[n].apply(this, arguments);
+        };
+      });
+      document.querySelector('#tabsBar .tab[data-act="tab"][data-id="stats"]').click();
+      const tabCalls = calls.slice();
+      CUR = 'today';
+      renderCurrent();
+      calls.length = 0;
+      S.tasks.push({ id: 'lazy-save', t: 'کار تست', cat: 'study', rep: 'موقت', date: TODAY, done: false });
+      save();
+      return { tabCalls, saveCalls: calls.slice() };
+    })()`);
+    assert.ok(result.tabCalls.includes('renderStats'), 'the selected stats view was not rendered');
+    assert.ok(!result.tabCalls.includes('renderDash'), 'tab navigation rendered the hidden dashboard');
+    assert.ok(!result.tabCalls.includes('renderToday'), 'tab navigation rendered the hidden today view');
+    assert.ok(result.saveCalls.includes('renderToday'), 'the attached today view was not refreshed after save');
+    assert.ok(!result.saveCalls.includes('renderStats'), 'an ordinary save rendered a hidden stats view');
+    assert.equal(errors.length, 0, 'lazy rendering produced console errors:\n' + errors.join('\n'));
+  });
+});
+
 runner.test('the history cache keeps totalXP() cheap', async () => {
   await withApp(async ({ evalApp }) => {
     const result = evalApp(`(() => {

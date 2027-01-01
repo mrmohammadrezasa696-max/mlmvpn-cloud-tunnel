@@ -2,13 +2,10 @@
 
 /* Selective rendering.
    The app used to rebuild all 23 views after every single mutation, which made
-   a click cost seconds once the user had a few hundred records. Each view now
-   declares which pieces of state it reads; a mutation only re-renders the views
-   that actually depend on the changed slice.
-
-   `renderAll()` without arguments still renders everything (used on boot and
-   when the active tab changes), so behaviour is unchanged for callers that do
-   not pass a scope. */
+   a click cost seconds once the user had a few hundred records. Normal writes
+   and navigation now rebuild only the attached view; inactive views are
+   rendered when opened. Explicit scoped and full refreshes remain available
+   for callers that need detached views populated. */
 
 /* scope → view names that must be re-rendered. */
 const RENDER_SCOPES={
@@ -54,6 +51,19 @@ const RENDER_ORDER=[
   'renderUniversity','renderWellness','renderMindDump','renderFreshTasks','renderFood','renderBody','renderPomo',
 ];
 
+/* The view id is the public navigation key; a few personal tabs use a
+   different renderer name. Keep this map next to the render order so a new
+   view cannot accidentally fall back to a full render. */
+const VIEW_RENDERERS={
+  dash:'renderDash',today:'renderToday',week:'renderWeek',month:'renderMonth',
+  goals:'renderGoals',habits:'renderHabits',road:'renderRoad',stats:'renderStats',
+  journal:'renderJournal',history:'renderHistory',finance:'renderFinance',
+  library:'renderLibrary',table:'renderTable',settings:'renderSettings',
+  language:'renderLanguage',review:'renderReview',leitner:'renderLeitner',
+  university:'renderUniversity',wellness:'renderWellness',mind:'renderMindDump',
+  fresh:'renderFreshTasks',food:'renderFood',body:'renderBody',
+};
+
 const renderErrors=[];
 
 /* A view that fails to render looks like an empty view to the person
@@ -89,7 +99,8 @@ const safeRender=(name,fn)=>{
   }
 };
 
-/* Renders everything. Kept as the public entry point. */
+/* Renders everything. Kept as the public entry point for an explicit full
+   refresh and callers that need every detached view populated. */
 function renderAll(){
   toggleViews();
   safeRender('applyTheme',applyTheme);
@@ -100,7 +111,24 @@ function renderAll(){
   });
 }
 
-/* Renders only the views affected by `scope`. */
+/* Renders the attached view and the small shell around it. Inactive sections
+   are detached by toggleViews(), so rebuilding them here would do work that
+   cannot be seen and would make every tab change pay for the whole app. */
+function renderCurrent(){
+  toggleViews();
+  safeRender('applyTheme',applyTheme);
+  safeRender('applyLayoutPreferences',applyLayoutPreferences);
+  ['renderTabs','renderHeader'].forEach(name=>{
+    if(typeof window[name]==='function')safeRender(name,window[name]);
+  });
+  const name=VIEW_RENDERERS[CUR];
+  if(name&&typeof window[name]==='function')safeRender(name,window[name]);
+  if(typeof window.renderPomo==='function')safeRender('renderPomo',window.renderPomo);
+}
+
+/* Explicit scoped refreshes keep their original dependency map. Normal
+   mutations use renderCurrent() instead; callers that need detached views
+   populated can still request this scoped refresh directly. */
 function renderScope(scope){
   if(!scope||scope==='all'){renderAll();return;}
   const names=RENDER_SCOPES[scope];
@@ -116,7 +144,7 @@ function renderScope(scope){
    view guard has captured every section before the first render detaches the
    inactive views, just as it did before selective rendering was introduced. */
 function boot(){
-  renderAll();
+  renderCurrent();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});
 else boot();

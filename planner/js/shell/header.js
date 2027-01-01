@@ -42,7 +42,7 @@ function goHeroSearchResult(el){
     UI.libType='همه';UI.libSearch='';if($('#libSearch'))$('#libSearch').value='';
   }
   if(kind==='task'&&typeof tbSelectDate==='function')tbSelectDate(SEL,true);
-  CUR=el.dataset.tab;renderAll();
+  CUR=el.dataset.tab;renderCurrent();
   setTimeout(()=>{
     document.querySelectorAll('.search-result-target').forEach(x=>x.classList.remove('search-result-target'));
     let target=null;
@@ -117,7 +117,7 @@ document.addEventListener('change',e=>{
     if(t){t[el.dataset.f]=el.value;if(typeof tbSyncTaskDuration==='function')tbSyncTaskDuration(t);save();}
     return;
   }
-  if(el.id==='dayDateInput'&&el.value){if(typeof tbSelectDate==='function')tbSelectDate(el.value);else SEL=el.value;renderAll();}
+  if(el.id==='dayDateInput'&&el.value){if(typeof tbSelectDate==='function')tbSelectDate(el.value);else SEL=el.value;renderCurrent();}
 });
 document.addEventListener('input',e=>{
   if(e.target.id==='diarySearch'){UI.diarySearch=e.target.value;renderDiary();}
@@ -151,7 +151,7 @@ function showTour(){
   const dt=$('#tourDots');if(dt)dt.innerHTML=TOUR_STEPS.map((_,k)=>`<span style="width:7px;height:7px;border-radius:50%;display:inline-block;background:${k===i?'#6ea8dd':'#3a5578'}"></span>`).join('');
   const nx=$('#tourNext');if(nx)nx.textContent=i===TOUR_STEPS.length-1?'تمومه':'بعدی';
   const card=$('#tourCard');if(card)card.style.display='block';
-  renderAll();
+  renderCurrent();
 }
 function endTour(){
   const c=$('#tourCard');if(c)c.style.display='none';
