@@ -55,8 +55,30 @@ function xpForTask(t){return t.xp||(Math.round((t.min||60)/8)+(t.pri==='مهم'?
    those lookups into a map read.
    The index is rebuilt lazily whenever the task list changes. */
 let taskIndexCache=null;
-let taskIndexStamp=-1;
-function invalidateTaskIndex(){taskIndexCache=null;}
+let taskIndexStamp='';
+
+/* The signature of the task list.
+
+   The index used to be keyed on the length of the list, which meant a
+   task that changed in place — a one-off task turned into a daily one,
+   a task moved to another day — left a stale index behind. The task then
+   disappeared from the day it belonged to, with nothing to explain why.
+
+   The signature covers the fields the index actually reads, so any
+   change that matters rebuilds the index and nothing else does. */
+function taskListSignature(){
+  const tasks=Array.isArray(S.tasks)?S.tasks:[];
+  const parts=[];
+  for(let i=0;i<tasks.length;i+=1){
+    const t=tasks[i];
+    if(!t){parts.push('n');continue;}
+    parts.push(t.id||'',t.rep||'',t.date||'',t.week||'',t.day==null?'':t.day,
+      Array.isArray(t.days)?t.days.join('.'):'');
+  }
+  return parts.join('\u0001');
+}
+
+function invalidateTaskIndex(){taskIndexCache=null;taskIndexStamp='';}
 function buildTaskIndex(){
   const idx={daily:[],weekly:[],byDate:new Map(),byId:new Map(),all:[]};
   const tasks=Array.isArray(S.tasks)?S.tasks:[];
@@ -83,10 +105,9 @@ function buildTaskIndex(){
   return idx;
 }
 function taskIndex(){
-  const stamp=S.tasks?S.tasks.length:-1;
-  if(taskIndexCache&&taskIndexStamp===stamp&&taskIndexCache.taskRef===S.tasks)return taskIndexCache;
+  const stamp=taskListSignature();
+  if(taskIndexCache&&taskIndexStamp===stamp)return taskIndexCache;
   const built=buildTaskIndex();
-  built.taskRef=S.tasks;
   taskIndexCache=built;
   taskIndexStamp=stamp;
   return built;

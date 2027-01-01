@@ -141,6 +141,10 @@
   function onStorageChange(event) {
     if (!event || event.key !== KEY) return;
     if (!refreshFromStorage()) return;
+    /* The rows the other tab wrote are new to this one, so what the
+       motion layer remembers is forgotten. Otherwise every row would
+       look as though it had just arrived. */
+    try { if (window.ContentMotion) window.ContentMotion.reset(); } catch (e) { /* ignore */ }
     try { if (typeof renderAll === 'function') renderAll(); } catch (e) { /* ignore */ }
   }
   try {
