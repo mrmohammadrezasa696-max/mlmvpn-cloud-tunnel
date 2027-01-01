@@ -3,14 +3,14 @@ function allThemes(){return THEMES.concat((typeof S!=='undefined'&&S&&S.customTh
 function applyThemeFor(tid,palOverride){
   const t=palOverride?{pal:palOverride,dark:ctLum(palOverride.bg||'#000000')<0.25}:(typeof THEMES!=='undefined'?allThemes().find(x=>x.id===tid):null);
   const b=document.body;
-  b.dataset.theme=tid||'cappuccino';
+  b.dataset.theme=tid||'glass-aurora';
   ['bg','card','ink','muted','line','accent','accent2','accent3','soft','accent-ink','glass','glass2','glass-brd','shc'].forEach(k=>b.style.removeProperty('--'+k));
   if(t&&t.pal)Object.entries(t.pal).forEach(([k,v])=>b.style.setProperty('--'+k,v));
   const appDark=S.appearance==='dark'||(S.appearance==='auto'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
   document.body.classList.toggle('dark',!!(appDark||(t&&t.dark)));
   try{if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){b.classList.remove('theme-anim');void b.offsetWidth;b.classList.add('theme-anim');clearTimeout(b._taT);b._taT=setTimeout(()=>{b.classList.remove('theme-anim');},240);}}catch(e){}
 }
-function applyTheme(){applyThemeFor(S.theme||'cappuccino');applyFont();}
+function applyTheme(){applyThemeFor(S.theme||'glass-aurora');applyFont();}
 function setAppearance(v){
   S.appearance=v;
   var osDark=false;try{osDark=!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);}catch(e){}

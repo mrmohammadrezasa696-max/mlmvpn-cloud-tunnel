@@ -1,3 +1,4 @@
+body[data-theme="glass-aurora"]{--bg:#11101f;--card:#1d1a2e;--ink:#f5f2ff;--muted:#b4aacd;--line:#373052;--accent:#8f7bff;--accent2:#5ce1e6;--accent3:#f472b6;--soft:#29243f;--accent-ink:#171321;--glass:rgba(29,26,46,.58);--glass2:rgba(43,38,71,.84);--glass-brd:rgba(183,166,255,.34);--shc:rgba(5,3,20,.58)}
 body[data-theme="cappuccino"]{--bg:#f7f1e8;--card:#fffdf8;--ink:#43352a;--muted:#746758;--line:#eadfd0;--accent:#a97c50;--accent2:#c49a6c;--soft:#f3e9db;--accent3:#7c50a9;}
 body[data-theme="paper"]{--bg:#ffffff;--card:#ffffff;--ink:#222222;--muted:#6f6f6f;--line:#eeeeee;--accent:#222222;--accent2:#555555;--soft:#f4f4f4;--accent3:#161313;}
 body[data-theme="matcha"]{--bg:#f3f6ec;--card:#fefffa;--ink:#37402c;--muted:#666f59;--line:#e0e7d2;--accent:#6d8f5a;--accent2:#9ab87f;--soft:#eaf1de;--accent3:#4c699d;}

@@ -1,7 +1,7 @@
 /* The planner starts without demo content. Existing browser data is kept,
    except for the exact records that came from the old demo seed. */
 const SEED={
-  theme:'cappuccino',appearance:'auto',
+  theme:'glass-aurora',appearance:'auto',
   tasks:[],reminders:[],alerts:[],goals:[],journal:[],library:[],roadmap:[],
   habits:[],ttRows:[],timetable:{},
   university:{courses:[]},

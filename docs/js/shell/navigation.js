@@ -17,13 +17,13 @@ function toggleViews(){
   secs.forEach(v=>{try{const on=v.id==='v-'+CUR;try{v.classList.toggle('on',on);}catch(e){}try{v.style.setProperty('display',on?'block':'none','important');}catch(e){v.style.display=on?'block':'none';}v.hidden=!on;if(wrap){if(on){if(v.parentNode!==wrap)wrap.appendChild(v);}else if(v.parentNode){v.parentNode.removeChild(v);}}}catch(e){}});
 }
 function renderTabs(){
-  $('#tabsBar').innerHTML=`<button type="button" class="tab" data-act="allTabsOpen" title="همه‌ی تب‌ها">${ic('dashboard')}</button>`+TABS.map(t=>`<button type="button" class="tab ${t.id===CUR?'on':''}" data-act="tab" data-id="${esc(t.id)}">${IC[t.ic]?ic(t.ic):''}${t.n}</button>`).join('');
+  $('#tabsBar').innerHTML=`<button type="button" class="tab" data-act="allTabsOpen" title="همه‌ی تب‌ها" aria-label="همه‌ی تب‌ها">${ic('dashboard','nav-icon nav-icon-all')}</button>`+TABS.map(t=>`<button type="button" class="tab ${t.id===CUR?'on':''}" data-act="tab" data-id="${esc(t.id)}">${IC[t.ic]?ic(t.ic,'nav-icon nav-icon-'+t.id):''}${t.n}</button>`).join('');
   renderSideNav();
   try{document.body.classList.toggle('sb-collapsed',!!(S&&S.shellCollapsed));}catch(e){}
 }
 function renderSideNav(){
   const sn=$('#sideNav'); if(!sn)return;
-  sn.innerHTML=TABS.map(t=>`<button type="button" class="tab ${t.id===CUR?'on':''}" data-act="tab" data-id="${esc(t.id)}" title="${esc(t.n)}">${IC[t.ic]?ic(t.ic):''}<span class="lbl">${t.n}</span></button>`).join('');
+  sn.innerHTML=TABS.map(t=>`<button type="button" class="tab ${t.id===CUR?'on':''}" data-act="tab" data-id="${esc(t.id)}" title="${esc(t.n)}">${IC[t.ic]?ic(t.ic,'nav-icon nav-icon-'+t.id):''}<span class="lbl">${t.n}</span></button>`).join('');
 }
 /* E10: sidebar collapse (desktop, persisted) + drawer (mobile) */
 document.addEventListener('click',function(e){
@@ -37,7 +37,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')document.bod
 function renderAllTabsGrid(){
   const q=(UI.allTabsQ||'').trim();
   const list=TABS.filter(t=>!q||t.n.includes(q));
-  $('#allTabsGrid').innerHTML=list.length?list.map(t=>`<button type="button" class="tabtile ${t.id===CUR?'sel':''}" data-act="allTabsGo" data-id="${esc(t.id)}"><span class="ic" style="display:inline-flex">${IC[t.ic]?ic(t.ic):'•'}</span>${t.n}</button>`).join(''):'<div class="empty">تبی پیدا نشد</div>';
+  $('#allTabsGrid').innerHTML=list.length?list.map(t=>`<button type="button" class="tabtile ${t.id===CUR?'sel':''}" data-act="allTabsGo" data-id="${esc(t.id)}">${IC[t.ic]?ic(t.ic,'nav-icon nav-icon-'+t.id):'•'}${t.n}</button>`).join(''):'<div class="empty">تبی پیدا نشد</div>';
 }
 function openAllTabsModal(){
   UI.allTabsQ='';

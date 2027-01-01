@@ -181,7 +181,7 @@
   function reviewHtml(){
     const session=UI.leitnerReview;
     if(!session)return dashboardHtml();
-    if(session.done||session.index>=session.ids.length)return `<div class="leitner-panel leitner-complete"><div class="leitner-complete-emoji" aria-hidden="true">🎉</div><h2>مرور امروز تموم شد</h2><p>${fa(session.total)} کارت، ${fa(session.correct)} بلد بودی</p><button type="button" class="btn" data-leitner-act="finishReview">باشه</button></div>`;
+    if(session.done||session.index>=session.ids.length)return `<div class="leitner-panel leitner-complete"><div class="leitner-complete-emoji" aria-hidden="true">${ic('party')}</div><h2>مرور امروز تموم شد</h2><p>${fa(session.total)} کارت، ${fa(session.correct)} بلد بودی</p><button type="button" class="btn" data-leitner-act="finishReview">باشه</button></div>`;
     const card=findCard(session.ids[session.index]);
     if(!card){session.index++;session.flipped=false;if(session.index>=session.ids.length)session.done=true;return reviewHtml();}
     const flipped=!!session.flipped;

@@ -214,7 +214,7 @@ document.addEventListener('change',e=>{
     else if(act==='ctDel'){
       var id=el.dataset.id;
       S.customThemes=(S.customThemes||[]).filter(function(x){return x.id!==id;});
-      if(S.theme===id)S.theme='cappuccino';
+      if(S.theme===id)S.theme='glass-aurora';
       if(editId===id)editId=null;
       save();applyTheme();toast('تم شخصی حذف شد');
     }

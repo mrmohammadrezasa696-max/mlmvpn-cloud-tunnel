@@ -136,7 +136,7 @@ function renderWeek(){
     const on=goalWeekSelected(g.id,ws),pct=monthlyGoalPct(g);
     return `<div class="item monthly-goal-item ${on?'is-connected':''}">
       <div class="monthly-goal-main"><div class="t">${esc(g.t)}</div><div class="sub2 num">${fa(g.count||0)} از ${fa(g.target||1)} ${esc(g.unit||'')} · ${fa(pct)}٪</div><div class="pbar monthly-goal-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="پیشرفت ${esc(g.t)}"><i style="width:${pct}%"></i></div></div>
-      <div class="chips monthly-goal-actions"><button type="button" class="btn ghost sm" data-act="goalCount" data-id="${esc(g.id)}" data-delta="-1" aria-label="کاهش پیشرفت ${esc(g.t)}">−</button><button type="button" class="btn ghost sm" data-act="goalCount" data-id="${esc(g.id)}" data-delta="1" aria-label="افزایش پیشرفت ${esc(g.t)}">＋۱</button><button type="button" class="${on?'btn sm':'btn ghost sm'}" data-act="goalWeekToggle" data-id="${esc(g.id)}" data-week="${ws}" aria-pressed="${on?'true':'false'}">${on?'✓ این هفته':'+ این هفته'}</button></div>
+      <div class="chips monthly-goal-actions"><button type="button" class="btn ghost sm" data-act="goalCount" data-id="${esc(g.id)}" data-delta="-1" aria-label="کاهش پیشرفت ${esc(g.t)}">−</button><button type="button" class="btn ghost sm" data-act="goalCount" data-id="${esc(g.id)}" data-delta="1" aria-label="افزایش پیشرفت ${esc(g.t)}">＋۱</button><button type="button" class="${on?'btn sm':'btn ghost sm'}" data-act="goalWeekToggle" data-id="${esc(g.id)}" data-week="${ws}" aria-pressed="${on?'true':'false'}">${on?ic('check','sm'):ic('plus','sm')} این هفته</button></div>
     </div>`;
   }).join(''):'<div class="empty">هدف ماهانه‌ای نداری</div>';
   const daily=dailyTasks();

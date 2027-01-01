@@ -4,12 +4,12 @@
   'use strict';
 
   const MOODS=[
-    {value:'great',label:'عالی',emoji:'😄'},
-    {value:'good',label:'خوب',emoji:'🙂'},
-    {value:'normal',label:'معمولی',emoji:'😐'},
-    {value:'tired',label:'خسته',emoji:'😴'},
-    {value:'sad',label:'ناراحت',emoji:'😢'},
-    {value:'angry',label:'عصبی',emoji:'😠'},
+    {value:'great',label:'عالی',icon:'sparkle'},
+    {value:'good',label:'خوب',icon:'smile'},
+    {value:'normal',label:'معمولی',icon:'meh'},
+    {value:'tired',label:'خسته',icon:'moon'},
+    {value:'sad',label:'ناراحت',icon:'cloud'},
+    {value:'angry',label:'عصبی',icon:'zap'},
   ];
   const MIND_CATEGORIES=[
     {value:'ideas',label:'ایده‌ها'},
@@ -116,7 +116,7 @@
         </div>
         <div class="pt-section-heading"><h3>حال امروز</h3></div>
         <div class="pt-mood-grid" role="group" aria-label="انتخاب حال امروز">
-          ${MOODS.map(m=>`<button type="button" class="pt-mood ${d.mood===m.value?'on':''}" data-pt-act="wellnessMood" data-value="${m.value}" aria-pressed="${d.mood===m.value?'true':'false'}"><span class="pt-mood-emoji" aria-hidden="true">${m.emoji}</span><span>${m.label}</span></button>`).join('')}
+          ${MOODS.map(m=>`<button type="button" class="pt-mood ${d.mood===m.value?'on':''}" data-pt-act="wellnessMood" data-value="${m.value}" aria-pressed="${d.mood===m.value?'true':'false'}"><span class="pt-mood-emoji pt-mood-icon tone-${m.value}" aria-hidden="true">${ic(m.icon)}</span><span>${m.label}</span></button>`).join('')}
         </div>
         <input class="pt-input pt-mood-note" type="text" data-pt-field="wellness.note" value="${esc(d.note||'')}" placeholder="یک جمله درباره‌ی حالت..." aria-label="یادداشت حال امروز">
       </div>
@@ -179,7 +179,7 @@
         </div>
         <div class="pt-mind-stats">
           <button type="button" class="pt-stat-card ${status==='sorted'&&category==='all'?'on':''}" data-pt-act="mindStatus" data-value="sorted"><span class="pt-stat-mark">${ic('check','sm')}</span><strong class="num">${fa(sorted)}</strong><span>مرتب‌شده</span></button>
-          <button type="button" class="pt-stat-card ${status==='done'&&category==='all'?'on':''}" data-pt-act="mindStatus" data-value="done"><span class="pt-stat-mark">●</span><strong class="num">${fa(done)}</strong><span>انجام‌شده</span></button>
+          <button type="button" class="pt-stat-card ${status==='done'&&category==='all'?'on':''}" data-pt-act="mindStatus" data-value="done"><span class="pt-stat-mark">${ic('circle','sm')}</span><strong class="num">${fa(done)}</strong><span>انجام‌شده</span></button>
           <button type="button" class="pt-stat-card ${status==='all'&&category==='all'?'on':''}" data-pt-act="mindStatus" data-value="all"><span class="pt-stat-mark">${ic('check','sm')}</span><strong class="num">${fa(items.length)}</strong><span>همه</span></button>
         </div>
         <div class="pt-status-filters" aria-label="فیلتر وضعیت">
