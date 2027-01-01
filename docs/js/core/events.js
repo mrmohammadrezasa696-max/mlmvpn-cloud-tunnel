@@ -594,11 +594,16 @@ document.addEventListener('click',async e=>{
     if(act==='finCatAdd'){
       const v=await askPrompt('نام دسته‌ی تازه:');
       if(v&&v.trim()){
-        const c=v.trim();
-        if(!S.finance.extraCats)S.finance.extraCats=[];
-        if(!S.finance.extraCats.includes(c))S.finance.extraCats.push(c);
-        TXEDIT.cat=c;
-        renderFmCats();
+        /* A category name is shown as text in more than one place, so it
+           is shortened and stripped of the characters that would let it
+           act as markup. */
+        const c=v.trim().replace(/[<>&"'`]/g,'').slice(0,40);
+        if(c){
+          if(!S.finance.extraCats)S.finance.extraCats=[];
+          if(!S.finance.extraCats.includes(c))S.finance.extraCats.push(c);
+          TXEDIT.cat=c;
+          renderFmCats();
+        }
       }
       return;
     }
