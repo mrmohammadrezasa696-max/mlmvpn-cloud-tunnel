@@ -2,6 +2,10 @@
    This file is deliberately last: the earlier glass layers own their palettes,
    while these rules only change the shell geometry and light-surface separation. */
 
+:root {
+  --shell-content-width: 1440px;
+}
+
 body .shell-masthead {
   --identity-image: none;
   position: relative;
@@ -171,6 +175,61 @@ body[data-layout-orientation="vertical"] .tabsbar {
   overflow-x: hidden;
   overflow-y: auto;
   touch-action: pan-y;
+}
+
+/* Desktop uses the available width instead of leaving a narrow shell in the
+   middle of the screen. The masthead and horizontal tab strip share geometry. */
+@media (min-width: 1024px) {
+  body .shell-masthead,
+  body .tabsbar,
+  body:not([data-layout-manual="true"]) .wrap,
+  body[data-layout-manual="true"] .wrap {
+    max-width: var(--shell-content-width);
+  }
+  body .shell-masthead,
+  body .tabsbar {
+    width: calc(100% - 20px);
+    margin-inline: auto;
+  }
+  body .shell-masthead {
+    min-height: 160px;
+    padding: 20px;
+    align-items: stretch;
+  }
+  body .shell-masthead > header.top,
+  body .shell-masthead > .search-dock {
+    display: flex;
+    align-items: center;
+  }
+  body .shell-masthead .topin {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 8px;
+  }
+  body .shell-masthead .toprow {
+    width: 100%;
+    min-height: 64px;
+  }
+  body .shell-masthead .search-dock .herosearch {
+    min-height: 64px;
+    padding: 6px;
+  }
+  body .shell-masthead .search-dock .herosearch input {
+    min-height: 52px;
+  }
+  body[data-layout-orientation="horizontal"] #tabsBar .tab[data-id] {
+    flex: 1 0 148px;
+    min-width: 148px;
+  }
+  body[data-layout-manual="true"][data-layout-placement="top"] #tabsBar,
+  body[data-layout-manual="true"][data-layout-placement="bottom"] #tabsBar {
+    left: 50% !important;
+    right: auto !important;
+    width: calc(100% - 20px) !important;
+    max-width: var(--shell-content-width) !important;
+    transform: translateX(-50%);
+  }
 }
 
 /* Light palettes get a quieter page and a clearer card edge. Dark palettes
