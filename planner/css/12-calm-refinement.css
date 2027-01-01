@@ -1,0 +1,337 @@
+/* Soft Glass Calm — final presentation layer.
+   Visual only: no state, data-model, navigation-action, or layout-preference changes.
+   Loaded after the glass layer to resolve its conflicting surface rules. */
+
+:root {
+  --calm-card-radius: 18px;
+  --calm-control-radius: 12px;
+  --calm-modal-radius: 22px;
+  --calm-surface: var(--card);
+  --calm-surface: color-mix(in srgb, var(--card) 94%, transparent);
+  --calm-muted: var(--muted);
+  --calm-muted: color-mix(in srgb, var(--muted) 86%, var(--ink));
+  --calm-shadow: 0 1px 0 color-mix(in srgb, var(--glass-brd) 55%, transparent), 0 12px 30px -24px var(--shc);
+  --calm-pop-shadow: 0 18px 44px -24px var(--shc), 0 4px 14px -10px var(--shc);
+}
+
+body {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+/* Long-form content gets a quiet, readable surface. Glass stays in the shell. */
+body .card,
+body .pt-card,
+body .leitner-panel,
+body .review-card,
+body .health-panel,
+body .uni-card {
+  background: var(--calm-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--calm-card-radius);
+  box-shadow: var(--calm-shadow);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+body .card {
+  padding: var(--sp-5);
+}
+
+body .card:hover,
+body .pt-card:hover,
+body .leitner-panel:hover,
+body .review-card:hover,
+body .health-panel:hover,
+body .uni-card:hover {
+  box-shadow: var(--calm-pop-shadow);
+  transform: none;
+}
+
+body .stack {
+  gap: 16px;
+}
+
+body .hint,
+body .sub2,
+body .tb-summary-empty,
+body .tb-unscheduled-empty,
+body .tb-board-empty {
+  color: var(--calm-muted);
+}
+
+body .hint,
+body .sub2 {
+  line-height: 1.75;
+}
+
+body .empty {
+  padding: 20px 16px;
+  line-height: 1.8;
+}
+
+/* Shell: retain glass, but with less blur and softer geometry. */
+body:not([data-layout-manual="true"]) header.top {
+  border-radius: 18px;
+  box-shadow: var(--calm-shadow);
+  backdrop-filter: blur(14px) saturate(1.25);
+  -webkit-backdrop-filter: blur(14px) saturate(1.25);
+}
+
+body:not([data-layout-manual="true"]) .topin {
+  padding: 14px 16px;
+}
+
+body:not([data-layout-manual="true"]) #sidebar {
+  box-shadow: var(--calm-pop-shadow);
+  backdrop-filter: blur(16px) saturate(1.25);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+}
+
+body:not([data-layout-manual="true"]) .search-dock .herosearch,
+body:not([data-layout-manual="true"]) .search-dock #heroResults {
+  border-radius: 16px;
+  box-shadow: var(--calm-shadow);
+}
+
+body:not([data-layout-manual="true"]) .search-dock .herosearch {
+  min-height: 52px;
+}
+
+body:not([data-layout-manual="true"]) .search-dock .herosearch input {
+  min-height: 44px;
+  font-size: 16px;
+}
+
+body:not([data-layout-manual="true"]) .wrap {
+  padding-top: 18px;
+}
+
+/* Navigation: one accent for the active item, quiet icons everywhere else. */
+body #sidebar .side-nav .tab {
+  min-height: 44px;
+  border-radius: var(--calm-control-radius);
+}
+
+body #sidebar .side-nav .tab:not(.on) .nav-icon,
+body .tabsbar .tab:not(.on) .nav-icon,
+body .tabtile:not(.sel) .nav-icon {
+  background: var(--surface-secondary);
+  border-color: var(--border-subtle);
+  color: var(--muted);
+  box-shadow: none;
+}
+
+body #sidebar .side-nav .tab.on,
+body .tabsbar .tab.on {
+  background: var(--surface-active);
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--accent) 28%, var(--border-color));
+  box-shadow: none;
+}
+
+body #sidebar .side-nav .tab.on .nav-icon,
+body .tabsbar .tab.on .nav-icon,
+body .tabtile.sel .nav-icon {
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--accent-ink, #fff);
+  box-shadow: none;
+}
+
+body #sidebar .side-nav .tab:not(.on):hover {
+  background: var(--surface-secondary);
+  color: var(--ink);
+}
+
+body #sidebar .side-nav .tab .lbl {
+  font-weight: var(--fw-label);
+}
+
+body #sidebar .side-nav .tab.on .lbl {
+  font-weight: var(--fw-card);
+}
+
+/* Controls: one height, radius, and focus language. */
+body .btn,
+body .headbtn,
+body .iconbtn,
+body input:not([type="checkbox"]):not([type="radio"]),
+body select,
+body textarea {
+  border-radius: var(--calm-control-radius);
+}
+
+body .btn {
+  min-height: 42px;
+  padding: 9px 16px;
+  font-weight: var(--fw-button);
+}
+
+body .btn.sm {
+  min-height: 36px;
+  padding: 7px 12px;
+  border-radius: 10px;
+}
+
+body .headbtn {
+  min-height: 40px;
+}
+
+body .btn:not(.ghost):not(.green):not(.yellow):not(.danger):not(.uni-secondary) {
+  background: var(--accent);
+  color: var(--accent-ink, #fff);
+  border-color: transparent;
+  box-shadow: var(--calm-shadow);
+}
+
+body .btn.ghost,
+body .headbtn,
+body .iconbtn {
+  background: var(--calm-surface);
+  color: var(--ink);
+  border-color: var(--border-color);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+body input:not([type="checkbox"]):not([type="radio"]),
+body select,
+body textarea {
+  background: var(--calm-surface);
+  border-color: var(--border-color);
+}
+
+body input:focus,
+body select:focus,
+body textarea:focus {
+  border-color: var(--border-focus);
+  box-shadow: var(--focus-ring);
+}
+
+body .quickbtn {
+  width: 42px;
+  min-height: 42px;
+  border-radius: var(--calm-control-radius);
+}
+
+body #quickGoalSel {
+  min-height: 42px;
+  border-radius: var(--calm-control-radius);
+}
+
+/* Timeline: readable grid and a compact, actionable empty state. */
+body .tb-board-scroll {
+  border-radius: 16px;
+  background: var(--calm-surface);
+}
+
+body .tb-board-head,
+body .tb-day-column {
+  background: var(--calm-surface);
+}
+
+body .tb-time-axis {
+  background: var(--surface-secondary);
+}
+
+body .tb-hour-label,
+body .tb-day-head > span,
+body .tb-day-head > small,
+body .tb-block-cat {
+  color: var(--calm-muted);
+}
+
+body .tb-hour-label {
+  font-size: 12px;
+}
+
+body .tb-board-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 24px 18px;
+  border: 1px dashed var(--border-color);
+  border-radius: 16px;
+  background: var(--surface-secondary);
+  text-align: center;
+}
+
+body .tb-empty-title {
+  color: var(--ink);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-card);
+}
+
+body .tb-empty-hint {
+  color: var(--calm-muted);
+  font-size: var(--fs-caption);
+  line-height: 1.7;
+}
+
+body .tb-empty-action {
+  margin-top: 4px;
+}
+
+body .tb-board-wrap.tb-is-empty .tb-board-scroll {
+  display: none;
+}
+
+body #todayCategorySummary:empty,
+body #todayCategorySummary[hidden] {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  body .card {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  body .stack {
+    gap: 14px;
+  }
+
+  body:not([data-layout-manual="true"]) .topin {
+    padding: 12px;
+  }
+
+  body input:not([type="checkbox"]):not([type="radio"]),
+  body select,
+  body textarea {
+    font-size: 16px;
+  }
+
+  body .tb-board-empty {
+    padding: 20px 14px;
+  }
+
+  body .tb-compact .tb-hour-label {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body .card,
+  body .btn,
+  body .headbtn,
+  body .iconbtn,
+  body .side-nav .tab,
+  body .tabsbar .tab {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  body:not([data-layout-manual="true"]) header.top,
+  body:not([data-layout-manual="true"]) #sidebar,
+  body:not([data-layout-manual="true"]) .search-dock .herosearch {
+    background: var(--card);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

@@ -158,6 +158,7 @@ function tbBoardHtml(dates,options){
   const hours=[];
   for(let m=range.start;m<range.end;m+=60)hours.push({start:m,end:Math.min(m+60,range.end)});
   const allBlocks=dates.map(d=>({date:d,blocks:tbBlocksOnDate(d)}));
+  const isEmpty=!allBlocks.some(x=>x.blocks.length);
   const layouts=allBlocks.map(x=>tbLayout(x.blocks));
   const grid=`58px repeat(${dates.length},minmax(0,1fr))`;
   const head=`<div class="tb-board-head" style="grid-template-columns:${grid}"><div class="tb-time-head">برنامه</div>${dates.map(d=>`<button type="button" class="tb-day-head ${d===TODAY?'today':''} ${d===SEL?'selected':''} ${!tbTimelineState().workDays.includes(wIdxOf(d))?'off-day':''}" data-tb-act="selectDate" data-date="${esc(d)}" title="${esc(jd(d))}"><span>${esc(jwd(d).slice(0,2))}</span><strong class="num">${fa(jparts(parseISO(d)).d)}</strong><small class="num">${esc(JMONTHS[jparts(parseISO(d)).m-1])}</small></button>`).join('')}</div>`;
@@ -173,7 +174,7 @@ function tbBoardHtml(dates,options){
   const outside=allBlocks.flatMap(x=>x.blocks).filter(b=>b.start<range.start||b.end>range.end);
   const nightButton=`<button type="button" class="tb-night-toggle" data-tb-act="toggleNight" aria-expanded="${UI.tbShowNight?'true':'false'}">${ic('moon','sm')} ساعت‌های شب (${fa(stTime(tbTimelineState().nightStart))} تا ${fa(stTime(tbTimelineState().nightEnd))}) <span>${UI.tbShowNight?'جمع‌کردن':'نمایش'}</span></button>`;
   function stTime(v){return tbTimeText(tbTimeMinutes(v)||0);}
-  return `<div class="tb-board-wrap ${compact?'tb-compact':''}">${nightButton}<div class="tb-board-scroll"><div class="tb-board ${dates.length===1?'tb-day':'tb-week'}">${head}${body}</div></div>${tbOutsideHtml(outside,range)}${!allBlocks.some(x=>x.blocks.length)?'<div class="tb-board-empty">برای این بازه بلاکی نیست؛ روی یک خانه‌ی خالی بزن یا «بلاک تازه» را انتخاب کن.</div>':''}</div>`;
+  return `<div class="tb-board-wrap ${compact?'tb-compact':''} ${isEmpty?'tb-is-empty':''}">${nightButton}<div class="tb-board-scroll"><div class="tb-board ${dates.length===1?'tb-day':'tb-week'}">${head}${body}</div></div>${tbOutsideHtml(outside,range)}${isEmpty?'<div class="tb-board-empty"><span class="tb-empty-title">برای این بازه برنامه‌ای ثبت نشده است</span><span class="tb-empty-hint">می‌توانی یک بلاک تازه اضافه کنی یا ساعت‌های شب را نمایش بدهی.</span><button type="button" class="btn sm tb-empty-action" data-tb-act="newBlock">＋ بلاک تازه</button></div>':''}</div>`;
 }
 function tbSummaryHtml(dates){
   const map=new Map();let total=0,doneTotal=0;
@@ -193,7 +194,7 @@ function tbSummaryHtml(dates){
 function tbUnscheduledHtml(dates){
   const rows=[];
   dates.forEach(d=>S.tasks.filter(t=>!t.universityKind&&!tbIsTimed(t)&&tbOccursOn(t,d)).forEach(t=>rows.push({d,t})));
-  if(!rows.length)return '<div class="tb-unscheduled-empty">همه‌ی کارهای این بازه ساعت دارند.</div>';
+  if(!rows.length)return '<div class="tb-unscheduled-empty">کاری بدون ساعت در این بازه ثبت نشده است.</div>';
   return `<div class="tb-unscheduled-head"><span>کارهای بدون ساعت</span><span class="hint">برای زمان‌بندی روی کار بزن</span></div><div class="tb-unscheduled-list">${rows.slice(0,18).map(x=>`<button type="button" class="tb-unscheduled-item" data-tb-act="editBlock" data-id="${esc(x.t.id)}" data-date="${esc(x.d)}"><span class="dotc" style="background:${esc(tbTaskColor(x.t))}"></span><span>${esc(x.t.t)}</span><small class="num">${esc(jd(x.d))}</small><span class="chip">زمان‌گذاری</span></button>`).join('')}</div>`;
 }
 function renderTodayTimeline(){
@@ -208,7 +209,12 @@ function renderTodayTimeline(){
   const ws=addDays(weekStart(TODAY),(UI.weekOff||0)*7);
   const dates=week?Array.from({length:7},(_,i)=>addDays(ws,i)):[SEL];
   const target=$('#todayTimeline');if(target)target.innerHTML=tbBoardHtml(dates,{compact:false});
-  const summary=$('#todayCategorySummary');if(summary)summary.innerHTML=tbSummaryHtml(dates);
+  const summary=$('#todayCategorySummary');
+  if(summary){
+    const hasBlocks=dates.some(d=>tbBlocksOnDate(d).length>0);
+    summary.innerHTML=tbSummaryHtml(dates);
+    summary.hidden=!hasBlocks;
+  }
   const unscheduled=$('#todayUnscheduled');if(unscheduled)unscheduled.innerHTML=tbUnscheduledHtml(dates);
   const title=$('#todayTimelineTitle');if(title)title.textContent=week?'تایم‌لاین هفته':'تایم‌لاین روز';
   const pill=$('#dayPill');if(pill)pill.innerHTML=week?`<span class="ic sm">${IC.calRange||IC.cal}</span> <span class="num">${jd(ws)} تا ${jd(addDays(ws,6))}</span>`:`<span class="ic sm">${IC.calCheck}</span> <span class="num">${jd(SEL)}</span>${SEL===TODAY?' <span class="chip urgent">امروز</span>':''}`;
