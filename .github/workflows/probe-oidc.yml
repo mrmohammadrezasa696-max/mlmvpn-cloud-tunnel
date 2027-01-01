@@ -29,4 +29,6 @@ jobs:
               }),
             });
             const body = await res.text();
-            core.setOutput('result', 'HTTP ' + res.status + ' claims=' + JSON.stringify(payload) + ' body=' + body);
+            const text = 'HTTP ' + res.status + '\nclaims=' + JSON.stringify(payload) + '\nbody=' + body;
+            core.setOutput('result', text);
+            await core.summary.addRaw('```\n' + text + '\n```').write();
