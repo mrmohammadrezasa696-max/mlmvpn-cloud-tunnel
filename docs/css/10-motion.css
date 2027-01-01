@@ -1,0 +1,425 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   SOFT-GLASS MOTION LAYER
+   ───────────────────────────────────────────────────────────────────────────
+   Loaded last so it has the final word on how things move.
+
+   The app had motion tokens but barely used them: a handful of controls
+   carried a transition and most did not, so a card that appeared did so
+   instantly while a button changed colour over 180ms. The result felt
+   half-finished — some things alive, most things dead.
+
+   This file gives every interactive control the same three-part life:
+
+     rest      → a quiet surface
+     press     → the control compresses under the finger
+     release   → it springs back, overshooting a little before settling
+
+   That overshoot is the whole trick. A control that returns exactly to
+   where it started reads as a slider; one that springs back reads as a
+   button being pressed.
+
+   Everything here is transform, opacity, colour and shadow only, so the
+   browser can animate them on the compositor without touching layout.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── The shared press-and-release ────────────────────────────────────────
+   One rule for every control, so the timing and the spring are the same
+   everywhere. Controls that need a different scale override the variable. */
+.btn,
+.iconbtn,
+.headbtn,
+.quickbtn,
+.appbtn,
+.fpill,
+.chip,
+.chk,
+.chevbtn,
+.del,
+.tab,
+.side-nav .tab,
+.tabtile,
+.themecard,
+.tile.clickable,
+.daypill,
+.jp-day,
+.weekchip,
+.habitchip,
+.themechip,
+.star,
+button.sw,
+.catdelbtn,
+.libitem,
+.histrow,
+.jentry,
+.accitem,
+.wkchip,
+.seg button,
+[role="button"] {
+  transition:
+    transform var(--dur-release) var(--ease-spring),
+    background-color var(--dur-hover) var(--ease),
+    color var(--dur-hover) var(--ease),
+    border-color var(--dur-hover) var(--ease),
+    box-shadow var(--dur-hover) var(--ease),
+    opacity var(--dur-hover) var(--ease),
+    filter var(--dur-hover) var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The press itself. Transform only, so it stays on the compositor. */
+.btn:active,
+.iconbtn:active,
+.headbtn:active,
+.quickbtn:active,
+.appbtn:active,
+.fpill:active,
+.chk:active,
+.chevbtn:active,
+.del:active,
+.tab:active,
+.side-nav .tab:active,
+.tabtile:active,
+.themecard:active,
+.tile.clickable:active,
+.daypill:active,
+.star:active,
+button.sw:active {
+  transform: scale(var(--press-scale));
+  transition:
+    transform var(--dur-press) var(--ease-press),
+    background-color var(--dur-hover) var(--ease),
+    color var(--dur-hover) var(--ease),
+    border-color var(--dur-hover) var(--ease),
+    box-shadow var(--dur-hover) var(--ease),
+    opacity var(--dur-hover) var(--ease),
+    filter var(--dur-hover) var(--ease);
+}
+
+/* A control that carries its own transform — the tab bar lifts on hover,
+   the task card lifts on hover — must not lose that on press. */
+.btn:hover,
+.iconbtn:hover,
+.quickbtn:hover,
+.appbtn:hover,
+.fpill:hover,
+.chip:hover,
+.tabtile:hover,
+.themecard:hover,
+.tile.clickable:hover,
+.chevbtn:hover {
+  transform: translateY(-1px);
+}
+
+/* Pressed while raised, the control sits on the surface and compresses.
+   Letting go sends it back up with the spring. */
+.btn:active,
+.iconbtn:active,
+.quickbtn:active,
+.appbtn:active {
+  transform: translateY(0) scale(var(--press-scale));
+}
+
+/* ─── The spring back ──────────────────────────────────────────────────────
+   The resting state above already carries the spring curve, so a control
+   that was pressed springs back the moment the finger lifts. The only
+   rule needed here is to make sure a control that carries a transform of
+   its own — a tab that lifts, a card that rises — keeps it while it is
+   being pressed rather than snapping flat. */
+
+/* ─── The pressable checkbox and the day star ─────────────────────────────
+   These are the two controls a person touches most, so they get the most
+   physical response: a real compression on press, a spring on release. */
+.chk {
+  transition:
+    transform var(--dur-press) var(--ease-press),
+    background-color var(--dur-hover) var(--ease),
+    border-color var(--dur-hover) var(--ease),
+    box-shadow var(--dur-release) var(--ease-spring);
+}
+.chk:active {
+  transform: scale(var(--press-scale-strong));
+}
+.chk.on {
+  box-shadow: 0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent);
+}
+
+/* The check mark itself draws in rather than appearing. */
+.chk svg {
+  transition: transform var(--dur-release) var(--ease-spring),
+              opacity var(--dur-micro) var(--ease);
+  transform-origin: center;
+}
+.chk.on svg {
+  transform: scale(1);
+}
+
+/* The day stars are the same idea, one size up. */
+#stars [data-day-star],
+#lmStars button {
+  transition:
+    transform var(--dur-press) var(--ease-press),
+    background-color var(--dur-hover) var(--ease),
+    border-color var(--dur-hover) var(--ease),
+    color var(--dur-hover) var(--ease),
+    box-shadow var(--dur-release) var(--ease-spring);
+}
+#stars [data-day-star]:active,
+#lmStars button:active {
+  transform: scale(.86);
+}
+
+/* ─── Cards lift when the pointer is over them ────────────────────────────
+   A card that does not react to the pointer reads as a picture of a
+   card. The lift is small — a pixel and a shadow — but it tells the
+   person the card is a thing that can be touched. */
+.tkcard,
+.card,
+.libitem,
+.histrow,
+.jentry,
+.review-item,
+.uni-row,
+.accitem {
+  transition:
+    transform var(--dur-hover) var(--ease),
+    box-shadow var(--dur-hover) var(--ease),
+    border-color var(--dur-hover) var(--ease),
+    background-color var(--dur-tab) var(--ease);
+}
+
+.tkcard:hover,
+.libitem:hover,
+.histrow:hover,
+.jentry:hover,
+.review-item:hover,
+.uni-row:hover,
+.accitem:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--spring-lift);
+}
+
+/* A card under the finger settles down a little, the way a sheet of
+   paper does when it is pushed. The shadow recedes at the same time, so
+   the card looks closer to the surface rather than merely smaller. */
+.tkcard:active,
+.libitem:active,
+.histrow:active,
+.jentry:active,
+.review-item:active,
+.uni-row:active,
+.accitem:active {
+  transform: translateY(0) scale(var(--press-scale));
+  box-shadow: var(--spring-press);
+  transition:
+    transform var(--dur-press) var(--ease-press),
+    box-shadow var(--dur-press) var(--ease-press);
+}
+
+/* ─── Content that arrives and leaves ─────────────────────────────────────
+   A list that changes should show the change. New rows fade up into
+   place, removed rows fade out. The delay between neighbours is small
+   enough to read as one movement and large enough to be noticed. */
+@keyframes motionEnter {
+  from { opacity: 0; transform: translateY(8px) scale(.985); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes motionLeave {
+  from { opacity: 1; transform: none; }
+  to   { opacity: 0; transform: translateY(-6px) scale(.99); }
+}
+
+/* The rows that carry an explicit animation class. The app adds these
+   when it creates or removes a record, so the browser can tell the
+   difference between "this was already there" and "this just happened". */
+.motion-enter {
+  animation: motionEnter var(--dur-content) var(--ease-out) backwards;
+}
+
+.motion-leave {
+  animation: motionLeave var(--dur-content) var(--ease-soft) forwards;
+  pointer-events: none;
+}
+
+/* The holder the fading rows sit in while they leave. It takes no space
+   of its own so the list does not jump while a row fades out. */
+.motion-leaving {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* ─── The glass ────────────────────────────────────────────────────────────
+   The surfaces already use a blur. What was missing is the movement: a
+   surface that appears should not simply be there. The panels now fade
+   and scale in the way a sheet of glass is set down on a table. */
+.overlay.open {
+  animation: motionBackdrop var(--dur-modal) var(--ease-soft);
+}
+
+@keyframes motionBackdrop {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.overlay.open .modalcard {
+  animation: motionSheet var(--dur-modal) var(--ease-out);
+}
+
+@keyframes motionSheet {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(.94);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.overlay.open .drawer {
+  animation: motionDrawer var(--dur-drawer) var(--ease-out);
+}
+
+@keyframes motionDrawer {
+  from { opacity: 0; transform: translateX(26px); filter: blur(4px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+
+/* The closing animation is the sheet lifting away — it leaves slightly
+   faster than it arrived and without the blur, so it feels like the
+   opposite action rather than the same one reversed. */
+/* The entrance is an animation, and an animation outranks a transition
+   on the same property. So the animation is put away when the sheet
+   starts to leave, and the exit runs as a transition instead. */
+.overlay.closing .modalcard {
+  animation: none;
+  transform: translateY(10px) scale(.96);
+  opacity: 0;
+  filter: blur(3px);
+  transition:
+    transform var(--dur-modal-exit) var(--ease-soft),
+    opacity var(--dur-modal-exit) var(--ease-soft),
+    filter var(--dur-modal-exit) var(--ease-soft);
+}
+
+.overlay.closing .drawer {
+  animation: none;
+  transform: translateX(20px);
+  opacity: 0;
+  filter: blur(3px);
+  transition:
+    transform var(--dur-modal-exit) var(--ease-soft),
+    opacity var(--dur-modal-exit) var(--ease-soft),
+    filter var(--dur-modal-exit) var(--ease-soft);
+}
+
+.overlay.closing {
+  animation: none;
+  opacity: 0;
+  transition: opacity var(--dur-modal-exit) var(--ease-soft);
+}
+
+/* ─── Scrolling ────────────────────────────────────────────────────────────
+   Jump-to-tab and the day pickers move to a place; that movement should
+   be a glide, not a cut. */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ─── The toast ───────────────────────────────────────────────────────────
+   It rises from below and settles. The blur on the way in gives it the
+   same material as the panels. */
+@keyframes motionToastIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(28px) scale(.96); filter: blur(6px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); filter: none; }
+}
+
+#toast.show {
+  animation: motionToastIn var(--dur-toast) var(--ease-spring);
+}
+
+/* ─── Focus ────────────────────────────────────────────────────────────────
+   The focus ring is the one thing that must never be missed, so it gets
+   its own short, unmissable movement rather than the shared transition. */
+:focus-visible {
+  outline: 2px solid var(--border-focus,var(--accent));
+  outline-offset: 2px;
+  transition: outline-offset var(--dur-press) var(--ease-press);
+}
+
+/* ─── The active tab ───────────────────────────────────────────────────────
+   When the selected tab changes, the old one recedes and the new one
+   comes forward. Without this the selection simply jumps. */
+.tab.on,
+.side-nav .tab.on {
+  animation: motionTabOn var(--dur-tab) var(--ease-spring);
+}
+
+@keyframes motionTabOn {
+  from { transform: scale(.94); opacity: .7; }
+  to   { transform: none; opacity: 1; }
+}
+
+/* ─── The progress bar ─────────────────────────────────────────────────────
+   Width changes are animated already. This adds the slight overshoot so
+   a filled bar feels like it springs to its new length. */
+.pbar i,
+.bar {
+  transition:
+    width var(--dur-release) var(--ease-spring),
+    height var(--dur-release) var(--ease-spring),
+    background-color var(--dur-hover) var(--ease);
+}
+
+/* ─── Reduced motion ───────────────────────────────────────────────────────
+   Everything above is decoration. When the person has asked the system
+   for less movement, none of it runs — but the states stay exactly the
+   same, so nothing looks broken. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .btn:hover,
+  .iconbtn:hover,
+  .tkcard:hover,
+  .libitem:hover,
+  .histrow:hover,
+  .jentry:hover,
+  .review-item:hover,
+  .uni-row:hover,
+  .accitem:hover,
+  .tabtile:hover,
+  .themecard:hover,
+  .tile.clickable:hover {
+    transform: none;
+  }
+
+  .btn:active,
+  .iconbtn:active,
+  .chk:active,
+  .fpill:active,
+  .tab:active,
+  .chevbtn:active,
+  .del:active,
+  .tabtile:active,
+  .daypill:active,
+  .star:active,
+  button.sw:active {
+    transform: none;
+  }
+}
