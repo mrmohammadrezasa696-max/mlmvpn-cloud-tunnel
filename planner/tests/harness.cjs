@@ -142,9 +142,18 @@ async function withApp(fn, options = {}) {
     "typeof TABS!=='undefined' ? TABS.map(t=>t.id) : []"
   ) || [];
 
+  /* A write that is still waiting would land after the page is gone, so
+     it is written out or dropped before the window is closed. */
+  const flush = () => {
+    try {
+      evalApp("typeof PlannerStore!=='undefined' && PlannerStore && typeof PlannerStore.flush==='function' && PlannerStore.flush()");
+    } catch (e) { /* ignore */ }
+  };
+
   try {
-    return await fn({ window, document: window.document, errors, evalApp, tabs, wait });
+    return await fn({ window, document: window.document, errors, evalApp, tabs, wait, flush });
   } finally {
+    flush();
     window.close();
     server.close();
   }
