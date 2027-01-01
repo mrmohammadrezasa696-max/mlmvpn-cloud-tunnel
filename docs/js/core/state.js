@@ -14,7 +14,7 @@ const SEED={
   log:{},notes:{},habitsLog:{},restDays:{},todayMode:'full',habitCustom:[],
   weekJournal:{},monthJournal:{},goalWeeks:{},
   catsExtra:[],subsExtra:{},deletedSubs:{},streakCat:'study',
-  settings:{deadlineRemind:true,hour:9,min:0,xpMode:'item'},
+  settings:{deadlineRemind:true,hour:9,min:0,xpMode:'item',identity:{title:'پلنر من',text:'',image:''}},
   backupAt:null,
   language:{
     languages:[],vocab:[],grammar:[],topics:[],goals:[],tasks:[],resources:[],records:[],mocks:[],ideas:[],
@@ -32,6 +32,17 @@ const LAYOUT_DEFAULTS={
   fontScale:100,tabFontSize:0,tabWidth:0,tabHeight:0,
   boxScale:100,controlScale:100,orientation:'auto',placement:'auto',
 };
+const IDENTITY_DEFAULTS={title:'پلنر من',text:'',image:''};
+function normalizeIdentitySettings(value){
+  const src=value&&typeof value==='object'&&!Array.isArray(value)?value:{};
+  const text=(key,fallback,max)=>typeof src[key]==='string'?src[key].trim().slice(0,max):fallback;
+  const image=typeof src.image==='string'&&src.image.length<=1500000&&/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(src.image)?src.image:'';
+  return{
+    title:text('title',IDENTITY_DEFAULTS.title,60)||IDENTITY_DEFAULTS.title,
+    text:text('text',IDENTITY_DEFAULTS.text,180),
+    image,
+  };
+}
 function normalizeLayoutSettings(value){
   const src=value&&typeof value==='object'&&!Array.isArray(value)?value:{};
   const number=(key,min,max,fallback)=>{
@@ -283,6 +294,7 @@ function normalizeState(data){
      would let an imported backup attach properties to the settings object. */
   data.settings=safeMerge(safeMerge({},DEF0.settings),(data.settings&&typeof data.settings==='object'&&!Array.isArray(data.settings))?data.settings:{});
   if(Object.prototype.hasOwnProperty.call(data.settings,'layout'))data.settings.layout=normalizeLayoutSettings(data.settings.layout);
+  data.settings.identity=normalizeIdentitySettings(data.settings.identity);
   if(!data.finance||typeof data.finance!=='object'||Array.isArray(data.finance))data.finance=JSON.parse(JSON.stringify(DEF0.finance));
   ['tx','debts','budgets','trend'].forEach(k=>{if(!Array.isArray(data.finance[k]))data.finance[k]=DEF0.finance[k]||[];});
   data.finance.accounts=normalizeAccounts(data.finance.accounts);

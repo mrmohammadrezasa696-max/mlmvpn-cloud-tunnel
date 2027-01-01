@@ -89,6 +89,7 @@ function renderSettings(){
   const nm=$('#ntMin');if(nm&&!nm.options.length){for(let i=0;i<60;i++){const o=document.createElement('option');o.value=i;o.textContent=fa(String(i).padStart(2,'0'));nm.appendChild(o);}}if(nm&&document.activeElement!==nm)nm.value=S.settings.min;
   const xm=$('#xpModeSel');if(xm&&document.activeElement!==xm)xm.value=['item','simple','full'].includes(S.settings.xpMode)?S.settings.xpMode:'item';
   const bs=$('#backupState');if(bs)bs.textContent=S.backupAt?('آخرین پشتیبان: '+jd(S.backupAt)):'هنوز بکاپی نگرفتی';
+  if(typeof renderIdentitySettings==='function')renderIdentitySettings();
   if(typeof renderLayoutSettings==='function')renderLayoutSettings();
 }
 /* FAQ */

@@ -39,17 +39,19 @@
 <link rel="stylesheet" href="css/10-motion.css">
 <link rel="stylesheet" href="css/11-glass-redesign.css">
 <link rel="stylesheet" href="css/12-calm-refinement.css">
+<link rel="stylesheet" href="css/13-shell-fixes.css">
 
 </head>
 <body data-theme="glass-aurora">
 <!-- Screen-reader-only page title; the visual app title lives in the header. -->
 <h1 class="sr-only">یاسی‌پلن — پلنر شخصی</h1>
 <aside id="sidebar" aria-label="ناوبری اصلی">
-  <div class="sb-head"><span class="logo" style="font-weight:700;font-size:17px"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="sb-brand">پلنر من</span></span></div>
+  <div class="sb-head"><span class="logo" style="font-weight:700;font-size:17px"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="sb-brand" id="sidebarBrandText">پلنر من</span></span></div>
   <nav id="sideNav" class="side-nav"></nav>
   <div class="sb-foot"><button class="btn ghost sm sb-collapse-btn" data-act="sbCollapse" type="button">جمع‌کردن منو</button><button class="btn ghost sm sb-expand-btn" data-act="sbCollapse" type="button" title="بازکردن منو" aria-label="بازکردن منو">»</button></div>
 </aside>
 <div id="sbOverlay" data-act="sbClose"></div>
+<div class="shell-masthead" id="shellMasthead">
 <header class="top">
   <div class="topin">
     <div class="toprow">
@@ -57,8 +59,9 @@
       <div class="brandhero">
         <div class="logo">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
-          پلنر من
+          <span class="brand-name" id="headerBrandText">پلنر من</span>
         </div>
+        <div class="identity-custom-text" id="identityCustomText" hidden></div>
       </div>
       <div class="headactions" style="margin-inline-start:auto;display:flex">
         <button type="button" class="headbtn" data-act="headGuide"><span class="ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></span> راهنما</button>
@@ -67,7 +70,6 @@
     </div>
   </div>
 </header>
-<nav class="tabsbar" id="tabsBar" aria-label="ناوبری تب‌ها"></nav>
 <div class="search-dock">
   <div class="herosearch">
     <input id="heroSearch" placeholder="جستجو..." aria-label="جستجو">
@@ -75,6 +77,8 @@
   </div>
   <div id="heroResults"></div>
 </div>
+</div>
+<nav class="tabsbar" id="tabsBar" aria-label="ناوبری تب‌ها"></nav>
 
 <div class="wrap">
 
@@ -790,6 +794,7 @@
         <button class="btn ghost sm fontbtn" data-act="setFont" data-v="shabnam" type="button" style="font-family:'Shabnam'">شبنم</button>
       </div>
       <div class="hint">فونت انتخاب‌شده فقط روی همین دستگاه ذخیره می‌شود و با یک کلیک به وزیرمتن برمی‌گردد.</div>
+      <div id="identitySettings" class="layout-settings identity-settings"></div>
       <div id="layoutSettings" class="layout-settings"></div>
       <button class="btn ghost sm" data-act="openShortcuts" type="button" style="margin-top:10px">میانبرهای صفحه‌کلید</button>
     </div>
@@ -1481,6 +1486,7 @@
 <script src="js/theme/themes-data.js"></script>
 <script src="js/theme/theme-engine.js"></script>
 <script src="js/shell/appearance.js"></script>
+<script src="js/shell/identity.js"></script>
 <script src="js/shell/navigation.js"></script>
 <script src="js/shell/header.js"></script>
 <script src="js/pages/dash.js"></script>

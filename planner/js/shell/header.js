@@ -3,6 +3,7 @@ function renderHeader(){
   const L=lvl();
   const a=$('#lvlPill');if(a)a.textContent='سطح '+fa(L.n);
   const b=$('#xpPill');if(b)b.textContent=faNum(totalXP())+' XP';
+  if(typeof applyIdentityPreferences==='function')applyIdentityPreferences();
 }
 function doHeroSearch(q){
   q=(q||'').trim();
