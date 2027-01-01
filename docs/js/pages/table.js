@@ -14,7 +14,7 @@ function renderTable(){
   ttEnsure();
   let html='<div class="tt2grid"><div class="hd">ساعت</div>'+JDAYS.map(n=>`<div class="hd">${n}</div>`).join('');
   S.ttRows.forEach((r,si)=>{
-    html+=`<div class="tm2 num" data-act="wkTableTime" data-i="${si}" title="تغییر ساعت">${esc(r.time)} <button class="del" data-act="ttDelRow" data-i="${si}" title="حذف ردیف" style="margin-inline-start:3px;padding:1px 5px">${ic('x','sm')}</button></div>`;
+    html+=`<div class="tm2 num" data-act="wkTableTime" data-i="${si}" title="تغییر ساعت">${esc(r.time)} <button type="button" class="del" data-act="ttDelRow" data-i="${si}" title="حذف ردیف" style="margin-inline-start:3px;padding:1px 5px">${ic('x','sm')}</button></div>`;
     for(let d=0;d<7;d++){
       const raw=S.timetable[d+':'+si]||'';
       const v=typeof universityTimetableLabel==='function'?universityTimetableLabel(raw):raw;

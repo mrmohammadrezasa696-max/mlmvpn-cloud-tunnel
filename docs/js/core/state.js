@@ -154,6 +154,111 @@ function stripDemoData(data){
   if(log&&log.awards&&log.awards['task:d1']===30&&log.awards['task:wk0-0']===20&&Object.keys(log.awards).length===2&&Object.keys(log.minutesByCat||{}).length===0&&Object.keys(log.taskSpent||{}).length===0&&defaultCredit)delete data.log[y1];
   return data;
 }
+/* Prototype-pollution guard. `Object.assign` copies a "__proto__" key as a real
+   property and can hand an imported backup control over Object.prototype, so
+   every key is copied by hand and the dangerous ones are skipped. */
+const BLOCKED_KEYS=new Set(['__proto__','constructor','prototype']);
+function safeMerge(base,incoming){
+  if(!incoming||typeof incoming!=='object'||Array.isArray(incoming))return base;
+  for(const key of Object.keys(incoming)){
+    if(BLOCKED_KEYS.has(key))continue;
+    const value=incoming[key];
+    if(value&&typeof value==='object'&&!Array.isArray(value)){
+      const child=base[key];
+      base[key]=safeMerge(child&&typeof child==='object'&&!Array.isArray(child)?child:{},value);
+    }else if(value!==undefined){
+      base[key]=value;
+    }
+  }
+  return base;
+}
+/* Repairs the free-text category names.
+
+   A name is plain text. Anything that could act as markup is removed,
+   the name is shortened, and a name that is left empty is dropped. */
+function normalizeCategoryNames(list){
+  if(!Array.isArray(list))return [];
+  const out=[];
+  const seen=new Set();
+  for(let i=0;i<list.length;i+=1){
+    const raw=list[i];
+    if(typeof raw!=='string')continue;
+    const name=raw.trim().replace(/[<>&"'`]/g,'').slice(0,40);
+    if(!name)continue;
+    if(seen.has(name))continue;
+    seen.add(name);
+    out.push(name);
+  }
+  return out;
+}
+
+/* Repairs the fields of a finance record that a renderer depends on.
+
+   The date has to be a real ISO day, and the amount has to be a number.
+   A record that cannot be repaired is dropped rather than kept in a shape
+   that would break the finance view. */
+function normalizeFinanceTx(list){
+  if(!Array.isArray(list))return [];
+  const out=[];
+  for(let i=0;i<list.length;i+=1){
+    const row=list[i];
+    if(!row||typeof row!=='object'||Array.isArray(row))continue;
+    const date=validDate(row.date)?String(row.date):TODAY;
+    const amt=Number(row.amt);
+    const fixed={
+      ...row,
+      id:String(row.id||('fin'+i+'-'+Math.random().toString(36).slice(2,8))),
+      t:typeof row.t==='string'?row.t:'تراکنش',
+      cat:typeof row.cat==='string'&&row.cat?row.cat:'سایر',
+      ty:row.ty==='in'?'in':'out',
+      amt:Number.isFinite(amt)?amt:0,
+      date,
+      account:typeof row.account==='string'&&row.account?row.account:'main',
+    };
+    if(typeof fixed.desc!=='string')fixed.desc='';
+    out.push(fixed);
+  }
+  return out;
+}
+
+/* A finance account list must stay an array of account objects. A backup with
+   `accounts:{main:5}` used to replace the array with a number and silently
+   destroy every stored balance. */
+function normalizeAccounts(value){
+  const out=[];
+  const push=account=>{
+    if(!account||typeof account!=='object'||Array.isArray(account))return;
+    const id=String(account.id||'').trim();
+    if(!id)return;
+    out.push({
+      id,
+      name:String(account.name||'حساب'),
+      bal:Number.isFinite(Number(account.bal))?Number(account.bal):0,
+      icon:String(account.icon||'landmark'),
+      primary:!!account.primary,
+    });
+  };
+  if(Array.isArray(value))value.forEach(push);
+  else if(value&&typeof value==='object'){
+    /* Legacy shape: { main: 47000000, saving: 19500000 } */
+    for(const id of Object.keys(value)){
+      const raw=value[id];
+      if(raw&&typeof raw==='object'&&!Array.isArray(raw)){
+        push(Object.assign({},raw,{id:raw.id||id}));
+      }else{
+        const bal=Number(raw);
+        push({
+          id,
+          name:id==='main'?'حساب اصلی':id==='saving'?'پس‌انداز':id,
+          bal:Number.isFinite(bal)?bal:0,
+          icon:id==='main'?'landmark':id==='saving'?'piggy':'landmark',
+          primary:id==='main',
+        });
+      }
+    }
+  }
+  return out;
+}
 /* Normalize old saved shapes without restoring any demo records. The same
    function is used for JSON imports so importing cannot bypass the cleanup. */
 function normalizeState(data){
@@ -174,10 +279,22 @@ function normalizeState(data){
     if(!/^\d{2}:\d{2}$/.test(data.timeline.nightStart||''))data.timeline.nightStart=DEF0.timeline.nightStart;
     if(!/^\d{2}:\d{2}$/.test(data.timeline.nightEnd||''))data.timeline.nightEnd=DEF0.timeline.nightEnd;
   }
-  data.settings=Object.assign({},DEF0.settings,(data.settings&&typeof data.settings==='object'&&!Array.isArray(data.settings))?data.settings:{});
+  /* safeMerge, not Object.assign: Object.assign copies a "__proto__" key and
+     would let an imported backup attach properties to the settings object. */
+  data.settings=safeMerge(safeMerge({},DEF0.settings),(data.settings&&typeof data.settings==='object'&&!Array.isArray(data.settings))?data.settings:{});
   if(Object.prototype.hasOwnProperty.call(data.settings,'layout'))data.settings.layout=normalizeLayoutSettings(data.settings.layout);
-  if(!data.finance||typeof data.finance!=='object'||Array.isArray(data.finance))data.finance=DEF0.finance;
+  if(!data.finance||typeof data.finance!=='object'||Array.isArray(data.finance))data.finance=JSON.parse(JSON.stringify(DEF0.finance));
   ['tx','debts','budgets','trend'].forEach(k=>{if(!Array.isArray(data.finance[k]))data.finance[k]=DEF0.finance[k]||[];});
+  data.finance.accounts=normalizeAccounts(data.finance.accounts);
+  if(!data.finance.accounts.length)data.finance.accounts=JSON.parse(JSON.stringify(DEF0.finance.accounts));
+  /* A backup can carry a date the calendar cannot read. Such a record
+     would break the finance view, so the fields that a renderer relies
+     on are repaired here. */
+  data.finance.tx=normalizeFinanceTx(data.finance.tx);
+  data.finance.debts=normalizeFinanceTx(data.finance.debts);
+  /* The extra category names are free text and are shown as text, so a
+     restored backup is not allowed to carry markup in them. */
+  data.finance.extraCats=normalizeCategoryNames(data.finance.extraCats);
   if(!data.language||typeof data.language!=='object'||Array.isArray(data.language))data.language={};
   ['languages','vocab','grammar','topics','goals','tasks','resources','records','mocks','ideas'].forEach(k=>{if(!Array.isArray(data.language[k]))data.language[k]=[];});
   if(!data.wellness||typeof data.wellness!=='object'||Array.isArray(data.wellness))data.wellness=DEF0.wellness;
@@ -195,5 +312,31 @@ function normalizeState(data){
   return data;
 }
 S=stripDemoData(normalizeState(S));
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}renderAll();};
+/* Persist the planner. Returns true when the write succeeded, false when the
+   browser storage is full — the caller can then warn the user instead of
+   pretending the data was saved. */
+const save=(scope)=>{
+  /* Every mutation ends in save(), so this is the one place that has to
+     invalidate the derived caches (task index, history cache). */
+  try{if(typeof invalidateTaskIndex==='function')invalidateTaskIndex();}catch(e){}
+  try{if(typeof invalidateHist==='function')invalidateHist();}catch(e){}
+  /* The write goes through PlannerStore so that a full browser storage is
+     reported the same way everywhere. */
+  let ok=true;
+  if(typeof PlannerStore!=='undefined'&&PlannerStore&&typeof PlannerStore.writeNow==='function'){
+    ok=PlannerStore.writeNow();
+  }else{
+    try{localStorage.setItem(KEY,JSON.stringify(S));}
+    catch(e){
+      ok=false;
+      try{console.error('storage write failed',e);}catch(_){}
+      try{
+        if(typeof toast==='function')toast('ذخیره نشد — حافظه‌ی مرورگر پر است؛ یک بکاپ JSON بگیر');
+      }catch(_){}
+    }
+  }
+  if(typeof renderScope==='function')renderScope(scope||'all');
+  else renderAll();
+  return ok;
+};
 try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}

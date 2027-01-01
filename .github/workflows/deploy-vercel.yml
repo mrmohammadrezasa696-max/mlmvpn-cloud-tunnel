@@ -1,0 +1,36 @@
+name: Deploy to Vercel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: vercel-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VERCEL_ORG_ID: team_YE6RjFQEYx2mLFRf5ddqSHhX
+      VERCEL_PROJECT_ID: prj_ovmt1RtQ1l1F5APEJjGouANKaZdu
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v5
+
+      - name: Authenticate the Vercel CLI
+        uses: vercel/authenticate-cli-action@v1.0.0
+        with:
+          team: team_YE6RjFQEYx2mLFRf5ddqSHhX
+
+      - name: Install the Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Publish to production
+        run: vercel deploy --prod --yes

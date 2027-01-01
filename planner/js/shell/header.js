@@ -17,7 +17,7 @@ function doHeroSearch(q){
   S.reminders.forEach(r=>{if(r.t.includes(q))res.push({title:r.t,tab:'today',label:'یادم باشه',kind:'reminder',id:r.id});});
   diaryEntries().forEach(e=>{if(e.tx&&e.tx.includes(q))res.push({title:e.tx.slice(0,60),tab:'journal',label:'دفترچه',kind:'journal',id:e.id});});
   S.library.forEach(l=>{if(l.t.includes(q))res.push({title:l.t,tab:'library',label:'کتابخانه',kind:'library',id:l.id});});
-  box.innerHTML=res.length?res.slice(0,8).map(r=>`<button data-act="gotoTab" data-tab="${esc(r.tab)}" data-kind="${esc(r.kind)}" data-id="${esc(r.id)}"${r.gid?` data-gid="${esc(r.gid)}"`:''}${r.i!==undefined?` data-i="${esc(r.i)}"`:''}>${r.label}: ${esc(r.title)}</button>`).join(''):'<button>چیزی پیدا نشد</button>';
+  box.innerHTML=res.length?res.slice(0,8).map(r=>`<button type="button" data-act="gotoTab" data-tab="${esc(r.tab)}" data-kind="${esc(r.kind)}" data-id="${esc(r.id)}"${r.gid?` data-gid="${esc(r.gid)}"`:''}${r.i!==undefined?` data-i="${esc(r.i)}"`:''}>${r.label}: ${esc(r.title)}</button>`).join(''):'<button type="button">چیزی پیدا نشد</button>';
   box.classList.add('show');
 }
 function goHeroSearchResult(el){

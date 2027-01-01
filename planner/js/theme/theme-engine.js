@@ -25,7 +25,7 @@ function applyFont(){try{document.body.dataset.font=(S&&S.font)||'vazirmatn';}ca
 function isThemeDark(t){return t.dark!==undefined&&t.dark!==null?!!t.dark:(t.pal?ctLum(t.pal.bg)<0.25:false);}
 function renderThemesGrid(curId){
   const g=$('#themesGrid');if(!g)return;
-  const chip=t=>`<button class="themecard ${curId===t.id?'sel':''}" data-act="themePrev" data-id="${esc(t.id)}"><span class="tsw2" style="background:linear-gradient(135deg,${t.c} 33%,${t.c2||t.c} 66%,${(t.pal&&t.pal.accent3)||t.c2||t.c})"></span><span style="flex:1">${t.n}</span>${t.pop?'<span class="popbdg">پرطرفدار</span>':''}</button>`;
+  const chip=t=>`<button type="button" class="themecard ${curId===t.id?'sel':''}" data-act="themePrev" data-id="${esc(t.id)}"><span class="tsw2" style="background:linear-gradient(135deg,${t.c} 33%,${t.c2||t.c} 66%,${(t.pal&&t.pal.accent3)||t.c2||t.c})"></span><span style="flex:1">${t.n}</span>${t.pop?'<span class="popbdg">پرطرفدار</span>':''}</button>`;
   g.innerHTML=`<div class="themegrp" style="grid-column:1/-1">روشن</div>`+allThemes().filter(t=>!isThemeDark(t)).map(chip).join('')+`<div class="themegrp" style="grid-column:1/-1">تیره</div>`+allThemes().filter(isThemeDark).map(chip).join('');
 }
 function openThemesModal(){
@@ -59,6 +59,6 @@ function __ctRenderList(){
   var list=(typeof S!=='undefined'&&S.customThemes)||[];
   el.innerHTML=list.length?list.map(function(t){
     var on=S.theme===t.id;
-    return '<span class="chip" style="display:inline-flex;gap:6px;align-items:center;padding:6px 10px;max-width:100%;flex-wrap:wrap;white-space:normal">'+esc(t.n)+(on?' · فعال':'')+' <button class="btn ghost sm" data-act="ctUse" data-id="'+esc(t.id)+'">فعال‌کردن</button> <button class="btn ghost sm" data-act="ctEdit" data-id="'+esc(t.id)+'">ویرایش</button> <button class="btn ghost sm" data-act="ctDel" data-id="'+esc(t.id)+'">حذف</button></span>';
+    return '<span class="chip" style="display:inline-flex;gap:6px;align-items:center;padding:6px 10px;max-width:100%;flex-wrap:wrap;white-space:normal">'+esc(t.n)+(on?' · فعال':'')+' <button type="button" class="btn ghost sm" data-act="ctUse" data-id="'+esc(t.id)+'">فعال‌کردن</button> <button type="button" class="btn ghost sm" data-act="ctEdit" data-id="'+esc(t.id)+'">ویرایش</button> <button type="button" class="btn ghost sm" data-act="ctDel" data-id="'+esc(t.id)+'">حذف</button></span>';
   }).join(''):'<span class="hint">هنوز تم شخصی‌ای نساخته‌ای؛ از رنگ‌های بالا شروع کن.</span>';
 }

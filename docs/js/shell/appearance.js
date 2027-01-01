@@ -154,7 +154,10 @@ function applyLayoutPreferences(){
   scheduleLayoutClearance();
 }
 function writeLayoutPreferences(){
-  try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+  /* The sliders fire on every input event, so the write is scheduled
+     rather than done for each step of the drag. */
+  if(typeof PlannerStore!=='undefined'&&PlannerStore)PlannerStore.writeSoon();
+  else try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
 }
 function updateLayoutPreference(key,value){
   if(!key||typeof S==='undefined'||!S)return;

@@ -57,14 +57,14 @@ function goalCard(g){
     <div class="goalhead">
       <span class="ic sm drag-handle goal-drag-handle" data-id="${esc(g.id)}" title="برای جابه‌جایی با ماوس بکشید" aria-label="جابه‌جایی هدف ${esc(g.t)}">${IC.grip}</span>
       <div class="chk ${isComplete(g)?'on':''}" data-act="goalCheckAll" data-id="${esc(g.id)}" role="button" tabindex="0" aria-label="${isComplete(g)?'بازگشایی':'تکمیل'} هدف ${esc(g.t)}">${ic('check')}</div>
-      <button class="chevbtn${open?' open':''}" data-act="goalCollapse" data-id="${esc(g.id)}" aria-expanded="${open?'true':'false'}" aria-label="${open?'جمع‌کردن جزئیات':'بازکردن جزئیات'} هدف ${esc(g.t)}">${ic('chevD')}</button>
+      <button type="button" class="chevbtn${open?' open':''}" data-act="goalCollapse" data-id="${esc(g.id)}" aria-expanded="${open?'true':'false'}" aria-label="${open?'جمع‌کردن جزئیات':'بازکردن جزئیات'} هدف ${esc(g.t)}">${ic('chevD')}</button>
       <div class="goal-title"><span class="gt">${esc(g.t)}</span><span class="goal-badges">${typeChip}${g.archived?'<span class="chip">آرشیو شده</span>':''}</span></div>
       ${headerMeta}
       <span class="goal-actions">
-        <button class="iconbtn goal-minimize-btn" data-act="goalMinimize" data-id="${esc(g.id)}" title="${minimized?'بازگردانی هدف':'کوچک‌کردن هدف'}" aria-label="${minimized?'بازگردانی':'کوچک‌کردن'} هدف ${esc(g.t)}" aria-pressed="${minimized?'true':'false'}"><span class="ic">${minimized?IC.chevD:IC.chevU}</span></button>
-        <button class="iconbtn" data-act="goalArchive" data-id="${esc(g.id)}" title="${g.archived?'بازگردانی از آرشیو':'آرشیو'}">${''}<span class="ic">${IC.archive}</span></button>
-        <button class="iconbtn" data-act="goalEdit" data-id="${esc(g.id)}" title="ویرایش"><span class="ic">${IC.edit}</span></button>
-        <button class="iconbtn" data-act="delGoal" data-id="${esc(g.id)}" title="حذف"><span class="ic">${IC.trash}</span></button>
+        <button type="button" class="iconbtn goal-minimize-btn" data-act="goalMinimize" data-id="${esc(g.id)}" title="${minimized?'بازگردانی هدف':'کوچک‌کردن هدف'}" aria-label="${minimized?'بازگردانی':'کوچک‌کردن'} هدف ${esc(g.t)}" aria-pressed="${minimized?'true':'false'}"><span class="ic">${minimized?IC.chevD:IC.chevU}</span></button>
+        <button type="button" class="iconbtn" data-act="goalArchive" data-id="${esc(g.id)}" title="${g.archived?'بازگردانی از آرشیو':'آرشیو'}">${''}<span class="ic">${IC.archive}</span></button>
+        <button type="button" class="iconbtn" data-act="goalEdit" data-id="${esc(g.id)}" title="ویرایش"><span class="ic">${IC.edit}</span></button>
+        <button type="button" class="iconbtn" data-act="delGoal" data-id="${esc(g.id)}" title="حذف"><span class="ic">${IC.trash}</span></button>
       </span>
     </div>`;
   if(!minimized){
@@ -74,7 +74,7 @@ function goalCard(g){
       if(g.type==='ماهانه'){
         h+=`<div class="item goal-month-panel">
           <div style="flex:1"><div class="t">پیشرفت این ماه</div><div class="sub2 num">${fa(g.count||0)} از ${fa(g.target||1)} ${esc(g.unit||'')}${selectedWeeks.length?' · '+fa(selectedWeeks.length)+' هفته متصل':''}</div></div>
-          <div class="chips"><button class="btn ghost sm" data-act="goalCount" data-id="${esc(g.id)}" data-delta="-1" aria-label="کاهش پیشرفت هدف">−۱</button><button class="btn sm" data-act="goalCount" data-id="${esc(g.id)}" data-delta="1" aria-label="افزایش پیشرفت هدف">＋۱</button></div>
+          <div class="chips"><button type="button" class="btn ghost sm" data-act="goalCount" data-id="${esc(g.id)}" data-delta="-1" aria-label="کاهش پیشرفت هدف">−۱</button><button type="button" class="btn sm" data-act="goalCount" data-id="${esc(g.id)}" data-delta="1" aria-label="افزایش پیشرفت هدف">＋۱</button></div>
         </div>`;
       }else{
         const subs=g.subs||[];
@@ -84,34 +84,34 @@ function goalCard(g){
           const subOpen=UI.openSubs.includes(key);
           let sh=`<div class="subrow">
             <div class="chk ${dn?'on':''}" data-act="subgoal" data-gid="${esc(g.id)}" data-i="${si}" role="button" tabindex="0" aria-label="${dn?'بازگشایی':'تکمیل'} مرحله ${esc(s.t)}">${ic('check')}</div>
-            ${s.subs?`<button class="chevbtn${subOpen?' open':''}" data-act="subExpand" data-gid="${esc(g.id)}" data-i="${si}" aria-expanded="${subOpen?'true':'false'}" aria-label="${subOpen?'جمع‌کردن':'بازکردن'} زیرمرحله ${esc(s.t)}">${ic('chevD')}</button>`:''}
+            ${s.subs?`<button type="button" class="chevbtn${subOpen?' open':''}" data-act="subExpand" data-gid="${esc(g.id)}" data-i="${si}" aria-expanded="${subOpen?'true':'false'}" aria-label="${subOpen?'جمع‌کردن':'بازکردن'} زیرمرحله ${esc(s.t)}">${ic('chevD')}</button>`:''}
             <div style="flex:1;min-width:0">
               <span class="${dn?'done':''}">${esc(s.t)}</span>
               ${s.deadline&&!dn?(()=>{const dd=Math.round((parseISO(s.deadline)-parseISO(TODAY))/864e5);return `<span class="chip ${dd<=7?'urgent':'soon'}" style="margin-inline-start:6px">${fa(dd)} روز مونده · ${jd(s.deadline)}</span>`;})():''}
               ${dn&&s.date?`<span class="hint" style="margin-inline-start:8px">انجام شد · ${jd(s.date)}</span>`:''}
               ${s.subs?`<div class="hint num">${fa(s.subs.filter(x=>x.done).length)}/${fa(s.subs.length)} مرحله (${fa(s.subs.length?Math.round(s.subs.filter(x=>x.done).length/s.subs.length*100):0)}٪)</div>`:''}
             </div>
-            <button class="iconbtn" data-act="delGSub" data-gid="${esc(g.id)}" data-i="${si}" title="حذف مرحله"><span class="ic">${IC.trash}</span></button>
+            <button type="button" class="iconbtn" data-act="delGSub" data-gid="${esc(g.id)}" data-i="${si}" title="حذف مرحله"><span class="ic">${IC.trash}</span></button>
           </div>`;
           if(s.subs&&subOpen){
             sh+=s.subs.map((st,sti)=>`<div class="subrow nested">
               <div class="chk ${st.done?'on':''}" data-act="subStep" data-gid="${esc(g.id)}" data-i="${si}" data-si="${sti}" role="button" tabindex="0" aria-label="${st.done?'بازگشایی':'تکمیل'} زیرمرحله ${esc(st.t)}">${ic('check')}</div>
               <span class="${st.done?'done':''}" style="flex:1">${esc(st.t)}</span>
               ${st.done&&st.date?`<span class="hint">انجام شد · ${jd(st.date)}</span>`:''}
-              <button class="iconbtn" data-act="delGStep" data-gid="${esc(g.id)}" data-i="${si}" data-si="${sti}" title="حذف"><span class="ic">${IC.trash}</span></button>
+              <button type="button" class="iconbtn" data-act="delGStep" data-gid="${esc(g.id)}" data-i="${si}" data-si="${sti}" title="حذف"><span class="ic">${IC.trash}</span></button>
             </div>`).join('');
             sh+=`<div class="quickrow2" style="margin-inline-start:22px">
               <input data-quickstep="${esc(g.id)}:${si}" placeholder="مرحله سریع...">
-              <button class="btn ghost sm" data-act="quickStep" data-gid="${esc(g.id)}" data-i="${si}">＋</button>
-              <button class="btn ghost sm" data-act="openStepSub" data-gid="${esc(g.id)}" data-i="${si}">کامل</button>
+              <button type="button" class="btn ghost sm" data-act="quickStep" data-gid="${esc(g.id)}" data-i="${si}">＋</button>
+              <button type="button" class="btn ghost sm" data-act="openStepSub" data-gid="${esc(g.id)}" data-i="${si}">کامل</button>
             </div>`;
           }
           return sh;
         }).join('');
         h+=`<div class="quickrow2 goal-sub-form">
           <input data-quickgoal="${esc(g.id)}" placeholder="${subs.length?'مرحله سریع...':'افزودن مرحله...'}">
-          <button class="btn ghost sm" data-act="quickSub" data-gid="${esc(g.id)}">＋</button>
-          <button class="btn ghost sm" data-act="openStep" data-gid="${esc(g.id)}">کامل</button>
+          <button type="button" class="btn ghost sm" data-act="quickSub" data-gid="${esc(g.id)}">＋</button>
+          <button type="button" class="btn ghost sm" data-act="openStep" data-gid="${esc(g.id)}">کامل</button>
         </div>`;
       }
       h+=`<form class="quickrow2 goal-quick-form" data-goal-quick-form="${esc(g.id)}">
@@ -134,7 +134,7 @@ function renderGoals(){
   const types=['همه','بلندمدت','کوتاه‌مدت','ماهانه'];
   $('#goalTypeFilters').innerHTML=types.map(t=>{
     const n=t==='همه'?S.goals.filter(g=>!g.archived).length:S.goals.filter(g=>g.type===t&&!g.archived).length;
-    return `<button class="fpill ${UI.goalType===t?'on':''}" data-act="goalTypeFilter" data-f="${esc(t)}">${t} <span class="num">${fa(n)}</span></button>`;
+    return `<button type="button" class="fpill ${UI.goalType===t?'on':''}" data-act="goalTypeFilter" data-f="${esc(t)}">${t} <span class="num">${fa(n)}</span></button>`;
   }).join('');
   const st=$('#goalStatusSel');
   if(st&&document.activeElement!==st)st.value=UI.goalStatus||'فعال';
@@ -269,7 +269,7 @@ document.addEventListener('submit',e=>{
 /* Mouse and touch drag reordering, using the same grip pattern as Today. */
 (function(){
   let drag=null;
-  function cleanup(){
+  function goalCleanup(){
     if(!drag)return;
     if(drag.clone&&drag.clone.parentNode)drag.clone.parentNode.removeChild(drag.clone);
     if(drag.ph&&drag.ph.parentNode)drag.ph.parentNode.removeChild(drag.ph);
@@ -307,16 +307,16 @@ document.addEventListener('submit',e=>{
       if(e.clientY<rect.top+rect.height/2)list.insertBefore(drag.ph,over);else list.insertBefore(drag.ph,over.nextSibling);
     }
   });
-  function commit(){
+  function goalCommit(){
     if(!drag)return;
     const row=drag.row,placeholder=drag.ph,list=row.parentNode;
     if(list&&placeholder.parentNode===list)list.insertBefore(row,placeholder);
     const ids=list?[...list.querySelectorAll(':scope > .goalcard')].map(x=>x.dataset.goalId):[];
-    cleanup();
+    goalCleanup();
     if(ids.length)reorderGoalsByOrder(ids);
   }
-  document.addEventListener('pointerup',commit);
-  document.addEventListener('pointercancel',commit);
+  document.addEventListener('pointerup',goalCommit);
+  document.addEventListener('pointercancel',goalCommit);
 })();
 
 /* ── عادت‌ها (تکرار روزانه/هفتگی/ماهانه + هدف ماهانه + مودال عادت جدید) ── */

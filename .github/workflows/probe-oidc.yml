@@ -1,0 +1,36 @@
+name: Probe Vercel OIDC
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  id-token: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const token = await core.getIDToken();
+            const attempts = [
+              ['A', 'vercel_cli'],
+              ['B', 'vercel-cli'],
+            ];
+            const results = [];
+            for (const [label, client] of attempts) {
+              const res = await fetch('https://api.vercel.com/login/oauth/token', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({
+                  grant_type: 'urn:ietf:params:oauth:grant-type:token-exchange',
+                  subject_token: token,
+                  subject_token_type: 'urn:ietf:params:oauth:token-type:jwt',
+                  client_id: client,
+                  team_id_or_slug: 'team_YE6RjFQEYx2mLFRf5ddqSHhX',
+                  audience: 'https://github.com/mrmohammadrezasa696-max',
+                }),
+              });
+              results.push(label + '/' + client + ' HTTP' + res.status + ' ' + (await res.text()).slice(0, 300));
+            }
+            core.setFailed(results.join(' ||| '));

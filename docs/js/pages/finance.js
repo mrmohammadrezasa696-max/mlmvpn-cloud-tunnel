@@ -7,7 +7,8 @@ function finAccounts(){
       {id:'main',name:'حساب اصلی',bal:+old.main||0,icon:'landmark',primary:true},
       {id:'saving',name:'پس‌انداز',bal:+old.saving||0,icon:'piggy'},
     ];
-    try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+    if(typeof PlannerStore!=='undefined'&&PlannerStore)PlannerStore.writeSoon();
+    else try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
   }
   if(!F.accounts.length)F.accounts=[{id:'main',name:'حساب اصلی',bal:0,icon:'landmark',primary:true}];
   return F.accounts;
@@ -44,28 +45,77 @@ function finCats(ty){
   if(!F.extraCats)F.extraCats=[];
   return [...(ty==='in'?FIN_CATS_IN:FIN_CATS_OUT),...F.extraCats];
 }
+/* Repeating transactions are materialised into real transactions once per
+   day, not once per render. The old version walked every transaction for
+   every template and every month, which made each render of the finance
+   view quadratic in the number of records.
+
+   Two things keep it cheap now:
+     · an index of the repeat keys that already exist, so the lookup is a
+       set membership test instead of a scan
+     · a day stamp, so a second render on the same day does no work at all
+*/
+let FIN_MATERIALIZED_DAY=null;
+let FIN_REP_KEYS=null;
+
+function finRepKeyIndex(){
+  if(FIN_REP_KEYS)return FIN_REP_KEYS;
+  const set=new Set();
+  const tx=(S.finance&&S.finance.tx)||[];
+  for(let i=0;i<tx.length;i+=1){
+    const key=tx[i]&&tx[i].repKey;
+    if(key)set.add(key);
+  }
+  FIN_REP_KEYS=set;
+  return set;
+}
+
+/* The index is only valid while the transaction list is unchanged, so it is
+   dropped whenever a transaction is added or removed. */
+function finInvalidateRepIndex(){
+  FIN_REP_KEYS=null;
+  /* The day stamp says "this has been done today". If the transactions
+     change, that is no longer true and the materialisation has to run
+     again — otherwise a deleted repeating transaction would never come
+     back. */
+  FIN_MATERIALIZED_DAY=null;
+}
+/* The helper is global because transactions are also deleted from
+   core/events.js, which runs before this file in some load orders. */
+if(typeof window!=='undefined')window.finInvalidateRepIndex=finInvalidateRepIndex;
+
 function finMaterializeRepeats(){
   const F=S.finance;
   if(!F.repTpl||!F.repTpl.length)return;
+  /* Nothing changes between two renders on the same day, so the second one
+     can skip the work entirely. */
+  if(FIN_MATERIALIZED_DAY===TODAY)return;
   let changed=false;
   const cur=jparts(parseISO(TODAY));
+  const known=finRepKeyIndex();
   F.repTpl.forEach(tpl=>{
+    if(!validDate(tpl.date))return;
     const st=jparts(parseISO(tpl.date));
     const off=(cur.y-st.y)*12+(cur.m-st.m);
     for(let i=1;i<=off&&i<36;i++){
       const mr=jalaliMonthOffset(tpl.date,i);
       const key=tpl.id+'|'+mr.year+'-'+mr.month;
-      if(F.tx.some(x=>x.repKey===key))continue;
+      if(known.has(key))continue;
       const day=Math.min(tpl.day||1,mr.days.length);
       const date=mr.days[day-1];
       if(date>TODAY)continue;
       const tx={id:'tx'+key.replace(/[^a-z0-9]/gi,''),t:tpl.t,cat:tpl.cat,ty:tpl.ty,amt:tpl.amt,date,account:tpl.account,desc:tpl.desc||'',repKey:key};
       F.tx.push(tx);
+      known.add(key);
       finApplyTx(tx,1);
       changed=true;
     }
   });
-  if(changed){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+  FIN_MATERIALIZED_DAY=TODAY;
+  if(changed){
+    if(typeof PlannerStore!=='undefined'&&PlannerStore)PlannerStore.writeSoon();
+    else try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+  }
 }
 const FIN_COLORS=['#3ba770','#6ea8dd','#e8a13c','#e0526e','#7a6ff0','#4db6ac','#d65d9e','#f0b429','#5b8def','#8a7f8d'];
 function finDonutHTML(txs,ty){
@@ -109,12 +159,17 @@ function renderFinance(){
       <div class="accitem-name"><div>${esc(a.name)}</div></div>
       <b class="num accitem-balance">${faMoney(a.bal||0)}</b>
       <span class="chips accitem-actions">
-        <button class="iconbtn${a.primary?' fin-amber':''}" data-act="finAccPrimary" data-id="${esc(a.id)}" title="حساب اصلی">${ic('star')}</button>
-        <button class="iconbtn" data-act="finAccEdit" data-id="${esc(a.id)}" title="ویرایش"><span class="ic">${IC.edit}</span></button>
-        <button class="iconbtn" data-act="finAccDel" data-id="${esc(a.id)}" title="حذف"><span class="ic">${IC.trash}</span></button>
+        <button type="button" class="iconbtn${a.primary?' fin-amber':''}" data-act="finAccPrimary" data-id="${esc(a.id)}" title="حساب اصلی">${ic('star')}</button>
+        <button type="button" class="iconbtn" data-act="finAccEdit" data-id="${esc(a.id)}" title="ویرایش"><span class="ic">${IC.edit}</span></button>
+        <button type="button" class="iconbtn" data-act="finAccDel" data-id="${esc(a.id)}" title="حذف"><span class="ic">${IC.trash}</span></button>
       </span>
     </div></div>`).join('')||'<div class="empty">حسابی نیست</div>';
-  const inMonth=d=>{const j=jparts(parseISO(d));return j.y===mr.year&&j.m===mr.month;};
+  /* A date that the calendar cannot read would break the whole view, so
+     it is treated as "not in this month" rather than being parsed. */
+  const inMonth=d=>{
+    if(!validDate(d))return false;
+    const j=jparts(parseISO(d));return j.y===mr.year&&j.m===mr.month;
+  };
   const mtx=F.tx.filter(t=>inMonth(t.date));
   const inc=mtx.filter(t=>t.ty==='in').reduce((a,t)=>a+t.amt,0);
   const exp=mtx.filter(t=>t.ty==='out').reduce((a,t)=>a+t.amt,0);
@@ -129,7 +184,7 @@ function renderFinance(){
   for(let i=5;i>=0;i--)tMonths.push(jalaliMonthOffset(TODAY,endOff-i));
   $('#finTrendLabel').textContent='· '+JMONTHS[tMonths[0].month-1]+' تا '+JMONTHS[tMonths[5].month-1]+' '+fa(mr.year);
   const tData=tMonths.map(mm=>{
-    const tt=F.tx.filter(t=>{const j=jparts(parseISO(t.date));return j.y===mm.year&&j.m===mm.month;});
+    const tt=F.tx.filter(t=>{if(!validDate(t.date))return false;const j=jparts(parseISO(t.date));return j.y===mm.year&&j.m===mm.month;});
     return{mm,inc:tt.filter(t=>t.ty==='in').reduce((a,t)=>a+t.amt,0),exp:tt.filter(t=>t.ty==='out').reduce((a,t)=>a+t.amt,0)};
   });
   const tMax=Math.max(1,...tData.flatMap(x=>[x.inc,x.exp]));
@@ -139,11 +194,11 @@ function renderFinance(){
   $('#finBudgetList').innerHTML=budgets.length?budgets.map((b,i)=>{
     const spent=mtx.filter(t=>t.ty==='out'&&t.cat===b.cat).reduce((a,t)=>a+t.amt,0);
     const pct=b.cap?Math.min(100,Math.round(spent/b.cap*100)):0;
-    return `<div style="padding:7px 2px;border-bottom:1px dashed var(--line)"><div class="sec-h"><span style="font-weight:600">${esc(b.cat)}</span><span class="hint num" style="margin:0">${faNum(spent)} از ${faNum(b.cap)} · ${fa(pct)}٪</span><button class="del" data-act="finBudgetDel" data-i="${i}" aria-label="حذف بودجه ${esc(b.cat)}">${ic('x','sm')}</button></div><div class="pbar" style="height:6px;margin-top:5px"><i style="width:${pct}%;background:${pct>=100?'var(--danger)':pct>=75?'var(--warning)':'var(--success)'}"></i></div></div>`;
+    return `<div style="padding:7px 2px;border-bottom:1px dashed var(--line)"><div class="sec-h"><span style="font-weight:600">${esc(b.cat)}</span><span class="hint num" style="margin:0">${faNum(spent)} از ${faNum(b.cap)} · ${fa(pct)}٪</span><button type="button" class="del" data-act="finBudgetDel" data-i="${i}" aria-label="حذف بودجه ${esc(b.cat)}">${ic('x','sm')}</button></div><div class="pbar" style="height:6px;margin-top:5px"><i style="width:${pct}%;background:${pct>=100?'var(--danger)':pct>=75?'var(--warning)':'var(--success)'}"></i></div></div>`;
   }).join(''):`<div class="empty"><div style="margin-bottom:6px"><span class="ic" style="width:34px;height:34px">${ic('target')}</span></div>هنوز بودجه‌ای تعریف نشده<br><span class="hint">برای هر دسته یه سقف خرج ماهانه بذار تا کنترل دستت باشه</span></div>`;
   const tf=UI.finTxFilter||'همه';
   const tq=(UI.finTxSearch||'').trim();
-  $('#finTxFilters').innerHTML=[['همه','همه'],['in','درآمد'],['out','خرج']].map(([v,l])=>`<button class="fpill ${tf===v?'on':''}" data-act="finTxFilter" data-f="${esc(v)}">${esc(l)}</button>`).join('');
+  $('#finTxFilters').innerHTML=[['همه','همه'],['in','درآمد'],['out','خرج']].map(([v,l])=>`<button type="button" class="fpill ${tf===v?'on':''}" data-act="finTxFilter" data-f="${esc(v)}">${esc(l)}</button>`).join('');
   let list=mtx.slice().sort((a,b)=>a.date<b.date?1:-1);
   if(tf!=='همه')list=list.filter(t=>t.ty===tf);
   if(tq)list=list.filter(t=>(t.t+' '+t.cat+' '+(t.desc||'')).includes(tq));
@@ -161,7 +216,7 @@ function renderFinance(){
       <span class="txico" style="background:${t.ty==='in'?'#2e9e62':'#d9534f'}">${t.ty==='in'?ic('trendUp'):ic('trendDown')}</span>
       <div style="flex:1;min-width:0"><div style="font-weight:600">${esc(t.cat)}<span class="hint" style="font-weight:400"> · ${esc(t.t)}</span></div><div class="sub2 num">${jd(t.date)} · ${esc(finAccName(t.account))}</div></div>
       <b class="num ${t.ty==='in'?'fin-inc':'fin-out'}">${t.ty==='in'?'+':'−'}${faNum(t.amt)}</b>
-      <span class="chips" style="margin:0"><button class="iconbtn" data-act="finTxEdit" data-id="${esc(t.id)}" title="ویرایش"><span class="ic">${IC.edit}</span></button><button class="iconbtn" data-act="finDelTx" data-id="${esc(t.id)}" title="حذف"><span class="ic">${IC.trash}</span></button></span>
+      <span class="chips" style="margin:0"><button type="button" class="iconbtn" data-act="finTxEdit" data-id="${esc(t.id)}" title="ویرایش"><span class="ic">${IC.edit}</span></button><button type="button" class="iconbtn" data-act="finDelTx" data-id="${esc(t.id)}" title="حذف"><span class="ic">${IC.trash}</span></button></span>
     </div>`).join('')}</div></div>`;
   }).join(''):'<div class="empty">تراکنشی در این ماه نیست</div>';
   const txPager=$('#finTxPagination');
@@ -178,7 +233,7 @@ function renderFinance(){
     <div class="stat"><div class="big num fin-amber">${faNum(debtTot)}</div><div class="lbl">بدهی من (باید بدم)</div></div>
     <div class="stat"><div class="big num ${claimTot-debtTot>=0?'fin-inc':'fin-out'}">${faNum(claimTot-debtTot)}</div><div class="lbl">خالص</div></div>`;
   const df=UI.debtFilter||'باز';
-  $('#debtFilterPills').innerHTML=['باز','تسویه شده','همه'].map(x=>`<button class="fpill ${df===x?'on':''}" data-act="debtFilter" data-f="${esc(x)}">${x}</button>`).join('');
+  $('#debtFilterPills').innerHTML=['باز','تسویه شده','همه'].map(x=>`<button type="button" class="fpill ${df===x?'on':''}" data-act="debtFilter" data-f="${esc(x)}">${x}</button>`).join('');
   const dlist=debts.filter(d=>df==='همه'?true:df==='باز'?remOf(d)>0:remOf(d)===0);
   $('#debtList').innerHTML=dlist.length?dlist.map(d=>{
     const rem=remOf(d);
@@ -193,14 +248,14 @@ function renderFinance(){
       <div style="display:flex;gap:10px;align-items:flex-start">
         <div class="chk ${settled?'on':''}" data-act="finDebtSettle" data-id="${esc(d.id)}" title="تسویه سریع">${ic('check')}</div>
         <div style="flex:1;min-width:0">
-          <div class="sec-h"><span style="font-weight:700">${esc(d.who)}</span><span class="chip ${d.type==='بدهی'?'soon':'ok'}">${d.type==='بدهی'?'بدهی':'طلب'}</span><span class="chips" style="margin:0"><button class="iconbtn" data-act="finDebtEdit" data-id="${esc(d.id)}" title="ویرایش"><span class="ic">${IC.edit}</span></button><button class="iconbtn" data-act="finDebtDel" data-id="${esc(d.id)}" title="حذف"><span class="ic">${IC.trash}</span></button></span></div>
+          <div class="sec-h"><span style="font-weight:700">${esc(d.who)}</span><span class="chip ${d.type==='بدهی'?'soon':'ok'}">${d.type==='بدهی'?'بدهی':'طلب'}</span><span class="chips" style="margin:0"><button type="button" class="iconbtn" data-act="finDebtEdit" data-id="${esc(d.id)}" title="ویرایش"><span class="ic">${IC.edit}</span></button><button type="button" class="iconbtn" data-act="finDebtDel" data-id="${esc(d.id)}" title="حذف"><span class="ic">${IC.trash}</span></button></span></div>
           ${d.t?`<div style="font-size:13px;margin-top:2px">${esc(d.t)}</div>`:''}
           <div class="hint num" style="margin-top:2px">${jd(d.date||TODAY)}${due} · ${esc(finAccName(d.account))}</div>
           <div class="pbar" style="height:6px;margin-top:8px"><i style="width:${pct}%;background:${d.type==='بدهی'?'#e8a13c':'#2e9e62'}"></i></div>
           <div class="hint num" style="margin-top:4px">پرداخت‌شده ${faNum(d.paid||0)} از ${faNum(d.amt)} · ${fa(pct)}٪</div>
         </div>
         <div style="text-align:left;flex:none"><b class="num" style="font-size:15px">${faNum(rem)}</b><div class="hint" style="font-size:10.5px">تومان مانده</div>
-        ${!settled?`<button class="btn ghost sm" data-act="finDebtPay" data-id="${esc(d.id)}" style="margin-top:6px">ثبت پرداخت</button>`:'<span class="chip ok" style="margin-top:6px">تسویه شد</span>'}
+        ${!settled?`<button type="button" class="btn ghost sm" data-act="finDebtPay" data-id="${esc(d.id)}" style="margin-top:6px">ثبت پرداخت</button>`:'<span class="chip ok" style="margin-top:6px">تسویه شد</span>'}
         </div>
       </div></div>`;
   }).join(''):'<div class="empty">قرضی در این فیلتر نیست</div>';
@@ -231,7 +286,7 @@ let TXEDIT={id:null,ty:'out',cat:''};
 function renderFmCats(){
   const cats=finCats(TXEDIT.ty);
   const extra=S.finance.extraCats||[];
-  $('#fmCats').innerHTML=cats.map(c=>`<span class="fpill ${TXEDIT.cat===c?'on':''}" data-act="finCatPick" data-c="${esc(c)}" style="cursor:pointer">${c}${extra.includes(c)?` <button type="button" class="del" data-act="finCatDel" data-c="${esc(c)}" aria-label="حذف دسته ${esc(c)}" style="padding:0 1px">${ic('x','sm')}</button>`:''}</span>`).join('')+`<button type="button" class="fpill" data-act="finCatAdd">＋</button>`;
+  $('#fmCats').innerHTML=cats.map(c=>`<span class="fpill ${TXEDIT.cat===c?'on':''}" data-act="finCatPick" data-c="${esc(c)}" style="cursor:pointer">${esc(c)}${extra.includes(c)?` <button type="button" class="del" data-act="finCatDel" data-c="${esc(c)}" aria-label="حذف دسته ${esc(c)}" style="padding:0 1px">${ic('x','sm')}</button>`:''}</span>`).join('')+`<button type="button" class="fpill" data-act="finCatAdd">＋</button>`;
 }
 function openTxModal(ty,id){
   TXEDIT={id:id||null,ty:ty||'out',cat:''};
@@ -322,6 +377,7 @@ $('#transferModalForm').addEventListener('submit',e=>{
   const uid=Date.now().toString(36)+Math.random().toString(36).slice(2,8),transferId='tr'+uid;
   S.finance.tx.push({id:'tx'+uid+'a',transferId,t:'انتقال به '+to.name,cat:'انتقال',ty:'out',amt,date,account:fromId,desc});
   S.finance.tx.push({id:'tx'+uid+'b',transferId,t:'انتقال از '+from.name,cat:'انتقال',ty:'in',amt,date,account:toId,desc});
+  if(typeof finInvalidateRepIndex==='function')finInvalidateRepIndex();
   closeModalById('transferModal');
   toast('انتقال ثبت شد');
   save();
@@ -406,7 +462,7 @@ function finDebtAdjust(d,delta){
 }
 /* مودال بودجه */
 function openBudgetModal(){
-  $('#bgCat').innerHTML=finCats('out').map(c=>`<option>${c}</option>`).join('');
+  $('#bgCat').innerHTML=finCats('out').map(c=>`<option>${esc(c)}</option>`).join('');
   $('#bgCap').value='';
   $('#budgetModal').classList.add('open');
 }

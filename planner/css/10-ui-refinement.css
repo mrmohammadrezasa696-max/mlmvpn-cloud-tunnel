@@ -95,6 +95,18 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:va
 /* On small screens the bottom bar and timer button have separate horizontal
    space. This prevents the timer from covering food/body form controls. */
 @media(max-width:1023px){
+  /* Fixed navigation must leave a real scroll destination for focused form
+     controls. Without this clearance the browser can stop with the last
+     field underneath the bar even though the page can still be scrolled. */
+  html{scroll-padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  body:not([data-layout-manual="true"]) .wrap{
+    padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important;
+  }
+  body[data-layout-manual="true"][data-layout-placement="bottom"] .wrap{
+    padding-bottom:calc(150px + var(--layout-bottom-clearance,0px) + env(safe-area-inset-bottom,0px))!important;
+  }
+  .health-panel :is(input,select,textarea,button){scroll-margin-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+
   body:not([data-layout-manual="true"]) .tabsbar,
   body[data-layout-manual="true"][data-layout-placement="bottom"] .tabsbar{
     left:8px!important;

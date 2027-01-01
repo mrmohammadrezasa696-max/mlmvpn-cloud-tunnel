@@ -49,33 +49,33 @@ function remapCatId(oldId,newId){
   if(S.streakCat===oldId)S.streakCat=newId;
 }
 function renderSettings(){
-  const tw=$('#themeWrap');if(tw)tw.innerHTML=(typeof allThemes==='function'?allThemes():THEMES).map(t=>`<button class="themechip ${S.theme===t.id?'on':''}" data-act="theme" data-id="${esc(t.id)}"><span class="sw" style="background:linear-gradient(135deg,${t.c} 50%,${t.c2||t.c} 50%)"></span>${t.n}</button>`).join('');
+  const tw=$('#themeWrap');if(tw)tw.innerHTML=(typeof allThemes==='function'?allThemes():THEMES).map(t=>`<button type="button" class="themechip ${S.theme===t.id?'on':''}" data-act="theme" data-id="${esc(t.id)}"><span class="sw" style="background:linear-gradient(135deg,${t.c} 50%,${t.c2||t.c} 50%)"></span>${t.n}</button>`).join('');
   if(window.__ctRenderList)__ctRenderList();
   document.querySelectorAll('[data-act="setAppearance"]').forEach(b=>b.classList.toggle('sel',b.dataset.v===(S.appearance||'auto')));
   document.querySelectorAll('[data-act="setHabitModel"]').forEach(b=>b.classList.toggle('sel',b.dataset.v===((S.settings&&S.settings.habitModel)||'جدول ماه')));
   const wrap=$('#setCatsWrap');
   if(wrap){
     const iconBtns=(editAct,delAct,attrs)=>{const cid=(attrs.match(/data-id="([^"]+)"/)||[])[1]||'';const on=!S.chartCats||S.chartCats.includes(cid);return `<span class="chips" style="margin:0">
-      <button class="iconbtn ${on?'charton':''}" data-act="setCatChart" data-id="${cid}" title="نمایش نمودار ساعت در آمار و داشبورد">${ic('chart')}</button>
-      <button class="iconbtn" data-act="${editAct}" ${attrs} title="ویرایش"><span class="ic">${IC.edit}</span></button>
-      <button class="iconbtn catdelbtn" data-act="${delAct}" ${attrs} title="حذف"><span class="ic">${IC.trash}</span></button>
+      <button type="button" class="iconbtn ${on?'charton':''}" data-act="setCatChart" data-id="${cid}" title="نمایش نمودار ساعت در آمار و داشبورد">${ic('chart')}</button>
+      <button type="button" class="iconbtn" data-act="${editAct}" ${attrs} title="ویرایش"><span class="ic">${IC.edit}</span></button>
+      <button type="button" class="iconbtn catdelbtn" data-act="${delAct}" ${attrs} title="حذف"><span class="ic">${IC.trash}</span></button>
     </span>`;};
     let html='';
     effCats().forEach(c=>{
       html+=`<div class="setcatrow">
         <span class="ic sm" style="color:var(--muted)">⠿</span>
-        <span style="width:15px;height:15px;border-radius:5px;background:${c.c};flex:none"></span>
+        <span style="width:15px;height:15px;border-radius:5px;background:${cssColor(c.c)};flex:none"></span>
         <div style="flex:1;min-width:0"><div style="font-weight:600">${c.icon?symIcon(c.icon):''}${esc(c.n)} ${c.subs.length?'<span class="chip" style="font-size:10px">گروه</span>':''} <span class="chip num" style="font-size:10px">${esc(c.id)}</span></div><div class="hint" style="font-size:11px">زیرمجموعه‌های ${esc(c.n)} · <span class="num">${fa(c.subs.length)}</span> مورد</div></div>
         ${iconBtns('setCatEdit','setCatDel','data-id="'+c.id+'"')}
       </div>`;
       c.subs.forEach(s=>{
         html+=`<div class="setcatrow" style="margin-inline-start:22px">
           <span class="ic sm" style="color:var(--muted)">⠿</span>
-          <span style="width:12px;height:12px;border-radius:4px;background:${c.c};opacity:.55;flex:none"></span>
+          <span style="width:12px;height:12px;border-radius:4px;background:${cssColor(c.c)};opacity:.55;flex:none"></span>
           <div style="flex:1;min-width:0"><div style="font-weight:700;font-size:13.5px">${esc(s)}</div><div class="hint" style="font-size:11px">زیرمجموعه‌ی ${esc(c.n)}</div></div>
           <span class="chips" style="margin:0">
-            <button class="iconbtn" data-act="setSubEdit" data-c="${esc(c.id)}" data-s="${esc(s)}" title="ویرایش"><span class="ic">${IC.edit}</span></button>
-            <button class="iconbtn catdelbtn" data-act="delSub" data-c="${esc(c.id)}" data-s="${esc(s)}" title="حذف"><span class="ic">${IC.trash}</span></button>
+            <button type="button" class="iconbtn" data-act="setSubEdit" data-c="${esc(c.id)}" data-s="${esc(s)}" title="ویرایش"><span class="ic">${IC.edit}</span></button>
+            <button type="button" class="iconbtn catdelbtn" data-act="delSub" data-c="${esc(c.id)}" data-s="${esc(s)}" title="حذف"><span class="ic">${IC.trash}</span></button>
           </span>
         </div>`;
       });

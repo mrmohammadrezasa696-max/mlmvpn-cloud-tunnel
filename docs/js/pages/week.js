@@ -58,10 +58,10 @@ function renderWeek(){
     let html='';
     for(let i=0;i<7;i++){
       const d=addDays(ws,i);
-      const daily=S.tasks.filter(t=>t.rep==='روزانه');
+      const daily=dailyTasks();
       const dailyDone=daily.filter(t=>taskDoneOn(t,d)).length;
-      const wk=S.tasks.filter(t=>weekMatches(t,ws)&&weeklyDays(t).includes(i));
-      const temp=S.tasks.filter(t=>t.rep==='موقت'&&t.date===d);
+      const wk=weeklyTasksOn(ws,i);
+      const temp=tasksOnDate(d);
       const rems=S.reminders.filter(r=>r.date===d&&!r.done);
       const uniClasses=typeof universityClassesOnDate==='function'?universityClassesOnDate(d):[];
       const open=UI.weekListOpen.includes(d);
@@ -89,7 +89,7 @@ function renderWeek(){
           html+='<div class="hint" style="font-weight:600;margin:10px 0 4px">کلاس‌های این روز</div>';
           html+=uniClasses.map(c=>`<div class="item uni-week-class" style="padding:6px 8px;cursor:pointer" data-act="weekGoDay" data-d="${esc(d)}"><span class="dotc" style="background:${esc(c.color)}"></span><span>${esc(c.label)}</span><span class="chips"><span class="chip soon num">${esc(c.time)}</span></span></div>`).join('');
         }
-        html+=`<div style="text-align:left;margin-top:8px"><button class="btn ghost sm" data-act="weekGoDay" data-d="${esc(d)}">برو به این روز ${ic('chevR','sm')}</button></div>`;
+        html+=`<div style="text-align:left;margin-top:8px"><button type="button" class="btn ghost sm" data-act="weekGoDay" data-d="${esc(d)}">برو به این روز ${ic('chevR','sm')}</button></div>`;
         html+='</div>';
       }
       html+='</div>';
@@ -99,9 +99,9 @@ function renderWeek(){
     let html='<div class="weekcols">';
     for(let i=0;i<7;i++){
       const d=addDays(ws,i);
-      const daily=S.tasks.filter(t=>t.rep==='روزانه');
-      const wk=S.tasks.filter(t=>weekMatches(t,ws)&&weeklyDays(t).includes(i));
-      const temp=S.tasks.filter(t=>t.rep==='موقت'&&t.date===d);
+      const daily=dailyTasks();
+      const wk=weeklyTasksOn(ws,i);
+      const temp=tasksOnDate(d);
       const uniClasses=typeof universityClassesOnDate==='function'?universityClassesOnDate(d):[];
       const dayState=dayProgress(d);
       html+=`<div class="wcol day-status-${dayState.status} ${d===TODAY?'today':''}" data-day-status="${esc(d)}"><div class="wcolh">${jwd(d)}<span class="num">${fa(jparts(parseISO(d)).d)} ${JMONTHS[jparts(parseISO(d)).m-1]}</span>${dayStatusBadge(d,true)}</div>`;
@@ -136,10 +136,10 @@ function renderWeek(){
     const on=goalWeekSelected(g.id,ws),pct=monthlyGoalPct(g);
     return `<div class="item monthly-goal-item ${on?'is-connected':''}">
       <div class="monthly-goal-main"><div class="t">${esc(g.t)}</div><div class="sub2 num">${fa(g.count||0)} از ${fa(g.target||1)} ${esc(g.unit||'')} · ${fa(pct)}٪</div><div class="pbar monthly-goal-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="پیشرفت ${esc(g.t)}"><i style="width:${pct}%"></i></div></div>
-      <div class="chips monthly-goal-actions"><button class="btn ghost sm" data-act="goalCount" data-id="${esc(g.id)}" data-delta="-1" aria-label="کاهش پیشرفت ${esc(g.t)}">−</button><button class="btn ghost sm" data-act="goalCount" data-id="${esc(g.id)}" data-delta="1" aria-label="افزایش پیشرفت ${esc(g.t)}">＋۱</button><button class="${on?'btn sm':'btn ghost sm'}" data-act="goalWeekToggle" data-id="${esc(g.id)}" data-week="${ws}" aria-pressed="${on?'true':'false'}">${on?'✓ این هفته':'+ این هفته'}</button></div>
+      <div class="chips monthly-goal-actions"><button type="button" class="btn ghost sm" data-act="goalCount" data-id="${esc(g.id)}" data-delta="-1" aria-label="کاهش پیشرفت ${esc(g.t)}">−</button><button type="button" class="btn ghost sm" data-act="goalCount" data-id="${esc(g.id)}" data-delta="1" aria-label="افزایش پیشرفت ${esc(g.t)}">＋۱</button><button type="button" class="${on?'btn sm':'btn ghost sm'}" data-act="goalWeekToggle" data-id="${esc(g.id)}" data-week="${ws}" aria-pressed="${on?'true':'false'}">${on?'✓ این هفته':'+ این هفته'}</button></div>
     </div>`;
   }).join(''):'<div class="empty">هدف ماهانه‌ای نداری</div>';
-  const daily=S.tasks.filter(t=>t.rep==='روزانه');
+  const daily=dailyTasks();
   let dDone=0,dTot=0;
   for(let i=0;i<7;i++){const d=addDays(ws,i);daily.forEach(t=>{dTot++;if(taskDoneOn(t,d))dDone++;});}
   const wDone=wkAll.filter(t=>weeklyDone(t,ws)).length;

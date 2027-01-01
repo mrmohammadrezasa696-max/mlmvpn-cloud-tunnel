@@ -1,9 +1,33 @@
 
 const $=s=>{const el=document.querySelector(s);if(el)return el;try{const secs=toggleViews._s||[];for(let i=0;i<secs.length;i++){const f=secs[i].querySelector(s);if(f)return f;}}catch(e){}return null;};
+/* Null-safe readers. `$('#x').value` throws when the element is absent, which
+   turned a missing control into a broken page instead of a skipped update. */
+const $el=(s,root=document)=>root.querySelector(s);
+const $v=(s,root=document)=>{const el=root.querySelector(s);return el?el.value:'';};
+const $text=(s,root=document)=>{const el=root.querySelector(s);return el?(el.textContent||'').trim():'';};
+/* Only allow real CSS colours into inline styles. */
+const cssColor=v=>{const s=String(v==null?'':v).trim();return /^#[0-9a-fA-F]{3,8}$/.test(s)?s:'#999';};
 const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const faNum=n=>Number(n||0).toLocaleString('fa-IR');
 const iso=d=>{const p=new Date(d);return p.getFullYear()+'-'+String(p.getMonth()+1).padStart(2,'0')+'-'+String(p.getDate()).padStart(2,'0');};
-const parseISO=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,b-1,c);};
+/* Strict ISO date parser. `new Date(y, m-1, d)` silently rolls over impossible
+   dates (2024-13-45 became 2025-02-14), which corrupted imported data.
+   Anything that is not a real calendar date now yields an Invalid Date. */
+const parseISO=s=>{
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s==null?'':s).trim());
+  if(!m)return new Date(NaN);
+  const y=+m[1],mo=+m[2],d=+m[3];
+  if(mo<1||mo>12||d<1||d>31)return new Date(NaN);
+  const dt=new Date(y,mo-1,d);
+  if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d)return new Date(NaN);
+  return dt;
+};
+/* True when the value is a real YYYY-MM-DD calendar date. */
+const validDate=s=>!isNaN(parseISO(s).getTime());
+/* Single source of truth for record ids. `Date.now()` alone repeats when two
+   records are created inside the same millisecond, which merged their logs. */
+let _uidSeq=0;
+const uid=(prefix='id')=>`${prefix}-${Date.now().toString(36)}-${(_uidSeq++).toString(36)}-${Math.random().toString(36).slice(2,6)}`;
 const addDays=(s,n)=>{const d=parseISO(s);d.setDate(d.getDate()+n);return iso(d);};
 const todayISO=()=>iso(new Date());
 const TODAY=todayISO();
@@ -21,7 +45,31 @@ function faDur(min){min=Math.round(min||0);const h=Math.floor(min/60),m=min%60;i
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1900);}
 function jalaliMonthRange(ref){const j=jparts(parseISO(ref));let first=ref;while(jparts(parseISO(first)).d!==1)first=addDays(first,-1);let days=[first];let d=first;while(jparts(parseISO(addDays(d,1))).m===j.m){d=addDays(d,1);days.push(d);}return{first,last:d,days,year:j.y,month:j.m};}
 function jalaliMonthOffset(ref,off){const j=jparts(parseISO(ref));let first=ref;while(jparts(parseISO(first)).d!==1)first=addDays(first,-1);let f=first;const step=off>0?1:-1;for(let i=0;i<Math.abs(off);i++){let d=f;do{d=addDays(d,step);}while(jparts(parseISO(d)).d!==1);f=d;}return jalaliMonthRange(f);}
-function jalaliToISO(jy,jm,jdd){const cur=jparts(parseISO(TODAY));const delta=(jy-cur.y)*12+(jm-cur.m);const mr=jalaliMonthOffset(TODAY,delta);if(!mr||jdd<1||jdd>mr.days.length)return null;return addDays(mr.first,jdd-1);}
+/* Converts a Jalali date to an ISO day.
+
+   The year, the month and the day all have to be real numbers inside
+   their range. Without that check an empty or broken field turned into
+   NaN, which made the calendar helpers work on a date that does not
+   exist — and the format function threw on it. A date the user cannot
+   mean is refused instead of guessed. */
+function jalaliToISO(jy,jm,jdd){
+  /* An empty field arrives as an empty string and a missing one as
+     undefined or null. None of them is a date. */
+  if(jy===null||jy===undefined||jm===null||jm===undefined||jdd===null||jdd===undefined)return null;
+  if(typeof jy==='string'&&!jy.trim())return null;
+  if(typeof jm==='string'&&!jm.trim())return null;
+  if(typeof jdd==='string'&&!jdd.trim())return null;
+  const y=Number(jy),m=Number(jm),d=Number(jdd);
+  if(!Number.isInteger(y)||!Number.isInteger(m)||!Number.isInteger(d))return null;
+  if(y<1||y>9999)return null;
+  if(m<1||m>12||d<1||d>31)return null;
+  const cur=jparts(parseISO(TODAY));
+  const delta=(y-cur.y)*12+(m-cur.m);
+  const mr=jalaliMonthOffset(TODAY,delta);
+  if(!mr||!mr.days||d>mr.days.length)return null;
+  const iso=addDays(mr.first,d-1);
+  return validDate(iso)?iso:null;
+}
 
 /* ── دسته‌ها و درس‌ها ── */
 /* Keep the category names, but do not ship sample subjects. Custom subjects
