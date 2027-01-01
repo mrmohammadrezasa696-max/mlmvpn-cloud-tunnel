@@ -172,6 +172,26 @@ function safeMerge(base,incoming){
   }
   return base;
 }
+/* Repairs the free-text category names.
+
+   A name is plain text. Anything that could act as markup is removed,
+   the name is shortened, and a name that is left empty is dropped. */
+function normalizeCategoryNames(list){
+  if(!Array.isArray(list))return [];
+  const out=[];
+  const seen=new Set();
+  for(let i=0;i<list.length;i+=1){
+    const raw=list[i];
+    if(typeof raw!=='string')continue;
+    const name=raw.trim().replace(/[<>&"'`]/g,'').slice(0,40);
+    if(!name)continue;
+    if(seen.has(name))continue;
+    seen.add(name);
+    out.push(name);
+  }
+  return out;
+}
+
 /* Repairs the fields of a finance record that a renderer depends on.
 
    The date has to be a real ISO day, and the amount has to be a number.
@@ -272,6 +292,9 @@ function normalizeState(data){
      on are repaired here. */
   data.finance.tx=normalizeFinanceTx(data.finance.tx);
   data.finance.debts=normalizeFinanceTx(data.finance.debts);
+  /* The extra category names are free text and are shown as text, so a
+     restored backup is not allowed to carry markup in them. */
+  data.finance.extraCats=normalizeCategoryNames(data.finance.extraCats);
   if(!data.language||typeof data.language!=='object'||Array.isArray(data.language))data.language={};
   ['languages','vocab','grammar','topics','goals','tasks','resources','records','mocks','ideas'].forEach(k=>{if(!Array.isArray(data.language[k]))data.language[k]=[];});
   if(!data.wellness||typeof data.wellness!=='object'||Array.isArray(data.wellness))data.wellness=DEF0.wellness;

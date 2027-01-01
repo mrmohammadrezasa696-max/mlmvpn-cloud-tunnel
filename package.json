@@ -21,6 +21,7 @@
     "test:offline": "node planner/tests/offline.test.cjs",
     "test:import": "node planner/tests/import-robustness.test.cjs",
     "test:multi-tab": "node planner/tests/multi-tab.test.cjs",
+    "test:xss-fields": "node planner/tests/xss-fields.test.cjs",
     "serve": "node planner/tests/serve.cjs",
     "sync:docs": "node scripts/sync-docs.cjs",
     "sync:docs:check": "node scripts/sync-docs.cjs --check",

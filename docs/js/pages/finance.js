@@ -286,7 +286,7 @@ let TXEDIT={id:null,ty:'out',cat:''};
 function renderFmCats(){
   const cats=finCats(TXEDIT.ty);
   const extra=S.finance.extraCats||[];
-  $('#fmCats').innerHTML=cats.map(c=>`<span class="fpill ${TXEDIT.cat===c?'on':''}" data-act="finCatPick" data-c="${esc(c)}" style="cursor:pointer">${c}${extra.includes(c)?` <button type="button" class="del" data-act="finCatDel" data-c="${esc(c)}" aria-label="حذف دسته ${esc(c)}" style="padding:0 1px">${ic('x','sm')}</button>`:''}</span>`).join('')+`<button type="button" class="fpill" data-act="finCatAdd">＋</button>`;
+  $('#fmCats').innerHTML=cats.map(c=>`<span class="fpill ${TXEDIT.cat===c?'on':''}" data-act="finCatPick" data-c="${esc(c)}" style="cursor:pointer">${esc(c)}${extra.includes(c)?` <button type="button" class="del" data-act="finCatDel" data-c="${esc(c)}" aria-label="حذف دسته ${esc(c)}" style="padding:0 1px">${ic('x','sm')}</button>`:''}</span>`).join('')+`<button type="button" class="fpill" data-act="finCatAdd">＋</button>`;
 }
 function openTxModal(ty,id){
   TXEDIT={id:id||null,ty:ty||'out',cat:''};
@@ -462,7 +462,7 @@ function finDebtAdjust(d,delta){
 }
 /* مودال بودجه */
 function openBudgetModal(){
-  $('#bgCat').innerHTML=finCats('out').map(c=>`<option>${c}</option>`).join('');
+  $('#bgCat').innerHTML=finCats('out').map(c=>`<option>${esc(c)}</option>`).join('');
   $('#bgCap').value='';
   $('#budgetModal').classList.add('open');
 }
