@@ -21,6 +21,10 @@ mkdir -p _site
 cp -R planner/. _site/
 rm -rf _site/tests
 
+# Serve a portable single-file HTML entry point from the same source.
+node scripts/export-html.cjs
+cp html/index.html _site/index.html
+
 # Ship the legal and community documents next to the app.
 for doc in LICENSE CONTRIBUTING.md SECURITY.md; do
   [ -f "$doc" ] && cp "$doc" _site/

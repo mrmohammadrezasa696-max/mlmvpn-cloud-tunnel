@@ -25,6 +25,8 @@
     "serve": "node planner/tests/serve.cjs",
     "sync:docs": "node scripts/sync-docs.cjs",
     "sync:docs:check": "node scripts/sync-docs.cjs --check",
+    "export:html": "node scripts/export-html.cjs",
+    "export:html:check": "node scripts/export-html.cjs --check",
     "audit:innerhtml": "node scripts/audit-innerhtml.cjs",
     "verify": "npm test && npm run sync:docs:check"
   },
